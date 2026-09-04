@@ -40,6 +40,7 @@ import javax.crypto.spec.PBEKeySpec;
 
 import bftsmart.tom.core.messages.TOMMessage;
 import org.bouncycastle.jce.provider.BouncyCastleProvider;
+import org.bouncycastle.pqc.jcajce.provider.BouncyCastlePQCProvider;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -87,6 +88,13 @@ public class TOMUtil {
             String hashAlgorithmProvider) {
      
         if (!TOMUtil.init) {
+            
+            if (Security.getProvider("BC") == null) {
+                Security.addProvider(new BouncyCastleProvider());
+            }
+            if (Security.getProvider("BCPQC") == null) {
+                Security.addProvider(new BouncyCastlePQCProvider());
+            }
             
             TOMUtil.secretAlgorithm = secretAlgorithm;
             TOMUtil.secretAlgorithmProvider = secretAlgorithmProvider;

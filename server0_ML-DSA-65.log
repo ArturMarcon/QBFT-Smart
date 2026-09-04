@@ -1,0 +1,66 @@
+-- Using view stored on disk
+-- ID = 0
+-- N = 4
+-- F = 1
+-- Port (client <-> server) = 11000
+-- Port (server <-> server) = 11001
+-- requestTimeout = 2000
+-- maxBatch = 1024
+-- Binded replica to IP address 127.0.0.1
+-- Optimizations:  Read-only Requests: disabled
+-- SSL/TLS enabled, protocol version: TLSv1.2
+-- In current view: ID:0; F:1; Processes:0(/127.0.0.1:11000),1(/127.0.0.1:11010),2(/127.0.0.1:11020),3(/127.0.0.1:11030),
+-- Retrieving State
+-- Session Created, active clients=0
+-- The following requests timed out: [[1001:755510595:0]]
+-- Forwarding requests [1001:755510595:0] to leader
+-- Replica state is up to date
+-- 
+		###################################
+		    Ready to process operations    
+		###################################
+-- Received leader change message of type STOP for regency 1 from replica 2
+-- Last regency: 0, next regency: 0
+-- Received leader change message of type STOP for regency 1 from replica 3
+-- Last regency: 0, next regency: 0
+-- Sending STOP message to install regency 1 with 1 request(s) to relay
+-- Sending STOPDATA of regency 1
+-- No out of context SYNC for regency 1
+-- Received leader change message of type STOP for regency 1 from replica 1
+-- Last regency: 1, next regency: 1
+-- Received leader change message of type SYNC for regency 1 from replica 1
+-- Last regency: 1, next regency: 1
+-- I did not install any proof of last decided consensus -1
+-- Sending WRITE message for CID 0, timestamp 1, value [-119, 17, -11, -127, 37, -73, -40, -46, -110, 45, 40, -105, 25, -64, 63, 71, -74, -78, 25, -42, -36, -83, -122, 110, 48, 40, 5, -39, 109, 14, 117, 74]
+(1) Counter was incremented. Current value = 1
+(2) Counter was incremented. Current value = 2
+(3) Counter was incremented. Current value = 3
+(4) Counter was incremented. Current value = 4
+(5) Counter was incremented. Current value = 5
+-- 
+---------- DEBUG INFO ----------
+
+Current time: 16:02:37.980
+Current leader: 1
+Current regency: 1
+
+Last finished consensus: 4
+
+	 -- Consensus state: 
+
+		ETS=0 
+		WriteSet=[[0 :: vsyNkNltE4tm3vZQ9iZtjIjJN10C7Y/qrSc4yk4qp/o=]] 
+		(VAL,TS)=[0 :: vsyNkNltE4tm3vZQ9iZtjIjJN10C7Y/qrSc4yk4qp/o=]
+
+	 -- Epoch state: 
+
+		CID=4 
+		TS=0 
+		Propose=[vsyNkNltE4tm3vZQ9iZtjIjJN10C7Y/qrSc4yk4qp/o=] 
+		Writes=([vsyNkNltE4tm3vZQ9iZtjIjJN10C7Y/qrSc4yk4qp/o=], [vsyNkNltE4tm3vZQ9iZtjIjJN10C7Y/qrSc4yk4qp/o=], [vsyNkNltE4tm3vZQ9iZtjIjJN10C7Y/qrSc4yk4qp/o=], [vsyNkNltE4tm3vZQ9iZtjIjJN10C7Y/qrSc4yk4qp/o=]) 
+		Accepts=([null], [vsyNkNltE4tm3vZQ9iZtjIjJN10C7Y/qrSc4yk4qp/o=], [vsyNkNltE4tm3vZQ9iZtjIjJN10C7Y/qrSc4yk4qp/o=], [vsyNkNltE4tm3vZQ9iZtjIjJN10C7Y/qrSc4yk4qp/o=])
+
+Consensus in execution: None
+
+---------- ---------- ----------
+

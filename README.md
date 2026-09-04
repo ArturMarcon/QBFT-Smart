@@ -1,6 +1,6 @@
-# Byzantine Fault-Tolerant (BFT) State Machine Replication (SMaRt) v2.0
+# Quantum Byzantine Fault-Tolerant (QBFT) State Machine Replication (SMaRt) v2.0
 
-This is a Byzantine fault-tolerant state machine replication project named BFT-SMaRt, a Java open source library maintained by the LASIGE Computer Science and Engineering Research Centre at the University of Lisbon.
+This is a Byzantine fault-tolerant state machine replication project named QBFT-Smart, a PQC fork of the original BFT-SMaRt.
 
 This package contains the source code (src/), dependencies (lib/), documentation (docs/), running scripts (runscripts/), and configuration files (config/) for version 2.0 of the project.
 

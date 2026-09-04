@@ -1,0 +1,454 @@
+-- Creating current view from configuration file
+-- ID = 0
+-- N = 4
+-- F = 1
+-- Port (client <-> server) = 11000
+-- Port (server <-> server) = 11001
+-- requestTimeout = 2000
+-- maxBatch = 1024
+-- Binded replica to IP address 127.0.0.1
+-- Optimizations:  Read-only Requests: disabled
+-- SSL/TLS enabled, protocol version: TLSv1.2
+-- In current view: ID:0; F:1; Processes:0(/127.0.0.1:11000),1(/127.0.0.1:11010),2(/127.0.0.1:11020),3(/127.0.0.1:11030),
+-- Retrieving State
+-- Session Created, active clients=0
+-- The following requests timed out: [[1001:-891437149:0]]
+-- Forwarding requests [1001:-891437149:0] to leader
+-- Replica state is up to date
+-- 
+		###################################
+		    Ready to process operations    
+		###################################
+-- Received leader change message of type STOP for regency 1 from replica 3
+-- Last regency: 0, next regency: 0
+-- Received leader change message of type STOP for regency 1 from replica 1
+-- Last regency: 0, next regency: 0
+-- Sending STOP message to install regency 1 with 1 request(s) to relay
+-- Re-transmitting STOP message to install regency 1
+-- Sending STOPDATA of regency 1
+-- No out of context SYNC for regency 1
+-- Received leader change message of type STOP for regency 1 from replica 2
+-- Last regency: 1, next regency: 1
+-- Received leader change message of type STOP for regency 1 from replica 3
+-- Last regency: 1, next regency: 1
+-- Received leader change message of type STOP for regency 1 from replica 1
+-- Last regency: 1, next regency: 1
+-- The following requests timed out: [[1001:-891437149:0]]
+-- Attempting to start leader change for requests [[1001:-891437149:0]]
+-- Sending STOP message to install regency 2 with 1 request(s) to relay
+-- Received leader change message of type STOP for regency 1 from replica 2
+-- Last regency: 1, next regency: 2
+-- Received leader change message of type STOP for regency 2 from replica 3
+-- Last regency: 1, next regency: 2
+-- Received leader change message of type STOP for regency 2 from replica 1
+-- Last regency: 1, next regency: 2
+-- Re-transmitting STOP message to install regency 1
+-- Re-transmitting STOP message to install regency 2
+-- Re-transmitting STOP message to install regency 1
+-- Sending STOPDATA of regency 2
+-- No out of context SYNC for regency 2
+-- Received leader change message of type SYNC for regency 1 from replica 1
+-- Last regency: 2, next regency: 2
+-- Received leader change message of type STOP for regency 2 from replica 2
+-- Last regency: 2, next regency: 2
+-- Received leader change message of type STOP for regency 1 from replica 3
+-- Last regency: 2, next regency: 2
+-- Received leader change message of type STOP for regency 1 from replica 2
+-- Last regency: 2, next regency: 2
+-- Received leader change message of type STOP for regency 2 from replica 3
+-- Last regency: 2, next regency: 2
+-- Received leader change message of type STOP for regency 2 from replica 1
+-- Last regency: 2, next regency: 2
+-- The following requests timed out: [[1001:-891437149:0]]
+-- Attempting to start leader change for requests [[1001:-891437149:0]]
+-- Sending STOP message to install regency 3 with 1 request(s) to relay
+-- Received leader change message of type STOP for regency 2 from replica 2
+-- Last regency: 2, next regency: 3
+-- Received leader change message of type STOP for regency 3 from replica 3
+-- Last regency: 2, next regency: 3
+-- Received leader change message of type STOP for regency 1 from replica 3
+-- Last regency: 2, next regency: 3
+-- Received leader change message of type STOP for regency 1 from replica 2
+-- Last regency: 2, next regency: 3
+-- Received leader change message of type STOP for regency 3 from replica 1
+-- Last regency: 2, next regency: 3
+-- Re-transmitting STOP message to install regency 2
+-- Re-transmitting STOP message to install regency 1
+-- Re-transmitting STOP message to install regency 3
+-- Re-transmitting STOP message to install regency 2
+-- Sending STOPDATA of regency 3
+-- No out of context SYNC for regency 3
+-- Received leader change message of type STOP for regency 3 from replica 2
+-- Last regency: 3, next regency: 3
+-- Received leader change message of type SYNC for regency 2 from replica 2
+-- Last regency: 3, next regency: 3
+-- Received leader change message of type STOP for regency 2 from replica 3
+-- Last regency: 3, next regency: 3
+-- Received leader change message of type STOP for regency 2 from replica 1
+-- Last regency: 3, next regency: 3
+-- Received leader change message of type STOP for regency 3 from replica 3
+-- Last regency: 3, next regency: 3
+-- Received leader change message of type STOP for regency 1 from replica 3
+-- Last regency: 3, next regency: 3
+-- Received leader change message of type STOP for regency 3 from replica 1
+-- Last regency: 3, next regency: 3
+-- The following requests timed out: [[1001:-891437149:0]]
+-- Attempting to start leader change for requests [[1001:-891437149:0]]
+-- Sending STOP message to install regency 4 with 1 request(s) to relay
+-- Received leader change message of type STOP for regency 3 from replica 2
+-- Last regency: 3, next regency: 4
+-- Received leader change message of type STOP for regency 2 from replica 3
+-- Last regency: 3, next regency: 4
+-- Received leader change message of type STOP for regency 2 from replica 1
+-- Last regency: 3, next regency: 4
+-- Received leader change message of type STOP for regency 4 from replica 3
+-- Last regency: 3, next regency: 4
+-- Received leader change message of type STOP for regency 3 from replica 3
+-- Last regency: 3, next regency: 4
+-- Received leader change message of type STOP for regency 1 from replica 3
+-- Last regency: 3, next regency: 4
+-- Re-transmitting STOP message to install regency 1
+-- Received leader change message of type STOP for regency 3 from replica 1
+-- Last regency: 3, next regency: 4
+-- Received leader change message of type STOP for regency 4 from replica 1
+-- Last regency: 3, next regency: 4
+-- Re-transmitting STOP message to install regency 3
+-- Re-transmitting STOP message to install regency 2
+-- Re-transmitting STOP message to install regency 4
+-- Re-transmitting STOP message to install regency 1
+-- Re-transmitting STOP message to install regency 3
+-- Received leader change message of type SYNC for regency 3 from replica 3
+-- Last regency: 4, next regency: 4
+-- Received leader change message of type STOP for regency 4 from replica 2
+-- Last regency: 4, next regency: 4
+-- Received leader change message of type STOP for regency 3 from replica 2
+-- Last regency: 4, next regency: 4
+-- Received leader change message of type STOP for regency 2 from replica 1
+-- Last regency: 4, next regency: 4
+-- Received leader change message of type STOP for regency 4 from replica 3
+-- Last regency: 4, next regency: 4
+-- Received leader change message of type STOP for regency 3 from replica 1
+-- Last regency: 4, next regency: 4
+-- The following requests timed out: [[1001:-891437149:0]]
+-- Attempting to start leader change for requests [[1001:-891437149:0]]
+-- Sending STOP message to install regency 5 with 1 request(s) to relay
+-- Received leader change message of type STOP for regency 4 from replica 1
+-- Last regency: 4, next regency: 5
+-- Received leader change message of type STOP for regency 4 from replica 2
+-- Last regency: 4, next regency: 5
+-- Received leader change message of type STOP for regency 3 from replica 2
+-- Last regency: 4, next regency: 5
+-- Received leader change message of type STOP for regency 2 from replica 1
+-- Last regency: 4, next regency: 5
+-- Re-transmitting STOP message to install regency 2
+-- Received leader change message of type STOP for regency 4 from replica 3
+-- Last regency: 4, next regency: 5
+-- Received leader change message of type STOPDATA for regency 4 from replica 3
+-- Last regency: 4, next regency: 5
+-- Received leader change message of type STOP for regency 5 from replica 3
+-- Last regency: 4, next regency: 5
+-- Received leader change message of type STOPDATA for regency 4 from replica 1
+-- Last regency: 4, next regency: 5
+-- Sending SYNC message for regency 4
+-- I did not install any proof of last decided consensus -1
+-- Re-transmitting STOP message to install regency 4
+-- Sending WRITE message for CID 0, timestamp 4, value [45, -104, 72, -81, -85, -34, 117, -41, -68, -17, 115, -86, -55, -75, -1, 103, -29, -64, -72, 116, -11, 111, 8, -50, -60, -7, 34, 6, 62, -121, -85, 20]
+-- Received leader change message of type STOP for regency 5 from replica 1
+-- Last regency: 4, next regency: 5
+-- Re-transmitting STOP message to install regency 5
+-- Re-transmitting STOP message to install regency 5
+-- Sending STOPDATA of regency 5
+-- No out of context SYNC for regency 5
+-- Received leader change message of type STOP for regency 3 from replica 1
+-- Last regency: 5, next regency: 5
+-- Received leader change message of type STOP for regency 4 from replica 1
+-- Last regency: 5, next regency: 5
+-- Received leader change message of type STOPDATA for regency 4 from replica 2
+-- Last regency: 5, next regency: 5
+-- Received leader change message of type STOP for regency 5 from replica 2
+-- Last regency: 5, next regency: 5
+-- Received leader change message of type STOP for regency 4 from replica 2
+-- Last regency: 5, next regency: 5
+-- Received leader change message of type STOP for regency 3 from replica 2
+-- Last regency: 5, next regency: 5
+-- Received leader change message of type STOP for regency 2 from replica 1
+-- Last regency: 5, next regency: 5
+-- Received leader change message of type STOP for regency 4 from replica 3
+-- Last regency: 5, next regency: 5
+-- Received leader change message of type STOP for regency 5 from replica 3
+-- Last regency: 5, next regency: 5
+-- Received leader change message of type STOP for regency 5 from replica 1
+-- Last regency: 5, next regency: 5
+-- The following requests timed out: [[1001:-891437149:0]]
+-- Attempting to start leader change for requests [[1001:-891437149:0]]
+-- Sending STOP message to install regency 6 with 1 request(s) to relay
+-- Received leader change message of type STOP for regency 3 from replica 1
+-- Last regency: 5, next regency: 6
+-- Received leader change message of type STOP for regency 4 from replica 1
+-- Last regency: 5, next regency: 6
+-- Received leader change message of type STOP for regency 5 from replica 2
+-- Last regency: 5, next regency: 6
+-- Received leader change message of type STOP for regency 4 from replica 2
+-- Last regency: 5, next regency: 6
+-- Received leader change message of type STOP for regency 3 from replica 2
+-- Last regency: 5, next regency: 6
+-- Received leader change message of type STOP for regency 2 from replica 1
+-- Last regency: 5, next regency: 6
+-- Received leader change message of type STOP for regency 6 from replica 2
+-- Last regency: 5, next regency: 6
+-- Received leader change message of type STOP for regency 4 from replica 3
+-- Last regency: 5, next regency: 6
+-- Received leader change message of type STOP for regency 5 from replica 3
+-- Last regency: 5, next regency: 6
+-- Received leader change message of type STOP for regency 5 from replica 1
+-- Last regency: 5, next regency: 6
+-- Received leader change message of type STOP for regency 6 from replica 1
+-- Last regency: 5, next regency: 6
+-- Re-transmitting STOP message to install regency 5
+-- Re-transmitting STOP message to install regency 6
+-- Re-transmitting STOP message to install regency 5
+-- Re-transmitting STOP message to install regency 6
+-- Sending STOPDATA of regency 6
+-- No out of context SYNC for regency 6
+-- Received leader change message of type SYNC for regency 5 from replica 1
+-- Last regency: 6, next regency: 6
+-- Received leader change message of type STOP for regency 3 from replica 1
+-- Last regency: 6, next regency: 6
+-- Received leader change message of type STOP for regency 5 from replica 2
+-- Last regency: 6, next regency: 6
+-- Received leader change message of type STOP for regency 6 from replica 3
+-- Last regency: 6, next regency: 6
+-- Received leader change message of type STOP for regency 4 from replica 2
+-- Last regency: 6, next regency: 6
+-- Received leader change message of type STOP for regency 3 from replica 2
+-- Last regency: 6, next regency: 6
+-- Received leader change message of type STOP for regency 6 from replica 2
+-- Last regency: 6, next regency: 6
+-- Received leader change message of type STOP for regency 4 from replica 3
+-- Last regency: 6, next regency: 6
+-- Received leader change message of type STOP for regency 5 from replica 3
+-- Last regency: 6, next regency: 6
+-- Received leader change message of type STOP for regency 6 from replica 1
+-- Last regency: 6, next regency: 6
+-- The following requests timed out: [[1001:-891437149:0]]
+-- Attempting to start leader change for requests [[1001:-891437149:0]]
+-- Sending STOP message to install regency 7 with 1 request(s) to relay
+-- Received leader change message of type STOP for regency 5 from replica 2
+-- Last regency: 6, next regency: 7
+-- Received leader change message of type STOP for regency 6 from replica 3
+-- Last regency: 6, next regency: 7
+-- Received leader change message of type STOP for regency 4 from replica 2
+-- Last regency: 6, next regency: 7
+-- Received leader change message of type STOP for regency 3 from replica 2
+-- Last regency: 6, next regency: 7
+-- Received leader change message of type STOP for regency 6 from replica 2
+-- Last regency: 6, next regency: 7
+-- Received leader change message of type STOP for regency 4 from replica 3
+-- Last regency: 6, next regency: 7
+-- Received leader change message of type STOP for regency 5 from replica 3
+-- Last regency: 6, next regency: 7
+-- Received leader change message of type STOP for regency 7 from replica 2
+-- Last regency: 6, next regency: 7
+-- Received leader change message of type STOP for regency 6 from replica 1
+-- Last regency: 6, next regency: 7
+-- Received leader change message of type STOP for regency 7 from replica 3
+-- Last regency: 6, next regency: 7
+-- Re-transmitting STOP message to install regency 5
+-- Re-transmitting STOP message to install regency 6
+-- Re-transmitting STOP message to install regency 7
+-- Re-transmitting STOP message to install regency 5
+-- Re-transmitting STOP message to install regency 6
+-- Re-transmitting STOP message to install regency 7
+-- Re-transmitting STOP message to install regency 5
+-- Re-transmitting STOP message to install regency 6
+-- Re-transmitting STOP message to install regency 7
+-- Sending STOPDATA of regency 7
+-- No out of context SYNC for regency 7
+-- Received leader change message of type SYNC for regency 6 from replica 2
+-- Last regency: 7, next regency: 7
+-- Received leader change message of type STOP for regency 6 from replica 3
+-- Last regency: 7, next regency: 7
+-- Received leader change message of type STOP for regency 7 from replica 1
+-- Last regency: 7, next regency: 7
+-- Received leader change message of type STOP for regency 4 from replica 3
+-- Last regency: 7, next regency: 7
+-- Received leader change message of type STOP for regency 5 from replica 3
+-- Last regency: 7, next regency: 7
+-- Received leader change message of type STOP for regency 7 from replica 2
+-- Last regency: 7, next regency: 7
+-- Received leader change message of type STOP for regency 6 from replica 1
+-- Last regency: 7, next regency: 7
+-- The following requests timed out: [[1001:-891437149:0]]
+-- Attempting to start leader change for requests [[1001:-891437149:0]]
+-- Sending STOP message to install regency 8 with 1 request(s) to relay
+-- Received leader change message of type STOP for regency 7 from replica 3
+-- Last regency: 7, next regency: 8
+-- Received leader change message of type STOP for regency 7 from replica 1
+-- Last regency: 7, next regency: 8
+-- Received leader change message of type STOP for regency 6 from replica 3
+-- Last regency: 7, next regency: 8
+-- Received leader change message of type STOP for regency 4 from replica 3
+-- Last regency: 7, next regency: 8
+-- Received leader change message of type STOP for regency 5 from replica 3
+-- Last regency: 7, next regency: 8
+-- Received leader change message of type STOP for regency 7 from replica 2
+-- Last regency: 7, next regency: 8
+-- Received leader change message of type STOP for regency 6 from replica 1
+-- Last regency: 7, next regency: 8
+-- Received leader change message of type STOP for regency 7 from replica 3
+-- Last regency: 7, next regency: 8
+-- Received leader change message of type STOP for regency 7 from replica 1
+-- Last regency: 7, next regency: 8
+-- Received leader change message of type STOP for regency 6 from replica 3
+-- Last regency: 7, next regency: 8
+-- Received leader change message of type STOP for regency 8 from replica 3
+-- Last regency: 7, next regency: 8
+-- Received leader change message of type STOP for regency 8 from replica 2
+-- Last regency: 7, next regency: 8
+-- Re-transmitting STOP message to install regency 5
+-- Re-transmitting STOP message to install regency 6
+-- Re-transmitting STOP message to install regency 7
+-- Re-transmitting STOP message to install regency 8
+-- Re-transmitting STOP message to install regency 5
+-- Re-transmitting STOP message to install regency 6
+-- Re-transmitting STOP message to install regency 7
+-- Re-transmitting STOP message to install regency 8
+-- Re-transmitting STOP message to install regency 5
+-- Received leader change message of type STOP for regency 4 from replica 3
+-- Last regency: 8, next regency: 8
+-- Received leader change message of type STOP for regency 5 from replica 3
+-- Last regency: 8, next regency: 8
+-- Received leader change message of type STOP for regency 7 from replica 2
+-- Last regency: 8, next regency: 8
+-- Received leader change message of type STOP for regency 6 from replica 1
+-- Last regency: 8, next regency: 8
+-- Received leader change message of type STOP for regency 7 from replica 3
+-- Last regency: 8, next regency: 8
+-- Received leader change message of type STOP for regency 6 from replica 3
+-- Last regency: 8, next regency: 8
+-- Received leader change message of type STOP for regency 7 from replica 1
+-- Last regency: 8, next regency: 8
+-- Received leader change message of type STOP for regency 8 from replica 1
+-- Last regency: 8, next regency: 8
+-- Received leader change message of type SYNC for regency 7 from replica 3
+-- Last regency: 8, next regency: 8
+-- Received leader change message of type STOP for regency 8 from replica 3
+-- Last regency: 8, next regency: 8
+-- Received leader change message of type STOP for regency 8 from replica 2
+-- Last regency: 8, next regency: 8
+-- Received leader change message of type STOP for regency 7 from replica 2
+-- Last regency: 8, next regency: 8
+-- Received leader change message of type STOP for regency 6 from replica 1
+-- Last regency: 8, next regency: 8
+-- Received leader change message of type STOP for regency 7 from replica 1
+-- Last regency: 8, next regency: 8
+-- Received leader change message of type STOP for regency 8 from replica 1
+-- Last regency: 8, next regency: 8
+-- The following requests timed out: [[1001:-891437149:0]]
+-- Attempting to start leader change for requests [[1001:-891437149:0]]
+-- Sending STOP message to install regency 9 with 1 request(s) to relay
+-- Received leader change message of type STOP for regency 8 from replica 3
+-- Last regency: 8, next regency: 9
+-- Received leader change message of type STOP for regency 8 from replica 2
+-- Last regency: 8, next regency: 9
+-- Received leader change message of type STOP for regency 7 from replica 2
+-- Last regency: 8, next regency: 9
+-- Received leader change message of type STOP for regency 6 from replica 1
+-- Last regency: 8, next regency: 9
+-- Received leader change message of type STOP for regency 7 from replica 1
+-- Last regency: 8, next regency: 9
+-- Received leader change message of type STOP for regency 8 from replica 1
+-- Last regency: 8, next regency: 9
+-- Received leader change message of type STOPDATA for regency 8 from replica 3
+-- Last regency: 8, next regency: 9
+-- Received leader change message of type STOP for regency 9 from replica 3
+-- Last regency: 8, next regency: 9
+-- Received leader change message of type STOPDATA for regency 8 from replica 2
+-- Last regency: 8, next regency: 9
+-- Sending SYNC message for regency 8
+-- I did not install any proof of last decided consensus -1
+-- Sending WRITE message for CID 0, timestamp 8, value [-80, -69, -21, 40, -64, 11, -36, -8, 75, -127, 25, -18, 42, 54, 38, 50, -64, 93, 124, 33, -98, 72, 93, 21, -6, 79, 71, -53, -40, -30, 57, -75]
+-- Received leader change message of type STOP for regency 9 from replica 2
+-- Last regency: 8, next regency: 9
+-- Re-transmitting STOP message to install regency 9
+-- Re-transmitting STOP message to install regency 9
+-- Sending STOPDATA of regency 9
+-- No out of context SYNC for regency 9
+-- Received leader change message of type STOPDATA for regency 8 from replica 1
+-- Last regency: 9, next regency: 9
+-- Received leader change message of type STOP for regency 9 from replica 1
+-- Last regency: 9, next regency: 9
+-- Received leader change message of type STOP for regency 8 from replica 3
+-- Last regency: 9, next regency: 9
+-- Received leader change message of type STOP for regency 8 from replica 2
+-- Last regency: 9, next regency: 9
+-- Received leader change message of type STOP for regency 7 from replica 2
+-- Last regency: 9, next regency: 9
+-- Received leader change message of type STOP for regency 6 from replica 1
+-- Last regency: 9, next regency: 9
+-- Received leader change message of type STOP for regency 7 from replica 1
+-- Last regency: 9, next regency: 9
+-- Received leader change message of type STOP for regency 8 from replica 1
+-- Last regency: 9, next regency: 9
+-- Received leader change message of type STOP for regency 9 from replica 3
+-- Last regency: 9, next regency: 9
+-- Received leader change message of type STOP for regency 9 from replica 2
+-- Last regency: 9, next regency: 9
+-- The following requests timed out: [[1001:-891437149:0]]
+-- Attempting to start leader change for requests [[1001:-891437149:0]]
+-- Sending STOP message to install regency 10 with 1 request(s) to relay
+-- Received leader change message of type STOP for regency 9 from replica 1
+-- Last regency: 9, next regency: 10
+-- Received leader change message of type STOP for regency 8 from replica 3
+-- Last regency: 9, next regency: 10
+-- Received leader change message of type STOP for regency 8 from replica 2
+-- Last regency: 9, next regency: 10
+-- Received leader change message of type STOP for regency 7 from replica 2
+-- Last regency: 9, next regency: 10
+-- Received leader change message of type STOP for regency 6 from replica 1
+-- Last regency: 9, next regency: 10
+-- Received leader change message of type STOP for regency 7 from replica 1
+-- Last regency: 9, next regency: 10
+-- Received leader change message of type STOP for regency 8 from replica 1
+-- Last regency: 9, next regency: 10
+-- Received leader change message of type STOP for regency 9 from replica 3
+-- Last regency: 9, next regency: 10
+-- Received leader change message of type STOP for regency 9 from replica 2
+-- Last regency: 9, next regency: 10
+-- Received leader change message of type STOP for regency 9 from replica 1
+-- Last regency: 9, next regency: 10
+-- Received leader change message of type STOP for regency 8 from replica 3
+-- Last regency: 9, next regency: 10
+-- Received leader change message of type STOP for regency 10 from replica 3
+-- Last regency: 9, next regency: 10
+-- Received leader change message of type STOP for regency 8 from replica 2
+-- Last regency: 9, next regency: 10
+-- Received leader change message of type STOP for regency 10 from replica 2
+-- Last regency: 9, next regency: 10
+-- 
+---------- DEBUG INFO ----------
+
+Current time: 16:03:32.489
+Current leader: 2
+Current regency: 10
+
+Last finished consensus: None
+
+Consensus in execution: 0
+
+	 -- Consensus state: 
+
+		ETS=10 
+		WriteSet=[[0 :: m0Kw/y2V2rCGDe6qDNYzXCeLAU+iv3r3WZhzNfJqous=, 8 :: sLvrKMAL3PhLgRnuKjYmMsBdfCGeSF0V+k9Hy9jiObU=, 4 :: LZhIr6vedde873OqybX/Z+PAuHT1bwjOxPkiBj6HqxQ=]] 
+		(VAL,TS)=[null]
+
+	 -- Epoch state: 
+
+		CID=0 
+		TS=10 
+		Propose=[null] 
+		Writes=([sLvrKMAL3PhLgRnuKjYmMsBdfCGeSF0V+k9Hy9jiObU=], [null], [null], [null]) 
+		Accepts=([null], [null], [null], [null])
+
+---------- ---------- ----------
+

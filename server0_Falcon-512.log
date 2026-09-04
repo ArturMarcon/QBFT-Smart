@@ -1,0 +1,81 @@
+-- Using view stored on disk
+-- ID = 0
+-- N = 4
+-- F = 1
+-- Port (client <-> server) = 11000
+-- Port (server <-> server) = 11001
+-- requestTimeout = 2000
+-- maxBatch = 1024
+-- Binded replica to IP address 127.0.0.1
+-- Optimizations:  Read-only Requests: disabled
+-- SSL/TLS enabled, protocol version: TLSv1.2
+-- In current view: ID:0; F:1; Processes:0(/127.0.0.1:11000),1(/127.0.0.1:11010),2(/127.0.0.1:11020),3(/127.0.0.1:11030),
+-- Retrieving State
+-- Session Created, active clients=0
+-- The following requests timed out: [[1001:-1363732571:0]]
+-- Forwarding requests [1001:-1363732571:0] to leader
+-- Received leader change message of type STOP for regency 1 from replica 2
+-- Last regency: 0, next regency: 0
+-- Received leader change message of type STOP for regency 1 from replica 1
+-- Last regency: 0, next regency: 0
+-- Sending STOP message to install regency 1 with 1 request(s) to relay
+-- Sending STOPDATA of regency 1
+-- No out of context SYNC for regency 1
+-- Received leader change message of type SYNC for regency 1 from replica 1
+-- Last regency: 1, next regency: 1
+-- I did not install any proof of last decided consensus -1
+-- Sending WRITE message for CID 0, timestamp 1, value [-103, -7, -126, -72, 60, 17, -9, 22, -101, 1, 18, 58, 63, 95, 4, 8, -51, -56, -99, 61, 104, -25, 14, 0, 70, -69, -28, 28, -72, 76, -65, 16]
+-- Replica state is up to date
+-- 
+		###################################
+		    Ready to process operations    
+		###################################
+-- Received leader change message of type STOP for regency 1 from replica 3
+-- Last regency: 1, next regency: 1
+-- The following requests timed out: [[1001:-1363732571:0]]
+-- Attempting to start leader change for requests [[1001:-1363732571:0]]
+-- Sending STOP message to install regency 2 with 1 request(s) to relay
+-- Received leader change message of type STOP for regency 2 from replica 3
+-- Last regency: 1, next regency: 2
+-- Received leader change message of type STOP for regency 2 from replica 1
+-- Last regency: 1, next regency: 2
+-- Sending STOPDATA of regency 2
+-- No out of context SYNC for regency 2
+-- Received leader change message of type STOP for regency 2 from replica 2
+-- Last regency: 2, next regency: 2
+-- Received leader change message of type SYNC for regency 2 from replica 2
+-- Last regency: 2, next regency: 2
+-- I did not install any proof of last decided consensus -1
+-- Sending WRITE message for CID 0, timestamp 2, value [-103, -7, -126, -72, 60, 17, -9, 22, -101, 1, 18, 58, 63, 95, 4, 8, -51, -56, -99, 61, 104, -25, 14, 0, 70, -69, -28, 28, -72, 76, -65, 16]
+(1) Counter was incremented. Current value = 1
+(2) Counter was incremented. Current value = 2
+(3) Counter was incremented. Current value = 3
+(4) Counter was incremented. Current value = 4
+(5) Counter was incremented. Current value = 5
+-- 
+---------- DEBUG INFO ----------
+
+Current time: 16:02:18.010
+Current leader: 2
+Current regency: 2
+
+Last finished consensus: 4
+
+	 -- Consensus state: 
+
+		ETS=0 
+		WriteSet=[[0 :: Xj1X7QZ+PNL/+8D09LKMXTn5n0YTCiDevsbQZaA1IAM=]] 
+		(VAL,TS)=[0 :: Xj1X7QZ+PNL/+8D09LKMXTn5n0YTCiDevsbQZaA1IAM=]
+
+	 -- Epoch state: 
+
+		CID=4 
+		TS=0 
+		Propose=[Xj1X7QZ+PNL/+8D09LKMXTn5n0YTCiDevsbQZaA1IAM=] 
+		Writes=([Xj1X7QZ+PNL/+8D09LKMXTn5n0YTCiDevsbQZaA1IAM=], [Xj1X7QZ+PNL/+8D09LKMXTn5n0YTCiDevsbQZaA1IAM=], [Xj1X7QZ+PNL/+8D09LKMXTn5n0YTCiDevsbQZaA1IAM=], [Xj1X7QZ+PNL/+8D09LKMXTn5n0YTCiDevsbQZaA1IAM=]) 
+		Accepts=([null], [Xj1X7QZ+PNL/+8D09LKMXTn5n0YTCiDevsbQZaA1IAM=], [Xj1X7QZ+PNL/+8D09LKMXTn5n0YTCiDevsbQZaA1IAM=], [Xj1X7QZ+PNL/+8D09LKMXTn5n0YTCiDevsbQZaA1IAM=])
+
+Consensus in execution: None
+
+---------- ---------- ----------
+
