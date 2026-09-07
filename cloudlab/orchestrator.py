@@ -142,6 +142,11 @@ class CloudLabOrchestrator:
             cmd = f"rsync -avz --delete {key_opt} {src_path} {self.ssh_user}@{host}:{self.remote_dir}/"
             print(f"  Syncing to node-{i} ({host})...")
             self.run_cmd(cmd, check=True)
+            self.run_cmd(
+                self._ssh_cmd(host, f"chmod +x {self.remote_dir}/smartrun.sh")
+            )
+        # Also ensure local client smartrun.sh is executable
+        os.system(f"chmod +x {self.dist_dir}/smartrun.sh 2>/dev/null")
         print("Sync complete.\n")
 
     def kill_all_replicas(self, num_nodes=16):
@@ -313,7 +318,14 @@ class CloudLabOrchestrator:
             return True
         else:
             missing = set(range(num_nodes)) - ready_nodes
-            print(f"[WARNING] Replicas {missing} did not log ready within {timeout}s. Proceeding anyway.")
+            print(f"[WARNING] Replicas {missing} did not log ready within {timeout}s.")
+            for m in missing:
+                log_check = self._ssh_cmd(
+                    self.replica_ips[m],
+                    f"tail -n 15 {self.remote_dir}/server_{m}.log 2>&1",
+                )
+                res = self.run_cmd(log_check)
+                print(f"--- Last 15 lines of server_{m}.log on {self.replica_ips[m]} ---:\n{res.stdout.strip()}\n-------------------------------------------------------------")
             return False
 
     def run_client_benchmark(
