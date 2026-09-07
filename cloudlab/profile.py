@@ -36,9 +36,8 @@ pc.defineParameter(
 params = pc.bindParameters()
 request = pc.makeRequestRSpec()
 
-# Private experiment LAN (10 Gbps)
+# Private experiment LAN (flexible bandwidth so it maps to any node type)
 lan = request.LAN("experiment-lan")
-lan.bandwidth = 10000000  # 10 Gbps
 
 # Automated setup script on boot
 SETUP_SCRIPT = """#!/bin/bash
@@ -66,7 +65,6 @@ for i in range(params.numReplicas):
 
     # Add LAN interface with static IP: 10.10.1.(i+1)
     iface = node.addInterface("if0")
-    iface.component_id = "eth1"
     iface.addAddress(pg.IPv4Address("10.10.1." + str(i + 1), "255.255.255.0"))
     lan.addInterface(iface)
 
@@ -80,7 +78,6 @@ client.disk_image = "urn:publicid:IDN+emulab.net+image+emulab-ops:UBUNTU22-64-ST
 
 # Add LAN interface: 10.10.1.17
 client_iface = client.addInterface("if0")
-client_iface.component_id = "eth1"
 client_iface.addAddress(pg.IPv4Address("10.10.1.17", "255.255.255.0"))
 lan.addInterface(client_iface)
 

@@ -14,7 +14,7 @@ for ALGO in "${ALGOS[@]}"; do
     ./gradlew installDist -q
     
     # Go to distribution directory
-    cd build/install/library
+    cd build/install/QBFT-Smart
 
     # Start servers
     ./smartrun.sh bftsmart.demo.counter.CounterServer 0 > /dev/null 2>&1 &
