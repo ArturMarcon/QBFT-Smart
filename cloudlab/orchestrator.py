@@ -34,8 +34,12 @@ class CloudLabOrchestrator:
     def __init__(self, config):
         self.replica_ips = config.get("replica_ips", DEFAULT_REPLICA_IPS)
         self.client_ip = config.get("client_ip", DEFAULT_CLIENT_IP)
-        self.ssh_user = config.get("ssh_user", os.environ.get("USER", "root"))
-        self.ssh_key = config.get("ssh_key", None)
+        raw_key = config.get("ssh_key", None)
+        if raw_key:
+            expanded = os.path.expanduser(raw_key)
+            self.ssh_key = expanded if os.path.exists(expanded) else None
+        else:
+            self.ssh_key = None
         self.remote_dir = config.get(
             "remote_dir",
             str(Path.home() / "QBFT-Smart" / "build" / "install" / "QBFT-Smart"),
@@ -78,7 +82,7 @@ class CloudLabOrchestrator:
     def _ssh_cmd(self, host, cmd, background=False):
         ssh_opts = (
             "-o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o"
-            " ConnectTimeout=10"
+            " ConnectTimeout=10 -n"
         )
         key_opt = f"-i {self.ssh_key}" if self.ssh_key else ""
         user_host = f"{self.ssh_user}@{host}"
@@ -259,22 +263,21 @@ class CloudLabOrchestrator:
         print(f"Starting {num_nodes} replica(s) in background...")
         for i in range(num_nodes):
             host = self.replica_ips[i]
+            print(f"  Launching replica {i} on {host}...")
             if bench_type == "microbenchmark":
-                # ThroughputLatencyServer <id> <interval> <replySize> <stateSize> <context> <signed> [write]
-                # signed=default (which enables PQC cryptoProfile)
                 cmd = (
                     f"cd {self.remote_dir} && nohup ./smartrun.sh"
                     " bftsmart.demo.microbenchmarks.ThroughputLatencyServer"
-                    f" {i} 500 128 1024 false default > server_{i}.log 2>&1 &"
+                    f" {i} 500 128 1024 false default </dev/null > server_{i}.log 2>&1 &"
                 )
             else:
                 cmd = (
                     f"cd {self.remote_dir} && nohup ./smartrun.sh"
                     " bftsmart.demo.counter.CounterServer"
-                    f" {i} > server_{i}.log 2>&1 &"
+                    f" {i} </dev/null > server_{i}.log 2>&1 &"
                 )
 
-            self.run_cmd(self._ssh_cmd(host, cmd))
+            self.run_cmd(self._ssh_cmd(host, cmd, background=True))
 
         # Wait for all replicas to signal readiness
         print(f"Waiting for {num_nodes} replica(s) to initialize...")
@@ -291,7 +294,10 @@ class CloudLabOrchestrator:
                     continue
                 host = self.replica_ips[i]
                 check_cmd = self._ssh_cmd(
-                    host, f"grep -c 'Ready to process operations' {self.remote_dir}/server_{i}.log"
+                    host,
+                    f"test -f {self.remote_dir}/server_{i}.log && grep -c"
+                    " 'Ready to process operations'"
+                    f" {self.remote_dir}/server_{i}.log || echo 0",
                 )
                 res = self.run_cmd(check_cmd)
                 try:
