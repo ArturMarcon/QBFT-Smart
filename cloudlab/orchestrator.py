@@ -219,6 +219,14 @@ class CloudLabOrchestrator:
             "system.totalordermulticast.maxBatchSizeInBytes = 4194304",
             content,
         )
+        if "system.communication.bindaddress" not in content:
+            content += "\nsystem.communication.bindaddress = 0.0.0.0\n"
+        else:
+            content = re.sub(
+                r"system\.communication\.bindaddress\s*=.*",
+                "system.communication.bindaddress = 0.0.0.0",
+                content,
+            )
         return content
 
     def deploy_experiment_configs(self, num_nodes, f_faults, algo):
@@ -302,7 +310,7 @@ class CloudLabOrchestrator:
                 check_cmd = self._ssh_cmd(
                     host,
                     f"test -f {self.remote_dir}/server_{i}.log && grep -c"
-                    " 'Ready to process operations'"
+                    ' "Ready to process operations"'
                     f" {self.remote_dir}/server_{i}.log || echo 0",
                 )
                 res = self.run_cmd(check_cmd)
