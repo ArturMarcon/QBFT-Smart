@@ -18,6 +18,8 @@ package bftsmart.demo.counter;
 import bftsmart.tom.MessageContext;
 import bftsmart.tom.ServiceReplica;
 import bftsmart.tom.server.defaultservices.DefaultSingleRecoverable;
+import bftsmart.tom.util.Storage;
+import bftsmart.tom.core.messages.TOMMessage;
 import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
 import java.io.DataInputStream;
@@ -41,6 +43,12 @@ public final class CounterServer extends DefaultSingleRecoverable  {
     private int counter = 0;
     private int iterations = 0;
     
+    private Storage proposeLatency = new Storage(50000);
+    private Storage writeLatency = new Storage(50000);
+    private Storage acceptLatency = new Storage(50000);
+    private Storage consensusLatency = new Storage(50000);
+    private Storage batchSize = new Storage(50000);
+
     public CounterServer(int id) {
     	new ServiceReplica(id, this, this);
     }
@@ -68,6 +76,31 @@ public final class CounterServer extends DefaultSingleRecoverable  {
             
             System.out.println("(" + iterations + ") Counter was incremented. Current value = " + counter);
             
+            if (msgCtx != null && msgCtx.getFirstInBatch() != null) {
+                TOMMessage first = msgCtx.getFirstInBatch();
+                if (first.writeSentTime > 0 && first.consensusStartTime > 0) {
+                    proposeLatency.store(first.writeSentTime - first.consensusStartTime);
+                }
+                if (first.acceptSentTime > 0 && first.writeSentTime > 0) {
+                    writeLatency.store(first.acceptSentTime - first.writeSentTime);
+                }
+                if (first.decisionTime > 0 && first.acceptSentTime > 0) {
+                    acceptLatency.store(first.decisionTime - first.acceptSentTime);
+                }
+                if (first.decisionTime > 0 && first.consensusStartTime > 0) {
+                    consensusLatency.store(first.decisionTime - first.consensusStartTime);
+                }
+                batchSize.store(1);
+
+                if (iterations % 10 == 0 || iterations == 1) {
+                    System.out.println("Propose latency = " + (proposeLatency.getCount() > 0 ? (proposeLatency.getAverage(false) / 1000.0) : 0.0) + " us");
+                    System.out.println("Write latency = " + (writeLatency.getCount() > 0 ? (writeLatency.getAverage(false) / 1000.0) : 0.0) + " us");
+                    System.out.println("Accept latency = " + (acceptLatency.getCount() > 0 ? (acceptLatency.getAverage(false) / 1000.0) : 0.0) + " us");
+                    System.out.println("Consensus latency = " + (consensusLatency.getCount() > 0 ? (consensusLatency.getAverage(false) / 1000.0) : 0.0) + " us");
+                    System.out.println("Batch average size = " + (batchSize.getCount() > 0 ? batchSize.getAverage(false) : 1.0) + " requests");
+                }
+            }
+
             ByteArrayOutputStream out = new ByteArrayOutputStream(4);
             new DataOutputStream(out).writeInt(counter);
             return out.toByteArray();

@@ -76,9 +76,31 @@ class CloudLabOrchestrator:
                         "p90_latency_ms",
                         "p95_latency_ms",
                         "p99_latency_ms",
+                        "net_bandwidth_mbps",
+                        "bytes_per_op",
+                        "propose_latency_us",
+                        "write_latency_us",
+                        "accept_latency_us",
+                        "batch_avg_size",
                         "status",
                     ]
                 )
+
+    def _get_network_bytes(self):
+        rx_total, tx_total = 0, 0
+        try:
+            with open("/proc/net/dev", "r") as f:
+                for line in f.readlines()[2:]:
+                    parts = line.strip().split()
+                    if not parts:
+                        continue
+                    iface = parts[0].rstrip(":")
+                    if iface != "lo":
+                        rx_total += int(parts[1])
+                        tx_total += int(parts[9])
+        except Exception:
+            pass
+        return rx_total, tx_total
 
     def _ssh_cmd(self, host, cmd, background=False):
         ssh_opts = (
@@ -125,8 +147,43 @@ class CloudLabOrchestrator:
         print(f"Connectivity summary: {reachable}/{len(all_hosts)} nodes active.\n")
         return reachable == len(all_hosts)
 
+    def ensure_keys_exist(self, max_nodes=16):
+        """Ensure key files exist for all nodes and clients for all algorithms."""
+        pqc_dir = self.dist_dir / "config" / "keysPQC"
+        if pqc_dir.exists():
+            for algo in ["Falcon-512", "ML-DSA-65", "SLH-DSA"]:
+                algo_dir = pqc_dir / algo
+                if algo_dir.exists():
+                    pub0 = algo_dir / "public_key_0"
+                    priv0 = algo_dir / "private_key_0"
+                    for cid in [1001, 7001]:
+                        pub_c = algo_dir / f"public_key_{cid}"
+                        priv_c = algo_dir / f"private_key_{cid}"
+                        if pub0.exists() and not pub_c.exists():
+                            import shutil
+                            shutil.copy(pub0, pub_c)
+                        if priv0.exists() and not priv_c.exists():
+                            import shutil
+                            shutil.copy(priv0, priv_c)
+
+        for d_name in ["keysRSA", "keysECDSA", "keysSunEC"]:
+            k_dir = self.dist_dir / "config" / d_name
+            if k_dir.exists():
+                pub0 = k_dir / "publickey0"
+                priv0 = k_dir / "privatekey0"
+                for nid in list(range(max_nodes + 1)) + [1001, 7001]:
+                    pub_f = k_dir / f"publickey{nid}"
+                    priv_f = k_dir / f"privatekey{nid}"
+                    if not pub_f.exists() and pub0.exists():
+                        import shutil
+                        shutil.copy(pub0, pub_f)
+                    if not priv_f.exists() and priv0.exists():
+                        import shutil
+                        shutil.copy(priv0, priv_f)
+
     def sync_code_to_nodes(self, max_nodes=16):
         """Distribute compiled binary & configs to active nodes via rsync."""
+        self.ensure_keys_exist(max_nodes)
         print(f"Syncing QBFT-Smart distribution to {max_nodes} replicas...")
         src_path = f"{self.dist_dir}/"
         key_opt = (
@@ -167,8 +224,9 @@ class CloudLabOrchestrator:
         ]
         for i in range(num_nodes):
             lines.append(f"{i} {self.replica_ips[i]} 11000 11001")
-        # Client entry
-        lines.append(f"7001 {self.client_ip} 11100\n")
+        # Client entries
+        lines.append(f"1001 {self.client_ip} 11100")
+        lines.append(f"7001 {self.client_ip} 11101\n")
         return "\n".join(lines)
 
     def generate_system_config(self, base_content, num_nodes, f_faults, algo):
@@ -350,11 +408,11 @@ class CloudLabOrchestrator:
         raw_log_path = self.results_dir / "raw" / raw_log_name
 
         print(f"Running client workload: {bench_type} (Ops={num_ops}, Payload={req_size}B)...")
+        rx_before, tx_before = self._get_network_bytes()
         start_time = time.time()
 
         if bench_type == "microbenchmark":
             # ThroughputLatencyClient <initId> <numClients> <numOps> <reqSize> <intervalMs> <readOnly> <verbose> <sign>
-            # sign=default (uses TOMUtil sig engine for cryptoProfile)
             client_cmd = (
                 f"cd {self.dist_dir} && ./smartrun.sh"
                 " bftsmart.demo.microbenchmarks.ThroughputLatencyClient"
@@ -369,6 +427,31 @@ class CloudLabOrchestrator:
 
         res = self.run_cmd(client_cmd)
         elapsed = time.time() - start_time
+        rx_after, tx_after = self._get_network_bytes()
+
+        # Network bandwidth metrics
+        delta_bytes = (rx_after - rx_before) + (tx_after - tx_before)
+        net_bandwidth_mbps = (delta_bytes * 8) / (elapsed * 1_000_000) if elapsed > 0 else 0.0
+        bytes_per_op = delta_bytes / (num_ops * num_clients) if (num_ops * num_clients) > 0 else 0.0
+
+        # Consensus phase metrics from leader (replica 0)
+        propose_us, write_us, accept_us, batch_avg = 0.0, 0.0, 0.0, 0.0
+        try:
+            tail_cmd = self._ssh_cmd(
+                self.replica_ips[0],
+                f"tail -n 60 {self.remote_dir}/server_0.log 2>&1",
+            )
+            log_out = self.run_cmd(tail_cmd).stdout
+            p_m = re.findall(r"Propose latency\s*=\s*([\d\.]+)", log_out)
+            w_m = re.findall(r"Write latency\s*=\s*([\d\.]+)", log_out)
+            a_m = re.findall(r"Accept latency\s*=\s*([\d\.]+)", log_out)
+            b_m = re.findall(r"Batch average size\s*=\s*([\d\.]+)", log_out)
+            if p_m: propose_us = float(p_m[-1])
+            if w_m: write_us = float(w_m[-1])
+            if a_m: accept_us = float(a_m[-1])
+            if b_m: batch_avg = float(b_m[-1])
+        except Exception:
+            pass
 
         # Save raw log
         with open(raw_log_path, "w") as f_raw:
@@ -406,6 +489,14 @@ class CloudLabOrchestrator:
         print(
             f"  Result: {status_str} | Throughput: {throughput:.2f} ops/sec | Avg Latency: {avg_lat:.2f} ms | Duration: {elapsed:.2f} s"
         )
+        if delta_bytes > 0:
+            print(
+                f"  Bandwidth: {net_bandwidth_mbps:.2f} Mbps | Data: {bytes_per_op:.0f} B/op"
+            )
+        if propose_us > 0 or write_us > 0 or accept_us > 0:
+            print(
+                f"  Phases (P/W/A): {propose_us:.0f} / {write_us:.0f} / {accept_us:.0f} us | Batch Size: {batch_avg:.1f}"
+            )
 
         # Record in summary CSV
         with open(self.summary_csv, "a", newline="") as f_csv:
@@ -426,6 +517,12 @@ class CloudLabOrchestrator:
                     f"{p90:.2f}",
                     f"{p95:.2f}",
                     f"{p99:.2f}",
+                    f"{net_bandwidth_mbps:.2f}",
+                    f"{bytes_per_op:.1f}",
+                    f"{propose_us:.1f}",
+                    f"{write_us:.1f}",
+                    f"{accept_us:.1f}",
+                    f"{batch_avg:.1f}",
                     status_str,
                 ]
             )

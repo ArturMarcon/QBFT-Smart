@@ -57,41 +57,74 @@ def load_metrics(csv_path):
                 continue
             algo = row["algorithm"]
             n = int(row["node_count"])
-            tp = float(row["throughput_ops_sec"])
-            lat = float(row["avg_latency_ms"])
+            tp = float(row.get("throughput_ops_sec", 0.0))
+            lat = float(row.get("avg_latency_ms", 0.0))
             p99 = float(row.get("p99_latency_ms", lat))
+            bw = float(row.get("net_bandwidth_mbps", 0.0))
+            b_op = float(row.get("bytes_per_op", 0.0))
+            p_us = float(row.get("propose_latency_us", 0.0))
+            w_us = float(row.get("write_latency_us", 0.0))
+            a_us = float(row.get("accept_latency_us", 0.0))
 
             if algo not in data:
                 data[algo] = {}
-            # Average if multiple repetitions
             if n not in data[algo]:
                 data[algo][n] = {
                     "throughput": [],
                     "latency": [],
                     "p99_latency": [],
+                    "bandwidth": [],
+                    "bytes_per_op": [],
+                    "propose_us": [],
+                    "write_us": [],
+                    "accept_us": [],
                 }
             data[algo][n]["throughput"].append(tp)
             data[algo][n]["latency"].append(lat)
             data[algo][n]["p99_latency"].append(p99)
+            data[algo][n]["bandwidth"].append(bw)
+            data[algo][n]["bytes_per_op"].append(b_op)
+            data[algo][n]["propose_us"].append(p_us)
+            data[algo][n]["write_us"].append(w_us)
+            data[algo][n]["accept_us"].append(a_us)
 
     # Average metrics per N
     processed = {}
     for algo, nodes_dict in data.items():
+        sorted_nodes = sorted(nodes_dict.keys())
         processed[algo] = {
-            "nodes": sorted(nodes_dict.keys()),
+            "nodes": sorted_nodes,
             "throughput": [
-                sum(nodes_dict[n]["throughput"])
-                / len(nodes_dict[n]["throughput"])
-                for n in sorted(nodes_dict.keys())
+                sum(nodes_dict[n]["throughput"]) / len(nodes_dict[n]["throughput"])
+                for n in sorted_nodes
             ],
             "latency": [
                 sum(nodes_dict[n]["latency"]) / len(nodes_dict[n]["latency"])
-                for n in sorted(nodes_dict.keys())
+                for n in sorted_nodes
             ],
             "p99_latency": [
-                sum(nodes_dict[n]["p99_latency"])
-                / len(nodes_dict[n]["p99_latency"])
-                for n in sorted(nodes_dict.keys())
+                sum(nodes_dict[n]["p99_latency"]) / len(nodes_dict[n]["p99_latency"])
+                for n in sorted_nodes
+            ],
+            "bandwidth": [
+                sum(nodes_dict[n]["bandwidth"]) / len(nodes_dict[n]["bandwidth"])
+                for n in sorted_nodes
+            ],
+            "bytes_per_op": [
+                sum(nodes_dict[n]["bytes_per_op"]) / len(nodes_dict[n]["bytes_per_op"])
+                for n in sorted_nodes
+            ],
+            "propose_us": [
+                sum(nodes_dict[n]["propose_us"]) / len(nodes_dict[n]["propose_us"])
+                for n in sorted_nodes
+            ],
+            "write_us": [
+                sum(nodes_dict[n]["write_us"]) / len(nodes_dict[n]["write_us"])
+                for n in sorted_nodes
+            ],
+            "accept_us": [
+                sum(nodes_dict[n]["accept_us"]) / len(nodes_dict[n]["accept_us"])
+                for n in sorted_nodes
             ],
         }
     return processed
@@ -156,6 +189,132 @@ def plot_latency(data, output_dir):
 
     out_png = output_dir / "latency_vs_nodes.png"
     out_pdf = output_dir / "latency_vs_nodes.pdf"
+    fig.savefig(out_png)
+    fig.savefig(out_pdf)
+    plt.close(fig)
+    print(f"  [Saved] {out_png}")
+    print(f"  [Saved] {out_pdf}")
+
+
+def plot_bandwidth(data, output_dir):
+    fig, ax = plt.subplots(figsize=(7, 4.5), dpi=300)
+
+    has_data = False
+    for algo, metrics in data.items():
+        if any(b > 0 for b in metrics["bandwidth"]):
+            has_data = True
+            color = ALGO_COLORS.get(algo, "#333333")
+            marker = ALGO_MARKERS.get(algo, "o")
+            ax.plot(
+                metrics["nodes"],
+                metrics["bandwidth"],
+                label=algo,
+                color=color,
+                marker=marker,
+                linewidth=2,
+                markersize=7,
+            )
+
+    if has_data:
+        ax.set_title("Network Bandwidth Usage vs Node Count ($N$)")
+        ax.set_xlabel("Number of Nodes ($N$)")
+        ax.set_ylabel("Bandwidth (Mbps)")
+        ax.set_xticks([1, 4, 7, 10, 16])
+        ax.grid(True)
+        ax.legend(frameon=True, loc="best")
+        plt.tight_layout()
+
+        out_png = output_dir / "bandwidth_vs_nodes.png"
+        out_pdf = output_dir / "bandwidth_vs_nodes.pdf"
+        fig.savefig(out_png)
+        fig.savefig(out_pdf)
+        plt.close(fig)
+        print(f"  [Saved] {out_png}")
+        print(f"  [Saved] {out_pdf}")
+    else:
+        plt.close(fig)
+
+
+def plot_bytes_per_op(data, output_dir):
+    fig, ax = plt.subplots(figsize=(7, 4.5), dpi=300)
+
+    has_data = False
+    for algo, metrics in data.items():
+        if any(b > 0 for b in metrics["bytes_per_op"]):
+            has_data = True
+            color = ALGO_COLORS.get(algo, "#333333")
+            marker = ALGO_MARKERS.get(algo, "o")
+            ax.plot(
+                metrics["nodes"],
+                metrics["bytes_per_op"],
+                label=algo,
+                color=color,
+                marker=marker,
+                linewidth=2,
+                markersize=7,
+            )
+
+    if has_data:
+        ax.set_title("Network Data Transferred per Operation vs Node Count ($N$)")
+        ax.set_xlabel("Number of Nodes ($N$)")
+        ax.set_ylabel("Bytes / Operation")
+        ax.set_xticks([1, 4, 7, 10, 16])
+        ax.grid(True)
+        ax.legend(frameon=True, loc="best")
+        plt.tight_layout()
+
+        out_png = output_dir / "bytes_per_op_vs_nodes.png"
+        out_pdf = output_dir / "bytes_per_op_vs_nodes.pdf"
+        fig.savefig(out_png)
+        fig.savefig(out_pdf)
+        plt.close(fig)
+        print(f"  [Saved] {out_png}")
+        print(f"  [Saved] {out_pdf}")
+    else:
+        plt.close(fig)
+
+
+def plot_phases(data, output_dir, target_n=4):
+    """Stacked bar chart of consensus phases (Propose, Write, Accept) at a chosen node count (e.g. N=4)."""
+    import numpy as np
+
+    algos = [a for a in data.keys() if target_n in data[a]["nodes"]]
+    if not algos:
+        return
+
+    prop_vals = []
+    write_vals = []
+    accept_vals = []
+
+    for a in algos:
+        idx = data[a]["nodes"].index(target_n)
+        prop_vals.append(data[a]["propose_us"][idx])
+        write_vals.append(data[a]["write_us"][idx])
+        accept_vals.append(data[a]["accept_us"][idx])
+
+    if not (any(p > 0 for p in prop_vals) or any(w > 0 for w in write_vals) or any(acc > 0 for acc in accept_vals)):
+        return
+
+    fig, ax = plt.subplots(figsize=(8, 4.5), dpi=300)
+    x = np.arange(len(algos))
+    width = 0.55
+
+    p1 = ax.bar(x, prop_vals, width, label="Propose Phase", color="#4575b4")
+    p2 = ax.bar(x, write_vals, width, bottom=prop_vals, label="Write Phase", color="#fdae61")
+    bottom_aw = [p + w for p, w in zip(prop_vals, write_vals)]
+    p3 = ax.bar(x, accept_vals, width, bottom=bottom_aw, label="Accept Phase", color="#d73027")
+
+    ax.set_title(f"Consensus Phase Latency Breakdown ($N={target_n}, f=1$)")
+    ax.set_xlabel("Cryptographic Algorithm")
+    ax.set_ylabel("Latency (µs)")
+    ax.set_xticks(x)
+    ax.set_xticklabels(algos)
+    ax.legend(loc="upper left")
+    ax.grid(axis="y", linestyle="--", alpha=0.7)
+    plt.tight_layout()
+
+    out_png = output_dir / f"phase_breakdown_N{target_n}.png"
+    out_pdf = output_dir / f"phase_breakdown_N{target_n}.pdf"
     fig.savefig(out_png)
     fig.savefig(out_pdf)
     plt.close(fig)
@@ -273,6 +432,10 @@ def main():
     print("Generating TCC publication plots...")
     plot_throughput(data, output_dir)
     plot_latency(data, output_dir)
+    plot_bandwidth(data, output_dir)
+    plot_bytes_per_op(data, output_dir)
+    plot_phases(data, output_dir, target_n=4)
+    plot_phases(data, output_dir, target_n=16)
     print("Done! Charts ready for your TCC.")
 
 
