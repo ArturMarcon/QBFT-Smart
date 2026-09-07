@@ -119,17 +119,28 @@ class CloudLabOrchestrator:
             full_cmd = f"ssh {ssh_opts} {key_opt} {user_host} '{cmd}'"
         return full_cmd
 
-    def run_cmd(self, cmd, check=False):
-        res = subprocess.run(
-            cmd,
-            shell=True,
-            stdout=subprocess.PIPE,
-            stderr=subprocess.PIPE,
-            text=True,
-        )
-        if check and res.returncode != 0:
-            print(f"[ERROR] Command failed: {cmd}\nStderr: {res.stderr}")
-        return res
+    def run_cmd(self, cmd, check=False, timeout=None):
+        try:
+            res = subprocess.run(
+                cmd,
+                shell=True,
+                stdout=subprocess.PIPE,
+                stderr=subprocess.PIPE,
+                text=True,
+                timeout=timeout,
+            )
+            if check and res.returncode != 0:
+                print(f"[ERROR] Command failed: {cmd}\nStderr: {res.stderr}")
+            return res
+        except subprocess.TimeoutExpired:
+            print(f"\n  [WATCHDOG TIMEOUT] Command exceeded {timeout}s limit! Killing process...")
+            os.system("pkill -9 -f bftsmart.demo.counter.CounterClient 2>/dev/null || true")
+            os.system("pkill -9 -f bftsmart.demo.microbenchmarks 2>/dev/null || true")
+            class TimeoutResult:
+                stdout = ""
+                stderr = "TIMEOUT"
+                returncode = -1
+            return TimeoutResult()
 
     def check_cluster_connectivity(self):
         print("Checking SSH connectivity to cluster nodes...")
@@ -407,7 +418,10 @@ class CloudLabOrchestrator:
         raw_log_name = f"bench_N{num_nodes}_{algo}_{bench_type}.log"
         raw_log_path = self.results_dir / "raw" / raw_log_name
 
-        print(f"Running client workload: {bench_type} (Ops={num_ops}, Payload={req_size}B)...")
+        # For heavy schemes like SLH-DSA, scale ops so consensus does not timeout
+        effective_ops = min(num_ops, 100) if algo == "SLH-DSA" else num_ops
+
+        print(f"Running client workload: {bench_type} (Ops={effective_ops}, Payload={req_size}B)...")
         rx_before, tx_before = self._get_network_bytes()
         start_time = time.time()
 
@@ -416,23 +430,26 @@ class CloudLabOrchestrator:
             client_cmd = (
                 f"cd {self.dist_dir} && ./smartrun.sh"
                 " bftsmart.demo.microbenchmarks.ThroughputLatencyClient"
-                f" 7001 {num_clients} {num_ops} {req_size} 0 false false default"
+                f" 7001 {num_clients} {effective_ops} {req_size} 0 false false default"
             )
         else:
             # CounterClient <processId> <increment> [<number of operations>]
             client_cmd = (
                 f"cd {self.dist_dir} && ./smartrun.sh"
-                f" bftsmart.demo.counter.CounterClient 1001 1 {num_ops}"
+                f" bftsmart.demo.counter.CounterClient 1001 1 {effective_ops}"
             )
 
-        res = self.run_cmd(client_cmd)
+        # Timeout safety watchdog (allow 120s base + budget per op)
+        op_budget = 1.0 if algo == "SLH-DSA" else 0.1
+        timeout_sec = max(120, int(effective_ops * op_budget * num_nodes))
+        res = self.run_cmd(client_cmd, timeout=timeout_sec)
         elapsed = time.time() - start_time
         rx_after, tx_after = self._get_network_bytes()
 
         # Network bandwidth metrics
         delta_bytes = (rx_after - rx_before) + (tx_after - tx_before)
         net_bandwidth_mbps = (delta_bytes * 8) / (elapsed * 1_000_000) if elapsed > 0 else 0.0
-        bytes_per_op = delta_bytes / (num_ops * num_clients) if (num_ops * num_clients) > 0 else 0.0
+        bytes_per_op = delta_bytes / (effective_ops * num_clients) if (effective_ops * num_clients) > 0 else 0.0
 
         # Consensus phase metrics from leader (replica 0)
         propose_us, write_us, accept_us, batch_avg = 0.0, 0.0, 0.0, 0.0
@@ -458,8 +475,17 @@ class CloudLabOrchestrator:
             f_raw.write(res.stdout)
             f_raw.write(res.stderr)
 
-        success = "ERROR" not in res.stdout and res.returncode == 0
-        throughput = (num_ops * num_clients) / elapsed if success and elapsed > 0 else 0.0
+        if res.returncode == -1:
+            status_str = "TIMEOUT"
+            success = False
+        elif "ERROR" in res.stdout or res.returncode != 0:
+            status_str = "FAILED"
+            success = False
+        else:
+            status_str = "SUCCESS"
+            success = True
+
+        throughput = (effective_ops * num_clients) / elapsed if success and elapsed > 0 else 0.0
 
         # Latency statistics
         latencies = []
@@ -482,10 +508,9 @@ class CloudLabOrchestrator:
             p95 = latencies[int(0.95 * len(latencies))]
             p99 = latencies[int(0.99 * len(latencies))]
         else:
-            avg_lat = (elapsed * 1000.0) / (num_ops * num_clients) if num_ops > 0 else 0.0
+            avg_lat = (elapsed * 1000.0) / (effective_ops * num_clients) if (effective_ops > 0 and success) else 0.0
             p50, p90, p95, p99 = avg_lat, avg_lat, avg_lat, avg_lat
 
-        status_str = "SUCCESS" if success else "FAILED"
         print(
             f"  Result: {status_str} | Throughput: {throughput:.2f} ops/sec | Avg Latency: {avg_lat:.2f} ms | Duration: {elapsed:.2f} s"
         )
@@ -508,7 +533,7 @@ class CloudLabOrchestrator:
                     num_nodes,
                     f_faults,
                     bench_type,
-                    num_ops,
+                    effective_ops,
                     req_size,
                     f"{elapsed:.3f}",
                     f"{throughput:.2f}",

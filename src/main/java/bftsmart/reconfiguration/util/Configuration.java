@@ -162,8 +162,12 @@ public class Configuration {
 					signatureAlgorithm = "SHA256withECDSA";
 					signatureAlgorithmProvider = "BC";
 					defaultKeyLoader = "ECDSA";
-				} else if (cryptoProfile.equalsIgnoreCase("Falcon-512") || cryptoProfile.equalsIgnoreCase("ML-DSA-65") || cryptoProfile.equalsIgnoreCase("SLH-DSA")) {
-					signatureAlgorithm = cryptoProfile;
+				} else if (cryptoProfile.equalsIgnoreCase("Falcon-512") || cryptoProfile.equalsIgnoreCase("ML-DSA-65") || cryptoProfile.equalsIgnoreCase("SLH-DSA") || cryptoProfile.equalsIgnoreCase("SPHINCS+")) {
+					if (cryptoProfile.equalsIgnoreCase("SLH-DSA") || cryptoProfile.equalsIgnoreCase("SPHINCS+")) {
+						signatureAlgorithm = "SPHINCSPlus";
+					} else {
+						signatureAlgorithm = cryptoProfile;
+					}
 					signatureAlgorithmProvider = "BCPQC";
 					defaultKeyLoader = "bftsmart.tom.util.PQCKeyLoader";
 				} else if (cryptoProfile.equalsIgnoreCase("RSA")) {
