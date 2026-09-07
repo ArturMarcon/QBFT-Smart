@@ -274,6 +274,46 @@ def plot_bytes_per_op(data, output_dir):
         plt.close(fig)
 
 
+def plot_scalability(data, output_dir):
+    fig, ax = plt.subplots(figsize=(7, 4.5), dpi=300)
+
+    for algo, metrics in data.items():
+        if 1 not in metrics["nodes"]:
+            continue
+        base_tp = metrics["throughput"][metrics["nodes"].index(1)]
+        if base_tp <= 0:
+            continue
+        color = ALGO_COLORS.get(algo, "#333333")
+        marker = ALGO_MARKERS.get(algo, "o")
+        norm_tp = [(tp / base_tp) * 100.0 for tp in metrics["throughput"]]
+        ax.plot(
+            metrics["nodes"],
+            norm_tp,
+            label=algo,
+            color=color,
+            marker=marker,
+            linewidth=2,
+            markersize=7,
+        )
+
+    ax.set_title("Normalized Throughput vs Cluster Size ($N$)")
+    ax.set_xlabel("Number of Nodes ($N$)")
+    ax.set_ylabel("Retained Throughput (% of Baseline $N=1$)")
+    ax.set_xticks([1, 4, 7, 10, 16])
+    ax.set_ylim(0, 105)
+    ax.grid(True)
+    ax.legend(frameon=True, loc="lower left")
+    plt.tight_layout()
+
+    out_png = output_dir / "normalized_throughput_vs_nodes.png"
+    out_pdf = output_dir / "normalized_throughput_vs_nodes.pdf"
+    fig.savefig(out_png)
+    fig.savefig(out_pdf)
+    plt.close(fig)
+    print(f"  [Saved] {out_png}")
+    print(f"  [Saved] {out_pdf}")
+
+
 def plot_phases(data, output_dir, target_n=4):
     """Stacked bar chart of consensus phases (Propose, Write, Accept) at a chosen node count (e.g. N=4)."""
     import numpy as np
@@ -434,6 +474,7 @@ def main():
     plot_latency(data, output_dir)
     plot_bandwidth(data, output_dir)
     plot_bytes_per_op(data, output_dir)
+    plot_scalability(data, output_dir)
     plot_phases(data, output_dir, target_n=4)
     plot_phases(data, output_dir, target_n=16)
     print("Done! Charts ready for your TCC.")
