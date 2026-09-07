@@ -34,6 +34,7 @@ class CloudLabOrchestrator:
     def __init__(self, config):
         self.replica_ips = config.get("replica_ips", DEFAULT_REPLICA_IPS)
         self.client_ip = config.get("client_ip", DEFAULT_CLIENT_IP)
+        self.ssh_user = config.get("ssh_user", os.environ.get("USER", "root"))
         raw_key = config.get("ssh_key", None)
         if raw_key:
             expanded = os.path.expanduser(raw_key)
