@@ -1,4 +1,3 @@
-Marcon@client:~/QBFT-Smart/experiments/results$ cat summary_metrics_batch_20260907_191827.csv
 timestamp,algorithm,node_count,faults_f,benchmark_type,num_operations,request_size_bytes,total_duration_sec,throughput_ops_sec,avg_latency_ms,p50_latency_ms,p90_latency_ms,p95_latency_ms,p99_latency_ms,net_bandwidth_mbps,bytes_per_op,propose_latency_us,write_latency_us,accept_latency_us,batch_avg_size,status
 2026-09-07T19:18:39.110685,ECDSA,1,0,counter,100,256,4.349,22.99,43.49,43.49,43.49,43.49,43.49,0.09,509.8,0.0,0.0,0.0,1.0,SUCCESS
 2026-09-07T19:18:52.198419,RSA,1,0,counter,100,256,4.582,21.83,45.82,45.82,45.82,45.82,45.82,0.14,786.8,0.0,0.0,0.0,1.0,SUCCESS
