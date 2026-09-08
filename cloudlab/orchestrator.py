@@ -706,5 +706,19 @@ def main():
             num_ops=args.ops,
             req_size=args.req_size,
             repetitions=args.repetitions,
+        )
+        
+        # Auto-save results to GitHub before the machine expires
+        print("================================================================")
+        print("  AUTO-SAVING RESULTS TO GITHUB")
+        print("================================================================")
+        try:
+            subprocess.run("git add experiments/results/*.csv", shell=True, check=True)
+            subprocess.run('git commit -m "Auto-save experiment results"', shell=True, check=True)
+            subprocess.run("git push", shell=True, check=True)
+            print("[SUCCESS] Results securely pushed to GitHub!")
+        except subprocess.CalledProcessError as e:
+            print(f"[WARNING] Failed to push to GitHub: {e}")
+
 if __name__ == "__main__":
     main()
