@@ -280,6 +280,11 @@ class CloudLabOrchestrator:
             content,
         )
         content = re.sub(
+            r"system\.client\.invokeOrderedTimeout\s*=.*",
+            "system.client.invokeOrderedTimeout = 600",
+            content,
+        )
+        content = re.sub(
             r"system\.communication\.maxRequestSize\s*=.*",
             "system.communication.maxRequestSize = 1048576",
             content,
