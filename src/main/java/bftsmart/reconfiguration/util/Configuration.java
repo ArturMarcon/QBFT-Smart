@@ -192,20 +192,21 @@ public class Configuration {
 			}
 
 			if (keyLoader == null) {
+				String loaderArg = (cryptoProfile != null && defaultKeyLoader.contains("PQCKeyLoader")) ? cryptoProfile : signatureAlgorithm;
 				if (defaultKeyLoader.equals("RSA")) {
-					keyLoader = new RSAKeyLoader(processId, configHome, defaultKeys, signatureAlgorithm);
+					keyLoader = new RSAKeyLoader(processId, configHome, defaultKeys, loaderArg);
 				} else if (defaultKeyLoader.equals("ECDSA")) {
-					keyLoader = new ECDSAKeyLoader(processId, configHome, defaultKeys, signatureAlgorithm);
+					keyLoader = new ECDSAKeyLoader(processId, configHome, defaultKeys, loaderArg);
 				} else if (defaultKeyLoader.equals("SunEC")) {
-					keyLoader = new SunECKeyLoader(processId, configHome, defaultKeys, signatureAlgorithm);
+					keyLoader = new SunECKeyLoader(processId, configHome, defaultKeys, loaderArg);
 				} else {
 					try {
 						Class<?> clazz = Class.forName(defaultKeyLoader);
 						java.lang.reflect.Constructor<?> ctor = clazz.getConstructor(int.class, String.class, boolean.class, String.class);
-						keyLoader = (KeyLoader) ctor.newInstance(processId, configHome, defaultKeys, signatureAlgorithm);
+						keyLoader = (KeyLoader) ctor.newInstance(processId, configHome, defaultKeys, loaderArg);
 					} catch (Exception e) {
 						LoggerFactory.getLogger(this.getClass()).error("Error creating custom KeyLoader " + defaultKeyLoader, e);
-						keyLoader = new ECDSAKeyLoader(processId, configHome, defaultKeys, signatureAlgorithm);
+						keyLoader = new ECDSAKeyLoader(processId, configHome, defaultKeys, loaderArg);
 					}
 				}
 			}
