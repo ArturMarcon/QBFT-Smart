@@ -162,8 +162,8 @@ public class Configuration {
 					signatureAlgorithm = "SHA256withECDSA";
 					signatureAlgorithmProvider = "BC";
 					defaultKeyLoader = "ECDSA";
-				} else if (cryptoProfile.equalsIgnoreCase("Falcon-512") || cryptoProfile.equalsIgnoreCase("ML-DSA-65") || cryptoProfile.equalsIgnoreCase("SLH-DSA") || cryptoProfile.equalsIgnoreCase("SPHINCS+")) {
-					if (cryptoProfile.equalsIgnoreCase("SLH-DSA") || cryptoProfile.equalsIgnoreCase("SPHINCS+")) {
+				} else if (cryptoProfile.equalsIgnoreCase("Falcon-512") || cryptoProfile.equalsIgnoreCase("Falcon-1024") || cryptoProfile.equalsIgnoreCase("ML-DSA-44") || cryptoProfile.equalsIgnoreCase("ML-DSA-65") || cryptoProfile.equalsIgnoreCase("ML-DSA-87") || cryptoProfile.equalsIgnoreCase("SLH-DSA") || cryptoProfile.equalsIgnoreCase("SPHINCS+") || cryptoProfile.equalsIgnoreCase("SPHINCS+-SHA-128f")) {
+					if (cryptoProfile.equalsIgnoreCase("SLH-DSA") || cryptoProfile.equalsIgnoreCase("SPHINCS+") || cryptoProfile.equalsIgnoreCase("SPHINCS+-SHA-128f")) {
 						signatureAlgorithm = "SPHINCSPlus";
 					} else {
 						signatureAlgorithm = cryptoProfile;

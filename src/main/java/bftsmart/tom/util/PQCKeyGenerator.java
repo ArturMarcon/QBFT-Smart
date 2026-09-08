@@ -34,12 +34,24 @@ public class PQCKeyGenerator {
         if (algorithm.equalsIgnoreCase("Falcon-512") || algorithm.equalsIgnoreCase("Falcon")) {
             jcaAlgorithmName = "Falcon";
             spec = FalconParameterSpec.falcon_512;
+        } else if (algorithm.equalsIgnoreCase("Falcon-1024")) {
+            jcaAlgorithmName = "Falcon";
+            spec = FalconParameterSpec.falcon_1024;
+        } else if (algorithm.equalsIgnoreCase("ML-DSA-44")) {
+            jcaAlgorithmName = "Dilithium";
+            spec = DilithiumParameterSpec.dilithium2;
         } else if (algorithm.equalsIgnoreCase("ML-DSA-65") || algorithm.equalsIgnoreCase("ML-DSA")) {
             jcaAlgorithmName = "Dilithium";
             spec = DilithiumParameterSpec.dilithium3;
+        } else if (algorithm.equalsIgnoreCase("ML-DSA-87")) {
+            jcaAlgorithmName = "Dilithium";
+            spec = DilithiumParameterSpec.dilithium5;
         } else if (algorithm.equalsIgnoreCase("SLH-DSA") || algorithm.equalsIgnoreCase("SPHINCS+")) {
             jcaAlgorithmName = "SPHINCSPlus";
             spec = SPHINCSPlusParameterSpec.sha2_128s;
+        } else if (algorithm.equalsIgnoreCase("SPHINCS+-SHA-128f")) {
+            jcaAlgorithmName = "SPHINCSPlus";
+            spec = SPHINCSPlusParameterSpec.sha2_128f;
         } else {
             System.out.println("Unsupported algorithm: " + algorithm);
             System.exit(1);

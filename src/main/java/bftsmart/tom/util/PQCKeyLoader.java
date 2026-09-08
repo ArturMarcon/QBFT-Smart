@@ -84,11 +84,11 @@ public class PQCKeyLoader implements KeyLoader {
     }
 
     private String getJcaAlgorithmName(String sigAlg) {
-        if (sigAlg.equalsIgnoreCase("Falcon-512") || sigAlg.equalsIgnoreCase("Falcon")) {
+        if (sigAlg.equalsIgnoreCase("Falcon-512") || sigAlg.equalsIgnoreCase("Falcon") || sigAlg.equalsIgnoreCase("Falcon-1024")) {
             return "Falcon";
-        } else if (sigAlg.equalsIgnoreCase("ML-DSA-65") || sigAlg.equalsIgnoreCase("ML-DSA") || sigAlg.equalsIgnoreCase("Dilithium")) {
+        } else if (sigAlg.equalsIgnoreCase("ML-DSA-65") || sigAlg.equalsIgnoreCase("ML-DSA") || sigAlg.equalsIgnoreCase("Dilithium") || sigAlg.equalsIgnoreCase("ML-DSA-44") || sigAlg.equalsIgnoreCase("ML-DSA-87")) {
             return "Dilithium";
-        } else if (sigAlg.equalsIgnoreCase("SLH-DSA") || sigAlg.equalsIgnoreCase("SPHINCS+")) {
+        } else if (sigAlg.equalsIgnoreCase("SLH-DSA") || sigAlg.equalsIgnoreCase("SPHINCS+") || sigAlg.equalsIgnoreCase("SPHINCS+-SHA-128f")) {
             return "SPHINCSPlus";
         }
         return sigAlg;
