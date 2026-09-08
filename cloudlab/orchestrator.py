@@ -419,9 +419,8 @@ class CloudLabOrchestrator:
         raw_log_name = f"bench_N{num_nodes}_{algo}_{bench_type}.log"
         raw_log_path = self.results_dir / "raw" / raw_log_name
 
-        # For heavy schemes like SLH-DSA, scale ops so consensus does not timeout
-        is_sphincs = algo in ["SLH-DSA", "SPHINCS+", "SPHINCS+-SHA-128f"]
-        effective_ops = min(num_ops, 100) if is_sphincs else num_ops
+        # Do not scale operations dynamically; use exactly what the user requested
+        effective_ops = num_ops
 
         print(f"Running client workload: {bench_type} (Ops={effective_ops}, Payload={req_size}B)...")
         rx_before, tx_before = self._get_network_bytes()
