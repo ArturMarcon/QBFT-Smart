@@ -1,0 +1,2 @@
+timestamp,algorithm,node_count,faults_f,benchmark_type,num_operations,num_clients,request_size_bytes,total_duration_sec,throughput_ops_sec,avg_latency_ms,p50_latency_ms,p90_latency_ms,p95_latency_ms,p99_latency_ms,net_bandwidth_mbps,bytes_per_op,propose_latency_us,write_latency_us,accept_latency_us,batch_avg_size,status
+2026-09-24T07:57:36.399524,ECDSA,4,1,microbenchmark,10,1,256,7.529,1.33,752.91,752.91,752.91,752.91,752.91,0.08,7691.6,0.0,0.0,0.0,0.0,SUCCESS
