@@ -589,21 +589,22 @@ class CloudLabOrchestrator:
             for n in sizes:
                 f = F_MAP.get(n, (n - 1) // 3)
                 for algo in algos:
+                    print(f"\n[INIT] Deploying {algo} for N={n} and starting replicas...")
+                    # 1. Clean previous state
+                    self.kill_all_replicas(n)
+                    time.sleep(2)
+
+                    # 2. Deploy configurations
+                    self.deploy_experiment_configs(n, f, algo)
+
+                    # 3. Start replica processes
+                    self.start_replicas(n, bench_type=bench_type)
+
                     for c in clients_list:
                         print("\n---------------------------------------------------------")
                         print(f"-> Experiment: N={n} (f={f}) | Algo={algo} | Clients={c} (Rep {rep})")
                         print("---------------------------------------------------------")
-    
-                        # 1. Clean previous state
-                        self.kill_all_replicas(n)
-                        time.sleep(2)
-    
-                        # 2. Deploy configurations
-                        self.deploy_experiment_configs(n, f, algo)
-    
-                        # 3. Start replica processes
-                        self.start_replicas(n, bench_type=bench_type)
-    
+
                         # 4. Run client benchmark
                         self.run_client_benchmark(
                             num_nodes=n,
@@ -614,10 +615,10 @@ class CloudLabOrchestrator:
                             req_size=req_size,
                             num_clients=c,
                         )
-    
-                        # 5. Clean up replica processes
-                        self.kill_all_replicas(n)
-                        time.sleep(3)
+
+                    # 5. Clean up replica processes
+                    self.kill_all_replicas(n)
+                    time.sleep(3)
 
         print("\n================================================================")
         print("  CAMPAIGN COMPLETE!")
