@@ -69,6 +69,7 @@ class CloudLabOrchestrator:
                         "faults_f",
                         "benchmark_type",
                         "num_operations",
+                        "num_clients",
                         "request_size_bytes",
                         "total_duration_sec",
                         "throughput_ops_sec",
@@ -541,6 +542,7 @@ class CloudLabOrchestrator:
                     f_faults,
                     bench_type,
                     effective_ops,
+                    num_clients,
                     req_size,
                     f"{elapsed:.3f}",
                     f"{throughput:.2f}",
@@ -567,7 +569,11 @@ class CloudLabOrchestrator:
         num_ops=1000,
         req_size=256,
         repetitions=1,
+        clients_list=None,
     ):
+        if clients_list is None:
+            clients_list = [1]
+            
         print("================================================================")
         print("  STARTING QBFT-SMART PQC SCALING EXPERIMENT CAMPAIGN")
         print(f"  Node counts : {sizes}")
@@ -583,33 +589,35 @@ class CloudLabOrchestrator:
             for n in sizes:
                 f = F_MAP.get(n, (n - 1) // 3)
                 for algo in algos:
-                    print("\n---------------------------------------------------------")
-                    print(f"-> Experiment: N={n} (f={f}) | Algo={algo} (Rep {rep})")
-                    print("---------------------------------------------------------")
-
-                    # 1. Clean previous state
-                    self.kill_all_replicas(n)
-                    time.sleep(2)
-
-                    # 2. Deploy configurations
-                    self.deploy_experiment_configs(n, f, algo)
-
-                    # 3. Start replica processes
-                    self.start_replicas(n, bench_type=bench_type)
-
-                    # 4. Run client benchmark
-                    self.run_client_benchmark(
-                        num_nodes=n,
-                        f_faults=f,
-                        algo=algo,
-                        bench_type=bench_type,
-                        num_ops=num_ops,
-                        req_size=req_size,
-                    )
-
-                    # 5. Clean up replica processes
-                    self.kill_all_replicas(n)
-                    time.sleep(3)
+                    for c in clients_list:
+                        print("\n---------------------------------------------------------")
+                        print(f"-> Experiment: N={n} (f={f}) | Algo={algo} | Clients={c} (Rep {rep})")
+                        print("---------------------------------------------------------")
+    
+                        # 1. Clean previous state
+                        self.kill_all_replicas(n)
+                        time.sleep(2)
+    
+                        # 2. Deploy configurations
+                        self.deploy_experiment_configs(n, f, algo)
+    
+                        # 3. Start replica processes
+                        self.start_replicas(n, bench_type=bench_type)
+    
+                        # 4. Run client benchmark
+                        self.run_client_benchmark(
+                            num_nodes=n,
+                            f_faults=f,
+                            algo=algo,
+                            bench_type=bench_type,
+                            num_ops=num_ops,
+                            req_size=req_size,
+                            num_clients=c,
+                        )
+    
+                        # 5. Clean up replica processes
+                        self.kill_all_replicas(n)
+                        time.sleep(3)
 
         print("\n================================================================")
         print("  CAMPAIGN COMPLETE!")
@@ -671,6 +679,13 @@ def main():
         "--req-size", type=int, default=256, help="Request payload size in bytes"
     )
     parser.add_argument(
+        "--clients",
+        nargs="+",
+        type=int,
+        default=[1],
+        help="List of concurrent client counts to run (default: 1)",
+    )
+    parser.add_argument(
         "--repetitions", type=int, default=1, help="Repetitions per configuration"
     )
     parser.add_argument(
@@ -706,6 +721,7 @@ def main():
             num_ops=args.ops,
             req_size=args.req_size,
             repetitions=args.repetitions,
+            clients_list=args.clients,
         )
         
         # Auto-save results to GitHub before the machine expires
