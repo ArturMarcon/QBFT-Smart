@@ -449,7 +449,7 @@ class CloudLabOrchestrator:
         # Timeout safety watchdog (allow 240s base + budget per op)
         is_sphincs = algo in ["SLH-DSA", "SPHINCS+", "SPHINCS+-SHA-128f"]
         op_budget = 3.0 if is_sphincs else 0.1
-        timeout_sec = max(240, int(effective_ops * op_budget * num_nodes))
+        timeout_sec = max(3600, int((effective_ops * num_clients) * op_budget))
         res = self.run_cmd(client_cmd, timeout=timeout_sec)
         elapsed = time.time() - start_time
         rx_after, tx_after = self._get_network_bytes()
