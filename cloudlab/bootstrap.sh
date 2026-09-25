@@ -44,13 +44,24 @@ EOF
 fi
 
 # 3. Correct the username in nodes.json automatically
-echo "[3/4] Auto-configuring cloudlab/nodes.json username..."
+echo "[3/5] Auto-configuring cloudlab/nodes.json username..."
 USER_NAME=$(whoami)
 sed -i "s/\"ssh_user\": \".*\"/\"ssh_user\": \"$USER_NAME\"/" cloudlab/nodes.json
 echo "Configured ssh_user as: $USER_NAME"
 
-# 4. Compile the project
-echo "[4/4] Compiling QBFT-Smart and generating distribution..."
+# 4. Install dependencies on all replicas
+echo "[4/5] Installing Java 17 on all replicas (this may take a minute)..."
+# Extract IPs from nodes.json using grep and awk
+REPLICA_IPS=$(grep -E '"10\.10\.' cloudlab/nodes.json | tr -d '", ')
+for IP in $REPLICA_IPS; do
+    echo "  -> Installing on $IP..."
+    ssh -o StrictHostKeyChecking=no -o ConnectTimeout=5 $IP "sudo apt-get update >/dev/null 2>&1 && sudo DEBIAN_FRONTEND=noninteractive apt-get install -y openjdk-17-jre-headless >/dev/null 2>&1" &
+done
+wait
+echo "All replicas provisioned with Java!"
+
+# 5. Compile the project
+echo "[5/5] Compiling QBFT-Smart and generating distribution..."
 chmod +x gradlew
 ./gradlew installDist
 
