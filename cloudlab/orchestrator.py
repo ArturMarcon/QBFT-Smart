@@ -674,7 +674,7 @@ def main():
         "--algos",
         nargs="+",
         type=str,
-        default=["ECDSA", "RSA", "Falcon-512", "ML-DSA-44", "ML-DSA-65"],
+        default=["ECDSA", "RSA", "Falcon-512", "Falcon-1024", "ML-DSA-44", "ML-DSA-65", "ML-DSA-87"],
         help="Cryptographic profiles",
     )
     parser.add_argument(
