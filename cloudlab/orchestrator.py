@@ -432,24 +432,24 @@ class CloudLabOrchestrator:
         rx_before, tx_before = self._get_network_bytes()
         start_time = time.time()
 
+        duration_sec = 120
+        warmup_sec = 30
+        
         if bench_type == "microbenchmark":
-            # ThroughputLatencyClient <initId> <numClients> <numOps> <reqSize> <intervalMs> <readOnly> <verbose> <sign>
             client_cmd = (
                 f"cd {self.dist_dir} && ./smartrun.sh"
                 " bftsmart.demo.microbenchmarks.ThroughputLatencyClient"
                 f" 7001 {num_clients} {effective_ops} {req_size} 0 false false default"
+                f" --duration {duration_sec} --warmup {warmup_sec}"
             )
         else:
-            # CounterClient <processId> <increment> [<number of operations>]
             client_cmd = (
                 f"cd {self.dist_dir} && ./smartrun.sh"
                 f" bftsmart.demo.counter.CounterClient 1001 1 {effective_ops}"
             )
 
-        # Timeout safety watchdog (allow 240s base + budget per op)
-        is_sphincs = algo in ["SLH-DSA", "SPHINCS+", "SPHINCS+-SHA-128f"]
-        op_budget = 3.0 if is_sphincs else 0.1
-        timeout_sec = max(3600, int((effective_ops * num_clients) * op_budget))
+        # Timeout safety watchdog (allow 120s duration + 30s buffer)
+        timeout_sec = 150
         res = self.run_cmd(client_cmd, timeout=timeout_sec)
         elapsed = time.time() - start_time
         rx_after, tx_after = self._get_network_bytes()
@@ -493,7 +493,14 @@ class CloudLabOrchestrator:
             status_str = "SUCCESS"
             success = True
 
-        throughput = (effective_ops * num_clients) / elapsed if success and elapsed > 0 else 0.0
+        throughput = 0.0
+        if success:
+            tp_match = re.search(r"Throughput:\s*([\d\.]+)\s*ops/sec", res.stdout)
+            if tp_match:
+                throughput = float(tp_match.group(1))
+            else:
+                status_str = "FAILED_NO_TP"
+                success = False
 
         # Latency statistics
         latencies = []
@@ -502,10 +509,10 @@ class CloudLabOrchestrator:
             try:
                 with open(lat_file) as lf:
                     latencies = [
-                        float(x.strip()) for x in lf if x.strip().replace(".", "", 1).isdigit()
+                        float(x.strip().split("\t")[2]) / 1_000_000.0 for x in lf if len(x.strip().split("\t")) >= 3
                     ]
-            except Exception:
-                pass
+            except Exception as e:
+                print(f"Error parsing latencies: {e}")
             lat_file.unlink()
 
         if latencies:
@@ -516,8 +523,7 @@ class CloudLabOrchestrator:
             p95 = latencies[int(0.95 * len(latencies))]
             p99 = latencies[int(0.99 * len(latencies))]
         else:
-            avg_lat = (elapsed * 1000.0) / (effective_ops * num_clients) if (effective_ops > 0 and success) else 0.0
-            p50, p90, p95, p99 = avg_lat, avg_lat, avg_lat, avg_lat
+            avg_lat, p50, p90, p95, p99 = 0.0, 0.0, 0.0, 0.0, 0.0
 
         print(
             f"  Result: {status_str} | Throughput: {throughput:.2f} ops/sec | Avg Latency: {avg_lat:.2f} ms | Duration: {elapsed:.2f} s"
@@ -582,6 +588,8 @@ class CloudLabOrchestrator:
         print(f"  Benchmark   : {bench_type}")
         print("================================================================\n")
 
+        req_size_list = [256, 1024, 4096]
+
         for rep in range(1, repetitions + 1):
             if repetitions > 1:
                 print(f"\n--- CAMPAIGN REPETITION {rep}/{repetitions} ---")
@@ -589,36 +597,42 @@ class CloudLabOrchestrator:
             for n in sizes:
                 f = F_MAP.get(n, (n - 1) // 3)
                 for algo in algos:
-                    print(f"\n[INIT] Deploying {algo} for N={n} and starting replicas...")
-                    # 1. Clean previous state
-                    self.kill_all_replicas(n)
-                    time.sleep(2)
+                    for rs in req_size_list:
+                        # Skip heavy PQCs for 4096 bytes
+                        if rs == 4096 and algo in ["Falcon-1024", "ML-DSA-87"]:
+                            print(f"\n[SKIP] Skipping {algo} for req_size={rs} to prevent memory exhaustion.")
+                            continue
 
-                    # 2. Deploy configurations
-                    self.deploy_experiment_configs(n, f, algo)
+                        for c in clients_list:
+                            print("\n---------------------------------------------------------")
+                            print(f"-> Experiment: N={n} (f={f}) | Algo={algo} | Payload={rs}B | Clients={c} (Rep {rep})")
+                            print("---------------------------------------------------------")
 
-                    # 3. Start replica processes
-                    self.start_replicas(n, bench_type=bench_type)
+                            # 1. Clean previous state
+                            self.kill_all_replicas(n)
+                            time.sleep(2)
 
-                    for c in clients_list:
-                        print("\n---------------------------------------------------------")
-                        print(f"-> Experiment: N={n} (f={f}) | Algo={algo} | Clients={c} (Rep {rep})")
-                        print("---------------------------------------------------------")
+                            # 2. Deploy configurations
+                            self.deploy_experiment_configs(n, f, algo)
 
-                        # 4. Run client benchmark
-                        self.run_client_benchmark(
-                            num_nodes=n,
-                            f_faults=f,
-                            algo=algo,
-                            bench_type=bench_type,
-                            num_ops=num_ops,
-                            req_size=req_size,
-                            num_clients=c,
-                        )
+                            # 3. Start replica processes
+                            self.start_replicas(n, bench_type=bench_type)
 
-                    # 5. Clean up replica processes
-                    self.kill_all_replicas(n)
-                    time.sleep(3)
+                            # 4. Run client benchmark
+                            self.run_client_benchmark(
+                                num_nodes=n,
+                                f_faults=f,
+                                algo=algo,
+                                bench_type=bench_type,
+                                num_ops=num_ops, # Legacy arg
+                                req_size=rs,
+                                num_clients=c,
+                            )
+
+                            # 5. Clean up replica processes aggressively as requested
+                            self.kill_all_replicas(n)
+                            print("Waiting 12 seconds for full release of sockets and TCP ports...")
+                            time.sleep(12)
 
         print("\n================================================================")
         print("  CAMPAIGN COMPLETE!")
@@ -664,27 +678,27 @@ def main():
         "--algos",
         nargs="+",
         type=str,
-        default=DEFAULT_ALGOS,
-        help="Cryptographic profiles (default: ECDSA RSA Falcon-512 ML-DSA-65 SLH-DSA)",
+        default=["ECDSA", "RSA", "Falcon-512", "ML-DSA-44", "ML-DSA-65"],
+        help="Cryptographic profiles",
     )
     parser.add_argument(
         "--bench",
         choices=["counter", "microbenchmark"],
-        default="counter",
-        help="Benchmark type (counter or microbenchmark)",
+        default="microbenchmark",
+        help="Benchmark type",
     )
     parser.add_argument(
-        "--ops", type=int, default=1000, help="Number of benchmark operations per run"
+        "--ops", type=int, default=2000, help="Legacy: ignored but kept for compatibility"
     )
     parser.add_argument(
-        "--req-size", type=int, default=256, help="Request payload size in bytes"
+        "--req-size", type=int, default=256, help="Legacy: ignored since matrix covers 256/1024/4096"
     )
     parser.add_argument(
         "--clients",
         nargs="+",
         type=int,
-        default=[1],
-        help="List of concurrent client counts to run (default: 1)",
+        default=[1, 5, 10, 20, 40, 60, 100, 150, 250, 400],
+        help="List of concurrent client counts to run",
     )
     parser.add_argument(
         "--repetitions", type=int, default=1, help="Repetitions per configuration"

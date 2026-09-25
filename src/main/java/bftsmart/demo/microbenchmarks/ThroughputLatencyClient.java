@@ -73,32 +73,54 @@ public class ThroughputLatencyClient {
     public static String pubKey = "MFYwEAYHKoZIzj0CAQYFK4EEAAoDQgAEavNEKGRcmB7u49alxowlwCi1s24ANOpOQ9UiFBxgqnO/RfOl3BJm0qE2IJgCnvL7XUetwj5C/8MnMWi9ux2aeQ==";
     
     
-    @SuppressWarnings("static-access")
     public static void main(String[] args) throws IOException {
         if (args.length < 8) {
-            System.out.println("Usage: ... ThroughputLatencyClient <initial client id> <number of clients> <number of operations> <request size> <interval (ms)> <read only?> <verbose?> <nosig | default | ecdsa>");
+            System.out.println("Usage: ... ThroughputLatencyClient <initial client id> <number of clients> <number of operations> <request size> <interval (ms)> <read only?> <verbose?> <nosig | default | ecdsa> [--duration <sec> --warmup <sec>]");
             System.exit(-1);
         }
 
         initId = Integer.parseInt(args[0]);
+        int numThreads = Integer.parseInt(args[1]);
+        int numberOfOps = Integer.parseInt(args[2]); // Legacy, might be ignored if --duration is used
+        int requestSize = Integer.parseInt(args[3]);
+        int interval = Integer.parseInt(args[4]);
+        boolean readOnly = Boolean.parseBoolean(args[5]);
+        boolean verbose = Boolean.parseBoolean(args[6]);
+        String sign = args[7];
+        
+        int durationSec = 0;
+        int warmupSec = 0;
+        for (int i = 8; i < args.length; i++) {
+            if (args[i].equals("--duration") && i + 1 < args.length) {
+                durationSec = Integer.parseInt(args[++i]);
+            } else if (args[i].equals("--warmup") && i + 1 < args.length) {
+                warmupSec = Integer.parseInt(args[++i]);
+            }
+        }
+        
+        if (durationSec == 0) {
+            // Fallback to legacy behavior if duration is not specified
+            durationSec = 120;
+            warmupSec = 30;
+        }
+
         latencies = new LinkedBlockingQueue<>();
         writerThread = new Thread() {
-            
             public void run() {
-                
                 FileWriter f = null;
                 try {
                     f = new FileWriter("./latencies_" + initId + ".txt");
                     while (true) {
-                        
-                        f.write(latencies.take());
-                    }   
-                    
+                        String l = latencies.take();
+                        if (l.equals("EOF")) break;
+                        f.write(l);
+                    }
+                    f.flush();
                 } catch (IOException | InterruptedException ex) {
                     ex.printStackTrace();
                 } finally {
                     try {
-                        f.close();
+                        if (f != null) f.close();
                     } catch (IOException ex) {
                         ex.printStackTrace();
                     }
@@ -107,21 +129,11 @@ public class ThroughputLatencyClient {
         };
         writerThread.start();
         
-        int numThreads = Integer.parseInt(args[1]);
-
-        int numberOfOps = Integer.parseInt(args[2]);
-        int requestSize = Integer.parseInt(args[3]);
-        int interval = Integer.parseInt(args[4]);
-        boolean readOnly = Boolean.parseBoolean(args[5]);
-        boolean verbose = Boolean.parseBoolean(args[6]);
-        String sign = args[7];
-        
         int s = 0;
         if (!sign.equalsIgnoreCase("nosig")) s++;
         if (sign.equalsIgnoreCase("ecdsa")) s++;
         
         if (s == 2 && Security.getProvider("SunEC") == null) {
-            
             System.out.println("Option 'ecdsa' requires SunEC provider to be available.");
             System.exit(0);
         }
@@ -132,12 +144,10 @@ public class ThroughputLatencyClient {
             try {
                 Thread.sleep(10);
             } catch (InterruptedException ex) {
-                
                 ex.printStackTrace();
             }
-            
             System.out.println("Launching client " + (initId+i));
-            clients[i] = new ThroughputLatencyClient.Client(initId+i,numberOfOps,requestSize,interval,readOnly, verbose, s);
+            clients[i] = new ThroughputLatencyClient.Client(initId+i, numberOfOps, requestSize, interval, readOnly, verbose, s, durationSec, warmupSec);
         }
 
         ExecutorService exec = Executors.newFixedThreadPool(clients.length);
@@ -152,13 +162,30 @@ public class ThroughputLatencyClient {
             try {
                 currTask.get();
             } catch (InterruptedException | ExecutionException ex) {
-                
                 ex.printStackTrace();
             }
-
         }
     
         exec.shutdown();
+        
+        try {
+            latencies.put("EOF");
+            writerThread.join();
+        } catch (InterruptedException ex) {
+            ex.printStackTrace();
+        }
+        
+        long totalOps = 0;
+        for (Client c : clients) {
+            totalOps += c.completedOpsStableWindow;
+        }
+        
+        double windowSec = durationSec - warmupSec;
+        double throughput = totalOps / windowSec;
+        System.out.println("--- MEASUREMENT COMPLETE ---");
+        System.out.println("Total operations in stable window: " + totalOps);
+        System.out.println("Stable window duration: " + windowSec + "s");
+        System.out.println("Throughput: " + throughput + " ops/sec");
 
         System.out.println("All clients done.");
         System.exit(0);
@@ -175,8 +202,11 @@ public class ThroughputLatencyClient {
         ServiceProxy proxy;
         byte[] request;
         int rampup = 1000;
+        int durationSec;
+        int warmupSec;
+        public long completedOpsStableWindow = 0;
         
-        public Client(int id, int numberOfOps, int requestSize, int interval, boolean readOnly, boolean verbose, int sign) {
+        public Client(int id, int numberOfOps, int requestSize, int interval, boolean readOnly, boolean verbose, int sign, int durationSec, int warmupSec) {
             super("Client "+id);
         
             this.id = id;
@@ -185,6 +215,8 @@ public class ThroughputLatencyClient {
             this.interval = interval;
             this.readOnly = readOnly;
             this.verbose = verbose;
+            this.durationSec = durationSec;
+            this.warmupSec = warmupSec;
             this.proxy = new ServiceProxy(id);
             this.request = new byte[this.requestSize];
             
@@ -235,103 +267,52 @@ public class ThroughputLatencyClient {
         }
 
         public void run() {
+            System.out.println("Client " + this.id + " starting time-based benchmark...");
+            long testStartTime = System.currentTimeMillis();
+            long warmupEndTime = testStartTime + (warmupSec * 1000L);
+            long testEndTime = testStartTime + (durationSec * 1000L);
             
-            System.out.println("Warm up...");
-
             int req = 0;
-            
-            for (int i = 0; i < numberOfOps / 2; i++, req++) {
-                if (verbose) System.out.print("Sending req " + req + "...");
-
+            while (System.currentTimeMillis() < testEndTime) {
                 long last_send_instant = System.nanoTime();
                 
-                byte[] reply = null;
                 if(readOnly)
-                        reply = proxy.invokeUnordered(request);
+                    proxy.invokeUnordered(request);
                 else
-                        reply = proxy.invokeOrdered(request);
+                    proxy.invokeOrdered(request);
+                    
                 long latency = System.nanoTime() - last_send_instant;
+                long now = System.currentTimeMillis();
                 
+                if (now >= warmupEndTime && now < testEndTime) {
+                    completedOpsStableWindow++;
+                    // Only client 0 (initId) collects latency to avoid synchronization/memory overhead
+                    if (id == initId) {
+                        try {
+                            latencies.put(id + "\t" + now + "\t" + latency + "\n");
+                        } catch (InterruptedException ex) {
+                            ex.printStackTrace();
+                        }
+                    }
+                }
+                
+                req++;
+                if (verbose && (req % 1000 == 0)) System.out.println(this.id + " // " + req + " operations sent!");
+
                 try {
-                    if (reply != null) latencies.put(id + "\t" + System.currentTimeMillis() + "\t" + latency + "\n");
+                    if (interval > 0) {
+                        Thread.sleep(interval);
+                    } else if (this.rampup > 0) {
+                        Thread.sleep(this.rampup);
+                    }
+                    this.rampup -= 100;
                 } catch (InterruptedException ex) {
                     ex.printStackTrace();
                 }
-                        
-                if (verbose) System.out.println(" sent!");
-
-                if (verbose && (req % 1000 == 0)) System.out.println(this.id + " // " + req + " operations sent!");
-
-		try {
-                        
-                        //sleeps interval ms before sending next request
-                        if (interval > 0) {
-                            
-                            Thread.sleep(interval);
-                        }
-                        else if (this.rampup > 0) {
-                            Thread.sleep(this.rampup);
-                        }
-                        this.rampup -= 100;
-                        
-                    } catch (InterruptedException ex) {
-                        ex.printStackTrace();
-                    }
             }
 
-            Storage st = new Storage(numberOfOps / 2);
-
-            System.out.println("Executing experiment for " + numberOfOps / 2 + " ops");
-
-            for (int i = 0; i < numberOfOps / 2; i++, req++) {
-                long last_send_instant = System.nanoTime();
-                if (verbose) System.out.print(this.id + " // Sending req " + req + "...");
-
-                if(readOnly)
-                        proxy.invokeUnordered(request);
-                else
-                        proxy.invokeOrdered(request);
-                long latency = System.nanoTime() - last_send_instant;
-                
-                try {
-                    latencies.put(id + "\t" + System.currentTimeMillis() + "\t" + latency + "\n");
-                } catch (InterruptedException ex) {
-                    ex.printStackTrace();
-                }
-                        
-                if (verbose) System.out.println(this.id + " // sent!");
-                st.store(latency);
-
-                
-                    try {
-                        
-                        //sleeps interval ms before sending next request
-                        if (interval > 0) {
-                            
-                            Thread.sleep(interval);
-                        }
-                        else if (this.rampup > 0) {
-                            Thread.sleep(this.rampup);
-                        }
-                        this.rampup -= 100;
-                        
-                    } catch (InterruptedException ex) {
-                        ex.printStackTrace();
-                    }
-                
-                                
-                if (verbose && (req % 1000 == 0)) System.out.println(this.id + " // " + req + " operations sent!");
-            }
-
-            if(id == initId) {
-                System.out.println(this.id + " // Average time for " + numberOfOps / 2 + " executions (-10%) = " + st.getAverage(true) / 1000 + " us ");
-                System.out.println(this.id + " // Standard desviation for " + numberOfOps / 2 + " executions (-10%) = " + st.getDP(true) / 1000 + " us ");
-                System.out.println(this.id + " // Average time for " + numberOfOps / 2 + " executions (all samples) = " + st.getAverage(false) / 1000 + " us ");
-                System.out.println(this.id + " // Standard desviation for " + numberOfOps / 2 + " executions (all samples) = " + st.getDP(false) / 1000 + " us ");
-                System.out.println(this.id + " // Maximum time for " + numberOfOps / 2 + " executions (all samples) = " + st.getMax(false) / 1000 + " us ");
-            }
-            
             proxy.close();
+            System.out.println("Client " + this.id + " finished.");
         }
     }
 }
