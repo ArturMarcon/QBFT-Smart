@@ -598,10 +598,6 @@ class CloudLabOrchestrator:
                 f = F_MAP.get(n, (n - 1) // 3)
                 for algo in algos:
                     for rs in req_size_list:
-                        # Skip heavy PQCs for 4096 bytes
-                        if rs == 4096 and algo in ["Falcon-1024", "ML-DSA-87"]:
-                            print(f"\n[SKIP] Skipping {algo} for req_size={rs} to prevent memory exhaustion.")
-                            continue
 
                         for c in clients_list:
                             print("\n---------------------------------------------------------")
