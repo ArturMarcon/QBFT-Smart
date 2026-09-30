@@ -1,0 +1,2 @@
+timestamp,algorithm,node_count,faults_f,benchmark_type,num_operations,num_clients,request_size_bytes,total_duration_sec,throughput_ops_sec,avg_latency_ms,p50_latency_ms,p90_latency_ms,p95_latency_ms,p99_latency_ms,net_bandwidth_mbps,bytes_per_op,propose_latency_us,write_latency_us,accept_latency_us,batch_avg_size,status
+2026-09-29T19:25:33.501668,RSA,4,1,microbenchmark,2000,400,0,136.042,6933.19,58.23,57.60,69.88,74.96,84.93,127.58,2711.8,0.0,0.0,0.0,25.3,SUCCESS
