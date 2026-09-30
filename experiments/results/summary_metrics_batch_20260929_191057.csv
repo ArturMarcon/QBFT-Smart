@@ -1,0 +1,4 @@
+timestamp,algorithm,node_count,faults_f,benchmark_type,num_operations,num_clients,request_size_bytes,total_duration_sec,throughput_ops_sec,avg_latency_ms,p50_latency_ms,p90_latency_ms,p95_latency_ms,p99_latency_ms,net_bandwidth_mbps,bytes_per_op,propose_latency_us,write_latency_us,accept_latency_us,batch_avg_size,status
+2026-09-29T19:11:58.244657,RSA,4,1,microbenchmark,2000,400,256,46.992,0.00,0.00,0.00,0.00,0.00,0.00,0.28,2.0,0.0,0.0,0.0,0.0,FAILED
+2026-09-29T19:14:56.027168,RSA,4,1,microbenchmark,2000,400,1024,150.065,0.00,0.00,0.00,0.00,0.00,0.00,238.62,5595.0,0.0,0.0,0.0,33.1,TIMEOUT
+2026-09-29T19:17:53.946869,RSA,4,1,microbenchmark,2000,400,4096,150.048,0.00,0.00,0.00,0.00,0.00,0.00,302.53,7092.9,0.0,0.0,0.0,75.5,TIMEOUT
