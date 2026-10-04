@@ -89,10 +89,10 @@ def parse_throughput():
     cmd = f"ssh -A -o StrictHostKeyChecking=no {os.environ.get('USER')}@{REPLICA_NODES[0]} 'tail -n 100 {DIST_DIR}/server_0.log'"
     res = subprocess.run(cmd, shell=True, capture_output=True, text=True)
     
-    matches = re.findall(r"Throughput = ([\d\.]+) operations/sec \(Maximum observed: ([\d\.]+) ops/sec\)", res.stdout)
+    matches = re.findall(r"Throughput = ([\d\.]+) operations/sec", res.stdout)
     if matches:
         print("\n========================================================")
-        print(f" FINAL AGGREGATE THROUGHPUT: {matches[-1][1]} ops/sec")
+        print(f" FINAL AGGREGATE THROUGHPUT: {matches[-1]} ops/sec")
         print("========================================================\n")
     else:
         print("Could not find throughput in server logs. Did the benchmark finish?")
