@@ -66,9 +66,21 @@ def run_distributed_clients(total_clients):
         p = subprocess.Popen(cmd, shell=True)
         processes.append(p)
     
-    # Wait for all client processes to finish
+    # Wait for all client processes to finish with a timeout
+    print("Waiting up to 120 seconds for clients to finish their 90-second benchmark (60s execution + 30s warmup)...")
+    start_time = time.time()
     for p in processes:
-        p.wait()
+        while p.poll() is None:
+            elapsed = int(time.time() - start_time)
+            if elapsed > 120:
+                print("\n[ERROR] Clients have been running for over 120 seconds! They might be stuck (e.g. unable to connect to replicas).")
+                print("Killing stuck client processes...")
+                for proc in processes:
+                    proc.kill()
+                return
+            if elapsed % 10 == 0:
+                print(f"... clients running for {elapsed} seconds ...")
+            time.sleep(1)
 
 def parse_throughput():
     print("Fetching aggregate throughput from Leader (Replica 0)...")
