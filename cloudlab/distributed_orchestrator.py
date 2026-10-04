@@ -126,12 +126,18 @@ def parse_client_metrics():
     lats = []
     for i in range(len(CLIENT_NODES)):
         log_path = f"{DIST_DIR}/client_{i}.log"
+        m = []
+        log_text = ""
         if os.path.exists(log_path):
             with open(log_path) as f:
-                m = re.findall(r"^Throughput: ([\d\.]+) ops/sec", f.read(), re.MULTILINE)
-            if m:
-                total_tput += float(m[-1])
-                tput_found = True
+                log_text = f.read()
+            m = re.findall(r"^Throughput: ([\d\.]+) ops/sec", log_text, re.MULTILINE)
+        if m:
+            total_tput += float(m[-1])
+            tput_found = True
+        else:
+            print(f"[WARN] client node {i} ({CLIENT_NODES[i]}) reported no throughput. Last log lines:")
+            print("    " + "\n    ".join(log_text.strip().splitlines()[-15:]) if log_text else "    (client log missing)")
         lat_path = f"{DIST_DIR}/latencies_{client_base_id(i)}.txt"
         if os.path.exists(lat_path):
             with open(lat_path) as f:
@@ -187,6 +193,8 @@ def main():
     client_tput, lat = parse_client_metrics()
     save_results(mode, algo, clients, avg, peak, client_tput, lat, log_text)
     kill_all()
+    if client_tput is None:
+        sys.exit(2)
 
 if __name__ == "__main__":
     main()
