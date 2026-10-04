@@ -33,6 +33,7 @@ def generate_config(use_signatures, algo):
     content = re.sub(r"system\.communication\.useSignatures\s*=.*", f"system.communication.useSignatures = {use_signatures}", content)
     content = re.sub(r"system\.communication\.defaultkeys\s*=.*", "system.communication.defaultkeys = true", content)
     content = re.sub(r"system\.communication\.cryptoProfile\s*=.*", f"system.communication.cryptoProfile = {algo}", content)
+    content = re.sub(r"system\.totalordermulticast\.maxbatchsize\s*=.*", "system.totalordermulticast.maxbatchsize = 2048", content)
     
     with open(f"{DIST_DIR}/config/system.config", "w") as f:
         f.write(content)
@@ -91,8 +92,15 @@ def parse_throughput():
     
     matches = re.findall(r"Throughput = ([\d\.]+) operations/sec", res.stdout)
     if matches:
+        # Convert to floats and remove warmup/cooldown phases (first 20% and last 20%)
+        values = [float(m) for m in matches]
+        trim_len = len(values) // 5
+        if trim_len > 0:
+            values = values[trim_len:-trim_len]
+        
+        avg_throughput = sum(values) / len(values) if values else 0
         print("\n========================================================")
-        print(f" FINAL AGGREGATE THROUGHPUT: {matches[-1]} ops/sec")
+        print(f" FINAL SUSTAINED THROUGHPUT: {avg_throughput:.2f} ops/sec")
         print("========================================================\n")
     else:
         print("Could not find throughput in server logs. Did the benchmark finish?")
