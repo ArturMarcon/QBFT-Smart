@@ -21,6 +21,8 @@ def kill_all():
     for ip in all_nodes:
         cmd = f"ssh -A -o StrictHostKeyChecking=no -o ConnectTimeout=5 {os.environ.get('USER')}@{ip} 'pkill -9 -f bftsmart || true; rm -f {DIST_DIR}/config/currentView'"
         subprocess.run(cmd, shell=True, stderr=subprocess.DEVNULL)
+    print("Waiting 60 seconds for old TCP sockets to clear (TIME_WAIT)...")
+    time.sleep(60)
 
 def generate_config(use_signatures, algo):
     print(f"Configuring system for useSignatures={use_signatures}, algorithm={algo}...")
