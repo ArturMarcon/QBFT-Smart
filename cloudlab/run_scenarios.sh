@@ -9,7 +9,7 @@
 
 cd "$(dirname "$0")/.." || exit 1
 
-ALGOS=${ALGOS:-"RSA ECDSA Falcon-512 ML-DSA-44 ML-DSA-65 SLH-DSA"}
+ALGOS=${ALGOS:-"RSA ECDSA Falcon-512 Falcon-1024 ML-DSA-44 ML-DSA-65 ML-DSA-87"}
 MODES=${MODES:-"0 1"}
 REPS=${REPS:-3}
 
