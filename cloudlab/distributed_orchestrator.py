@@ -21,8 +21,8 @@ def kill_all():
     for ip in all_nodes:
         cmd = f"ssh -A -o StrictHostKeyChecking=no -o ConnectTimeout=5 {os.environ.get('USER')}@{ip} 'pkill -9 -f bftsmart || true; rm -f {DIST_DIR}/config/currentView'"
         subprocess.run(cmd, shell=True, stderr=subprocess.DEVNULL)
-    print("Waiting 60 seconds for old TCP sockets to clear (TIME_WAIT)...")
-    time.sleep(60)
+    print("Waiting 5 seconds for old TCP sockets to clear (TIME_WAIT)...")
+    time.sleep(5)
 
 def generate_config(use_signatures, algo):
     print(f"Configuring system for useSignatures={use_signatures}, algorithm={algo}...")
@@ -53,7 +53,7 @@ def start_replicas():
         subprocess.Popen(cmd, shell=True)
     time.sleep(10) # wait for replicas to initialize
 
-def run_distributed_clients(total_clients):
+def run_distributed_clients(total_clients, use_signatures):
     print(f"Launching {total_clients} clients across 4 distributed nodes...")
     clients_per_node = total_clients // len(CLIENT_NODES)
     
@@ -109,7 +109,7 @@ def main():
     kill_all()
     generate_config(mode, algo)
     start_replicas()
-    run_distributed_clients(1600)
+    run_distributed_clients(1600, mode)
     parse_throughput()
     kill_all()
 
