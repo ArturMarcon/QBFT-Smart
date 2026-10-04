@@ -97,12 +97,13 @@ public class NettyClientServerCommunicationSystemClientSide extends SimpleChanne
 	// Used for a re-transmission of the last (pending) request in case of a re-connect to some replica
 	private TOMMessage pendingRequest;
 	private boolean pendingRequestSign;
+	private static final EventLoopGroup sharedWorkerGroup = new NioEventLoopGroup(Runtime.getRuntime().availableProcessors() / 4);
 
 	public NettyClientServerCommunicationSystemClientSide(int clientId, ClientViewController controller) {
 		super();
 
 		this.clientId = clientId;
-		this.workerGroup = new NioEventLoopGroup(1);
+		this.workerGroup = sharedWorkerGroup;
 		try {
 
 			this.secretKeyFactory = TOMUtil.getSecretFactory();
@@ -439,7 +440,7 @@ public class NettyClientServerCommunicationSystemClientSide extends SimpleChanne
 		if (c.parent() != null) {
 			c.parent().close();
 		}
-		workerGroup.shutdownGracefully();
+		// workerGroup.shutdownGracefully(); // Do not shutdown shared thread pool
 	}
 
 	private void scheduleReconnect(final ChannelHandlerContext ctx, int time) {
