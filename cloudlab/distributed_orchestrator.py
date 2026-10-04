@@ -22,14 +22,15 @@ def kill_all():
         cmd = f"ssh -A -o StrictHostKeyChecking=no -o ConnectTimeout=5 {os.environ.get('USER')}@{ip} 'pkill -9 -f bftsmart || true'"
         subprocess.run(cmd, shell=True, stderr=subprocess.DEVNULL)
 
-def generate_config(use_signatures):
-    print(f"Configuring system for useSignatures={use_signatures}...")
+def generate_config(use_signatures, algo):
+    print(f"Configuring system for useSignatures={use_signatures}, algorithm={algo}...")
     # Update system.config locally before we sync it
     with open(f"{DIST_DIR}/config/system.config", "r") as f:
         content = f.read()
     
     content = re.sub(r"system\.communication\.useSignatures\s*=.*", f"system.communication.useSignatures = {use_signatures}", content)
     content = re.sub(r"system\.communication\.defaultkeys\s*=.*", "system.communication.defaultkeys = true", content)
+    content = re.sub(r"system\.communication\.signatureAlgorithm\s*=.*", f"system.communication.signatureAlgorithm = {algo}", content)
     
     with open(f"{DIST_DIR}/config/system.config", "w") as f:
         f.write(content)
@@ -51,7 +52,7 @@ def run_distributed_clients(total_clients):
     for i, ip in enumerate(CLIENT_NODES):
         client_id = base_id + (i * 100)
         # 120 second duration, 30 second warmup, 0 byte payload
-        cmd = f"ssh -A -o StrictHostKeyChecking=no {os.environ.get('USER')}@{ip} 'cd {DIST_DIR} && ./smartrun.sh bftsmart.demo.microbenchmarks.ThroughputLatencyClient {client_id} {clients_per_node} 2000 0 0 false false default --duration 120 --warmup 30 > client_{i}.log 2>&1'"
+        cmd = f"ssh -A -o StrictHostKeyChecking=no {os.environ.get('USER')}@{ip} 'cd {DIST_DIR} && ./smartrun.sh bftsmart.demo.microbenchmarks.ThroughputLatencyClient {client_id} {clients_per_node} 2000 0 0 false false default --duration 60 --warmup 30 > client_{i}.log 2>&1'"
         p = subprocess.Popen(cmd, shell=True)
         processes.append(p)
     
@@ -73,15 +74,17 @@ def parse_throughput():
         print("Could not find throughput in server logs. Did the benchmark finish?")
 
 def main():
-    if len(sys.argv) < 2:
-        print("Usage: python3 distributed_orchestrator.py [use_signatures_mode]")
+    if len(sys.argv) < 3:
+        print("Usage: python3 distributed_orchestrator.py [use_signatures_mode] [algorithm]")
         print("Modes: 0 (MACs), 1 (Full Sigs), 2 (Client Sigs Only)")
+        print("Algorithms: RSA, ECDSA, Falcon-512, ML-DSA-44, etc.")
         sys.exit(1)
         
     mode = int(sys.argv[1])
+    algo = sys.argv[2]
     
     kill_all()
-    generate_config(mode)
+    generate_config(mode, algo)
     start_replicas()
     run_distributed_clients(400)
     parse_throughput()
