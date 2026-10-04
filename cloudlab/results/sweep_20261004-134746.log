@@ -1,0 +1,2 @@
+Sweep: modes=[0 1] algos=[RSA ECDSA Falcon-512 Falcon-1024 ML-DSA-44 ML-DSA-65 ML-DSA-87] clients=[4 20 40 100 200 400 800 1200 1600] reps=1 -> 126 runs (~252 min)
+=== [1/126] 2026-10-04 13:47:46 mode=0 algo=RSA clients=4 rep=1 ===
