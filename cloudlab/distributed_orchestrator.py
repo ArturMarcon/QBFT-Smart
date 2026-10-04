@@ -85,7 +85,7 @@ def main():
     kill_all()
     generate_config(mode, algo)
     start_replicas()
-    run_distributed_clients(400)
+    run_distributed_clients(1600)
     parse_throughput()
     kill_all()
 
