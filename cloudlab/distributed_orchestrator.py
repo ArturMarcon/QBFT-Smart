@@ -49,7 +49,7 @@ def generate_config(use_signatures, algo):
 def start_replicas():
     print("Starting 4 Replicas...")
     for i, ip in enumerate(REPLICA_NODES):
-        cmd = f"ssh -f -A -o StrictHostKeyChecking=no {os.environ.get('USER')}@{ip} 'cd {DIST_DIR} && nohup ./smartrun.sh bftsmart.demo.microbenchmarks.ThroughputLatencyServer {i} 500 128 1024 false default </dev/null > server_{i}.log 2>&1 &'"
+        cmd = f"ssh -f -A -o StrictHostKeyChecking=no {os.environ.get('USER')}@{ip} 'cd {DIST_DIR} && ulimit -n 65536 && nohup ./smartrun.sh bftsmart.demo.microbenchmarks.ThroughputLatencyServer {i} 500 128 1024 false default </dev/null > server_{i}.log 2>&1 &'"
         subprocess.Popen(cmd, shell=True)
     time.sleep(10) # wait for replicas to initialize
 
@@ -62,7 +62,7 @@ def run_distributed_clients(total_clients):
     for i, ip in enumerate(CLIENT_NODES):
         client_id = base_id + (i * 100)
         # 120 second duration, 30 second warmup, 0 byte payload
-        cmd = f"ssh -A -o StrictHostKeyChecking=no {os.environ.get('USER')}@{ip} 'cd {DIST_DIR} && ./smartrun.sh bftsmart.demo.microbenchmarks.ThroughputLatencyClient {client_id} {clients_per_node} 2000 0 0 false false default --duration 60 --warmup 30 > client_{i}.log 2>&1'"
+        cmd = f"ssh -A -o StrictHostKeyChecking=no {os.environ.get('USER')}@{ip} 'cd {DIST_DIR} && ulimit -n 65536 && ./smartrun.sh bftsmart.demo.microbenchmarks.ThroughputLatencyClient {client_id} {clients_per_node} 2000 0 0 false false default --duration 60 --warmup 30 > client_{i}.log 2>&1'"
         p = subprocess.Popen(cmd, shell=True)
         processes.append(p)
     
