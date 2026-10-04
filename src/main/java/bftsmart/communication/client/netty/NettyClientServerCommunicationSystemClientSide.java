@@ -102,7 +102,7 @@ public class NettyClientServerCommunicationSystemClientSide extends SimpleChanne
 		super();
 
 		this.clientId = clientId;
-		this.workerGroup = new NioEventLoopGroup(Runtime.getRuntime().availableProcessors());
+		this.workerGroup = new NioEventLoopGroup(1);
 		try {
 
 			this.secretKeyFactory = TOMUtil.getSecretFactory();
