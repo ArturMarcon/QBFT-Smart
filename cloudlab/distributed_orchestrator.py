@@ -59,10 +59,11 @@ def run_distributed_clients(total_clients):
     
     processes = []
     base_id = 7000
+    sign_arg = "nosig" if use_signatures == 0 else "default"
     for i, ip in enumerate(CLIENT_NODES):
         client_id = base_id + (i * 100)
         # 120 second duration, 30 second warmup, 0 byte payload
-        cmd = f"ssh -A -o StrictHostKeyChecking=no {os.environ.get('USER')}@{ip} 'cd {DIST_DIR} && ulimit -n 65536 && ./smartrun.sh bftsmart.demo.microbenchmarks.ThroughputLatencyClient {client_id} {clients_per_node} 2000 0 0 false false default --duration 60 --warmup 30 > client_{i}.log 2>&1'"
+        cmd = f"ssh -A -o StrictHostKeyChecking=no {os.environ.get('USER')}@{ip} 'cd {DIST_DIR} && ulimit -n 65536 && ./smartrun.sh bftsmart.demo.microbenchmarks.ThroughputLatencyClient {client_id} {clients_per_node} 2000 0 0 false false {sign_arg} --duration 60 --warmup 30 > client_{i}.log 2>&1'"
         p = subprocess.Popen(cmd, shell=True)
         processes.append(p)
     
