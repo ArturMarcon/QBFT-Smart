@@ -1,0 +1,91 @@
+#!/usr/bin/env python3
+import os
+import sys
+import subprocess
+import time
+import re
+
+# CloudLab Node assignments
+REPLICA_NODES = ["10.10.1.1", "10.10.1.2", "10.10.1.3", "10.10.1.4"] # node0 to node3
+CLIENT_NODES = ["10.10.1.5", "10.10.1.6", "10.10.1.7", "10.10.1.8"]  # node4 to node7
+REMOTE_DIR = "/proj/ddc-PG0/QBFT-Smart"
+DIST_DIR = f"{REMOTE_DIR}/build/install/QBFT-Smart"
+
+def run_cmd(cmd):
+    print(f"Running: {cmd}")
+    subprocess.run(cmd, shell=True, check=True)
+
+def kill_all():
+    print("Killing lingering processes on all nodes...")
+    all_nodes = REPLICA_NODES + CLIENT_NODES
+    for ip in all_nodes:
+        cmd = f"ssh -A -o StrictHostKeyChecking=no -o ConnectTimeout=5 {os.environ.get('USER')}@{ip} 'pkill -9 -f bftsmart || true'"
+        subprocess.run(cmd, shell=True, stderr=subprocess.DEVNULL)
+
+def generate_config(use_signatures):
+    print(f"Configuring system for useSignatures={use_signatures}...")
+    # Update system.config locally before we sync it
+    with open(f"{DIST_DIR}/config/system.config", "r") as f:
+        content = f.read()
+    
+    content = re.sub(r"system\.communication\.useSignatures\s*=.*", f"system.communication.useSignatures = {use_signatures}", content)
+    content = re.sub(r"system\.communication\.defaultkeys\s*=.*", "system.communication.defaultkeys = true", content)
+    
+    with open(f"{DIST_DIR}/config/system.config", "w") as f:
+        f.write(content)
+
+def start_replicas():
+    print("Starting 4 Replicas...")
+    for i, ip in enumerate(REPLICA_NODES):
+        # We start replicas in the background via nohup
+        cmd = f"ssh -A -o StrictHostKeyChecking=no {os.environ.get('USER')}@{ip} 'cd {DIST_DIR} && nohup ./smartrun.sh bftsmart.tom.ServiceReplica {i} config > server_{i}.log 2>&1 &'"
+        subprocess.run(cmd, shell=True)
+    time.sleep(10) # wait for replicas to initialize
+
+def run_distributed_clients(total_clients):
+    print(f"Launching {total_clients} clients across 4 distributed nodes...")
+    clients_per_node = total_clients // len(CLIENT_NODES)
+    
+    processes = []
+    base_id = 7000
+    for i, ip in enumerate(CLIENT_NODES):
+        client_id = base_id + (i * 100)
+        # 120 second duration, 30 second warmup, 0 byte payload
+        cmd = f"ssh -A -o StrictHostKeyChecking=no {os.environ.get('USER')}@{ip} 'cd {DIST_DIR} && ./smartrun.sh bftsmart.demo.microbenchmarks.ThroughputLatencyClient {client_id} {clients_per_node} 2000 0 0 false false default --duration 120 --warmup 30 > client_{i}.log 2>&1'"
+        p = subprocess.Popen(cmd, shell=True)
+        processes.append(p)
+    
+    # Wait for all client processes to finish
+    for p in processes:
+        p.wait()
+
+def parse_throughput():
+    print("Fetching aggregate throughput from Leader (Replica 0)...")
+    cmd = f"ssh -A -o StrictHostKeyChecking=no {os.environ.get('USER')}@{REPLICA_NODES[0]} 'tail -n 100 {DIST_DIR}/server_0.log'"
+    res = subprocess.run(cmd, shell=True, capture_output=True, text=True)
+    
+    matches = re.findall(r"Throughput = ([\d\.]+) operations/sec \(Maximum observed: ([\d\.]+) ops/sec\)", res.stdout)
+    if matches:
+        print("\n========================================================")
+        print(f" FINAL AGGREGATE THROUGHPUT: {matches[-1][1]} ops/sec")
+        print("========================================================\n")
+    else:
+        print("Could not find throughput in server logs. Did the benchmark finish?")
+
+def main():
+    if len(sys.argv) < 2:
+        print("Usage: python3 distributed_orchestrator.py [use_signatures_mode]")
+        print("Modes: 0 (MACs), 1 (Full Sigs), 2 (Client Sigs Only)")
+        sys.exit(1)
+        
+    mode = int(sys.argv[1])
+    
+    kill_all()
+    generate_config(mode)
+    start_replicas()
+    run_distributed_clients(400)
+    parse_throughput()
+    kill_all()
+
+if __name__ == "__main__":
+    main()
