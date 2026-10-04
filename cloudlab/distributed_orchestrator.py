@@ -8,7 +8,7 @@ import re
 # CloudLab Node assignments
 REPLICA_NODES = ["10.10.1.1", "10.10.1.2", "10.10.1.3", "10.10.1.4"] # node0 to node3
 CLIENT_NODES = ["10.10.1.5", "10.10.1.6", "10.10.1.7", "10.10.1.8"]  # node4 to node7
-REMOTE_DIR = "/proj/ddc-PG0/QBFT-Smart"
+REMOTE_DIR = "/proj/ddc-PG0/Marcon/QBFT-Smart"
 DIST_DIR = f"{REMOTE_DIR}/build/install/QBFT-Smart"
 
 def run_cmd(cmd):
