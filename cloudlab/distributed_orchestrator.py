@@ -99,11 +99,32 @@ def parse_throughput():
             values = values[trim_len:-trim_len]
         
         avg_throughput = sum(values) / len(values) if values else 0
+        peak_throughput = max(values) if values else 0
         print("\n========================================================")
-        print(f" FINAL SUSTAINED THROUGHPUT: {avg_throughput:.2f} ops/sec")
+        print(f" FINAL AVERAGE THROUGHPUT: {avg_throughput:.2f} ops/sec")
+        print(f" FINAL PEAK THROUGHPUT: {peak_throughput:.2f} ops/sec")
         print("========================================================\n")
+        return avg_throughput, peak_throughput, res.stdout
     else:
         print("Could not find throughput in server logs. Did the benchmark finish?")
+        return None, None, res.stdout
+
+def save_results(mode, algo, avg, peak, log_text):
+    results_dir = os.path.join(REMOTE_DIR, "cloudlab", "results")
+    logs_dir = os.path.join(results_dir, "logs")
+    os.makedirs(logs_dir, exist_ok=True)
+    ts = time.strftime("%Y%m%d-%H%M%S")
+    csv_path = os.path.join(results_dir, "distributed_results.csv")
+    new_file = not os.path.exists(csv_path)
+    with open(csv_path, "a") as f:
+        if new_file:
+            f.write("timestamp,mode,algorithm,avg_ops_sec,peak_ops_sec\n")
+        avg_s = f"{avg:.2f}" if avg is not None else "FAILED"
+        peak_s = f"{peak:.2f}" if peak is not None else "FAILED"
+        f.write(f"{ts},{mode},{algo},{avg_s},{peak_s}\n")
+    with open(os.path.join(logs_dir, f"{ts}_mode{mode}_{algo}_server0.log"), "w") as f:
+        f.write(log_text or "")
+    print(f"Saved result to {csv_path}")
 
 def main():
     if len(sys.argv) < 3:
@@ -119,7 +140,8 @@ def main():
     generate_config(mode, algo)
     start_replicas(mode)
     run_distributed_clients(1600, mode)
-    parse_throughput()
+    avg, peak, log_text = parse_throughput()
+    save_results(mode, algo, avg, peak, log_text)
     kill_all()
 
 if __name__ == "__main__":
