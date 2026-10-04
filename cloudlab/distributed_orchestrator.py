@@ -32,7 +32,7 @@ def generate_config(use_signatures, algo):
     
     content = re.sub(r"system\.communication\.useSignatures\s*=.*", f"system.communication.useSignatures = {use_signatures}", content)
     content = re.sub(r"system\.communication\.defaultkeys\s*=.*", "system.communication.defaultkeys = true", content)
-    content = re.sub(r"system\.communication\.signatureAlgorithm\s*=.*", f"system.communication.signatureAlgorithm = {algo}", content)
+    content = re.sub(r"system\.communication\.cryptoProfile\s*=.*", f"system.communication.cryptoProfile = {algo}", content)
     
     with open(f"{DIST_DIR}/config/system.config", "w") as f:
         f.write(content)
