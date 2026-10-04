@@ -38,8 +38,8 @@ def generate_config(use_signatures, algo):
 def start_replicas():
     print("Starting 4 Replicas...")
     for i, ip in enumerate(REPLICA_NODES):
-        cmd = f"ssh -A -o StrictHostKeyChecking=no {os.environ.get('USER')}@{ip} 'cd {DIST_DIR} && nohup ./smartrun.sh bftsmart.demo.microbenchmarks.ThroughputLatencyServer {i} 500 128 1024 false default </dev/null > server_{i}.log 2>&1 &'"
-        subprocess.run(cmd, shell=True)
+        cmd = f"ssh -f -A -o StrictHostKeyChecking=no {os.environ.get('USER')}@{ip} 'cd {DIST_DIR} && nohup ./smartrun.sh bftsmart.demo.microbenchmarks.ThroughputLatencyServer {i} 500 128 1024 false default </dev/null > server_{i}.log 2>&1 &'"
+        subprocess.Popen(cmd, shell=True)
     time.sleep(10) # wait for replicas to initialize
 
 def run_distributed_clients(total_clients):
