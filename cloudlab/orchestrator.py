@@ -45,6 +45,7 @@ class CloudLabOrchestrator:
             "remote_dir",
             str(Path.home() / "QBFT-Smart" / "build" / "install" / "QBFT-Smart"),
         )
+        self.use_signatures = config.get("use_signatures", 1)
         self.local_dir = Path(
             config.get("local_dir", Path(__file__).resolve().parent.parent)
         )
@@ -267,7 +268,7 @@ class CloudLabOrchestrator:
         )
         content = re.sub(
             r"system\.communication\.useSignatures\s*=.*",
-            "system.communication.useSignatures = 1",
+            f"system.communication.useSignatures = {self.use_signatures}",
             content,
         )
         content = re.sub(
@@ -448,8 +449,8 @@ class CloudLabOrchestrator:
                 f" bftsmart.demo.counter.CounterClient 1001 1 {effective_ops}"
             )
 
-        # Timeout safety watchdog (allow 120s duration + 30s buffer)
-        timeout_sec = 150
+        # Timeout safety watchdog (allow 120s duration + 60s buffer)
+        timeout_sec = 180
         res = self.run_cmd(client_cmd, timeout=timeout_sec)
         elapsed = time.time() - start_time
         rx_after, tx_after = self._get_network_bytes()
@@ -588,7 +589,7 @@ class CloudLabOrchestrator:
         print(f"  Benchmark   : {bench_type}")
         print("================================================================\n")
 
-        req_size_list = [256, 1024, 4096]
+        req_size_list = [0]
 
         for rep in range(1, repetitions + 1):
             if repetitions > 1:
@@ -711,9 +712,13 @@ def main():
     parser.add_argument(
         "--kill", action="store_true", help="Emergency stop all running replicas on nodes"
     )
+    parser.add_argument(
+        "--use-signatures", type=int, choices=[0, 1, 2], default=1, help="0: MACs only, 1: Full Signatures, 2: Client Signatures Only"
+    )
 
     args = parser.parse_args()
     config = load_config(args.config)
+    config["use_signatures"] = args.use_signatures
     orchestrator = CloudLabOrchestrator(config)
 
     if args.dry_run:
