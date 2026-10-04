@@ -55,16 +55,25 @@ def start_replicas(use_signatures):
         subprocess.Popen(cmd, shell=True)
     time.sleep(10) # wait for replicas to initialize
 
+CLIENT_ID_BASE = 7000
+CLIENT_ID_STRIDE = 1000  # IDs per client node; must exceed clients_per_node to avoid ID collisions
+
+def client_base_id(i):
+    return CLIENT_ID_BASE + i * CLIENT_ID_STRIDE
+
 def run_distributed_clients(total_clients, use_signatures):
     print(f"Launching {total_clients} clients across 4 distributed nodes...")
-    clients_per_node = total_clients // len(CLIENT_NODES)
+    clients_per_node = max(1, total_clients // len(CLIENT_NODES))
     
     processes = []
-    base_id = 7000
     sign_arg = "nosig" if use_signatures == 0 else "default"
     for i, ip in enumerate(CLIENT_NODES):
-        client_id = base_id + (i * 100)
-        # 120 second duration, 30 second warmup, 0 byte payload
+        client_id = client_base_id(i)
+        # remove stale latency/log files (DIST_DIR is on the shared /proj NFS mount)
+        for stale in (f"{DIST_DIR}/latencies_{client_id}.txt", f"{DIST_DIR}/client_{i}.log"):
+            if os.path.exists(stale):
+                os.remove(stale)
+        # 60 second duration (incl. 30 second warmup), 0 byte payload
         cmd = f"ssh -A -o StrictHostKeyChecking=no {os.environ.get('USER')}@{ip} 'cd {DIST_DIR} && ulimit -n 65536 && ./smartrun.sh bftsmart.demo.microbenchmarks.ThroughputLatencyClient {client_id} {clients_per_node} 2000 0 0 false false {sign_arg} --duration 60 --warmup 30 > client_{i}.log 2>&1'"
         p = subprocess.Popen(cmd, shell=True)
         processes.append(p)
@@ -109,39 +118,74 @@ def parse_throughput():
         print("Could not find throughput in server logs. Did the benchmark finish?")
         return None, None, res.stdout
 
-def save_results(mode, algo, avg, peak, log_text):
+def parse_client_metrics():
+    """Client-side throughput (sum over nodes) and latency percentiles in ms.
+    Each client node records the latency of its first client (latencies_<id>.txt, ns)."""
+    total_tput = 0.0
+    tput_found = False
+    lats = []
+    for i in range(len(CLIENT_NODES)):
+        log_path = f"{DIST_DIR}/client_{i}.log"
+        if os.path.exists(log_path):
+            with open(log_path) as f:
+                m = re.findall(r"^Throughput: ([\d\.]+) ops/sec", f.read(), re.MULTILINE)
+            if m:
+                total_tput += float(m[-1])
+                tput_found = True
+        lat_path = f"{DIST_DIR}/latencies_{client_base_id(i)}.txt"
+        if os.path.exists(lat_path):
+            with open(lat_path) as f:
+                for line in f:
+                    parts = line.split("\t")
+                    if len(parts) >= 3:
+                        lats.append(int(parts[2]) / 1e6)
+    lat = None
+    if lats:
+        lats.sort()
+        pct = lambda p: lats[min(len(lats) - 1, int(p * len(lats)))]
+        lat = {"avg": sum(lats) / len(lats), "p50": pct(0.50), "p90": pct(0.90), "p99": pct(0.99)}
+        print(f" CLIENT LATENCY (ms): avg={lat['avg']:.2f} p50={lat['p50']:.2f} p90={lat['p90']:.2f} p99={lat['p99']:.2f}  (samples={len(lats)})")
+    if tput_found:
+        print(f" CLIENT-SIDE THROUGHPUT: {total_tput:.2f} ops/sec")
+    return (total_tput if tput_found else None), lat
+
+def save_results(mode, algo, clients, avg, peak, client_tput, lat, log_text):
     results_dir = os.path.join(REMOTE_DIR, "cloudlab", "results")
     logs_dir = os.path.join(results_dir, "logs")
     os.makedirs(logs_dir, exist_ok=True)
     ts = time.strftime("%Y%m%d-%H%M%S")
-    csv_path = os.path.join(results_dir, "distributed_results.csv")
+    csv_path = os.path.join(results_dir, "latency_throughput.csv")
     new_file = not os.path.exists(csv_path)
+    fmt = lambda v: f"{v:.2f}" if v is not None else "FAILED"
     with open(csv_path, "a") as f:
         if new_file:
-            f.write("timestamp,mode,algorithm,avg_ops_sec,peak_ops_sec\n")
-        avg_s = f"{avg:.2f}" if avg is not None else "FAILED"
-        peak_s = f"{peak:.2f}" if peak is not None else "FAILED"
-        f.write(f"{ts},{mode},{algo},{avg_s},{peak_s}\n")
-    with open(os.path.join(logs_dir, f"{ts}_mode{mode}_{algo}_server0.log"), "w") as f:
+            f.write("timestamp,mode,algorithm,clients,server_avg_ops_sec,server_peak_ops_sec,"
+                    "client_ops_sec,lat_avg_ms,lat_p50_ms,lat_p90_ms,lat_p99_ms\n")
+        l = lat or {}
+        f.write(f"{ts},{mode},{algo},{clients},{fmt(avg)},{fmt(peak)},{fmt(client_tput)},"
+                f"{fmt(l.get('avg'))},{fmt(l.get('p50'))},{fmt(l.get('p90'))},{fmt(l.get('p99'))}\n")
+    with open(os.path.join(logs_dir, f"{ts}_mode{mode}_{algo}_c{clients}_server0.log"), "w") as f:
         f.write(log_text or "")
     print(f"Saved result to {csv_path}")
 
 def main():
     if len(sys.argv) < 3:
-        print("Usage: python3 distributed_orchestrator.py [use_signatures_mode] [algorithm]")
+        print("Usage: python3 distributed_orchestrator.py [use_signatures_mode] [algorithm] [num_clients=1600]")
         print("Modes: 0 (MACs), 1 (Full Sigs), 2 (Client Sigs Only)")
         print("Algorithms: RSA, ECDSA, Falcon-512, ML-DSA-44, etc.")
         sys.exit(1)
         
     mode = int(sys.argv[1])
     algo = sys.argv[2]
+    clients = int(sys.argv[3]) if len(sys.argv) > 3 else 1600
     
     kill_all()
     generate_config(mode, algo)
     start_replicas(mode)
-    run_distributed_clients(1600, mode)
+    run_distributed_clients(clients, mode)
     avg, peak, log_text = parse_throughput()
-    save_results(mode, algo, avg, peak, log_text)
+    client_tput, lat = parse_client_metrics()
+    save_results(mode, algo, clients, avg, peak, client_tput, lat, log_text)
     kill_all()
 
 if __name__ == "__main__":
