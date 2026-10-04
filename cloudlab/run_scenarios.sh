@@ -44,8 +44,12 @@ for rep in $(seq 1 "$REPS"); do
       for c in $CLIENTS; do
         n=$((n + 1))
         echo "=== [$n/$total] $(date '+%F %T') mode=$mode algo=$algo clients=$c rep=$rep ===" | tee -a "$LOG"
-        # A failing run must not stop the sweep
-        python3 cloudlab/distributed_orchestrator.py "$mode" "$algo" "$c" 2>&1 | tee -a "$LOG" || true
+        # A failing run must not stop the sweep; retry once (exit code 2 = no client throughput)
+        python3 cloudlab/distributed_orchestrator.py "$mode" "$algo" "$c" 2>&1 | tee -a "$LOG"
+        if [ "${PIPESTATUS[0]}" -ne 0 ]; then
+          echo "[retry] mode=$mode algo=$algo clients=$c failed, retrying once" | tee -a "$LOG"
+          python3 cloudlab/distributed_orchestrator.py "$mode" "$algo" "$c" 2>&1 | tee -a "$LOG" || true
+        fi
       done
       push_results "mode=$mode algo=$algo rep=$rep"
     done
