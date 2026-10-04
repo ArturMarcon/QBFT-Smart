@@ -19,7 +19,7 @@ def kill_all():
     print("Killing lingering processes on all nodes...")
     all_nodes = REPLICA_NODES + CLIENT_NODES
     for ip in all_nodes:
-        cmd = f"ssh -A -o StrictHostKeyChecking=no -o ConnectTimeout=5 {os.environ.get('USER')}@{ip} 'pkill -9 -f bftsmart || true'"
+        cmd = f"ssh -A -o StrictHostKeyChecking=no -o ConnectTimeout=5 {os.environ.get('USER')}@{ip} 'pkill -9 -f bftsmart || true; rm -f {DIST_DIR}/config/currentView'"
         subprocess.run(cmd, shell=True, stderr=subprocess.DEVNULL)
 
 def generate_config(use_signatures, algo):
