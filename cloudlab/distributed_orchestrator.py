@@ -35,6 +35,15 @@ def generate_config(use_signatures, algo):
     with open(f"{DIST_DIR}/config/system.config", "w") as f:
         f.write(content)
 
+    print("Generating hosts.config...")
+    hosts_lines = ["# Automatically generated", "# server id, address and port"]
+    for i, ip in enumerate(REPLICA_NODES):
+        hosts_lines.append(f"{i} {ip} 11000 11001")
+    hosts_lines.append("1001 127.0.0.1 11100")
+    hosts_lines.append("7001 127.0.0.1 11101\n")
+    with open(f"{DIST_DIR}/config/hosts.config", "w") as f:
+        f.write("\n".join(hosts_lines))
+
 def start_replicas():
     print("Starting 4 Replicas...")
     for i, ip in enumerate(REPLICA_NODES):
