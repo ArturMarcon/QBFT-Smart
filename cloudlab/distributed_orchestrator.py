@@ -219,6 +219,11 @@ def save_results(mode, algo, clients, avg, peak, client_tput, lat, log_text, res
     os.makedirs(logs_dir, exist_ok=True)
     ts = time.strftime("%Y%m%d-%H%M%S")
     csv_path = os.path.join(results_dir, "latency_throughput.csv")
+    if os.path.exists(csv_path):
+        with open(csv_path) as f:
+            header = f.readline()
+        if "leader_cpu_pct" not in header:  # old format -> keep it aside
+            os.rename(csv_path, os.path.join(results_dir, f"latency_throughput_old_{ts}.csv"))
     new_file = not os.path.exists(csv_path)
     fmt = lambda v: f"{v:.2f}" if v is not None else "FAILED"
     res = res or {}
