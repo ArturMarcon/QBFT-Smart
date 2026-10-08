@@ -11,15 +11,67 @@ CLIENT_NODES = ["10.10.1.5", "10.10.1.6", "10.10.1.7", "10.10.1.8"]  # node4 to 
 REMOTE_DIR = "/proj/ddc-PG0/Marcon/QBFT-Smart"
 DIST_DIR = f"{REMOTE_DIR}/build/install/QBFT-Smart"
 
+MONITOR_SCRIPT = f"{REMOTE_DIR}/cloudlab/monitor.py"
+MON_DIR = f"{REMOTE_DIR}/cloudlab/results/monitor_tmp"
+NODE_NAMES = [f"replica{i}" for i in range(len(REPLICA_NODES))] + [f"client{i}" for i in range(len(CLIENT_NODES))]
+WARMUP_SEC = 30
+DURATION_SEC = 60
+
 def run_cmd(cmd):
     print(f"Running: {cmd}")
     subprocess.run(cmd, shell=True, check=True)
+
+def ssh(ip, remote_cmd, **kw):
+    return subprocess.run(f"ssh -A -o StrictHostKeyChecking=no -o ConnectTimeout=5 {os.environ.get('USER')}@{ip} '{remote_cmd}'", shell=True, **kw)
+
+def stop_monitors():
+    for ip in REPLICA_NODES + CLIENT_NODES:
+        ssh(ip, 'pkill -TERM -f "cloudlab/[m]onitor.py" || true', stderr=subprocess.DEVNULL)
+
+def start_monitors():
+    print("Starting CPU/network monitors on all nodes...")
+    os.makedirs(MON_DIR, exist_ok=True)
+    for name in NODE_NAMES:
+        p = f"{MON_DIR}/{name}.csv"
+        if os.path.exists(p):
+            os.remove(p)
+    for name, ip in zip(NODE_NAMES, REPLICA_NODES + CLIENT_NODES):
+        subprocess.run(f"ssh -f -o StrictHostKeyChecking=no {os.environ.get('USER')}@{ip} "
+                       f"'nohup python3 {MONITOR_SCRIPT} {MON_DIR}/{name}.csv 1 </dev/null >/dev/null 2>&1 &'", shell=True)
+
+def summarize_monitors(window):
+    """Average CPU %, rx/tx MB/s per node over the stable measurement window."""
+    t_lo, t_hi = window
+    stats = {}
+    for name in NODE_NAMES:
+        p = f"{MON_DIR}/{name}.csv"
+        if not os.path.exists(p):
+            continue
+        rows = []
+        with open(p) as f:
+            for line in f:
+                if line.startswith("#"):
+                    continue
+                parts = line.strip().split(",")
+                if len(parts) == 4 and t_lo <= float(parts[0]) <= t_hi:
+                    rows.append([float(x) for x in parts[1:]])
+        if rows:
+            n = len(rows)
+            stats[name] = {"cpu": sum(r[0] for r in rows) / n, "cpu_max": max(r[0] for r in rows),
+                           "rx": sum(r[1] for r in rows) / n, "tx": sum(r[2] for r in rows) / n}
+    if stats:
+        print(" RESOURCE USAGE (stable window):   node       CPU%avg  CPU%max   rx MB/s   tx MB/s")
+        for name, s in stats.items():
+            print(f"                                   {name:<9} {s['cpu']:7.1f}  {s['cpu_max']:7.1f}  {s['rx']:8.2f}  {s['tx']:8.2f}")
+    else:
+        print("[WARN] no monitor samples found in the measurement window")
+    return stats
 
 def kill_all():
     print("Killing lingering processes on all nodes...")
     all_nodes = REPLICA_NODES + CLIENT_NODES
     for ip in all_nodes:
-        cmd = f"ssh -A -o StrictHostKeyChecking=no -o ConnectTimeout=5 {os.environ.get('USER')}@{ip} 'pkill -9 -f bftsmart || true; rm -f {DIST_DIR}/config/currentView'"
+        cmd = f"ssh -A -o StrictHostKeyChecking=no -o ConnectTimeout=5 {os.environ.get('USER')}@{ip} 'pkill -9 -f \"[b]ftsmart\" || true; pkill -TERM -f \"cloudlab/[m]onitor.py\" || true; rm -f {DIST_DIR}/config/currentView'"
         subprocess.run(cmd, shell=True, stderr=subprocess.DEVNULL)
     print("Waiting 5 seconds for old TCP sockets to clear (TIME_WAIT)...")
     time.sleep(5)
@@ -67,6 +119,7 @@ def run_distributed_clients(total_clients, use_signatures):
     
     processes = []
     sign_arg = "nosig" if use_signatures == 0 else "default"
+    launch_time = time.time()
     for i, ip in enumerate(CLIENT_NODES):
         client_id = client_base_id(i)
         # remove stale latency/log files (DIST_DIR is on the shared /proj NFS mount)
@@ -78,6 +131,10 @@ def run_distributed_clients(total_clients, use_signatures):
         p = subprocess.Popen(cmd, shell=True)
         processes.append(p)
     
+    # Stable measurement window (client JVM start + staggered launch ~ a few seconds)
+    launch_delay = 2 + 0.01 * clients_per_node
+    window = (launch_time + launch_delay + WARMUP_SEC, launch_time + launch_delay + DURATION_SEC)
+
     # Wait for all client processes to finish with a timeout
     print("Waiting up to 120 seconds for clients to finish their 90-second benchmark (60s execution + 30s warmup)...")
     start_time = time.time()
@@ -89,10 +146,11 @@ def run_distributed_clients(total_clients, use_signatures):
                 print("Killing stuck client processes...")
                 for proc in processes:
                     proc.kill()
-                return
+                return window
             if elapsed % 10 == 0:
                 print(f"... clients running for {elapsed} seconds ...")
             time.sleep(1)
+    return window
 
 def parse_throughput():
     print("Fetching aggregate throughput from Leader (Replica 0)...")
@@ -155,7 +213,7 @@ def parse_client_metrics():
         print(f" CLIENT-SIDE THROUGHPUT: {total_tput:.2f} ops/sec")
     return (total_tput if tput_found else None), lat
 
-def save_results(mode, algo, clients, avg, peak, client_tput, lat, log_text):
+def save_results(mode, algo, clients, avg, peak, client_tput, lat, log_text, res=None):
     results_dir = os.path.join(REMOTE_DIR, "cloudlab", "results")
     logs_dir = os.path.join(results_dir, "logs")
     os.makedirs(logs_dir, exist_ok=True)
@@ -163,15 +221,34 @@ def save_results(mode, algo, clients, avg, peak, client_tput, lat, log_text):
     csv_path = os.path.join(results_dir, "latency_throughput.csv")
     new_file = not os.path.exists(csv_path)
     fmt = lambda v: f"{v:.2f}" if v is not None else "FAILED"
+    res = res or {}
+    reps = [res[n] for n in NODE_NAMES if n.startswith("replica") and n in res]
+    clis = [res[n] for n in NODE_NAMES if n.startswith("client") and n in res]
+    mean = lambda xs: sum(xs) / len(xs) if xs else None
+    leader = res.get("replica0", {})
+    res_cols = [leader.get("cpu"), mean([r["cpu"] for r in reps]), max([r["cpu"] for r in reps], default=None),
+                mean([c["cpu"] for c in clis]), leader.get("tx"), leader.get("rx"),
+                mean([r["tx"] for r in reps]), mean([r["rx"] for r in reps])]
     with open(csv_path, "a") as f:
         if new_file:
             f.write("timestamp,mode,algorithm,clients,server_avg_ops_sec,server_peak_ops_sec,"
-                    "client_ops_sec,lat_avg_ms,lat_p50_ms,lat_p90_ms,lat_p99_ms\n")
+                    "client_ops_sec,lat_avg_ms,lat_p50_ms,lat_p90_ms,lat_p99_ms,"
+                    "leader_cpu_pct,replicas_cpu_avg_pct,replicas_cpu_max_pct,clients_cpu_avg_pct,"
+                    "leader_tx_MBps,leader_rx_MBps,replicas_tx_avg_MBps,replicas_rx_avg_MBps\n")
         l = lat or {}
         f.write(f"{ts},{mode},{algo},{clients},{fmt(avg)},{fmt(peak)},{fmt(client_tput)},"
-                f"{fmt(l.get('avg'))},{fmt(l.get('p50'))},{fmt(l.get('p90'))},{fmt(l.get('p99'))}\n")
+                f"{fmt(l.get('avg'))},{fmt(l.get('p50'))},{fmt(l.get('p90'))},{fmt(l.get('p99'))},"
+                + ",".join(fmt(v) for v in res_cols) + "\n")
     with open(os.path.join(logs_dir, f"{ts}_mode{mode}_{algo}_c{clients}_server0.log"), "w") as f:
         f.write(log_text or "")
+    # archive raw per-second monitor samples
+    mon_out = os.path.join(logs_dir, "monitor", f"{ts}_mode{mode}_{algo}_c{clients}")
+    os.makedirs(mon_out, exist_ok=True)
+    for name in NODE_NAMES:
+        src = f"{MON_DIR}/{name}.csv"
+        if os.path.exists(src):
+            with open(src) as fi, open(os.path.join(mon_out, f"{name}.csv"), "w") as fo:
+                fo.write(fi.read())
     print(f"Saved result to {csv_path}")
 
 def main():
@@ -187,11 +264,15 @@ def main():
     
     kill_all()
     generate_config(mode, algo)
+    start_monitors()
     start_replicas(mode)
-    run_distributed_clients(clients, mode)
+    window = run_distributed_clients(clients, mode)
+    stop_monitors()
+    time.sleep(2)  # let monitor files flush over NFS
     avg, peak, log_text = parse_throughput()
     client_tput, lat = parse_client_metrics()
-    save_results(mode, algo, clients, avg, peak, client_tput, lat, log_text)
+    res = summarize_monitors(window)
+    save_results(mode, algo, clients, avg, peak, client_tput, lat, log_text, res)
     kill_all()
     if client_tput is None:
         sys.exit(2)
