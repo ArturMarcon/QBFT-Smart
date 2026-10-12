@@ -1,0 +1,100 @@
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+-- Session Created, active clients=50
+-- Session Created, active clients=70
+java.security.SignatureException: Bad signature length: got 0 but was expecting 256
+	at java.base/sun.security.rsa.RSASignature.engineVerify(RSASignature.java:215)
+	at java.base/java.security.Signature$Delegate.engineVerify(Signature.java:1374)
+	at java.base/java.security.Signature.verify(Signature.java:738)
+	at bftsmart.demo.microbenchmarks.ThroughputLatencyServer.execute(ThroughputLatencyServer.java:210)
+	at bftsmart.demo.microbenchmarks.ThroughputLatencyServer.appExecuteBatch(ThroughputLatencyServer.java:134)
+	at bftsmart.tom.server.defaultservices.DefaultRecoverable.executeBatch(DefaultRecoverable.java:98)
+	at bftsmart.tom.server.defaultservices.DefaultRecoverable.executeBatch(DefaultRecoverable.java:79)
+	at bftsmart.tom.server.BatchExecutable.executeBatch(BatchExecutable.java:43)
+	at bftsmart.tom.ServiceReplica.receiveMessages(ServiceReplica.java:421)
+	at bftsmart.tom.core.DeliveryThread.deliverMessages(DeliveryThread.java:372)
+	at bftsmart.tom.core.DeliveryThread.run(DeliveryThread.java:297)
+-- 
+---------- DEBUG INFO ----------
+
+Current time: 19:22:48.588
+Current leader: 0
+Current regency: 0
+
+Last finished consensus: 0
+
+	 -- Consensus state: 
+
+		ETS=0 
+		WriteSet=[[0 :: nMBkt0614yZ+PzSmFHMg8oxC1Xl28otltBgNEP7cLlk=]] 
+		(VAL,TS)=[0 :: nMBkt0614yZ+PzSmFHMg8oxC1Xl28otltBgNEP7cLlk=]
+
+	 -- Epoch state: 
+
+		CID=0 
+		TS=0 
+		Propose=[nMBkt0614yZ+PzSmFHMg8oxC1Xl28otltBgNEP7cLlk=] 
+		Writes=([nMBkt0614yZ+PzSmFHMg8oxC1Xl28otltBgNEP7cLlk=], [nMBkt0614yZ+PzSmFHMg8oxC1Xl28otltBgNEP7cLlk=], [nMBkt0614yZ+PzSmFHMg8oxC1Xl28otltBgNEP7cLlk=], [nMBkt0614yZ+PzSmFHMg8oxC1Xl28otltBgNEP7cLlk=]) 
+		Accepts=([nMBkt0614yZ+PzSmFHMg8oxC1Xl28otltBgNEP7cLlk=], [null], [nMBkt0614yZ+PzSmFHMg8oxC1Xl28otltBgNEP7cLlk=], [nMBkt0614yZ+PzSmFHMg8oxC1Xl28otltBgNEP7cLlk=])
+
+Consensus in execution: 1
+
+	 -- Consensus state: 
+
+		ETS=0 
+		WriteSet=[[0 :: Z03QFfWQ/x4se9ssPuoMbOE0A9m/IhL7s3qagiNyZ44=]] 
+		(VAL,TS)=[null]
+
+	 -- Epoch state: 
+
+		CID=1 
+		TS=0 
+		Propose=[Z03QFfWQ/x4se9ssPuoMbOE0A9m/IhL7s3qagiNyZ44=] 
+		Writes=([null], [null], [null], [null]) 
+		Accepts=([null], [null], [null], [null])
+
+---------- ---------- ----------
+

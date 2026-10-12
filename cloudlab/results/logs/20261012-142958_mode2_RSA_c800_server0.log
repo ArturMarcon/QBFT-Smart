@@ -1,0 +1,100 @@
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+java.security.SignatureException: Bad signature length: got 0 but was expecting 256
+	at java.base/sun.security.rsa.RSASignature.engineVerify(RSASignature.java:215)
+	at java.base/java.security.Signature$Delegate.engineVerify(Signature.java:1374)
+	at java.base/java.security.Signature.verify(Signature.java:738)
+	at bftsmart.demo.microbenchmarks.ThroughputLatencyServer.execute(ThroughputLatencyServer.java:210)
+	at bftsmart.demo.microbenchmarks.ThroughputLatencyServer.appExecuteBatch(ThroughputLatencyServer.java:134)
+	at bftsmart.tom.server.defaultservices.DefaultRecoverable.executeBatch(DefaultRecoverable.java:98)
+	at bftsmart.tom.server.defaultservices.DefaultRecoverable.executeBatch(DefaultRecoverable.java:79)
+	at bftsmart.tom.server.BatchExecutable.executeBatch(BatchExecutable.java:43)
+	at bftsmart.tom.ServiceReplica.receiveMessages(ServiceReplica.java:421)
+	at bftsmart.tom.core.DeliveryThread.deliverMessages(DeliveryThread.java:372)
+	at bftsmart.tom.core.DeliveryThread.run(DeliveryThread.java:297)
+-- 
+---------- DEBUG INFO ----------
+
+Current time: 19:28:00.594
+Current leader: 0
+Current regency: 0
+
+Last finished consensus: 0
+
+	 -- Consensus state: 
+
+		ETS=0 
+		WriteSet=[[0 :: jYGqOFMjbllJ+3VrPudTcTfgNKpQxgOzrrVMR07+POU=]] 
+		(VAL,TS)=[0 :: jYGqOFMjbllJ+3VrPudTcTfgNKpQxgOzrrVMR07+POU=]
+
+	 -- Epoch state: 
+
+		CID=0 
+		TS=0 
+		Propose=[jYGqOFMjbllJ+3VrPudTcTfgNKpQxgOzrrVMR07+POU=] 
+		Writes=([jYGqOFMjbllJ+3VrPudTcTfgNKpQxgOzrrVMR07+POU=], [jYGqOFMjbllJ+3VrPudTcTfgNKpQxgOzrrVMR07+POU=], [jYGqOFMjbllJ+3VrPudTcTfgNKpQxgOzrrVMR07+POU=], [jYGqOFMjbllJ+3VrPudTcTfgNKpQxgOzrrVMR07+POU=]) 
+		Accepts=([jYGqOFMjbllJ+3VrPudTcTfgNKpQxgOzrrVMR07+POU=], [jYGqOFMjbllJ+3VrPudTcTfgNKpQxgOzrrVMR07+POU=], [jYGqOFMjbllJ+3VrPudTcTfgNKpQxgOzrrVMR07+POU=], [null])
+
+Consensus in execution: 1
+
+	 -- Consensus state: 
+
+		ETS=0 
+		WriteSet=[[]] 
+		(VAL,TS)=[null]
+
+---------- ---------- ----------
+
