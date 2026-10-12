@@ -1,0 +1,100 @@
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+-- Session Created, active clients=40
+-- Error while processing decision
+java.lang.ArrayIndexOutOfBoundsException: Index 0 out of bounds for length 0
+	at org.bouncycastle.pqc.crypto.falcon.FalconSigner.verifySignature(Unknown Source)
+	at org.bouncycastle.pqc.jcajce.provider.falcon.SignatureSpi.engineVerify(Unknown Source)
+	at java.base/java.security.Signature.verify(Signature.java:738)
+	at bftsmart.demo.microbenchmarks.ThroughputLatencyServer.execute(ThroughputLatencyServer.java:210)
+	at bftsmart.demo.microbenchmarks.ThroughputLatencyServer.appExecuteBatch(ThroughputLatencyServer.java:134)
+	at bftsmart.tom.server.defaultservices.DefaultRecoverable.executeBatch(DefaultRecoverable.java:98)
+	at bftsmart.tom.server.defaultservices.DefaultRecoverable.executeBatch(DefaultRecoverable.java:79)
+	at bftsmart.tom.server.BatchExecutable.executeBatch(BatchExecutable.java:43)
+	at bftsmart.tom.ServiceReplica.receiveMessages(ServiceReplica.java:421)
+	at bftsmart.tom.core.DeliveryThread.deliverMessages(DeliveryThread.java:372)
+	at bftsmart.tom.core.DeliveryThread.run(DeliveryThread.java:297)
+-- Error while processing decision
+java.lang.ArrayIndexOutOfBoundsException: Index 0 out of bounds for length 0
+	at org.bouncycastle.pqc.crypto.falcon.FalconSigner.verifySignature(Unknown Source)
+	at org.bouncycastle.pqc.jcajce.provider.falcon.SignatureSpi.engineVerify(Unknown Source)
+	at java.base/java.security.Signature.verify(Signature.java:738)
+	at bftsmart.demo.microbenchmarks.ThroughputLatencyServer.execute(ThroughputLatencyServer.java:210)
+	at bftsmart.demo.microbenchmarks.ThroughputLatencyServer.appExecuteBatch(ThroughputLatencyServer.java:134)
+	at bftsmart.tom.server.defaultservices.DefaultRecoverable.executeBatch(DefaultRecoverable.java:98)
+	at bftsmart.tom.server.defaultservices.DefaultRecoverable.executeBatch(DefaultRecoverable.java:79)
+	at bftsmart.tom.server.BatchExecutable.executeBatch(BatchExecutable.java:43)
+	at bftsmart.tom.ServiceReplica.receiveMessages(ServiceReplica.java:421)
+	at bftsmart.tom.core.DeliveryThread.deliverMessages(DeliveryThread.java:372)
+	at bftsmart.tom.core.DeliveryThread.run(DeliveryThread.java:297)
+-- Error while processing decision
+java.lang.ArrayIndexOutOfBoundsException: Index 0 out of bounds for length 0
+	at org.bouncycastle.pqc.crypto.falcon.FalconSigner.verifySignature(Unknown Source)
+	at org.bouncycastle.pqc.jcajce.provider.falcon.SignatureSpi.engineVerify(Unknown Source)
+	at java.base/java.security.Signature.verify(Signature.java:738)
+	at bftsmart.demo.microbenchmarks.ThroughputLatencyServer.execute(ThroughputLatencyServer.java:210)
+	at bftsmart.demo.microbenchmarks.ThroughputLatencyServer.appExecuteBatch(ThroughputLatencyServer.java:134)
+	at bftsmart.tom.server.defaultservices.DefaultRecoverable.executeBatch(DefaultRecoverable.java:98)
+	at bftsmart.tom.server.defaultservices.DefaultRecoverable.executeBatch(DefaultRecoverable.java:79)
+	at bftsmart.tom.server.BatchExecutable.executeBatch(BatchExecutable.java:43)
+	at bftsmart.tom.ServiceReplica.receiveMessages(ServiceReplica.java:421)
+	at bftsmart.tom.core.DeliveryThread.deliverMessages(DeliveryThread.java:372)
+	at bftsmart.tom.core.DeliveryThread.run(DeliveryThread.java:297)
+-- Error while processing decision
+java.lang.ArrayIndexOutOfBoundsException: Index 0 out of bounds for length 0
+	at org.bouncycastle.pqc.crypto.falcon.FalconSigner.verifySignature(Unknown Source)
+	at org.bouncycastle.pqc.jcajce.provider.falcon.SignatureSpi.engineVerify(Unknown Source)
+	at java.base/java.security.Signature.verify(Signature.java:738)
+	at bftsmart.demo.microbenchmarks.ThroughputLatencyServer.execute(ThroughputLatencyServer.java:210)
+	at bftsmart.demo.microbenchmarks.ThroughputLatencyServer.appExecuteBatch(ThroughputLatencyServer.java:134)
+	at bftsmart.tom.server.defaultservices.DefaultRecoverable.executeBatch(DefaultRecoverable.java:98)
+	at bftsmart.tom.server.defaultservices.DefaultRecoverable.executeBatch(DefaultRecoverable.java:79)
+	at bftsmart.tom.server.BatchExecutable.executeBatch(BatchExecutable.java:43)
+	at bftsmart.tom.ServiceReplica.receiveMessages(ServiceReplica.java:421)
+	at bftsmart.tom.core.DeliveryThread.deliverMessages(DeliveryThread.java:372)
+	at bftsmart.tom.core.DeliveryThread.run(DeliveryThread.java:297)
+-- Error while processing decision
+java.lang.ArrayIndexOutOfBoundsException: Index 0 out of bounds for length 0
+	at org.bouncycastle.pqc.crypto.falcon.FalconSigner.verifySignature(Unknown Source)
+	at org.bouncycastle.pqc.jcajce.provider.falcon.SignatureSpi.engineVerify(Unknown Source)
+	at java.base/java.security.Signature.verify(Signature.java:738)
+	at bftsmart.demo.microbenchmarks.ThroughputLatencyServer.execute(ThroughputLatencyServer.java:210)
+	at bftsmart.demo.microbenchmarks.ThroughputLatencyServer.appExecuteBatch(ThroughputLatencyServer.java:134)
+	at bftsmart.tom.server.defaultservices.DefaultRecoverable.executeBatch(DefaultRecoverable.java:98)
+	at bftsmart.tom.server.defaultservices.DefaultRecoverable.executeBatch(DefaultRecoverable.java:79)
+	at bftsmart.tom.server.BatchExecutable.executeBatch(BatchExecutable.java:43)
+	at bftsmart.tom.ServiceReplica.receiveMessages(ServiceReplica.java:421)
+	at bftsmart.tom.core.DeliveryThread.deliverMessages(DeliveryThread.java:372)
+	at bftsmart.tom.core.DeliveryThread.run(DeliveryThread.java:297)
+-- Error while processing decision
+java.lang.ArrayIndexOutOfBoundsException: Index 0 out of bounds for length 0
+	at org.bouncycastle.pqc.crypto.falcon.FalconSigner.verifySignature(Unknown Source)
+	at org.bouncycastle.pqc.jcajce.provider.falcon.SignatureSpi.engineVerify(Unknown Source)
+	at java.base/java.security.Signature.verify(Signature.java:738)
+	at bftsmart.demo.microbenchmarks.ThroughputLatencyServer.execute(ThroughputLatencyServer.java:210)
+	at bftsmart.demo.microbenchmarks.ThroughputLatencyServer.appExecuteBatch(ThroughputLatencyServer.java:134)
+	at bftsmart.tom.server.defaultservices.DefaultRecoverable.executeBatch(DefaultRecoverable.java:98)
+	at bftsmart.tom.server.defaultservices.DefaultRecoverable.executeBatch(DefaultRecoverable.java:79)
+	at bftsmart.tom.server.BatchExecutable.executeBatch(BatchExecutable.java:43)
+	at bftsmart.tom.ServiceReplica.receiveMessages(ServiceReplica.java:421)
+	at bftsmart.tom.core.DeliveryThread.deliverMessages(DeliveryThread.java:372)
+	at bftsmart.tom.core.DeliveryThread.run(DeliveryThread.java:297)
