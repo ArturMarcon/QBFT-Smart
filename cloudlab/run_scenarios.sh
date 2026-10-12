@@ -13,7 +13,7 @@
 cd "$(dirname "$0")/.." || exit 1
 
 ALGOS=${ALGOS:-"RSA ECDSA Falcon-512 Falcon-1024 ML-DSA-44 ML-DSA-65 ML-DSA-87"}
-MODES=${MODES:-"0 1 2"}
+MODES=${MODES:-"2"}
 CLIENTS=${CLIENTS:-"4 20 40 100 200 400 800 1200 1600"}   # total clients, split over 4 client nodes
 REPS=${REPS:-1}
 
