@@ -101,7 +101,7 @@ def generate_config(use_signatures, algo):
 
 def start_replicas(use_signatures):
     print("Starting 4 Replicas...")
-    sign_arg = "nosig" if use_signatures == 0 else "default"
+    sign_arg = "nosig" if (use_signatures == 0 or use_signatures == 2) else "default"
     for i, ip in enumerate(REPLICA_NODES):
         cmd = f"ssh -f -A -o StrictHostKeyChecking=no {os.environ.get('USER')}@{ip} 'cd {DIST_DIR} && ulimit -n 65536 && nohup ./smartrun.sh bftsmart.demo.microbenchmarks.ThroughputLatencyServer {i} 500 128 1024 false {sign_arg} </dev/null > server_{i}.log 2>&1 &'"
         subprocess.Popen(cmd, shell=True)
