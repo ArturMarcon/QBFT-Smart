@@ -223,4 +223,73 @@ fig.savefig(os.path.join(OUT_DIR, "tail_latency_comparison.pdf"))
 plt.close(fig)
 print("Generated tail_latency_comparison")
 
+# -------------------------------------------------------------
+# 5. CPU Utilization in Zero-Trust Mode (Leader vs Replicas vs Clients)
+# -------------------------------------------------------------
+fig, ax = plt.subplots(figsize=(9.5, 5.2))
+leader_cpu_vals = []
+replicas_cpu_vals = []
+clients_cpu_vals = []
+
+for a in present_algos:
+    row1 = c1600[(c1600["mode"] == 1) & (c1600["algorithm"] == a)]
+    leader_cpu_vals.append(row1["leader_cpu_pct"].mean() if not row1.empty else 0)
+    replicas_cpu_vals.append(row1["replicas_cpu_avg_pct"].mean() if not row1.empty else 0)
+    clients_cpu_vals.append(row1["clients_cpu_avg_pct"].mean() if not row1.empty else 0)
+
+w3 = 0.26
+rects_lead = ax.bar(x - w3, leader_cpu_vals, w3, label="Leader CPU (%)", color="#D0021B", edgecolor="black", alpha=0.85)
+rects_rep  = ax.bar(x, replicas_cpu_vals, w3, label="Replicas Avg CPU (%)", color="#F5A623", edgecolor="black", alpha=0.85)
+rects_cli  = ax.bar(x + w3, clients_cpu_vals, w3, label="Clients Avg CPU (%)", color="#4A90E2", edgecolor="black", alpha=0.85)
+
+ax.set_ylabel("CPU Utilization (%) [Whole Server / 40 Cores]")
+ax.set_title("Zero-Trust Mode: CPU Utilization (1600 Clients)", fontweight="bold")
+ax.set_xticks(x)
+ax.set_xticklabels(present_algos, rotation=15, ha="right")
+ax.set_ylim(0, max(max(leader_cpu_vals), max(replicas_cpu_vals), max(clients_cpu_vals)) * 1.25)
+ax.legend(frameon=True, loc="upper right")
+ax.grid(axis="y")
+
+for rect in rects_lead:
+    h = rect.get_height()
+    ax.annotate(f"{h:.1f}%", xy=(rect.get_x() + rect.get_width()/2, h), xytext=(0, 3), textcoords="offset points", ha="center", va="bottom", fontsize=8)
+for rect in rects_rep:
+    h = rect.get_height()
+    ax.annotate(f"{h:.1f}%", xy=(rect.get_x() + rect.get_width()/2, h), xytext=(0, 3), textcoords="offset points", ha="center", va="bottom", fontsize=8)
+for rect in rects_cli:
+    h = rect.get_height()
+    ax.annotate(f"{h:.1f}%", xy=(rect.get_x() + rect.get_width()/2, h), xytext=(0, 3), textcoords="offset points", ha="center", va="bottom", fontsize=8)
+
+fig.tight_layout()
+fig.savefig(os.path.join(OUT_DIR, "cpu_usage_zero_trust.png"), dpi=300)
+fig.savefig(os.path.join(OUT_DIR, "cpu_usage_zero_trust.pdf"))
+plt.close(fig)
+print("Generated cpu_usage_zero_trust")
+
+# -------------------------------------------------------------
+# 6. Leader CPU scaling vs Client count in Zero-Trust Mode
+# -------------------------------------------------------------
+fig, ax = plt.subplots(figsize=(8.5, 5))
+df_m1 = df[df["mode"] == 1]
+for algo in ALGOS:
+    sub = df_m1[df_m1["algorithm"] == algo].sort_values("clients")
+    if sub.empty:
+        continue
+    color = ALGO_COLORS.get(algo, "gray")
+    marker = ALGO_MARKERS.get(algo, "o")
+    ax.plot(sub["clients"], sub["leader_cpu_pct"], label=algo, color=color, marker=marker, alpha=0.9)
+
+ax.set_xlabel("Number of Clients")
+ax.set_ylabel("Leader CPU Utilization (%) [40 Cores]")
+ax.set_title("Zero-Trust Mode: Leader CPU Scaling vs Workload", fontweight="bold")
+ax.grid(True)
+ax.legend(frameon=True, loc="upper left")
+
+fig.tight_layout()
+fig.savefig(os.path.join(OUT_DIR, "leader_cpu_scaling_zero_trust.png"), dpi=300)
+fig.savefig(os.path.join(OUT_DIR, "leader_cpu_scaling_zero_trust.pdf"))
+plt.close(fig)
+print("Generated leader_cpu_scaling_zero_trust")
+
 print("All publication-ready plots generated in cloudlab/results/plots/")
+
