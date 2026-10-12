@@ -1,0 +1,87 @@
+-- Creating current view from configuration file
+-- ID = 0
+-- N = 4
+-- F = 1
+-- Port (client <-> server) = 11000
+-- Port (server <-> server) = 11001
+-- requestTimeout = 15000
+-- maxBatch = 2048
+-- Using benchmark signature verification
+-- Binded replica to IP address 0.0.0.0
+-- Optimizations:  Read-only Requests: disabled
+-- SSL/TLS enabled, protocol version: TLSv1.2
+-- In current view: ID:0; F:1; Processes:0(/10.10.1.1:11000),1(/10.10.1.2:11000),2(/10.10.1.3:11000),3(/10.10.1.4:11000),
+-- Retrieving State
+-- Replica state is up to date
+-- 
+		###################################
+		    Ready to process operations    
+		###################################
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+Client sent invalid signature!
+-- 
+---------- DEBUG INFO ----------
+
+Current time: 20:37:53.437
+Current leader: 0
+Current regency: 0
+
+Last finished consensus: 0
+
+	 -- Consensus state: 
+
+		ETS=0 
+		WriteSet=[[0 :: uap88fCkGVtAhvzWIkcZlBqPDkXrwR91E8yrX4D534Y=]] 
+		(VAL,TS)=[0 :: uap88fCkGVtAhvzWIkcZlBqPDkXrwR91E8yrX4D534Y=]
+
+	 -- Epoch state: 
+
+		CID=0 
+		TS=0 
+		Propose=[uap88fCkGVtAhvzWIkcZlBqPDkXrwR91E8yrX4D534Y=] 
+		Writes=([uap88fCkGVtAhvzWIkcZlBqPDkXrwR91E8yrX4D534Y=], [uap88fCkGVtAhvzWIkcZlBqPDkXrwR91E8yrX4D534Y=], [uap88fCkGVtAhvzWIkcZlBqPDkXrwR91E8yrX4D534Y=], [uap88fCkGVtAhvzWIkcZlBqPDkXrwR91E8yrX4D534Y=]) 
+		Accepts=([uap88fCkGVtAhvzWIkcZlBqPDkXrwR91E8yrX4D534Y=], [uap88fCkGVtAhvzWIkcZlBqPDkXrwR91E8yrX4D534Y=], [null], [uap88fCkGVtAhvzWIkcZlBqPDkXrwR91E8yrX4D534Y=])
+
+Consensus in execution: None
+
+---------- ---------- ----------
+
