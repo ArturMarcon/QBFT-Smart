@@ -1,0 +1,100 @@
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+-- Session Created, active clients=65
+java.security.SignatureException: error decoding signature bytes.
+	at org.bouncycastle.jcajce.provider.asymmetric.util.DSABase.engineVerify(Unknown Source)
+	at java.base/java.security.Signature$Delegate.engineVerify(Signature.java:1374)
+	at java.base/java.security.Signature.verify(Signature.java:738)
+	at bftsmart.demo.microbenchmarks.ThroughputLatencyServer.execute(ThroughputLatencyServer.java:210)
+	at bftsmart.demo.microbenchmarks.ThroughputLatencyServer.appExecuteBatch(ThroughputLatencyServer.java:134)
+	at bftsmart.tom.server.defaultservices.DefaultRecoverable.executeBatch(DefaultRecoverable.java:98)
+	at bftsmart.tom.server.defaultservices.DefaultRecoverable.executeBatch(DefaultRecoverable.java:79)
+	at bftsmart.tom.server.BatchExecutable.executeBatch(BatchExecutable.java:43)
+	at bftsmart.tom.ServiceReplica.receiveMessages(ServiceReplica.java:421)
+	at bftsmart.tom.core.DeliveryThread.deliverMessages(DeliveryThread.java:372)
+	at bftsmart.tom.core.DeliveryThread.run(DeliveryThread.java:297)
+-- 
+---------- DEBUG INFO ----------
+
+Current time: 19:42:05.361
+Current leader: 0
+Current regency: 0
+
+Last finished consensus: 0
+
+	 -- Consensus state: 
+
+		ETS=0 
+		WriteSet=[[0 :: KRjeJiExrczv9yX0Is/GKmo86lRT8wIrRwsYGDldDuw=]] 
+		(VAL,TS)=[0 :: KRjeJiExrczv9yX0Is/GKmo86lRT8wIrRwsYGDldDuw=]
+
+	 -- Epoch state: 
+
+		CID=0 
+		TS=0 
+		Propose=[KRjeJiExrczv9yX0Is/GKmo86lRT8wIrRwsYGDldDuw=] 
+		Writes=([KRjeJiExrczv9yX0Is/GKmo86lRT8wIrRwsYGDldDuw=], [KRjeJiExrczv9yX0Is/GKmo86lRT8wIrRwsYGDldDuw=], [KRjeJiExrczv9yX0Is/GKmo86lRT8wIrRwsYGDldDuw=], [KRjeJiExrczv9yX0Is/GKmo86lRT8wIrRwsYGDldDuw=]) 
+		Accepts=([KRjeJiExrczv9yX0Is/GKmo86lRT8wIrRwsYGDldDuw=], [null], [KRjeJiExrczv9yX0Is/GKmo86lRT8wIrRwsYGDldDuw=], [KRjeJiExrczv9yX0Is/GKmo86lRT8wIrRwsYGDldDuw=])
+
+Consensus in execution: 1
+
+	 -- Consensus state: 
+
+		ETS=0 
+		WriteSet=[[0 :: Qy8k4FkOy77He0+XNxnwXOQMQgXzRq3gwPuXHkFaffQ=]] 
+		(VAL,TS)=[0 :: Qy8k4FkOy77He0+XNxnwXOQMQgXzRq3gwPuXHkFaffQ=]
+
+	 -- Epoch state: 
+
+		CID=1 
+		TS=0 
+		Propose=[Qy8k4FkOy77He0+XNxnwXOQMQgXzRq3gwPuXHkFaffQ=] 
+		Writes=([Qy8k4FkOy77He0+XNxnwXOQMQgXzRq3gwPuXHkFaffQ=], [Qy8k4FkOy77He0+XNxnwXOQMQgXzRq3gwPuXHkFaffQ=], [null], [Qy8k4FkOy77He0+XNxnwXOQMQgXzRq3gwPuXHkFaffQ=]) 
+		Accepts=([null], [null], [null], [null])
+
+---------- ---------- ----------
+

@@ -1,0 +1,100 @@
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+-- Session Created, active clients=0
+-- Session Created, active clients=77
+-- Session Created, active clients=79
+java.security.SignatureException: error decoding signature bytes.
+	at org.bouncycastle.jcajce.provider.asymmetric.util.DSABase.engineVerify(Unknown Source)
+	at java.base/java.security.Signature$Delegate.engineVerify(Signature.java:1374)
+	at java.base/java.security.Signature.verify(Signature.java:738)
+	at bftsmart.demo.microbenchmarks.ThroughputLatencyServer.execute(ThroughputLatencyServer.java:210)
+	at bftsmart.demo.microbenchmarks.ThroughputLatencyServer.appExecuteBatch(ThroughputLatencyServer.java:134)
+	at bftsmart.tom.server.defaultservices.DefaultRecoverable.executeBatch(DefaultRecoverable.java:98)
+	at bftsmart.tom.server.defaultservices.DefaultRecoverable.executeBatch(DefaultRecoverable.java:79)
+	at bftsmart.tom.server.BatchExecutable.executeBatch(BatchExecutable.java:43)
+	at bftsmart.tom.ServiceReplica.receiveMessages(ServiceReplica.java:421)
+	at bftsmart.tom.core.DeliveryThread.deliverMessages(DeliveryThread.java:372)
+	at bftsmart.tom.core.DeliveryThread.run(DeliveryThread.java:297)
+-- 
+---------- DEBUG INFO ----------
+
+Current time: 19:44:39.874
+Current leader: 0
+Current regency: 0
+
+Last finished consensus: 0
+
+	 -- Consensus state: 
+
+		ETS=0 
+		WriteSet=[[0 :: WlnSN9yClxH9u1gCBtMbgp3NO+8MSGn8t97fQakgR4M=]] 
+		(VAL,TS)=[0 :: WlnSN9yClxH9u1gCBtMbgp3NO+8MSGn8t97fQakgR4M=]
+
+	 -- Epoch state: 
+
+		CID=0 
+		TS=0 
+		Propose=[WlnSN9yClxH9u1gCBtMbgp3NO+8MSGn8t97fQakgR4M=] 
+		Writes=([WlnSN9yClxH9u1gCBtMbgp3NO+8MSGn8t97fQakgR4M=], [WlnSN9yClxH9u1gCBtMbgp3NO+8MSGn8t97fQakgR4M=], [WlnSN9yClxH9u1gCBtMbgp3NO+8MSGn8t97fQakgR4M=], [WlnSN9yClxH9u1gCBtMbgp3NO+8MSGn8t97fQakgR4M=]) 
+		Accepts=([WlnSN9yClxH9u1gCBtMbgp3NO+8MSGn8t97fQakgR4M=], [WlnSN9yClxH9u1gCBtMbgp3NO+8MSGn8t97fQakgR4M=], [null], [WlnSN9yClxH9u1gCBtMbgp3NO+8MSGn8t97fQakgR4M=])
+
+Consensus in execution: 1
+
+	 -- Consensus state: 
+
+		ETS=0 
+		WriteSet=[[0 :: Y9U6Lxg7PJsQjcoJKp1cCzKunNGPETffzoWfuVeqvPw=]] 
+		(VAL,TS)=[null]
+
+	 -- Epoch state: 
+
+		CID=1 
+		TS=0 
+		Propose=[Y9U6Lxg7PJsQjcoJKp1cCzKunNGPETffzoWfuVeqvPw=] 
+		Writes=([null], [null], [null], [null]) 
+		Accepts=([null], [null], [null], [null])
+
+---------- ---------- ----------
+
