@@ -50,11 +50,11 @@ def summarize_monitors(window):
         rows = []
         with open(p) as f:
             for line in f:
-                if line.startswith("#"):
+                if line.startswith("#") or line.startswith("timestamp"):
                     continue
                 parts = line.strip().split(",")
-                if len(parts) == 4 and t_lo <= float(parts[0]) <= t_hi:
-                    rows.append([float(x) for x in parts[1:]])
+                if len(parts) >= 4 and t_lo <= float(parts[0]) <= t_hi:
+                    rows.append([float(x) for x in parts[1:4]])
         if rows:
             n = len(rows)
             stats[name] = {"cpu": sum(r[0] for r in rows) / n, "cpu_max": max(r[0] for r in rows),
@@ -118,7 +118,8 @@ def run_distributed_clients(total_clients, use_signatures):
     clients_per_node = max(1, total_clients // len(CLIENT_NODES))
     
     processes = []
-    sign_arg = "nosig" if use_signatures == 0 else "default"
+    # In Mode 0 and Mode 2, clients do not sign requests (nosig); in Mode 1 they sign (default)
+    sign_arg = "nosig" if (use_signatures == 0 or use_signatures == 2) else "default"
     launch_time = time.time()
     for i, ip in enumerate(CLIENT_NODES):
         client_id = client_base_id(i)

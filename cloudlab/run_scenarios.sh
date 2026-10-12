@@ -13,7 +13,7 @@
 cd "$(dirname "$0")/.." || exit 1
 
 ALGOS=${ALGOS:-"RSA ECDSA Falcon-512 Falcon-1024 ML-DSA-44 ML-DSA-65 ML-DSA-87"}
-MODES=${MODES:-"0 1"}
+MODES=${MODES:-"0 1 2"}
 CLIENTS=${CLIENTS:-"4 20 40 100 200 400 800 1200 1600"}   # total clients, split over 4 client nodes
 REPS=${REPS:-1}
 
@@ -44,12 +44,8 @@ for rep in $(seq 1 "$REPS"); do
       for c in $CLIENTS; do
         n=$((n + 1))
         echo "=== [$n/$total] $(date '+%F %T') mode=$mode algo=$algo clients=$c rep=$rep ===" | tee -a "$LOG"
-        # A failing run must not stop the sweep; retry once (exit code 2 = no client throughput)
-        python3 cloudlab/distributed_orchestrator.py "$mode" "$algo" "$c" 2>&1 | tee -a "$LOG"
-        if [ "${PIPESTATUS[0]}" -ne 0 ]; then
-          echo "[retry] mode=$mode algo=$algo clients=$c failed, retrying once" | tee -a "$LOG"
-          python3 cloudlab/distributed_orchestrator.py "$mode" "$algo" "$c" 2>&1 | tee -a "$LOG" || true
-        fi
+        # A failing run must not stop the sweep
+        python3 cloudlab/distributed_orchestrator.py "$mode" "$algo" "$c" 2>&1 | tee -a "$LOG" || true
       done
       push_results "mode=$mode algo=$algo rep=$rep"
     done

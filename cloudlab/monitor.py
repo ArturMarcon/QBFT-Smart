@@ -1,12 +1,11 @@
 #!/usr/bin/env python3
 """Lightweight per-node CPU / network sampler (no dependencies, reads /proc).
 
-Usage: python3 monitor.py <output.csv> [interval_sec=1]
-Writes one line per interval:  unix_ts,cpu_pct,rx_MBps,tx_MBps
-  cpu_pct  - whole-machine CPU busy % (0-100, all cores)
-  rx/tx    - MB/s on the experiment interface (the one with a 10.10.x.x IP),
-             or the sum of all non-loopback interfaces if not found.
-Stops on SIGTERM / SIGINT.
+Outputs:
+  Line 1: # iface=<iface>
+  Line 2: timestamp,cpu_total,rx_MBps,tx_MBps,cpu0,cpu1,cpu2,...
+Records every individual core's CPU usage percentage (cpu0, cpu1, ...)
+alongside overall CPU and network traffic.
 """
 import signal
 import subprocess
@@ -32,11 +31,19 @@ def find_iface():
 IFACE = find_iface()
 
 
-def read_cpu():
+def read_all_cpus():
+    """Returns a dict of cpu_name -> (total_ticks, idle_ticks)."""
+    cpus = {}
     with open("/proc/stat") as f:
-        v = [int(x) for x in f.readline().split()[1:]]
-    idle = v[3] + (v[4] if len(v) > 4 else 0)  # idle + iowait
-    return sum(v[:8]), idle
+        for line in f:
+            if not line.startswith("cpu"):
+                break
+            parts = line.split()
+            name = parts[0]
+            v = [int(x) for x in parts[1:]]
+            idle = v[3] + (v[4] if len(v) > 4 else 0)
+            cpus[name] = (sum(v[:8]), idle)
+    return cpus
 
 
 def read_net():
@@ -66,13 +73,43 @@ signal.signal(signal.SIGINT, stop)
 
 with open(out_path, "w") as f:
     f.write(f"# iface={IFACE or 'all'}\n")
-    t0, (tot0, idle0), (rx0, tx0) = time.time(), read_cpu(), read_net()
+    t0 = time.time()
+    prev_cpus = read_all_cpus()
+    rx0, tx0 = read_net()
+    
+    # Core names sorted: cpu0, cpu1, cpu2, ...
+    core_names = sorted([k for k in prev_cpus.keys() if k != "cpu"], key=lambda x: int(x.replace("cpu", "")))
+    header = "timestamp,cpu_total,rx_MBps,tx_MBps," + ",".join(core_names) + "\n"
+    f.write(header)
+    f.flush()
+
     while running:
         time.sleep(interval)
-        t1, (tot1, idle1), (rx1, tx1) = time.time(), read_cpu(), read_net()
+        t1 = time.time()
+        curr_cpus = read_all_cpus()
+        rx1, tx1 = read_net()
         dt = t1 - t0
+        
+        # Total CPU
+        tot0, idle0 = prev_cpus.get("cpu", (0, 0))
+        tot1, idle1 = curr_cpus.get("cpu", (0, 0))
         dtot = tot1 - tot0
-        cpu = 100.0 * (dtot - (idle1 - idle0)) / dtot if dtot > 0 else 0.0
-        f.write(f"{t1:.2f},{cpu:.1f},{(rx1 - rx0) / dt / 1e6:.3f},{(tx1 - tx0) / dt / 1e6:.3f}\n")
+        cpu_total = 100.0 * (dtot - (idle1 - idle0)) / dtot if dtot > 0 else 0.0
+        
+        # Per-core CPU
+        core_pcts = []
+        for c in core_names:
+            c_tot0, c_idle0 = prev_cpus.get(c, (0, 0))
+            c_tot1, c_idle1 = curr_cpus.get(c, (0, 0))
+            c_dtot = c_tot1 - c_tot0
+            pct = 100.0 * (c_dtot - (c_idle1 - c_idle0)) / c_dtot if c_dtot > 0 else 0.0
+            core_pcts.append(f"{pct:.1f}")
+        
+        rx_rate = (rx1 - rx0) / dt / 1e6
+        tx_rate = (tx1 - tx0) / dt / 1e6
+        
+        row = f"{t1:.2f},{cpu_total:.1f},{rx_rate:.3f},{tx_rate:.3f}," + ",".join(core_pcts) + "\n"
+        f.write(row)
         f.flush()
-        t0, tot0, idle0, rx0, tx0 = t1, tot1, idle1, rx1, tx1
+        
+        t0, prev_cpus, rx0, tx0 = t1, curr_cpus, rx1, tx1
