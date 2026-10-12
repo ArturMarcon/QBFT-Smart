@@ -291,5 +291,69 @@ fig.savefig(os.path.join(OUT_DIR, "leader_cpu_scaling_zero_trust.pdf"))
 plt.close(fig)
 print("Generated leader_cpu_scaling_zero_trust")
 
+# -------------------------------------------------------------
+# 7. CPU Cost per Throughput: CPU% per 1,000 ops/sec (True Cryptographic Cost)
+# -------------------------------------------------------------
+fig, ax = plt.subplots(figsize=(9.5, 5.2))
+cpu_per_kops_vals = []
+
+for a in present_algos:
+    row1 = c1600[(c1600["mode"] == 1) & (c1600["algorithm"] == a)]
+    if not row1.empty and row1["client_ops_sec"].mean() > 0:
+        # (CPU % * 40 cores) / (throughput in kops) -> CPU-cores consumed per 1k ops/sec
+        cost = (row1["leader_cpu_pct"].mean() / 100.0 * 40.0) / (row1["client_ops_sec"].mean() / 1000.0)
+        cpu_per_kops_vals.append(cost)
+    else:
+        cpu_per_kops_vals.append(0)
+
+bars = ax.bar(x, cpu_per_kops_vals, width=0.55,
+              color=[ALGO_COLORS.get(a, "gray") for a in present_algos],
+              edgecolor="black", alpha=0.85)
+
+ax.set_ylabel("CPU Cost (Cores consumed per 1,000 ops/sec)")
+ax.set_title("Zero-Trust Mode: Computational Cost per Throughput (1600 Clients)", fontweight="bold")
+ax.set_xticks(x)
+ax.set_xticklabels(present_algos, rotation=15, ha="right")
+ax.grid(axis="y")
+
+for rect in bars:
+    h = rect.get_height()
+    ax.annotate(f"{h:.2f} cores/kops",
+                xy=(rect.get_x() + rect.get_width() / 2, h),
+                xytext=(0, 3), textcoords="offset points",
+                ha="center", va="bottom", fontsize=8.5, fontweight="bold")
+
+fig.tight_layout()
+fig.savefig(os.path.join(OUT_DIR, "cpu_cost_per_throughput_zero_trust.png"), dpi=300)
+fig.savefig(os.path.join(OUT_DIR, "cpu_cost_per_throughput_zero_trust.pdf"))
+plt.close(fig)
+print("Generated cpu_cost_per_throughput_zero_trust")
+
+# -------------------------------------------------------------
+# 8. CPU Utilization vs Throughput Curve (Trade-off Curve)
+# -------------------------------------------------------------
+fig, ax = plt.subplots(figsize=(8.5, 5.2))
+for algo in ALGOS:
+    sub = df_m1[df_m1["algorithm"] == algo].sort_values("clients")
+    if sub.empty:
+        continue
+    color = ALGO_COLORS.get(algo, "gray")
+    marker = ALGO_MARKERS.get(algo, "o")
+    ax.plot(sub["client_ops_sec"] / 1000.0, sub["leader_cpu_pct"],
+            label=algo, color=color, marker=marker, alpha=0.9)
+
+ax.set_xlabel("Throughput (kops/sec)")
+ax.set_ylabel("Leader CPU Utilization (%) [40 Cores]")
+ax.set_title("Zero-Trust Mode: CPU Utilization vs Achieved Throughput", fontweight="bold")
+ax.grid(True)
+ax.legend(frameon=True, loc="lower right")
+
+fig.tight_layout()
+fig.savefig(os.path.join(OUT_DIR, "cpu_vs_throughput_curve_zero_trust.png"), dpi=300)
+fig.savefig(os.path.join(OUT_DIR, "cpu_vs_throughput_curve_zero_trust.pdf"))
+plt.close(fig)
+print("Generated cpu_vs_throughput_curve_zero_trust")
+
 print("All publication-ready plots generated in cloudlab/results/plots/")
+
 
