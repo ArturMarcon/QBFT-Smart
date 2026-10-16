@@ -2,12 +2,14 @@
 """Generate publication-ready plots from cloudlab/results/latency_throughput.csv.
 
 Generates:
-1. latency_throughput_mode0.png / .pdf (Mode 0: PQC on View Change)
-2. latency_throughput_mode1.png / .pdf (Mode 1: Zero-Trust)
-3. max_throughput_comparison.png / .pdf (Bar chart: Peak throughput Mode 0 vs Mode 1)
-4. network_bandwidth_comparison.png / .pdf (Network TX/RX bandwidth across algorithms)
-5. cpu_utilization_comparison.png / .pdf (Replica CPU vs Client CPU)
-6. latency_tail_p99_comparison.png / .pdf (Tail Latency p99)
+1. latency_throughput_mode0.png / .pdf (Mode 0: PQC on View Change / MACs)
+2. latency_throughput_mode1.png / .pdf (Mode 1: Zero-Trust Live Client Signatures)
+3. latency_throughput_mode2.png / .pdf (Mode 2: Replica Verification Benchmark / No Client Overhead)
+4. max_throughput_comparison_3modes.png / .pdf (Bar chart: Peak throughput Mode 0 vs Mode 1 vs Mode 2)
+5. network_bandwidth_comparison.png / .pdf (Leader network TX bandwidth across algorithms)
+6. client_bottleneck_breakdown.png / .pdf (Client CPU & Throughput Collapse in Mode 1)
+7. tail_latency_comparison.png / .pdf (Tail Latency p99)
+8. cpu_cost_per_throughput_zero_trust.png / .pdf (Cores consumed per 1k ops/sec)
 """
 import os
 import sys
@@ -72,17 +74,20 @@ ALGO_MARKERS = {
 ALGOS = ["RSA", "ECDSA", "Falcon-512", "Falcon-1024", "ML-DSA-44", "ML-DSA-65", "ML-DSA-87"]
 
 # -------------------------------------------------------------
-# 1. Latency x Throughput Curves (Mode 0 & Mode 1)
+# 1. Latency x Throughput Curves (Mode 0, Mode 1, Mode 2)
 # -------------------------------------------------------------
-for mode, title, suffix in [
-    (0, "Scenario A: Post-Quantum View-Change (Hybrid/MACs)", "mode0"),
-    (1, "Scenario B: Zero-Trust Post-Quantum (All Requests Signed)", "mode1")
-]:
+modes_info = [
+    (0, "Scenario A: Post-Quantum View-Change (Hybrid / MACs)", "mode0", "upper left"),
+    (1, "Scenario B: Zero-Trust Post-Quantum (Live Client Signatures)", "mode1", "upper left"),
+    (2, "Scenario C: Simulated Zero-Trust (Replica Verification / No Client Bottleneck)", "mode2", "upper left")
+]
+
+for mode, title, suffix, leg_loc in modes_info:
     df_mode = df[df["mode"] == mode]
-    fig, ax = plt.subplots(figsize=(8, 5))
+    fig, ax = plt.subplots(figsize=(8.5, 5.2))
     
     for algo in ALGOS:
-        sub = df_mode[df_mode["algorithm"] == algo].sort_values("clients")
+        sub = df_mode[df_mode["algorithm"] == algo].groupby("clients").mean(numeric_only=True).reset_index().sort_values("clients")
         if sub.empty:
             continue
         tput_kops = sub["client_ops_sec"] / 1000.0
@@ -95,7 +100,7 @@ for mode, title, suffix in [
     ax.set_ylabel("Average Latency (ms)")
     ax.set_title(title, fontweight="bold")
     ax.grid(True)
-    ax.legend(frameon=True, loc="upper left" if mode == 1 else "upper left")
+    ax.legend(frameon=True, loc=leg_loc)
     
     fig.tight_layout()
     fig.savefig(os.path.join(OUT_DIR, f"latency_throughput_{suffix}.png"), dpi=300)
@@ -104,72 +109,115 @@ for mode, title, suffix in [
     print(f"Generated latency_throughput_{suffix}")
 
 # -------------------------------------------------------------
-# 2. Maximum Throughput Bar Chart (Mode 0 vs Mode 1 at 1600 clients)
+# 2. Maximum Throughput Bar Chart (3-Way: Mode 0 vs Mode 1 vs Mode 2 at 1600 clients)
 # -------------------------------------------------------------
-fig, ax = plt.subplots(figsize=(9, 5))
+fig, ax = plt.subplots(figsize=(10.5, 5.5))
 c1600 = df[df["clients"] == 1600]
 
 m0_vals = []
 m1_vals = []
+m2_vals = []
 present_algos = []
 
 for a in ALGOS:
     row0 = c1600[(c1600["mode"] == 0) & (c1600["algorithm"] == a)]
     row1 = c1600[(c1600["mode"] == 1) & (c1600["algorithm"] == a)]
-    if not row0.empty and not row1.empty:
+    row2 = c1600[(c1600["mode"] == 2) & (c1600["algorithm"] == a)]
+    if not row0.empty and not row1.empty and not row2.empty:
         present_algos.append(a)
         m0_vals.append(row0["client_ops_sec"].mean() / 1000.0)
         m1_vals.append(row1["client_ops_sec"].mean() / 1000.0)
+        m2_vals.append(row2["client_ops_sec"].mean() / 1000.0)
 
 x = np.arange(len(present_algos))
-width = 0.38
+width = 0.26
 
-rects1 = ax.bar(x - width/2, m0_vals, width, label="Mode 0: PQC View-Change (Hybrid)", color="#4A90E2", edgecolor="black", alpha=0.85)
-rects2 = ax.bar(x + width/2, m1_vals, width, label="Mode 1: Zero-Trust PQC", color="#E94E77", edgecolor="black", alpha=0.85)
+rects0 = ax.bar(x - width, m0_vals, width, label="Mode 0: PQC View-Change (MACs)", color="#4A90E2", edgecolor="black", alpha=0.85)
+rects1 = ax.bar(x,         m1_vals, width, label="Mode 1: Zero-Trust (Client Signed)", color="#E94E77", edgecolor="black", alpha=0.85)
+rects2 = ax.bar(x + width, m2_vals, width, label="Mode 2: Replica Verify (No Client Bottleneck)", color="#50E3C2", edgecolor="black", alpha=0.85)
 
 ax.set_ylabel("Sustained Throughput (kops/sec)")
-ax.set_title("Maximum Throughput Comparison (1600 Clients)", fontweight="bold")
+ax.set_title("Maximum Throughput Comparison Across 3 Architectural Modes (1600 Clients)", fontweight="bold")
 ax.set_xticks(x)
 ax.set_xticklabels(present_algos, rotation=15, ha="right")
-ax.legend(frameon=True)
+ax.legend(frameon=True, loc="upper right")
 ax.grid(axis="y")
 
-# Add value labels on top of bars
-def autolabel(rects):
+def autolabel_bar(rects):
     for rect in rects:
         height = rect.get_height()
         ax.annotate(f"{height:.1f}k",
                     xy=(rect.get_x() + rect.get_width() / 2, height),
                     xytext=(0, 3), textcoords="offset points",
-                    ha="center", va="bottom", fontsize=8.5)
+                    ha="center", va="bottom", fontsize=7.5, rotation=0)
 
-autolabel(rects1)
-autolabel(rects2)
+autolabel_bar(rects0)
+autolabel_bar(rects1)
+autolabel_bar(rects2)
 
 fig.tight_layout()
-fig.savefig(os.path.join(OUT_DIR, "max_throughput_comparison.png"), dpi=300)
-fig.savefig(os.path.join(OUT_DIR, "max_throughput_comparison.pdf"))
+fig.savefig(os.path.join(OUT_DIR, "max_throughput_comparison_3modes.png"), dpi=300)
+fig.savefig(os.path.join(OUT_DIR, "max_throughput_comparison_3modes.pdf"))
 plt.close(fig)
-print("Generated max_throughput_comparison")
+print("Generated max_throughput_comparison_3modes")
 
 # -------------------------------------------------------------
-# 3. Network Bandwidth Utilization (Leader TX MB/s at 1600 clients)
+# 3. Client Bottleneck Breakdown: Mode 1 Collapse vs Mode 2 Server Capacity
 # -------------------------------------------------------------
-fig, ax = plt.subplots(figsize=(9, 5))
-tx_vals_m0 = []
-tx_vals_m1 = []
+fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12, 5))
 
-for a in present_algos:
-    row0 = c1600[(c1600["mode"] == 0) & (c1600["algorithm"] == a)]
-    row1 = c1600[(c1600["mode"] == 1) & (c1600["algorithm"] == a)]
-    tx_vals_m0.append(row0["leader_tx_MBps"].mean() if not row0.empty else 0)
-    tx_vals_m1.append(row1["leader_tx_MBps"].mean() if not row1.empty else 0)
+# (a) Throughput Ratio: Mode 2 / Mode 1 (Speedup when removing client signing)
+speedup = [m2 / m1 if m1 > 0 else 0 for m1, m2 in zip(m1_vals, m2_vals)]
+bars_ratio = ax1.bar(x, speedup, color=[ALGO_COLORS.get(a, "gray") for a in present_algos], edgecolor="black", alpha=0.85)
+ax1.set_ylabel("Throughput Ratio (Mode 2 / Mode 1)")
+ax1.set_title("(a) Server Capacity vs Live Client Throughput (× Speedup)", fontweight="bold")
+ax1.set_xticks(x)
+ax1.set_xticklabels(present_algos, rotation=20, ha="right")
+ax1.grid(axis="y")
+for rect in bars_ratio:
+    h = rect.get_height()
+    ax1.annotate(f"{h:.1f}×", xy=(rect.get_x() + rect.get_width()/2, h), xytext=(0, 3), textcoords="offset points", ha="center", va="bottom", fontsize=8.5, fontweight="bold")
 
-rects1 = ax.bar(x - width/2, tx_vals_m0, width, label="Mode 0: PQC View-Change", color="#50E3C2", edgecolor="black", alpha=0.85)
-rects2 = ax.bar(x + width/2, tx_vals_m1, width, label="Mode 1: Zero-Trust PQC", color="#F5A623", edgecolor="black", alpha=0.85)
+# (b) Client CPU Utilization at 1600 clients (Mode 1 vs Mode 2)
+cli_cpu_m1 = [c1600[(c1600["mode"] == 1) & (c1600["algorithm"] == a)]["clients_cpu_avg_pct"].mean() for a in present_algos]
+cli_cpu_m2 = [c1600[(c1600["mode"] == 2) & (c1600["algorithm"] == a)]["clients_cpu_avg_pct"].mean() for a in present_algos]
+
+w2 = 0.35
+rects_c1 = ax2.bar(x - w2/2, cli_cpu_m1, w2, label="Mode 1 (Client Signing)", color="#E94E77", edgecolor="black", alpha=0.85)
+rects_c2 = ax2.bar(x + w2/2, cli_cpu_m2, w2, label="Mode 2 (No Client Signing)", color="#50E3C2", edgecolor="black", alpha=0.85)
+ax2.set_ylabel("Clients Average CPU Utilization (%)")
+ax2.set_title("(b) Client Node CPU Load (1600 Clients)", fontweight="bold")
+ax2.set_xticks(x)
+ax2.set_xticklabels(present_algos, rotation=20, ha="right")
+ax2.legend(frameon=True)
+ax2.grid(axis="y")
+for rect in rects_c1:
+    h = rect.get_height()
+    ax2.annotate(f"{h:.1f}%", xy=(rect.get_x() + rect.get_width()/2, h), xytext=(0, 3), textcoords="offset points", ha="center", va="bottom", fontsize=8)
+for rect in rects_c2:
+    h = rect.get_height()
+    ax2.annotate(f"{h:.1f}%", xy=(rect.get_x() + rect.get_width()/2, h), xytext=(0, 3), textcoords="offset points", ha="center", va="bottom", fontsize=8)
+
+fig.tight_layout()
+fig.savefig(os.path.join(OUT_DIR, "client_bottleneck_breakdown.png"), dpi=300)
+fig.savefig(os.path.join(OUT_DIR, "client_bottleneck_breakdown.pdf"))
+plt.close(fig)
+print("Generated client_bottleneck_breakdown")
+
+# -------------------------------------------------------------
+# 4. Network Bandwidth Utilization (Leader TX MB/s at 1600 clients)
+# -------------------------------------------------------------
+fig, ax = plt.subplots(figsize=(10.5, 5.2))
+tx_vals_m0 = [c1600[(c1600["mode"] == 0) & (c1600["algorithm"] == a)]["leader_tx_MBps"].mean() for a in present_algos]
+tx_vals_m1 = [c1600[(c1600["mode"] == 1) & (c1600["algorithm"] == a)]["leader_tx_MBps"].mean() for a in present_algos]
+tx_vals_m2 = [c1600[(c1600["mode"] == 2) & (c1600["algorithm"] == a)]["leader_tx_MBps"].mean() for a in present_algos]
+
+rects1 = ax.bar(x - width, tx_vals_m0, width, label="Mode 0: PQC View-Change", color="#4A90E2", edgecolor="black", alpha=0.85)
+rects2 = ax.bar(x,         tx_vals_m1, width, label="Mode 1: Zero-Trust", color="#E94E77", edgecolor="black", alpha=0.85)
+rects3 = ax.bar(x + width, tx_vals_m2, width, label="Mode 2: Replica Verify", color="#50E3C2", edgecolor="black", alpha=0.85)
 
 ax.set_ylabel("Leader Outgoing Bandwidth (MB/s)")
-ax.set_title("Leader Network Transmission Rate (1600 Clients)", fontweight="bold")
+ax.set_title("Leader Outgoing Network Bandwidth (1600 Clients)", fontweight="bold")
 ax.set_xticks(x)
 ax.set_xticklabels(present_algos, rotation=15, ha="right")
 ax.legend(frameon=True)
@@ -177,10 +225,13 @@ ax.grid(axis="y")
 
 for rect in rects1:
     h = rect.get_height()
-    ax.annotate(f"{h:.1f}", xy=(rect.get_x() + rect.get_width()/2, h), xytext=(0, 3), textcoords="offset points", ha="center", va="bottom", fontsize=8.5)
+    ax.annotate(f"{h:.1f}", xy=(rect.get_x() + rect.get_width()/2, h), xytext=(0, 3), textcoords="offset points", ha="center", va="bottom", fontsize=7.5)
 for rect in rects2:
     h = rect.get_height()
-    ax.annotate(f"{h:.1f}", xy=(rect.get_x() + rect.get_width()/2, h), xytext=(0, 3), textcoords="offset points", ha="center", va="bottom", fontsize=8.5)
+    ax.annotate(f"{h:.1f}", xy=(rect.get_x() + rect.get_width()/2, h), xytext=(0, 3), textcoords="offset points", ha="center", va="bottom", fontsize=7.5)
+for rect in rects3:
+    h = rect.get_height()
+    ax.annotate(f"{h:.1f}", xy=(rect.get_x() + rect.get_width()/2, h), xytext=(0, 3), textcoords="offset points", ha="center", va="bottom", fontsize=7.5)
 
 fig.tight_layout()
 fig.savefig(os.path.join(OUT_DIR, "network_bandwidth_comparison.png"), dpi=300)
@@ -189,22 +240,18 @@ plt.close(fig)
 print("Generated network_bandwidth_comparison")
 
 # -------------------------------------------------------------
-# 4. Tail Latency (p99 vs p50) in Mode 1
+# 5. Tail Latency (p99 vs p50) in Mode 1 & Mode 2
 # -------------------------------------------------------------
-fig, ax = plt.subplots(figsize=(9, 5))
-p50_vals = []
-p99_vals = []
+fig, ax = plt.subplots(figsize=(10, 5.2))
+p50_vals_m1 = [c1600[(c1600["mode"] == 1) & (c1600["algorithm"] == a)]["lat_p50_ms"].mean() for a in present_algos]
+p99_vals_m1 = [c1600[(c1600["mode"] == 1) & (c1600["algorithm"] == a)]["lat_p99_ms"].mean() for a in present_algos]
 
-for a in present_algos:
-    row1 = c1600[(c1600["mode"] == 1) & (c1600["algorithm"] == a)]
-    p50_vals.append(row1["lat_p50_ms"].mean() if not row1.empty else 0)
-    p99_vals.append(row1["lat_p99_ms"].mean() if not row1.empty else 0)
-
-rects1 = ax.bar(x - width/2, p50_vals, width, label="Median Latency (p50)", color="#7ED321", edgecolor="black", alpha=0.85)
-rects2 = ax.bar(x + width/2, p99_vals, width, label="Tail Latency (p99)", color="#D0021B", edgecolor="black", alpha=0.85)
+w2 = 0.35
+rects1 = ax.bar(x - w2/2, p50_vals_m1, w2, label="Median Latency (p50)", color="#7ED321", edgecolor="black", alpha=0.85)
+rects2 = ax.bar(x + w2/2, p99_vals_m1, w2, label="Tail Latency (p99)", color="#D0021B", edgecolor="black", alpha=0.85)
 
 ax.set_ylabel("Latency (ms)")
-ax.set_title("Zero-Trust Mode: Median vs Tail Latency (1600 Clients)", fontweight="bold")
+ax.set_title("Zero-Trust Mode (Mode 1): Median vs Tail Latency (1600 Clients)", fontweight="bold")
 ax.set_xticks(x)
 ax.set_xticklabels(present_algos, rotation=15, ha="right")
 ax.legend(frameon=True)
@@ -224,94 +271,25 @@ plt.close(fig)
 print("Generated tail_latency_comparison")
 
 # -------------------------------------------------------------
-# 5. CPU Utilization in Zero-Trust Mode (Leader vs Replicas vs Clients)
+# 6. CPU Cost per Throughput: CPU Cores per 1k ops/sec
 # -------------------------------------------------------------
-fig, ax = plt.subplots(figsize=(9.5, 5.2))
-leader_cpu_vals = []
-replicas_cpu_vals = []
-clients_cpu_vals = []
-
-for a in present_algos:
-    row1 = c1600[(c1600["mode"] == 1) & (c1600["algorithm"] == a)]
-    leader_cpu_vals.append(row1["leader_cpu_pct"].mean() if not row1.empty else 0)
-    replicas_cpu_vals.append(row1["replicas_cpu_avg_pct"].mean() if not row1.empty else 0)
-    clients_cpu_vals.append(row1["clients_cpu_avg_pct"].mean() if not row1.empty else 0)
-
-w3 = 0.26
-rects_lead = ax.bar(x - w3, leader_cpu_vals, w3, label="Leader CPU (%)", color="#D0021B", edgecolor="black", alpha=0.85)
-rects_rep  = ax.bar(x, replicas_cpu_vals, w3, label="Replicas Avg CPU (%)", color="#F5A623", edgecolor="black", alpha=0.85)
-rects_cli  = ax.bar(x + w3, clients_cpu_vals, w3, label="Clients Avg CPU (%)", color="#4A90E2", edgecolor="black", alpha=0.85)
-
-ax.set_ylabel("CPU Utilization (%) [Whole Server / 40 Cores]")
-ax.set_title("Zero-Trust Mode: CPU Utilization (1600 Clients)", fontweight="bold")
-ax.set_xticks(x)
-ax.set_xticklabels(present_algos, rotation=15, ha="right")
-ax.set_ylim(0, max(max(leader_cpu_vals), max(replicas_cpu_vals), max(clients_cpu_vals)) * 1.25)
-ax.legend(frameon=True, loc="upper right")
-ax.grid(axis="y")
-
-for rect in rects_lead:
-    h = rect.get_height()
-    ax.annotate(f"{h:.1f}%", xy=(rect.get_x() + rect.get_width()/2, h), xytext=(0, 3), textcoords="offset points", ha="center", va="bottom", fontsize=8)
-for rect in rects_rep:
-    h = rect.get_height()
-    ax.annotate(f"{h:.1f}%", xy=(rect.get_x() + rect.get_width()/2, h), xytext=(0, 3), textcoords="offset points", ha="center", va="bottom", fontsize=8)
-for rect in rects_cli:
-    h = rect.get_height()
-    ax.annotate(f"{h:.1f}%", xy=(rect.get_x() + rect.get_width()/2, h), xytext=(0, 3), textcoords="offset points", ha="center", va="bottom", fontsize=8)
-
-fig.tight_layout()
-fig.savefig(os.path.join(OUT_DIR, "cpu_usage_zero_trust.png"), dpi=300)
-fig.savefig(os.path.join(OUT_DIR, "cpu_usage_zero_trust.pdf"))
-plt.close(fig)
-print("Generated cpu_usage_zero_trust")
-
-# -------------------------------------------------------------
-# 6. Leader CPU scaling vs Client count in Zero-Trust Mode
-# -------------------------------------------------------------
-fig, ax = plt.subplots(figsize=(8.5, 5))
-df_m1 = df[df["mode"] == 1]
-for algo in ALGOS:
-    sub = df_m1[df_m1["algorithm"] == algo].sort_values("clients")
-    if sub.empty:
-        continue
-    color = ALGO_COLORS.get(algo, "gray")
-    marker = ALGO_MARKERS.get(algo, "o")
-    ax.plot(sub["clients"], sub["leader_cpu_pct"], label=algo, color=color, marker=marker, alpha=0.9)
-
-ax.set_xlabel("Number of Clients")
-ax.set_ylabel("Leader CPU Utilization (%) [40 Cores]")
-ax.set_title("Zero-Trust Mode: Leader CPU Scaling vs Workload", fontweight="bold")
-ax.grid(True)
-ax.legend(frameon=True, loc="upper left")
-
-fig.tight_layout()
-fig.savefig(os.path.join(OUT_DIR, "leader_cpu_scaling_zero_trust.png"), dpi=300)
-fig.savefig(os.path.join(OUT_DIR, "leader_cpu_scaling_zero_trust.pdf"))
-plt.close(fig)
-print("Generated leader_cpu_scaling_zero_trust")
-
-# -------------------------------------------------------------
-# 7. CPU Cost per Throughput: CPU% per 1,000 ops/sec (True Cryptographic Cost)
-# -------------------------------------------------------------
-fig, ax = plt.subplots(figsize=(9.5, 5.2))
-cpu_per_kops_vals = []
+fig, ax = plt.subplots(figsize=(10, 5.2))
+cpu_per_kops_vals_m1 = []
 
 for a in present_algos:
     row1 = c1600[(c1600["mode"] == 1) & (c1600["algorithm"] == a)]
     if not row1.empty and row1["client_ops_sec"].mean() > 0:
-        # (CPU % * 40 cores) / (throughput in kops) -> CPU-cores consumed per 1k ops/sec
         cost = (row1["leader_cpu_pct"].mean() / 100.0 * 40.0) / (row1["client_ops_sec"].mean() / 1000.0)
-        cpu_per_kops_vals.append(cost)
+        cpu_per_kops_vals_m1.append(cost)
     else:
-        cpu_per_kops_vals.append(0)
+        cpu_per_kops_vals_m1.append(0)
 
-bars = ax.bar(x, cpu_per_kops_vals, width=0.55,
+bars = ax.bar(x, cpu_per_kops_vals_m1, width=0.55,
               color=[ALGO_COLORS.get(a, "gray") for a in present_algos],
               edgecolor="black", alpha=0.85)
 
 ax.set_ylabel("CPU Cost (Cores consumed per 1,000 ops/sec)")
-ax.set_title("Zero-Trust Mode: Computational Cost per Throughput (1600 Clients)", fontweight="bold")
+ax.set_title("Zero-Trust Mode (Mode 1): Computational Cost per Throughput (1600 Clients)", fontweight="bold")
 ax.set_xticks(x)
 ax.set_xticklabels(present_algos, rotation=15, ha="right")
 ax.grid(axis="y")
@@ -329,31 +307,4 @@ fig.savefig(os.path.join(OUT_DIR, "cpu_cost_per_throughput_zero_trust.pdf"))
 plt.close(fig)
 print("Generated cpu_cost_per_throughput_zero_trust")
 
-# -------------------------------------------------------------
-# 8. CPU Utilization vs Throughput Curve (Trade-off Curve)
-# -------------------------------------------------------------
-fig, ax = plt.subplots(figsize=(8.5, 5.2))
-for algo in ALGOS:
-    sub = df_m1[df_m1["algorithm"] == algo].sort_values("clients")
-    if sub.empty:
-        continue
-    color = ALGO_COLORS.get(algo, "gray")
-    marker = ALGO_MARKERS.get(algo, "o")
-    ax.plot(sub["client_ops_sec"] / 1000.0, sub["leader_cpu_pct"],
-            label=algo, color=color, marker=marker, alpha=0.9)
-
-ax.set_xlabel("Throughput (kops/sec)")
-ax.set_ylabel("Leader CPU Utilization (%) [40 Cores]")
-ax.set_title("Zero-Trust Mode: CPU Utilization vs Achieved Throughput", fontweight="bold")
-ax.grid(True)
-ax.legend(frameon=True, loc="lower right")
-
-fig.tight_layout()
-fig.savefig(os.path.join(OUT_DIR, "cpu_vs_throughput_curve_zero_trust.png"), dpi=300)
-fig.savefig(os.path.join(OUT_DIR, "cpu_vs_throughput_curve_zero_trust.pdf"))
-plt.close(fig)
-print("Generated cpu_vs_throughput_curve_zero_trust")
-
 print("All publication-ready plots generated in cloudlab/results/plots/")
-
-
