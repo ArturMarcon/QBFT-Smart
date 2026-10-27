@@ -89,7 +89,7 @@ Avaliou-se a capacidade das réplicas de escalar a verificação paralelamente c
 | **Falcon-512** | 2,20 ms | 10,98 ms | 21,95 ms | **109,75 ms** |
 | **ML-DSA-44** | 4,03 ms | 20,14 ms | 40,26 ms | **201,27 ms** |
 | **ML-DSA-87** | 10,18 ms | 50,84 ms | 101,83 ms | **508,50 ms** |
-| **ECDSA-P256** | **28,66 ms** | **143,31 ms** | **286,50 ms** | **1.432,85 ms (1,43 s!)** 🚨 |
+| **ECDSA-P256** | **28,66 ms** | **143,31 ms** | **286,50 ms** | **1.432,85 ms (1,43 s!)** |
 
 * **Conclusão:** No ECDSA, verificar um lote de 500 requisições paralisa o processamento da réplica por **1,43 segundo**, estourando os timeouts de consenso do BFT-SMaRt. No Falcon-512 e no RSA, esse mesmo lote leva apenas **70 a 109 ms**.
 
@@ -102,9 +102,9 @@ Modelou-se o protocolo real de View Change do BFT-SMaRt (`LCManager.java` e `Acc
 ### Resultados em Comitês Bizantinos ($N = 3f + 1$):
 | Algoritmo | Tamanho do Comitê | Assinatura Réplica (Proof + STOP) | Verificação Líder (Quórum) | **Tempo Total de Bloqueio do View Change** |
 | :--- | :---: | :---: | :---: | :---: |
-| **ML-DSA-44** | $N=4$ ($Q=3$) | 4,16 ms | 2,58 ms | **6,74 ms** 🥇 |
-| **ML-DSA-44** | $N=7$ ($Q=5$) | 3,36 ms | 4,11 ms | **7,47 ms** 🥇 |
-| **ML-DSA-44** | $N=10$ ($Q=7$) | 3,03 ms | 5,69 ms | **8,72 ms** 🥇 |
+| **ML-DSA-44** | $N=4$ ($Q=3$) | 4,16 ms | 2,58 ms | **6,74 ms**  |
+| **ML-DSA-44** | $N=7$ ($Q=5$) | 3,36 ms | 4,11 ms | **7,47 ms** |
+| **ML-DSA-44** | $N=10$ ($Q=7$) | 3,03 ms | 5,69 ms | **8,72 ms**  |
 | **RSA-2048** | $N=4$ ($Q=3$) | 7,44 ms | 1,13 ms | **8,56 ms** |
 | **RSA-2048** | $N=7$ ($Q=5$) | 7,31 ms | 1,65 ms | **8,96 ms** |
 | **RSA-2048** | $N=10$ ($Q=7$) | 7,27 ms | 2,17 ms | **9,44 ms** |
@@ -114,9 +114,9 @@ Modelou-se o protocolo real de View Change do BFT-SMaRt (`LCManager.java` e `Acc
 | **ML-DSA-87** | $N=4$ ($Q=3$) | 9,05 ms | 6,15 ms | **15,20 ms** |
 | **ML-DSA-87** | $N=7$ ($Q=5$) | 7,94 ms | 10,23 ms | **18,17 ms** |
 | **ML-DSA-87** | $N=10$ ($Q=7$) | 7,47 ms | 14,31 ms | **21,77 ms** |
-| **ECDSA-P256** | $N=4$ ($Q=3$) | **3,30 ms** | **18,52 ms** | **21,82 ms** 🐢 |
-| **ECDSA-P256** | $N=7$ ($Q=5$) | **3,13 ms** | **29,63 ms** | **32,76 ms** 🐢 |
-| **ECDSA-P256** | $N=10$ ($Q=7$) | **3,11 ms** | **41,34 ms** | **44,45 ms** 🚨 |
+| **ECDSA-P256** | $N=4$ ($Q=3$) | **3,30 ms** | **18,52 ms** | **21,82 ms**  |
+| **ECDSA-P256** | $N=7$ ($Q=5$) | **3,13 ms** | **29,63 ms** | **32,76 ms**  |
+| **ECDSA-P256** | $N=10$ ($Q=7$) | **3,11 ms** | **41,34 ms** | **44,45 ms**  |
 
 ### Conclusão do Experimento 4:
 * **ML-DSA-44 é o algoritmo mais resiliente para View Change**, recuperando a liderança em apenas **6,7 ms a 8,7 ms**.
