@@ -27,8 +27,8 @@ Para responder a essas perguntas com isolamento metodológico estrito, realizamo
 ### Resultados:
 | Algoritmo | Chave Pública | Assinatura | Tempo de **Assinatura** | Tempo de **Verificação** | Assinaturas/s | **Verificações/s** |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| **RSA-2048** | 294 B | 256 B | 3.590,5 µs | **148,9 µs** | 279 ops/s | **6.717 ops/s** 🚀 |
-| **ECDSA-P256** | 91 B | **71 B** | 1.511,1 µs | **2.872,7 µs** | 662 ops/s | **348 ops/s** 🐢 |
+| **RSA-2048** | 294 B | 256 B | 3.590,5 µs | **148,9 µs** | 279 ops/s | **6.717 ops/s** |
+| **ECDSA-P256** | 91 B | **71 B** | 1.511,1 µs | **2.872,7 µs** | 662 ops/s | **348 ops/s** |
 | **Falcon-512** | 915 B | 658 B | 4.617,0 µs | **221,1 µs** | 217 ops/s | **4.522 ops/s** |
 | **Falcon-1024** | 1.811 B | 1.268 B | 9.991,6 µs | **431,1 µs** | 100 ops/s | **2.320 ops/s** |
 | **ML-DSA-44** | 1.336 B | 2.420 B | 1.829,7 µs | **403,9 µs** | 547 ops/s | **2.476 ops/s** |
