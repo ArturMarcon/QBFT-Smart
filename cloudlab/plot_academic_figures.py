@@ -307,4 +307,66 @@ fig.savefig(os.path.join(OUT_DIR, "cpu_cost_per_throughput_zero_trust.pdf"))
 plt.close(fig)
 print("Generated cpu_cost_per_throughput_zero_trust")
 
+# -------------------------------------------------------------
+# 9. Cluster Scalability by Committee Size (N=4, 7, 10 across Modes 1 and 2)
+# -------------------------------------------------------------
+if "n" in df.columns and len(df["n"].dropna().unique()) > 1:
+    fig, axes = plt.subplots(2, 2, figsize=(14, 10), sharex=True)
+    ((ax1, ax2), (ax3, ax4)) = axes
+
+    # Panel 1: Mode 1 Throughput
+    m1 = c1600[c1600["mode"] == 1]
+    for algo in ALGOS:
+        sub = m1[m1["algorithm"] == algo].groupby("n")["client_ops_sec"].mean().reset_index().sort_values("n")
+        if not sub.empty:
+            ax1.plot(sub["n"], sub["client_ops_sec"] / 1000.0, marker=ALGO_MARKERS[algo], color=ALGO_COLORS[algo], label=algo, lw=2.2, ms=7)
+    ax1.set_title("(a) Mode 1 (Zero-Trust): Throughput vs Committee Size", fontweight="bold")
+    ax1.set_ylabel("Throughput (kops/s)")
+    ax1.set_xticks([4, 7, 10])
+    ax1.set_xticklabels(["N=4 (f=1)", "N=7 (f=2)", "N=10 (f=3)"])
+    ax1.grid(True, linestyle="--", alpha=0.5)
+    ax1.legend(loc="center right", frameon=True, fontsize=9)
+
+    # Panel 2: Mode 1 Latency
+    for algo in ALGOS:
+        sub = m1[m1["algorithm"] == algo].groupby("n")["lat_avg_ms"].mean().reset_index().sort_values("n")
+        if not sub.empty:
+            ax2.plot(sub["n"], sub["lat_avg_ms"], marker=ALGO_MARKERS[algo], color=ALGO_COLORS[algo], label=algo, lw=2.2, ms=7)
+    ax2.set_title("(b) Mode 1 (Zero-Trust): Latency vs Committee Size", fontweight="bold")
+    ax2.set_ylabel("Avg Latency (ms)")
+    ax2.set_xticks([4, 7, 10])
+    ax2.set_xticklabels(["N=4 (f=1)", "N=7 (f=2)", "N=10 (f=3)"])
+    ax2.grid(True, linestyle="--", alpha=0.5)
+
+    # Panel 3: Mode 2 Throughput
+    m2 = c1600[c1600["mode"] == 2]
+    for algo in ALGOS:
+        sub = m2[m2["algorithm"] == algo].groupby("n")["client_ops_sec"].mean().reset_index().sort_values("n")
+        if not sub.empty:
+            ax3.plot(sub["n"], sub["client_ops_sec"] / 1000.0, marker=ALGO_MARKERS[algo], color=ALGO_COLORS[algo], label=algo, lw=2.2, ms=7)
+    ax3.set_title("(c) Mode 2 (Server Capacity): Throughput vs Committee Size", fontweight="bold")
+    ax3.set_xlabel("Committee Size (Replicas N / Tolerated Faults f)")
+    ax3.set_ylabel("Throughput (kops/s)")
+    ax3.set_xticks([4, 7, 10])
+    ax3.set_xticklabels(["N=4 (f=1)", "N=7 (f=2)", "N=10 (f=3)"])
+    ax3.grid(True, linestyle="--", alpha=0.5)
+
+    # Panel 4: Mode 2 Latency
+    for algo in ALGOS:
+        sub = m2[m2["algorithm"] == algo].groupby("n")["lat_avg_ms"].mean().reset_index().sort_values("n")
+        if not sub.empty:
+            ax4.plot(sub["n"], sub["lat_avg_ms"], marker=ALGO_MARKERS[algo], color=ALGO_COLORS[algo], label=algo, lw=2.2, ms=7)
+    ax4.set_title("(d) Mode 2 (Server Capacity): Latency vs Committee Size", fontweight="bold")
+    ax4.set_xlabel("Committee Size (Replicas N / Tolerated Faults f)")
+    ax4.set_ylabel("Avg Latency (ms)")
+    ax4.set_xticks([4, 7, 10])
+    ax4.set_xticklabels(["N=4 (f=1)", "N=7 (f=2)", "N=10 (f=3)"])
+    ax4.grid(True, linestyle="--", alpha=0.5)
+
+    fig.tight_layout()
+    fig.savefig(os.path.join(OUT_DIR, "cluster_scalability_by_n.png"), dpi=300)
+    fig.savefig(os.path.join(OUT_DIR, "cluster_scalability_by_n.pdf"))
+    plt.close(fig)
+    print("Generated cluster_scalability_by_n")
+
 print("All publication-ready plots generated in cloudlab/results/plots/")
