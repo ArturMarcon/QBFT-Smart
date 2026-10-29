@@ -81,12 +81,19 @@ public class PaddingDecouplingExperiment {
         rsa.prepareSample(baseData);
         profiles.put("RSA-2048", rsa);
 
-        // ECDSA-P256
+        // ECDSA-P256 (SunEC)
         KeyPairGenerator ecKpg = KeyPairGenerator.getInstance("EC");
         ecKpg.initialize(new ECGenParameterSpec("secp256r1"));
         CryptoProfile ecdsa = new CryptoProfile("ECDSA-P256", ecKpg.genKeyPair(), "SHA256withECDSA", "SunEC");
         ecdsa.prepareSample(baseData);
         profiles.put("ECDSA-P256", ecdsa);
+
+        // ECDSA-BC (secp256k1 - BFT-SMaRt default)
+        KeyPairGenerator ecBcKpg = KeyPairGenerator.getInstance("EC", "BC");
+        ecBcKpg.initialize(new ECGenParameterSpec("secp256k1"));
+        CryptoProfile ecdsaBC = new CryptoProfile("ECDSA-BC", ecBcKpg.genKeyPair(), "SHA256withECDSA", "BC");
+        ecdsaBC.prepareSample(baseData);
+        profiles.put("ECDSA-BC", ecdsaBC);
 
         // Falcon-512
         KeyPairGenerator f512Kpg = KeyPairGenerator.getInstance("Falcon", "BCPQC");

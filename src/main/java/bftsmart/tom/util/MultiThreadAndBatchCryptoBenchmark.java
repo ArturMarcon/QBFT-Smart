@@ -68,12 +68,19 @@ public class MultiThreadAndBatchCryptoBenchmark {
         rsa.prepare(payload);
         schemes.put("RSA-2048", rsa);
 
-        // ECDSA-P256
+        // ECDSA-P256 (SunEC)
         KeyPairGenerator ecKpg = KeyPairGenerator.getInstance("EC");
         ecKpg.initialize(new ECGenParameterSpec("secp256r1"));
         Scheme ecdsa = new Scheme("ECDSA-P256", ecKpg.genKeyPair(), "SHA256withECDSA", "SunEC");
         ecdsa.prepare(payload);
         schemes.put("ECDSA-P256", ecdsa);
+
+        // ECDSA-BC (secp256k1 - BFT-SMaRt default)
+        KeyPairGenerator ecBcKpg = KeyPairGenerator.getInstance("EC", "BC");
+        ecBcKpg.initialize(new ECGenParameterSpec("secp256k1"));
+        Scheme ecdsaBC = new Scheme("ECDSA-BC", ecBcKpg.genKeyPair(), "SHA256withECDSA", "BC");
+        ecdsaBC.prepare(payload);
+        schemes.put("ECDSA-BC", ecdsaBC);
 
         // Falcon-512
         KeyPairGenerator f512Kpg = KeyPairGenerator.getInstance("Falcon", "BCPQC");
