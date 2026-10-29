@@ -58,10 +58,15 @@ public class CryptoCpuBenchmark {
         rsaKpg.initialize(2048);
         schemes.put("RSA-2048", new Scheme("RSA-2048", rsaKpg.genKeyPair(), "SHA256withRSA", "SunRsaSign"));
 
-        // 2. ECDSA (secp256r1 / prime256v1)
+        // 2a. ECDSA SunEC (secp256r1)
         KeyPairGenerator ecKpg = KeyPairGenerator.getInstance("EC");
         ecKpg.initialize(new ECGenParameterSpec("secp256r1"));
         schemes.put("ECDSA-P256", new Scheme("ECDSA-P256", ecKpg.genKeyPair(), "SHA256withECDSA", "SunEC"));
+
+        // 2b. ECDSA BC (secp256k1 - BFT-SMaRt default)
+        KeyPairGenerator ecBcKpg = KeyPairGenerator.getInstance("EC", "BC");
+        ecBcKpg.initialize(new ECGenParameterSpec("secp256k1"));
+        schemes.put("ECDSA-BC", new Scheme("ECDSA-BC", ecBcKpg.genKeyPair(), "SHA256withECDSA", "BC"));
 
         // 3. Falcon-512
         KeyPairGenerator falcon512Kpg = KeyPairGenerator.getInstance("Falcon", "BCPQC");
