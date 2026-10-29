@@ -1,0 +1,100 @@
+Pos-consensus latency = 5.945745575702008E9 (+/- 0) us 
+Propose latency = 0.0 (+/- 0) us 
+Write latency = 0.0 (+/- 0) us 
+Accept latency = 0.0 (+/- 0) us 
+Batch average size = 516.0 (+/- 0) requests
+--- Measurements after 96500 ops (500 samples) ---
+Throughput = 1470.5883 operations/sec (Maximum observed: 2272.7273 ops/sec)
+Total latency = 343611.501484 (+/- 0) us 
+Consensus latency = 0.0 (+/- 0) us 
+Pre-consensus latency = 0.0 (+/- 0) us 
+Pos-consensus latency = 5.94604085335099E9 (+/- 0) us 
+Propose latency = 0.0 (+/- 0) us 
+Write latency = 0.0 (+/- 0) us 
+Accept latency = 0.0 (+/- 0) us 
+Batch average size = 750.0 (+/- 0) requests
+--- Measurements after 97000 ops (500 samples) ---
+Throughput = 1547.9877 operations/sec (Maximum observed: 2272.7273 ops/sec)
+Total latency = 494059.450408 (+/- 0) us 
+Consensus latency = 0.0 (+/- 0) us 
+Pre-consensus latency = 0.0 (+/- 0) us 
+Pos-consensus latency = 5.946400263779748E9 (+/- 0) us 
+Propose latency = 0.0 (+/- 0) us 
+Write latency = 0.0 (+/- 0) us 
+Accept latency = 0.0 (+/- 0) us 
+Batch average size = 850.0 (+/- 0) requests
+--- Measurements after 97500 ops (500 samples) ---
+Throughput = 1742.1603 operations/sec (Maximum observed: 2272.7273 ops/sec)
+Total latency = 600442.532884 (+/- 0) us 
+Consensus latency = 0.0 (+/- 0) us 
+Pre-consensus latency = 0.0 (+/- 0) us 
+Pos-consensus latency = 5.946691126358118E9 (+/- 0) us 
+Propose latency = 0.0 (+/- 0) us 
+Write latency = 0.0 (+/- 0) us 
+Accept latency = 0.0 (+/- 0) us 
+Batch average size = NaN (+/- 0) requests
+--- Measurements after 98000 ops (500 samples) ---
+Throughput = 1908.397 operations/sec (Maximum observed: 2272.7273 ops/sec)
+Total latency = 464755.450902 (+/- 0) us 
+Consensus latency = 0.0 (+/- 0) us 
+Pre-consensus latency = 0.0 (+/- 0) us 
+Pos-consensus latency = 5.94697009187354E9 (+/- 0) us 
+Propose latency = 0.0 (+/- 0) us 
+Write latency = 0.0 (+/- 0) us 
+Accept latency = 0.0 (+/- 0) us 
+Batch average size = 750.0 (+/- 0) requests
+--- Measurements after 98500 ops (500 samples) ---
+Throughput = 1845.0184 operations/sec (Maximum observed: 2272.7273 ops/sec)
+Total latency = 381731.15454 (+/- 0) us 
+Consensus latency = 0.0 (+/- 0) us 
+Pre-consensus latency = 0.0 (+/- 0) us 
+Pos-consensus latency = 5.947220352959488E9 (+/- 0) us 
+Propose latency = 0.0 (+/- 0) us 
+Write latency = 0.0 (+/- 0) us 
+Accept latency = 0.0 (+/- 0) us 
+Batch average size = 850.0 (+/- 0) requests
+--- Measurements after 99000 ops (500 samples) ---
+Throughput = 1779.3594 operations/sec (Maximum observed: 2272.7273 ops/sec)
+Total latency = 429407.22800400003 (+/- 0) us 
+Consensus latency = 0.0 (+/- 0) us 
+Pre-consensus latency = 0.0 (+/- 0) us 
+Pos-consensus latency = 5.947515643776366E9 (+/- 0) us 
+Propose latency = 0.0 (+/- 0) us 
+Write latency = 0.0 (+/- 0) us 
+Accept latency = 0.0 (+/- 0) us 
+Batch average size = NaN (+/- 0) requests
+-- Checkpoint is in position 5
+--- Measurements after 99500 ops (500 samples) ---
+Throughput = 2358.4905 operations/sec (Maximum observed: 2358.4905 ops/sec)
+Total latency = 412462.818436 (+/- 0) us 
+Consensus latency = 0.0 (+/- 0) us 
+Pre-consensus latency = 0.0 (+/- 0) us 
+Pos-consensus latency = 5.947758458760485E9 (+/- 0) us 
+Propose latency = 0.0 (+/- 0) us 
+Write latency = 0.0 (+/- 0) us 
+Accept latency = 0.0 (+/- 0) us 
+Batch average size = 82.5 (+/- 108) requests
+-- Performing checkpoint for consensus 1023
+--- Measurements after 100000 ops (500 samples) ---
+Throughput = 1524.3903 operations/sec (Maximum observed: 2358.4905 ops/sec)
+Total latency = 26580.248302 (+/- 12574) us 
+Consensus latency = 0.0 (+/- 0) us 
+Pre-consensus latency = 0.0 (+/- 0) us 
+Pos-consensus latency = 5.948039880933104E9 (+/- 0) us 
+Propose latency = 0.0 (+/- 0) us 
+Write latency = 0.0 (+/- 0) us 
+Accept latency = 0.0 (+/- 0) us 
+Batch average size = 21.88 (+/- 22) requests
+-- Problem during thread execution
+javax.net.ssl.SSLException: Unsupported or unrecognized SSL message
+	at java.base/sun.security.ssl.SSLSocketInputRecord.handleUnknownRecord(SSLSocketInputRecord.java:457)
+	at java.base/sun.security.ssl.SSLSocketInputRecord.decode(SSLSocketInputRecord.java:175)
+	at java.base/sun.security.ssl.SSLTransport.decode(SSLTransport.java:111)
+	at java.base/sun.security.ssl.SSLSocketImpl.decode(SSLSocketImpl.java:1511)
+	at java.base/sun.security.ssl.SSLSocketImpl.readHandshakeRecord(SSLSocketImpl.java:1421)
+	at java.base/sun.security.ssl.SSLSocketImpl.startHandshake(SSLSocketImpl.java:456)
+	at java.base/sun.security.ssl.SSLSocketImpl.ensureNegotiated(SSLSocketImpl.java:926)
+	at java.base/sun.security.ssl.SSLSocketImpl$AppInputStream.read(SSLSocketImpl.java:1017)
+	at java.base/sun.security.ssl.SSLSocketImpl$AppInputStream.read(SSLSocketImpl.java:977)
+	at java.base/java.io.DataInputStream.readInt(DataInputStream.java:392)
+	at bftsmart.communication.server.ServersCommunicationLayer.run(ServersCommunicationLayer.java:298)
