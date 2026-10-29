@@ -4,6 +4,7 @@ import org.bouncycastle.jce.provider.BouncyCastleProvider;
 import org.bouncycastle.pqc.jcajce.provider.BouncyCastlePQCProvider;
 import org.bouncycastle.pqc.jcajce.spec.FalconParameterSpec;
 import org.bouncycastle.pqc.jcajce.spec.DilithiumParameterSpec;
+import org.bouncycastle.pqc.jcajce.spec.SPHINCSPlusParameterSpec;
 
 import java.security.*;
 import java.security.spec.AlgorithmParameterSpec;
@@ -27,12 +28,20 @@ public class CryptoCpuBenchmark {
         KeyPair keyPair;
         String sigAlgorithm;
         String provider;
+        int warmup = 2000;
+        int iterations = 10000;
 
         Scheme(String name, KeyPair kp, String sigAlg, String prov) {
             this.name = name;
             this.keyPair = kp;
             this.sigAlgorithm = sigAlg;
             this.provider = prov;
+        }
+
+        Scheme(String name, KeyPair kp, String sigAlg, String prov, int warmup, int iterations) {
+            this(name, kp, sigAlg, prov);
+            this.warmup = warmup;
+            this.iterations = iterations;
         }
     }
 
@@ -93,6 +102,16 @@ public class CryptoCpuBenchmark {
         d5Kpg.initialize(DilithiumParameterSpec.dilithium5);
         schemes.put("ML-DSA-87", new Scheme("ML-DSA-87", d5Kpg.genKeyPair(), "Dilithium", "BCPQC"));
 
+        // 8. SLH-DSA-128s (SPHINCS+ small)
+        KeyPairGenerator slhsKpg = KeyPairGenerator.getInstance("SPHINCSPlus", "BCPQC");
+        slhsKpg.initialize(SPHINCSPlusParameterSpec.sha2_128s);
+        schemes.put("SLH-DSA-128s", new Scheme("SLH-DSA-128s", slhsKpg.genKeyPair(), "SPHINCSPlus", "BCPQC", 50, 200));
+
+        // 9. SLH-DSA-128f (SPHINCS+ fast)
+        KeyPairGenerator slhfKpg = KeyPairGenerator.getInstance("SPHINCSPlus", "BCPQC");
+        slhfKpg.initialize(SPHINCSPlusParameterSpec.sha2_128f);
+        schemes.put("SLH-DSA-128f", new Scheme("SLH-DSA-128f", slhfKpg.genKeyPair(), "SPHINCSPlus", "BCPQC", 100, 500));
+
         System.out.printf("%-12s | %-12s | %-12s | %-10s | %-10s | %-12s | %-12s\n",
                 "Algorithm", "Pubkey(B)", "SigSize(B)", "Sign(us)", "Verify(us)", "Signs/sec", "Verifs/sec");
         System.out.println("-----------------------------------------------------------------------------------------");
@@ -115,7 +134,7 @@ public class CryptoCpuBenchmark {
             int sigLen = sampleSig.length;
 
             // Warmup JIT
-            for (int i = 0; i < warmup; i++) {
+            for (int i = 0; i < s.warmup; i++) {
                 signer.initSign(s.keyPair.getPrivate());
                 signer.update(payload);
                 byte[] sig = signer.sign();
@@ -127,24 +146,24 @@ public class CryptoCpuBenchmark {
 
             // Benchmark Sign
             long startSign = System.nanoTime();
-            for (int i = 0; i < iterations; i++) {
+            for (int i = 0; i < s.iterations; i++) {
                 signer.initSign(s.keyPair.getPrivate());
                 signer.update(payload);
                 sampleSig = signer.sign();
             }
             long endSign = System.nanoTime();
-            double avgSignUs = (double) (endSign - startSign) / (iterations * 1000.0);
+            double avgSignUs = (double) (endSign - startSign) / (s.iterations * 1000.0);
             double signOpsPerSec = 1000000.0 / avgSignUs;
 
             // Benchmark Verify
             long startVerify = System.nanoTime();
-            for (int i = 0; i < iterations; i++) {
+            for (int i = 0; i < s.iterations; i++) {
                 verifier.initVerify(s.keyPair.getPublic());
                 verifier.update(payload);
                 verifier.verify(sampleSig);
             }
             long endVerify = System.nanoTime();
-            double avgVerifyUs = (double) (endVerify - startVerify) / (iterations * 1000.0);
+            double avgVerifyUs = (double) (endVerify - startVerify) / (s.iterations * 1000.0);
             double verifyOpsPerSec = 1000000.0 / avgVerifyUs;
 
             System.out.printf("%-12s | %-12d | %-12d | %10.1f | %10.1f | %12.0f | %12.0f\n",
