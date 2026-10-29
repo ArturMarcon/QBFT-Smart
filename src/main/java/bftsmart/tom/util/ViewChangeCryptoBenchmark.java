@@ -61,6 +61,10 @@ public class ViewChangeCryptoBenchmark {
                     KeyPairGenerator kpg = KeyPairGenerator.getInstance("EC");
                     kpg.initialize(new ECGenParameterSpec("secp256r1"));
                     kp = kpg.genKeyPair();
+                } else if (name.equals("ECDSA-BC")) {
+                    KeyPairGenerator kpg = KeyPairGenerator.getInstance("EC", "BC");
+                    kpg.initialize(new ECGenParameterSpec("secp256k1"));
+                    kp = kpg.genKeyPair();
                 } else if (name.equals("Falcon-512")) {
                     KeyPairGenerator kpg = KeyPairGenerator.getInstance("Falcon", "BCPQC");
                     kpg.initialize(FalconParameterSpec.falcon_512);
@@ -121,6 +125,10 @@ public class ViewChangeCryptoBenchmark {
         Scheme ecdsa = new Scheme("ECDSA-P256", "SHA256withECDSA", "SunEC");
         ecdsa.generateReplicas(maxReplicas);
         schemes.add(ecdsa);
+
+        Scheme ecdsaBC = new Scheme("ECDSA-BC", "SHA256withECDSA", "BC");
+        ecdsaBC.generateReplicas(maxReplicas);
+        schemes.add(ecdsaBC);
 
         Scheme f512 = new Scheme("Falcon-512", "Falcon", "BCPQC");
         f512.generateReplicas(maxReplicas);
