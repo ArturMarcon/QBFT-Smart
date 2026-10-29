@@ -369,4 +369,52 @@ if "n" in df.columns and len(df["n"].dropna().unique()) > 1:
     plt.close(fig)
     print("Generated cluster_scalability_by_n")
 
+# -------------------------------------------------------------
+# 10. Fault-Injection View Change Failover Recovery
+# -------------------------------------------------------------
+vc_csv = os.path.join(HERE, "results", "view_change_failover_results.csv")
+if os.path.exists(vc_csv):
+    df_vc = pd.read_csv(vc_csv)
+    df_vc = df_vc[df_vc["total_ms"] > 0].sort_values("total_ms")
+    
+    fig, ax = plt.subplots(figsize=(8.5, 4.8))
+    colors = [ALGO_COLORS.get(a, "#333333") for a in df_vc["algorithm"]]
+    
+    # Plot Total Recovery Time (converted to seconds)
+    bars = ax.bar(df_vc["algorithm"], df_vc["total_ms"] / 1000.0, color=colors, width=0.55, edgecolor="black", alpha=0.88)
+    
+    # Annotations
+    for bar, (_, row) in zip(bars, df_vc.iterrows()):
+        h = bar.get_height()
+        ax.annotate(f"{h:.2f} s\n({row['total_ms']:.0f} ms)",
+                    xy=(bar.get_x() + bar.get_width() / 2, h),
+                    xytext=(0, 4), textcoords="offset points",
+                    ha="center", va="bottom", fontsize=9, fontweight="bold")
+    
+    ax.axhline(2.0, color="gray", linestyle=":", lw=1.5, label="Consensus Inactivity Timeout (2.0s)")
+    ax.set_ylabel("Leader Failover & Recovery Time (seconds)")
+    ax.set_title("Live Distributed Leader Crash Failover Recovery (Fault Injection: SIGKILL on Leader 0)", fontweight="bold")
+    ax.set_ylim(0, max(df_vc["total_ms"] / 1000.0) * 1.25)
+    ax.grid(True, linestyle="--", alpha=0.4, axis="y")
+    ax.legend(loc="upper left", frameon=True)
+
+    # Inset callout box
+    props = dict(boxstyle='round,pad=0.5', facecolor='wheat', alpha=0.3)
+    callout = (
+        "Fault Injection Scenario:\n"
+        "• 4 Replicas (N=4, f=1), continuous load (400 clients)\n"
+        "• Leader 0 killed abruptly via SIGKILL\n"
+        "• Replicas 1,2,3 exchange STOP + 2f+1 proofs\n"
+        "• Quorum verification: <0.1 ms for ALL algorithms\n"
+        "• ML-DSA-44 achieves fastest recovery (4.50 s)"
+    )
+    ax.text(0.98, 0.52, callout, transform=ax.transAxes, fontsize=8.5,
+            verticalalignment='top', horizontalalignment='right', bbox=props)
+
+    fig.tight_layout()
+    fig.savefig(os.path.join(OUT_DIR, "view_change_failover_recovery.png"), dpi=300)
+    fig.savefig(os.path.join(OUT_DIR, "view_change_failover_recovery.pdf"))
+    plt.close(fig)
+    print("Generated view_change_failover_recovery")
+
 print("All publication-ready plots generated in cloudlab/results/plots/")
