@@ -97,17 +97,19 @@ public class MultiThreadAndBatchCryptoBenchmark {
         schemes.put("ML-DSA-87", d87);
 
         // =========================================================================
-        // TESTE 1: ESCALABILIDADE MULTITHREAD (1, 2, 4, 8 THREADS)
+        // TESTE 1: ESCALABILIDADE MULTITHREAD (1 a 40 THREADS)
         // =========================================================================
-        System.out.println("==========================================================================================");
-        System.out.println("  TESTE 1: ESCALABILIDADE MULTITHREAD DE VERIFICACAO (1, 2, 4 e 8 Cores)");
-        System.out.println("  Mede a capacidade agregada de verificacao da replica ao alocar multiplos workers");
-        System.out.println("==========================================================================================");
-        System.out.printf("%-12s | %-12s | %-12s | %-12s | %-12s | %-12s\n",
-                "Algoritmo", "1 Thread", "2 Threads", "4 Threads", "8 Threads", "Speedup (8T)");
-        System.out.println("------------------------------------------------------------------------------------------");
-
-        int[] threadCounts = {1, 2, 4, 8};
+        int[] threadCounts = {1, 2, 4, 8, 16, 20, 32, 40};
+        System.out.println("============================================================================================================================================");
+        System.out.println("  TESTE 1: ESCALABILIDADE MULTITHREAD DE VERIFICACAO (1 a 40 Cores/Threads)");
+        System.out.println("  Mede a capacidade agregada de verificacao da replica ao alocar multiplos workers em arquitetura multiprocessada");
+        System.out.println("============================================================================================================================================");
+        System.out.printf("%-12s", "Algoritmo");
+        for (int t : threadCounts) {
+            System.out.printf(" | %-11s", t + (t == 1 ? " Thread" : " Threads"));
+        }
+        System.out.printf(" | %-12s\n", "Speedup (" + threadCounts[threadCounts.length - 1] + "T)");
+        System.out.println("--------------------------------------------------------------------------------------------------------------------------------------------");
 
         for (Scheme s : schemes.values()) {
             double[] tpsPerThread = new double[threadCounts.length];
@@ -117,9 +119,12 @@ public class MultiThreadAndBatchCryptoBenchmark {
                 tpsPerThread[tIdx] = runMultiThreadVerification(s, payload, threads);
             }
 
-            double speedup = tpsPerThread[3] / tpsPerThread[0];
-            System.out.printf("%-12s | %10.0f o/s | %10.0f o/s | %10.0f o/s | %10.0f o/s | %10.2fx\n",
-                    s.name, tpsPerThread[0], tpsPerThread[1], tpsPerThread[2], tpsPerThread[3], speedup);
+            double speedup = tpsPerThread[threadCounts.length - 1] / tpsPerThread[0];
+            System.out.printf("%-12s", s.name);
+            for (double tps : tpsPerThread) {
+                System.out.printf(" | %9.0f o/s", tps);
+            }
+            System.out.printf(" | %10.2fx\n", speedup);
         }
 
         // =========================================================================
@@ -151,7 +156,7 @@ public class MultiThreadAndBatchCryptoBenchmark {
 
     private static double runMultiThreadVerification(Scheme s, byte[] payload, int numThreads) throws Exception {
         ExecutorService executor = Executors.newFixedThreadPool(numThreads);
-        int opsPerThread = OPS_PER_BENCHMARK / numThreads;
+        int opsPerThread = Math.max(1000, OPS_PER_BENCHMARK / numThreads);
 
         // Warmup
         CountDownLatch warmupLatch = new CountDownLatch(numThreads);
