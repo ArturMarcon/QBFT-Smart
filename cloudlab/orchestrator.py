@@ -195,8 +195,12 @@ class CloudLabOrchestrator:
                         import shutil
                         shutil.copy(priv0, priv_f)
 
-    def sync_code_to_nodes(self, max_nodes=16):
+    def sync_code_to_nodes(self, max_nodes=None):
         """Distribute compiled binary & configs to active nodes via rsync."""
+        if max_nodes is None:
+            max_nodes = len(self.replica_ips)
+        else:
+            max_nodes = min(max_nodes, len(self.replica_ips))
         self.ensure_keys_exist(max_nodes)
         print(f"Syncing QBFT-Smart distribution to {max_nodes} replicas...")
         src_path = f"{self.dist_dir}/"
@@ -220,8 +224,12 @@ class CloudLabOrchestrator:
         os.system(f"chmod +x {self.dist_dir}/smartrun.sh 2>/dev/null")
         print("Sync complete.\n")
 
-    def kill_all_replicas(self, num_nodes=16):
+    def kill_all_replicas(self, num_nodes=None):
         """Kill any existing bftsmart JVM processes across replica nodes."""
+        if num_nodes is None:
+            num_nodes = len(self.replica_ips)
+        else:
+            num_nodes = min(num_nodes, len(self.replica_ips))
         for i in range(num_nodes):
             host = self.replica_ips[i]
             cmd = self._ssh_cmd(
@@ -639,6 +647,9 @@ class CloudLabOrchestrator:
     def dry_run(self, sizes, algos):
         print("=== DRY RUN MODE: Simulating experiment execution ===")
         for n in sizes:
+            if n > len(self.replica_ips):
+                print(f"\n[SKIP Topology N={n}]: Requested {n} replicas, but only {len(self.replica_ips)} are configured in nodes.json.")
+                continue
             f = F_MAP.get(n, (n - 1) // 3)
             print(f"\n[Topology N={n}, f={f}]")
             print("  Replicas to start:")
