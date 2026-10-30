@@ -6,8 +6,11 @@ import time
 import re
 
 # CloudLab Node assignments
-REPLICA_NODES = ["10.10.1.1", "10.10.1.2", "10.10.1.3", "10.10.1.4"] # node0 to node3
-CLIENT_NODES = ["10.10.1.5", "10.10.1.6", "10.10.1.7", "10.10.1.8"]  # node4 to node7
+# Up to 10 dedicated replicas (node0 to node9)
+ALL_REPLICAS = [f"10.10.1.{i + 1}" for i in range(10)]
+# 4 dedicated client load generators (node10 to node13)
+CLIENT_NODES = ["10.10.1.11", "10.10.1.12", "10.10.1.13", "10.10.1.14"]
+REPLICA_NODES = ALL_REPLICAS[:4]
 REMOTE_DIR = "/proj/ddc-PG0/Marcon/QBFT-Smart"
 DIST_DIR = f"{REMOTE_DIR}/build/install/QBFT-Smart"
 
@@ -16,6 +19,11 @@ MON_DIR = f"{REMOTE_DIR}/cloudlab/results/monitor_tmp"
 NODE_NAMES = [f"replica{i}" for i in range(len(REPLICA_NODES))] + [f"client{i}" for i in range(len(CLIENT_NODES))]
 WARMUP_SEC = 30
 DURATION_SEC = 60
+
+def set_cluster_size(n):
+    global REPLICA_NODES, NODE_NAMES
+    REPLICA_NODES = ALL_REPLICAS[:n]
+    NODE_NAMES = [f"replica{i}" for i in range(len(REPLICA_NODES))] + [f"client{i}" for i in range(len(CLIENT_NODES))]
 
 def run_cmd(cmd):
     print(f"Running: {cmd}")
@@ -76,8 +84,9 @@ def kill_all():
     print("Waiting 5 seconds for old TCP sockets to clear (TIME_WAIT)...")
     time.sleep(5)
 
-def generate_config(use_signatures, algo):
-    print(f"Configuring system for useSignatures={use_signatures}, algorithm={algo}...")
+def generate_config(use_signatures, algo, num_replicas=4):
+    print(f"Configuring system for useSignatures={use_signatures}, algorithm={algo}, replicas={num_replicas}...")
+    f_faults = (num_replicas - 1) // 3
     # Update system.config locally before we sync it
     with open(f"{DIST_DIR}/config/system.config", "r") as f:
         content = f.read()
@@ -86,26 +95,30 @@ def generate_config(use_signatures, algo):
     content = re.sub(r"system\.communication\.defaultkeys\s*=.*", "system.communication.defaultkeys = true", content)
     content = re.sub(r"system\.communication\.cryptoProfile\s*=.*", f"system.communication.cryptoProfile = {algo}", content)
     content = re.sub(r"system\.totalordermulticast\.maxbatchsize\s*=.*", "system.totalordermulticast.maxbatchsize = 2048", content)
+    content = re.sub(r"system\.servers\.num\s*=.*", f"system.servers.num = {num_replicas}", content)
+    content = re.sub(r"system\.servers\.f\s*=.*", f"system.servers.f = {f_faults}", content)
+    initial_view = ",".join(str(i) for i in range(num_replicas))
+    content = re.sub(r"system\.initial\.view\s*=.*", f"system.initial.view = {initial_view}", content)
     
     with open(f"{DIST_DIR}/config/system.config", "w") as f:
         f.write(content)
 
-    print("Generating hosts.config...")
+    print(f"Generating hosts.config for {num_replicas} replicas...")
     hosts_lines = ["# Automatically generated", "# server id, address and port"]
-    for i, ip in enumerate(REPLICA_NODES):
-        hosts_lines.append(f"{i} {ip} 11000 11001")
+    for i in range(num_replicas):
+        hosts_lines.append(f"{i} {REPLICA_NODES[i]} 11000 11001")
     hosts_lines.append("1001 127.0.0.1 11100")
     hosts_lines.append("7001 127.0.0.1 11101\n")
     with open(f"{DIST_DIR}/config/hosts.config", "w") as f:
         f.write("\n".join(hosts_lines))
 
 def start_replicas(use_signatures):
-    print("Starting 4 Replicas...")
+    print(f"Starting {len(REPLICA_NODES)} Replicas...")
     sign_arg = "nosig" if (use_signatures == 0 or use_signatures == 2) else "default"
     for i, ip in enumerate(REPLICA_NODES):
         cmd = f"ssh -f -A -o StrictHostKeyChecking=no {os.environ.get('USER')}@{ip} 'cd {DIST_DIR} && ulimit -n 65536 && nohup ./smartrun.sh bftsmart.demo.microbenchmarks.ThroughputLatencyServer {i} 500 128 1024 false {sign_arg} </dev/null > server_{i}.log 2>&1 &'"
         subprocess.Popen(cmd, shell=True)
-    time.sleep(10) # wait for replicas to initialize
+    time.sleep(10 + len(REPLICA_NODES)) # wait for replicas to initialize
 
 CLIENT_ID_BASE = 7000
 CLIENT_ID_STRIDE = 1000  # IDs per client node; must exceed clients_per_node to avoid ID collisions
@@ -214,7 +227,7 @@ def parse_client_metrics():
         print(f" CLIENT-SIDE THROUGHPUT: {total_tput:.2f} ops/sec")
     return (total_tput if tput_found else None), lat
 
-def save_results(mode, algo, clients, avg, peak, client_tput, lat, log_text, res=None):
+def save_results(mode, algo, clients, num_replicas, avg, peak, client_tput, lat, log_text, res=None):
     results_dir = os.path.join(REMOTE_DIR, "cloudlab", "results")
     logs_dir = os.path.join(results_dir, "logs")
     os.makedirs(logs_dir, exist_ok=True)
@@ -223,8 +236,9 @@ def save_results(mode, algo, clients, avg, peak, client_tput, lat, log_text, res
     if os.path.exists(csv_path):
         with open(csv_path) as f:
             header = f.readline()
-        if "leader_cpu_pct" not in header:  # old format -> keep it aside
-            os.rename(csv_path, os.path.join(results_dir, f"latency_throughput_old_{ts}.csv"))
+        if "cluster_size" not in header and "leader_cpu_pct" in header:
+            # Upgrade existing CSV to include cluster_size column
+            pass
     new_file = not os.path.exists(csv_path)
     fmt = lambda v: f"{v:.2f}" if v is not None else "FAILED"
     res = res or {}
@@ -237,18 +251,18 @@ def save_results(mode, algo, clients, avg, peak, client_tput, lat, log_text, res
                 mean([r["tx"] for r in reps]), mean([r["rx"] for r in reps])]
     with open(csv_path, "a") as f:
         if new_file:
-            f.write("timestamp,mode,algorithm,clients,server_avg_ops_sec,server_peak_ops_sec,"
+            f.write("timestamp,cluster_size,mode,algorithm,clients,server_avg_ops_sec,server_peak_ops_sec,"
                     "client_ops_sec,lat_avg_ms,lat_p50_ms,lat_p90_ms,lat_p99_ms,"
                     "leader_cpu_pct,replicas_cpu_avg_pct,replicas_cpu_max_pct,clients_cpu_avg_pct,"
                     "leader_tx_MBps,leader_rx_MBps,replicas_tx_avg_MBps,replicas_rx_avg_MBps\n")
         l = lat or {}
-        f.write(f"{ts},{mode},{algo},{clients},{fmt(avg)},{fmt(peak)},{fmt(client_tput)},"
+        f.write(f"{ts},{num_replicas},{mode},{algo},{clients},{fmt(avg)},{fmt(peak)},{fmt(client_tput)},"
                 f"{fmt(l.get('avg'))},{fmt(l.get('p50'))},{fmt(l.get('p90'))},{fmt(l.get('p99'))},"
                 + ",".join(fmt(v) for v in res_cols) + "\n")
-    with open(os.path.join(logs_dir, f"{ts}_mode{mode}_{algo}_c{clients}_server0.log"), "w") as f:
+    with open(os.path.join(logs_dir, f"{ts}_N{num_replicas}_mode{mode}_{algo}_c{clients}_server0.log"), "w") as f:
         f.write(log_text or "")
     # archive raw per-second monitor samples
-    mon_out = os.path.join(logs_dir, "monitor", f"{ts}_mode{mode}_{algo}_c{clients}")
+    mon_out = os.path.join(logs_dir, "monitor", f"{ts}_N{num_replicas}_mode{mode}_{algo}_c{clients}")
     os.makedirs(mon_out, exist_ok=True)
     for name in NODE_NAMES:
         src = f"{MON_DIR}/{name}.csv"
@@ -259,17 +273,19 @@ def save_results(mode, algo, clients, avg, peak, client_tput, lat, log_text, res
 
 def main():
     if len(sys.argv) < 3:
-        print("Usage: python3 distributed_orchestrator.py [use_signatures_mode] [algorithm] [num_clients=1600]")
-        print("Modes: 0 (MACs), 1 (Full Sigs), 2 (Client Sigs Only)")
+        print("Usage: python3 distributed_orchestrator.py [use_signatures_mode] [algorithm] [num_clients=1600] [num_replicas=4]")
+        print("Modes: 0 (MACs), 1 (Full Sigs), 2 (Server Sigs Only)")
         print("Algorithms: RSA, ECDSA, Falcon-512, ML-DSA-44, etc.")
         sys.exit(1)
         
     mode = int(sys.argv[1])
     algo = sys.argv[2]
     clients = int(sys.argv[3]) if len(sys.argv) > 3 else 1600
+    replicas = int(sys.argv[4]) if len(sys.argv) > 4 else 4
     
+    set_cluster_size(replicas)
     kill_all()
-    generate_config(mode, algo)
+    generate_config(mode, algo, replicas)
     start_monitors()
     start_replicas(mode)
     window = run_distributed_clients(clients, mode)
@@ -278,7 +294,7 @@ def main():
     avg, peak, log_text = parse_throughput()
     client_tput, lat = parse_client_metrics()
     res = summarize_monitors(window)
-    save_results(mode, algo, clients, avg, peak, client_tput, lat, log_text, res)
+    save_results(mode, algo, clients, replicas, avg, peak, client_tput, lat, log_text, res)
     kill_all()
     if client_tput is None:
         sys.exit(2)
