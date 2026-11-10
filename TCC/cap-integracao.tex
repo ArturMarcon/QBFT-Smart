@@ -1,0 +1,114 @@
+%----------------------------------------------------------------------------------
+% Capítulo 4 -- Integração da Criptografia Pós-Quântica ao BFT-SMaRt
+%----------------------------------------------------------------------------------
+\chapter{Integração da Criptografia Pós-Quântica ao BFT-SMaRt}
+\label{ch:integracao}
+
+Este capítulo descreve as modificações feitas no BFT-SMaRt para suportar assinaturas pós-quânticas. O princípio que orientou a integração foi o da \textbf{substituição direta}: trocar as primitivas criptográficas sem alterar a lógica do protocolo de consenso, de modo que qualquer diferença de desempenho observada possa ser atribuída às próprias primitivas. A Figura~\ref{fig:arquitetura} resume a arquitetura resultante, e as seções seguintes detalham cada componente.
+
+\begin{figure}[htb]
+\centering
+\includegraphics[width=\textwidth]{fig/arquitetura_integracao.pdf}
+\caption{\label{fig:arquitetura}Arquitetura da integração. Um perfil criptográfico declarado no arquivo de configuração determina o algoritmo, o provedor e o carregador de chaves usados por todo o sistema.}
+\end{figure}
+
+\section{Seleção do esquema por perfil criptográfico}
+
+Na versão original, o BFT-SMaRt permite escolher o algoritmo de assinatura e seu provedor por meio de parâmetros independentes, o que facilita combinações inconsistentes (por exemplo, um algoritmo associado a um carregador de chaves de outro tipo). Para tornar a troca de esquemas segura e reprodutível, foi criado um único parâmetro, \code{system.communication.cryptoProfile}, interpretado pela classe \code{Configuration} durante a inicialização de cada processo. A partir do perfil, a classe define três itens coerentes entre si: o nome do algoritmo na \textit{Java Cryptography Architecture} (JCA), o provedor que o implementa e o carregador de chaves. A Tabela~\ref{tab:perfis} lista os perfis disponíveis.
+
+\begin{table}[htb]
+\centering
+\caption{\label{tab:perfis}Perfis criptográficos disponíveis e sua tradução para a JCA.}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lllll}
+\toprule
+\textbf{Perfil} & \textbf{Algoritmo JCA} & \textbf{Provedor} & \textbf{Parâmetros} & \textbf{Carregador de chaves} \\
+\midrule
+\code{RSA}         & \code{SHA256withRSA}   & SunRsaSign & 2048 bits         & \code{RSAKeyLoader} \\
+\code{ECDSA}       & \code{SHA256withECDSA} & BC         & secp256k1         & \code{ECDSAKeyLoader} \\
+\code{Falcon-512}  & \code{Falcon}          & BCPQC      & \code{falcon\_512}  & \code{PQCKeyLoader} \\
+\code{Falcon-1024} & \code{Falcon}          & BCPQC      & \code{falcon\_1024} & \code{PQCKeyLoader} \\
+\code{ML-DSA-44}   & \code{Dilithium}       & BCPQC      & \code{dilithium2}   & \code{PQCKeyLoader} \\
+\code{ML-DSA-65}   & \code{Dilithium}       & BCPQC      & \code{dilithium3}   & \code{PQCKeyLoader} \\
+\code{ML-DSA-87}   & \code{Dilithium}       & BCPQC      & \code{dilithium5}   & \code{PQCKeyLoader} \\
+\code{SLH-DSA}     & \code{SPHINCSPlus}     & BCPQC      & \code{sha2\_128s}/\code{f} & \code{PQCKeyLoader} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Nos esquemas pós-quânticos, o nível de segurança não é parte do nome do algoritmo na JCA, mas da própria chave: uma chave gerada com os parâmetros \code{dilithium3}, por exemplo, faz com que o mesmo objeto \code{Signature}, criado para o algoritmo \code{Dilithium}, produza assinaturas ML-DSA-65. Por isso, a escolha do nível é feita na geração das chaves, descrita na Seção~\ref{sec:chaves}.
+
+As implementações utilizadas são as da versão 1.77 do Bouncy Castle~\cite{bouncycastle}, que atualizou o Dilithium e o SPHINCS+ para os rascunhos dos padrões FIPS 204 e FIPS 205. Os conjuntos de parâmetros e os tamanhos de chaves e assinaturas correspondem aos do ML-DSA e do SLH-DSA finais; por isso, este texto usa os nomes padronizados. As pequenas diferenças de formato entre os rascunhos e as versões finais dos padrões não alteram de forma relevante os custos medidos.
+
+\section{Provedores criptográficos}
+
+A JCA desacopla a interface de programação dos algoritmos (classes como \code{Signature} e \code{KeyFactory}) das implementações, fornecidas por \textit{provedores}. Os provedores nativos da JVM não implementam esquemas pós-quânticos, de modo que foi necessário registrar o provedor Bouncy Castle (BC), que também oferece ECDSA sobre a curva secp256k1, e seu provedor pós-quântico (BCPQC). O registro é feito dinamicamente no método de inicialização da classe utilitária \code{TOMUtil}, que centraliza as operações criptográficas do BFT-SMaRt: se os provedores não estiverem presentes, são adicionados com \code{Security.addProvider}. Em seguida, o método \code{getSigEngine} passa a criar os objetos de assinatura com o par (algoritmo, provedor) definido pelo perfil, e os métodos \code{signMessage} e \code{verifySignature}, usados por todo o código do protocolo, passam a operar com o esquema escolhido sem nenhuma alteração adicional.
+
+\section{Geração e carregamento de chaves}
+\label{sec:chaves}
+
+O BFT-SMaRt pressupõe que cada processo conheça, antes da execução, as chaves públicas dos demais. Para os esquemas pós-quânticos, foram desenvolvidas duas classes:
+
+\begin{itemize}
+    \item \code{PQCKeyGenerator}: ferramenta executada antes da implantação, que gera os pares de chaves de réplicas e clientes para um perfil e os grava em \code{config/keysPQC/<perfil>/}, com as chaves públicas no formato X.509 (\code{public\_key\_<id>}) e as privadas no formato PKCS\#8 (\code{private\_key\_<id>});
+    \item \code{PQCKeyLoader}: implementação da interface \code{KeyLoader} do BFT-SMaRt que lê esses arquivos e reconstrói as chaves com uma \code{KeyFactory} do provedor BCPQC; o carregador também informa à configuração o nome do algoritmo na JCA.
+\end{itemize}
+
+O carregador é instanciado por reflexão a partir do perfil, o que permite acrescentar novos esquemas sem alterar a classe \code{Configuration}. Uma característica dessa implementação teve consequências nos resultados e por isso é registrada aqui: o \code{PQCKeyLoader} não mantém as chaves em memória, de modo que cada chamada a \code{getPublicKey} ou \code{getPrivateKey} lê o arquivo correspondente e decodifica a chave novamente. Os carregadores clássicos, quando configurados com chaves padrão, decodificam a chave a partir de uma constante em memória. Na maior parte do protocolo isso é irrelevante, pois as chaves são obtidas uma única vez na inicialização; o efeito aparece apenas onde a chave é obtida a cada operação, como discutido na Seção~\ref{sec:gargalo}.
+
+\section{Pontos de uso das assinaturas e modos de operação}
+\label{sec:modos}
+
+Para separar os diferentes custos introduzidos pelas assinaturas, os experimentos exploram o parâmetro \code{useSignatures} do BFT-SMaRt, que define três modos de operação. A Figura~\ref{fig:fluxo} mostra, sobre o fluxo de mensagens de uma instância de consenso, onde as assinaturas são geradas e verificadas, e a Tabela~\ref{tab:modos} resume o que cada modo exercita.
+
+\begin{figure}[htb]
+\centering
+\includegraphics[width=\textwidth]{fig/fluxo_mensagens.pdf}
+\caption{\label{fig:fluxo}Fluxo de mensagens de uma instância de consenso do BFT-SMaRt com $N=4$ e pontos em que assinaturas são geradas (A) e verificadas (V). Para legibilidade, apenas uma requisição é mostrada; na prática, cada instância decide um lote.}
+\end{figure}
+
+\begin{itemize}
+    \item \textbf{Modo 0 (\code{useSignatures = 0}).} Os clientes não assinam requisições. A única assinatura no caminho crítico é a da mensagem ACCEPT de cada réplica (A2), produzida uma vez por instância de consenso e, portanto, amortizada entre todas as requisições do lote. Esse modo mede o custo de proteger as provas de consenso com o esquema escolhido.
+    \item \textbf{Modo 1 (\code{useSignatures = 1}).} É o cenário de autenticação completa. Cada requisição é assinada pelo cliente no nível do protocolo (A1) e verificada pelas réplicas ao ser recebida, nas \textit{threads} de rede, em paralelo entre clientes (V1). Além disso, a carga útil gerada pelo cliente de \textit{benchmark} contém uma segunda assinatura, verificada pela aplicação durante a execução (V2), como faria um serviço que valida transações assinadas. Assim, cada requisição transporta duas assinaturas, e a verificação V2 ocorre na \textit{thread} de entrega, de forma sequencial.
+    \item \textbf{Modo 2 (\code{useSignatures = 2}).} É um modo de \textit{benchmark} do BFT-SMaRt: os clientes não assinam, mas cada réplica verifica, para cada requisição recebida, uma assinatura fixa gerada na inicialização, usando objetos de verificação mantidos por \textit{thread}. O modo isola o custo computacional da verificação paralelizada, sem que nenhum byte de assinatura trafegue nas requisições.
+\end{itemize}
+
+\begin{table}[htb]
+\centering
+\caption{\label{tab:modos}Operações criptográficas exercitadas em cada modo de operação.}
+\small
+\begin{tabular}{lccc}
+\toprule
+\textbf{Operação} & \textbf{Modo 0} & \textbf{Modo 1} & \textbf{Modo 2} \\
+\midrule
+Assinatura da requisição pelo cliente (A1)                  & ---  & sim     & --- \\
+Verificação nas \textit{threads} de rede (V1)               & ---  & sim     & sim (fixa) \\
+Assinatura do ACCEPT por instância (A2)                     & sim  & sim     & sim \\
+Verificação na \textit{thread} de entrega (V2)              & ---  & sim     & --- \\
+Bytes de assinatura por requisição                          & 0    & $2|\sigma|$ & 0 \\
+\bottomrule
+\end{tabular}
+
+\vspace{2pt}
+{\footnotesize No Modo 2, a assinatura verificada é sempre a mesma, gerada na inicialização da réplica.}
+\end{table}
+
+Os três modos formam um desenho de experimento complementar: a comparação entre o Modo 0 e o Modo 2 indica o custo da verificação quando ela pode ser paralelizada, e a comparação entre o Modo 2 e o Modo 1 indica o efeito conjunto de transmitir as assinaturas e de verificá-las em uma etapa sequencial.
+
+\section{Instrumentação para os experimentos}
+
+Além da integração, foram desenvolvidos ou adaptados os seguintes artefatos de medição:
+
+\begin{itemize}
+    \item \textbf{Cliente de carga com duração fixa.} O cliente de \textit{benchmark} do BFT-SMaRt (\code{ThroughputLatencyClient}) foi modificado para operar por tempo, e não por número de operações: cada cliente executa em laço fechado durante 60 segundos, dos quais os 30 primeiros são descartados como aquecimento. A vazão é medida no lado dos clientes, contando apenas as operações concluídas na janela estável, e a latência de cada operação de um cliente amostrador é registrada para o cálculo da média e dos percentis.
+    \item \textbf{Microbenchmarks criptográficos.} Quatro programas medem, fora do sistema distribuído, o custo de assinar e verificar com cada esquema (\code{CryptoCpuBenchmark}), a escalabilidade da verificação com o número de \textit{threads} e o tempo de verificação de um lote (\code{MultiThreadAndBatchCryptoBenchmark}), o efeito do tamanho da mensagem separado do custo criptográfico (\code{PaddingDecouplingExperiment}) e o custo criptográfico da troca de líder (\code{ViewChangeCryptoBenchmark}).
+    \item \textbf{Orquestração e monitoramento.} \textit{Scripts} em Python configuram o sistema para cada combinação de modo, algoritmo, número de clientes e número de réplicas, distribuem os processos pelas máquinas, coletam os resultados e registram, a cada segundo e em cada máquina, a utilização de cada núcleo de processador e o tráfego da interface de rede experimental.
+\end{itemize}
+
+\section{Validação funcional}
+\label{sec:validacao}
+
+Antes dos experimentos de desempenho, a integração foi validada funcionalmente com a aplicação de exemplo do BFT-SMaRt (um contador replicado), com quatro réplicas em uma única máquina. Para RSA, ECDSA, Falcon-512 e ML-DSA-65, sucessivas operações de incremento foram ordenadas e executadas de forma consistente em todas as réplicas. Ainda na etapa de TCC I, com o Falcon-512, também foi provocada a falha do líder durante a execução: as réplicas restantes detectaram a falha por esgotamento de temporizador, trocaram as mensagens assinadas da fase de sincronização e elegeram um novo líder, e o processamento foi retomado, o que confirma que as assinaturas pós-quânticas funcionam também no caminho de recuperação do protocolo.
+
+O SLH-DSA, por outro lado, não completou nem a primeira operação. Na variante 128s, cada assinatura leva cerca de 1,8 segundo (Seção~\ref{sec:res-micro}), valor próximo do temporizador de requisições, de 2 segundos: as réplicas suspeitaram do líder antes que ele pudesse concluir a instância de consenso, iniciaram trocas de regência sucessivas, cujas mensagens também precisam ser assinadas, e o cliente desistiu após 40 segundos. Por esse motivo, o SLH-DSA foi avaliado apenas nos microbenchmarks.

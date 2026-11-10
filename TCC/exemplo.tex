@@ -1,0 +1,131 @@
+%----------------------------------------------------------------------------------
+% Trabalho de Conclusão de Curso II -- Bacharelado em Ciência da Computação (PUCRS)
+% Impacto de Desempenho da Criptografia Pós-Quântica em Protocolos de Consenso BFT
+%
+% Arquivo principal. Os capítulos estão em arquivos separados (cap-*.tex).
+% Compilar com pdflatex + bibtex (estilo tcc-num).
+%----------------------------------------------------------------------------------
+\documentclass[portuguese,oneside]{tcc}
+
+%----------------------------------------------------------------
+% Pacotes adicionais
+% (a classe já carrega fontenc, inputenc, babel, geometry, helvet,
+%  amsmath, amssymb, url, xcolor[table], array, float, setspace)
+%----------------------------------------------------------------
+\usepackage{graphicx}
+\usepackage{acronym}
+\usepackage{multirow}
+\usepackage{nicefrac}
+\usepackage{booktabs}
+% Impede que figuras e tabelas ultrapassem o início da seção seguinte (\FloatBarrier).
+\usepackage{placeins}
+
+% Atalhos usados no texto
+\newcommand{\us}{\,$\mu$s}
+\newcommand{\sig}{|\sigma|}
+\newcommand{\code}[1]{\texttt{#1}}
+
+%----------------------------------------------------------------
+% Autor, título, tipo de trabalho, curso e orientador
+%----------------------------------------------------------------
+\author{Artur Zanette Marcon}
+
+\title{Impacto de Desempenho da Criptografia Pós-Quântica (PQC) em Protocolos de Consenso BFT}
+      {Performance Impact of Post-Quantum Cryptography (PQC) on BFT Consensus Protocols}
+
+%\tipotrabalho{\ptci}        % Proposta de Trabalho de Conclusão
+%\tipotrabalho{\tci}         % Trabalho de Conclusão I
+\tipotrabalho{\tcii}         % Trabalho de Conclusão II
+
+\curso{\cc} % Ciência da Computação
+
+\orientador{Luis Fernando Dotti}
+
+\begin{document}
+
+%----------------------------------------------------------------
+% Dedicatória / epígrafe / agradecimentos (opcionais).
+% Descomente e preencha se desejar.
+%----------------------------------------------------------------
+%\dedicatoria{}
+
+%\begin{agradecimentos}
+%Ao Prof. Luis Fernando Dotti, pela orientação ...
+%\end{agradecimentos}
+
+%----------------------------------------------------------------
+% Resumo
+%----------------------------------------------------------------
+\begin{resumo}{criptografia pós-quântica, tolerância a falhas bizantinas, BFT-SMaRt, ML-DSA, Falcon, avaliação de desempenho}
+A perspectiva de computadores quânticos capazes de executar o algoritmo de Shor ameaça os esquemas de assinatura digital clássicos, como o RSA e o ECDSA, usados por protocolos de consenso tolerantes a falhas bizantinas (BFT) para autenticar clientes e réplicas. A criptografia pós-quântica (PQC), recentemente padronizada pelo NIST, oferece substitutos, mas com assinaturas muito maiores e custos computacionais diferentes. Este trabalho integra os esquemas pós-quânticos ML-DSA, Falcon e SLH-DSA à biblioteca BFT-SMaRt e avalia o impacto dessa troca em um cluster de máquinas físicas dedicadas, variando o número de réplicas e de clientes e usando três modos de operação que isolam os custos de assinar e de verificar. Quando apenas as réplicas assinam as provas de consenso, os esquemas pós-quânticos mantêm a maior parte do desempenho obtido com os esquemas clássicos. Quando os clientes também assinam cada requisição, o desempenho cai de forma acentuada para todos os esquemas, inclusive os clássicos; a causa não é o tamanho das assinaturas na rede, que permaneceu longe de seu limite, mas uma etapa de verificação executada sequencialmente na réplica. Quando essa verificação é feita em paralelo, os esquemas pós-quânticos mais eficientes alcançam o desempenho do ECDSA. O SLH-DSA, por sua vez, mostrou-se lento demais para o caminho crítico do protocolo. Conclui-se que a transição para a criptografia pós-quântica em protocolos BFT é viável, com perdas moderadas, desde que a verificação de assinaturas seja paralelizada e que o custo de assinatura seja considerado na escolha do esquema; nesse cenário, o ML-DSA-44 apresentou o melhor equilíbrio entre custo e tamanho.
+\end{resumo}
+
+%----------------------------------------------------------------
+% Abstract
+%----------------------------------------------------------------
+\begin{abstract}{post-quantum cryptography, Byzantine fault tolerance, BFT-SMaRt, ML-DSA, Falcon, performance evaluation}
+The prospect of quantum computers able to run Shor's algorithm threatens classical digital signature schemes, such as RSA and ECDSA, which Byzantine fault-tolerant (BFT) consensus protocols use to authenticate clients and replicas. Post-quantum cryptography (PQC), recently standardized by NIST, offers replacements, but with much larger signatures and different computational costs. This work integrates the post-quantum schemes ML-DSA, Falcon and SLH-DSA into the BFT-SMaRt library and evaluates the impact of this change on a cluster of dedicated physical machines, varying the number of replicas and clients and using three operating modes that isolate the costs of signing and verifying. When only the replicas sign the consensus proofs, the post-quantum schemes retain most of the performance obtained with classical schemes. When clients also sign every request, performance drops sharply for all schemes, including the classical ones; the cause is not the size of the signatures on the network, which remained far from its limit, but a verification step executed sequentially at the replica. When this verification is done in parallel, the most efficient post-quantum schemes match the performance of ECDSA. SLH-DSA, in turn, proved too slow for the critical path of the protocol. We conclude that migrating BFT protocols to post-quantum cryptography is feasible with moderate losses, provided that signature verification is parallelized and that the signing cost is taken into account when choosing the scheme; in this setting, ML-DSA-44 offered the best balance between cost and size.
+\end{abstract}
+
+%----------------------------------------------------------------
+% Listas e sumário
+%----------------------------------------------------------------
+\listoffigures
+\listoftables
+\listofacronyms
+\begin{acronym}
+    \item[ACCEPT] Terceira fase do VP-Consensus, cuja mensagem assinada compõe a prova da decisão
+    \item[BC] Bouncy Castle (provedor criptográfico para Java)
+    \item[BCPQC] Bouncy Castle Post-Quantum Provider
+    \item[BFT] Byzantine Fault Tolerance (Tolerância a Falhas Bizantinas)
+    \item[CFT] Crash Fault Tolerance (Tolerância a Falhas de Parada)
+    \item[CPU] Central Processing Unit
+    \item[CRQC] Cryptographically Relevant Quantum Computer (computador quântico criptograficamente relevante)
+    \item[ECDSA] Elliptic Curve Digital Signature Algorithm
+    \item[FIPS] Federal Information Processing Standards
+    \item[FN-DSA] FFT over NTRU-Lattice-Based Digital Signature Algorithm (Falcon)
+    \item[JCA] Java Cryptography Architecture
+    \item[JVM] Java Virtual Machine
+    \item[LWE] Learning With Errors
+    \item[MAC] Message Authentication Code (Código de Autenticação de Mensagem)
+    \item[ML-DSA] Module-Lattice-Based Digital Signature Algorithm
+    \item[MSS] Maximum Segment Size
+    \item[MTU] Maximum Transmission Unit
+    \item[NIST] National Institute of Standards and Technology
+    \item[NTT] Number-Theoretic Transform
+    \item[PBFT] Practical Byzantine Fault Tolerance
+    \item[PQC] Post-Quantum Cryptography (Criptografia Pós-Quântica)
+    \item[RSA] Rivest-Shamir-Adleman
+    \item[SIS] Short Integer Solution
+    \item[SLH-DSA] Stateless Hash-Based Digital Signature Algorithm
+    \item[SMR] State Machine Replication (Replicação de Máquina de Estados)
+    \item[TCP] Transmission Control Protocol
+    \item[TLS] Transport Layer Security
+    \item[VP-Consensus] Validated and Provable Consensus
+\end{acronym}
+\tableofcontents
+
+%----------------------------------------------------------------
+% Capítulos
+%----------------------------------------------------------------
+\include{cap-introducao}
+\include{cap-fundamentacao}
+\include{cap-trabalhos}
+\include{cap-integracao}
+\include{cap-metodologia}
+\include{cap-resultados}
+\include{cap-conclusao}
+
+%----------------------------------------------------------------
+% Referências
+%----------------------------------------------------------------
+\bibliographystyle{tcc-num}
+\bibliography{exemplo-bib}
+
+%----------------------------------------------------------------
+% Apêndices
+%----------------------------------------------------------------
+\appendix
+\include{apendices}
+
+\end{document}

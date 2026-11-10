@@ -1,0 +1,131 @@
+%----------------------------------------------------------------------------------
+% Capítulo 5 -- Metodologia Experimental
+%----------------------------------------------------------------------------------
+\chapter{Metodologia Experimental}
+\label{ch:metodologia}
+
+Este capítulo descreve como os experimentos foram planejados e executados. A Seção~\ref{sec:hipoteses} relaciona as perguntas de pesquisa às hipóteses testadas; as Seções~\ref{sec:ambiente} e~\ref{sec:config} descrevem o ambiente e a configuração do sistema; a Seção~\ref{sec:campanhas} apresenta os fatores, níveis e campanhas experimentais; e as Seções~\ref{sec:metricas} e~\ref{sec:qualidade} definem as métricas e os cuidados adotados para garantir a qualidade dos dados.
+
+\section{Hipóteses}
+\label{sec:hipoteses}
+
+As perguntas Q1 a Q4 (Seção~\ref{sec:problema}) foram traduzidas em duas hipóteses concorrentes sobre a origem da degradação, cada uma com previsões verificáveis:
+
+\begin{itemize}
+    \item \textbf{H1 -- gargalo de rede.} A degradação é causada principalmente pelo volume de dados. Se H1 for verdadeira, a vazão deve cair com o tamanho da assinatura e com o número de réplicas, a utilização do enlace do líder deve se aproximar da capacidade da rede quando o sistema satura, e a diferença entre o Modo 1 (que transmite assinaturas) e o Modo 2 (que verifica sem transmitir) deve crescer com $N$.
+    \item \textbf{H2 -- gargalo de processamento.} A degradação é causada principalmente pelo custo de assinar e verificar. Se H2 for verdadeira, a vazão de saturação deve acompanhar o custo das operações criptográficas, inclusive quando os tamanhos de mensagem forem iguais, e o enlace de rede deve permanecer longe da saturação.
+\end{itemize}
+
+H1 corresponde à hipótese formulada na proposta deste trabalho. As duas hipóteses não são mutuamente exclusivas: o objetivo é determinar qual efeito domina em cada modo de operação e em cada escala.
+
+\section{Ambiente experimental}
+\label{sec:ambiente}
+
+Os experimentos distribuídos foram executados no CloudLab~\cite{duplyakin2019cloudlab}, uma infraestrutura para pesquisa em sistemas que oferece acesso exclusivo a máquinas físicas (\textit{bare-metal}), sem virtualização e sem compartilhamento com outros usuários. Esse isolamento é importante neste estudo, pois variações de desempenho causadas por máquinas virtuais vizinhas poderiam ser confundidas com o efeito das primitivas. Todas as máquinas utilizadas são do tipo \code{c220g5}, do cluster de Wisconsin, com a configuração da Tabela~\ref{tab:hardware}.
+
+\begin{table}[htb]
+\centering
+\caption{\label{tab:hardware}Configuração das máquinas utilizadas (CloudLab, tipo \code{c220g5}).}
+\small
+\begin{tabular}{ll}
+\toprule
+\textbf{Componente} & \textbf{Especificação} \\
+\midrule
+Processador & 2 $\times$ Intel Xeon Silver 4114, 2,2 GHz (20 núcleos físicos, 40 \textit{threads}) \\
+Memória & 192 GB DDR4 ECC \\
+Rede experimental & Ethernet 10 Gbit/s dedicada (rede local privada do experimento) \\
+Sistema operacional & Ubuntu 22.04 LTS \\
+Ambiente Java & OpenJDK 17 \\
+Bibliotecas & BFT-SMaRt (versão modificada), Bouncy Castle 1.77, Netty \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Cada réplica executou em uma máquina exclusiva, e os clientes foram distribuídos igualmente entre quatro máquinas adicionais, também exclusivas, de modo que a geração de carga não competisse por recursos com as réplicas. Uma máquina separada coordenou os experimentos. Os microbenchmarks criptográficos foram executados em uma máquina do mesmo tipo.
+
+\section{Configuração do sistema}
+\label{sec:config}
+
+A Tabela~\ref{tab:config} resume os parâmetros do BFT-SMaRt e da carga de trabalho. Os parâmetros não listados mantiveram os valores padrão da biblioteca.
+
+\begin{table}[htb]
+\centering
+\caption{\label{tab:config}Principais parâmetros do sistema e da carga de trabalho.}
+\small
+\begin{tabular}{p{6.2cm}p{7.8cm}}
+\toprule
+\textbf{Parâmetro} & \textbf{Valor} \\
+\midrule
+Réplicas e falhas toleradas & $N \in \{4, 7, 10\}$, $f = (N-1)/3$ \\
+Tamanho máximo do lote & 2.048 requisições \\
+Espera para formar lote & nenhuma (o líder propõe assim que possível) \\
+Filas de entrada e saída & 500.000 mensagens \\
+\textit{Threads} de resposta & 16 \\
+Período de \textit{checkpoint} & 1.024 instâncias \\
+Temporizador de requisições & 15 s nas campanhas C1 e C2; 2 s (valor padrão da biblioteca) na C4; na C3, 15 ou 2 s (ver Seção~\ref{sec:qualidade}) \\
+Canais entre réplicas & TLS 1.2, \code{ECDHE-ECDSA-AES128-GCM-SHA256} \\
+Chaves & um par de chaves por esquema, compartilhado pelos processos (\code{defaultkeys}) \\
+\midrule
+Aplicação & \code{ThroughputLatencyServer} (sem estado relevante) \\
+Carga útil da requisição & 0 bytes, mais as assinaturas no Modo 1 \\
+Tamanho da resposta & 128 bytes \\
+Modelo de carga & sistema fechado, sem tempo de espera entre requisições \\
+Duração de cada execução & 60 s, sendo os 30 s iniciais descartados como aquecimento \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+A carga útil vazia é uma escolha deliberada: ela faz com que o tamanho das mensagens seja determinado quase exclusivamente pelas assinaturas, maximizando a sensibilidade dos experimentos ao efeito estudado. Da mesma forma, o servidor de \textit{benchmark} não executa nenhuma lógica de aplicação, de modo que todo o custo medido é do protocolo e da criptografia. O uso de um único par de chaves por esquema não altera o custo das operações, que depende apenas dos parâmetros do esquema.
+
+\section{Fatores, níveis e campanhas}
+\label{sec:campanhas}
+
+Os experimentos distribuídos variaram quatro fatores: o \textbf{algoritmo de assinatura} (RSA-2048, ECDSA secp256k1, Falcon-512, Falcon-1024, ML-DSA-44, ML-DSA-65 e ML-DSA-87), o \textbf{modo de operação} (0, 1 e 2), o \textbf{número de clientes simultâneos} (4, 20, 40, 100, 200, 400, 800, 1.200 e 1.600) e o \textbf{número de réplicas} (4, 7 e 10). Como um projeto fatorial completo exigiria 567 combinações, cada uma com vários minutos de execução, os experimentos foram organizados em campanhas complementares, listadas na Tabela~\ref{tab:campanhas}.
+
+\begin{table}[htb]
+\centering
+\caption{\label{tab:campanhas}Campanhas experimentais.}
+\small
+\begin{tabular}{p{3.2cm}p{6.6cm}p{4.2cm}}
+\toprule
+\textbf{Campanha} & \textbf{Desenho} & \textbf{Execuções} \\
+\midrule
+C1 -- carga crescente & $N=4$; 7 algoritmos $\times$ 3 modos $\times$ 9 níveis de clientes & 315 (2 repetições nos Modos 0 e 1; 1 no Modo 2) \\
+C2 -- escalabilidade & $N \in \{4, 7, 10\}$; 1.600 clientes; 7 algoritmos $\times$ 3 modos & 63 \\
+C3 -- saturação com $N=7$ & Modo 1; RSA, ECDSA, Falcon-512 e ML-DSA-44; 100 a 1.200 clientes & 16 \\
+C4 -- falha do líder & $N=4$; Modo 1; 400 clientes; 6 algoritmos; líder encerrado cerca de 18 s após o início da carga & 6 \\
+\midrule
+M1 -- custo isolado & assinatura e verificação em 1 \textit{thread}, carga útil de 250 bytes & 9 esquemas \\
+M2 -- tamanho $\times$ custo & mensagens de tamanho natural e normalizado para 4.877 bytes em TCP local & 6 esquemas \\
+M3 -- paralelismo e lotes & verificação com 1 a 40 \textit{threads}; lotes de 10 a 500 assinaturas & 6 esquemas \\
+M4 -- troca de líder & assinatura das provas e verificação de $2f+1$ provas pelo novo líder & 6 esquemas $\times$ 3 valores de $N$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Nos microbenchmarks M1, cada medição consistiu em 10.000 operações após 2.000 operações de aquecimento do compilador \textit{just-in-time} da JVM; para o SLH-DSA, cujas operações são muito mais lentas, foram usadas 200 (variante 128s) e 500 (variante 128f) operações. No M2, a mensagem de cada esquema foi enviada por um \textit{socket} TCP local em 5.000 requisições sequenciais, com e sem preenchimento (\textit{padding}) até 4.877 bytes, que é o tamanho da maior mensagem natural (carga útil de 250 bytes mais uma assinatura ML-DSA-87); assim, o efeito do tamanho pode ser separado do efeito do custo de verificação. No M4, cada réplica do quórum assina sua prova ACCEPT e sua mensagem STOP, e o novo líder verifica sequencialmente as $2(2f+1)$ assinaturas recebidas, como no protocolo de troca de regência.
+
+\section{Métricas}
+\label{sec:metricas}
+
+As métricas coletadas em cada execução distribuída foram:
+
+\begin{itemize}
+    \item \textbf{Vazão}, em operações por segundo, medida nos clientes: soma, sobre todos os clientes, das operações concluídas na janela estável, dividida pela duração da janela. É a métrica principal, pois reflete o serviço efetivamente entregue.
+    \item \textbf{Latência} de ponta a ponta, do envio da requisição ao recebimento das respostas necessárias, medida por um cliente amostrador; são reportados a média e o percentil 99 (p99).
+    \item \textbf{Utilização de processador}, por máquina e por núcleo, amostrada a cada segundo e expressa como porcentagem da capacidade total (40 \textit{threads} de hardware).
+    \item \textbf{Tráfego de rede}, em MB/s transmitidos e recebidos na interface experimental de cada máquina, amostrado a cada segundo.
+\end{itemize}
+
+As métricas de recursos foram calculadas como médias sobre a janela estável. A partir delas foram derivadas duas métricas usadas na análise: os \textbf{bytes transmitidos pelo líder por operação}, dados pela razão entre a taxa de transmissão do líder e a vazão, e o \textbf{tempo de serviço por operação} na saturação, $D = 1/X$, que indica quanto tempo de uma etapa sequencial cada operação consumiria para produzir a vazão observada.
+
+\section{Qualidade dos dados}
+\label{sec:qualidade}
+
+Três verificações foram feitas para avaliar a confiabilidade das medições. Primeiro, a \textbf{lei de Little}: em um sistema fechado com $C$ clientes, o produto entre vazão e latência média deve ser igual a $C$. Nas execuções com 1.600 clientes da campanha C1, o produto $X \cdot R$ ficou entre 1.508 e 1.606, ou seja, a até 6\% do valor esperado em todos os 21 casos, o que indica que vazão e latência foram medidas de forma consistente. O mesmo teste justificou não utilizar o contador de vazão da própria réplica de \textit{benchmark}, também registrado pela instrumentação: nas execuções com 1.600 clientes dos Modos 0 e 2, o produto entre esse contador e a latência média ficou, em mediana, entre 40\% e 68\% do número de clientes, o que mostra que ele subestima a vazão quando a taxa é elevada. Segundo, a \textbf{variação entre repetições}: nos Modos 0 e 1 da campanha C1, a diferença entre as duas repetições de cada configuração teve mediana de 1,7\% e máximo de 11,5\% da média, e de no máximo 7,8\% a partir de 400 clientes. Terceiro, a \textbf{variação entre campanhas}: as execuções com $N=4$ da campanha C2, realizadas em outra data e em outro conjunto de máquinas do mesmo tipo, obtiveram vazões de 2\% a 12\% menores que as configurações equivalentes da campanha C1 (mediana de 4,6\%). Por esse motivo, as comparações entre diferentes valores de $N$ são feitas sempre dentro da mesma campanha.
+
+Além disso, as execuções foram inspecionadas para descartar falhas. Uma série inicial de execuções do Modo 2 apresentou exceções de verificação de assinatura e utilização de recursos próxima de zero: por um erro no \textit{script} de orquestração, as réplicas eram iniciadas à espera de requisições assinadas, enquanto os clientes, como previsto no Modo 2, não as assinavam. Essas execuções foram descartadas e repetidas após a correção, e apenas as repetições válidas compõem os resultados. Para verificar se houve trocas de líder durante as medições, examinou-se o tráfego transmitido por cada réplica, registrado a cada segundo: como somente o líder difunde os lotes completos de requisições, ele é a réplica que mais transmite. Em todas as 394 execuções válidas das campanhas C1 a C3, a réplica 0, líder inicial, permaneceu como a que mais transmite durante toda a janela de medição, sem interrupções de tráfego, o que indica que não houve troca de líder.
+
+A versão do código usada em cada campanha foi identificada pelo histórico do repositório, pois as varreduras gravavam nele seus resultados a cada algoritmo concluído (Apêndice~\ref{ap:reproducao}). Entre as campanhas C1 e C4, a biblioteca e a aplicação de \textit{benchmark} não foram alteradas; as mudanças restringiram-se aos \textit{scripts} de orquestração e de monitoramento. Entre as duas repetições da C1, por exemplo, o monitoramento passou a registrar também a utilização de cada núcleo, sem alterar o cálculo da utilização total, e as repetições coincidem, com razão mediana de 1,00 entre elas na vazão, na utilização de processador e no tráfego. Execuções anteriores, feitas em setembro em máquinas do Emulab e em 4 de outubro, antes da instrumentação de recursos, assim como uma primeira versão dos microbenchmarks em um nó ARM (\code{m400}) do CloudLab, serviram apenas para depurar a automação e não compõem os resultados.
+
+Por fim, o valor do temporizador de requisições na campanha C3 não pôde ser determinado com certeza. O \textit{script} da campanha C4, executada imediatamente antes nas mesmas máquinas, grava o valor de 2~s no arquivo de configuração compartilhado e não restaura o anterior, e o \textit{script} de orquestração não redefine esse parâmetro; os 15~s originais só teriam voltado se a distribuição tivesse sido recompilada entre as duas campanhas, o que não pode ser confirmado. A incerteza não afeta os resultados: a maior latência p99 da C3 foi de 714~ms, bem abaixo de 2~s, e não houve troca de líder em nenhuma execução.

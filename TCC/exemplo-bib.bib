@@ -1,0 +1,454 @@
+%----------------------------------------------------------------------------------
+% Referências bibliográficas do TCC II
+% "Impacto de Desempenho da Criptografia Pós-Quântica em Protocolos de Consenso BFT"
+%
+% Observação: em 10/11/2026, todas as entradas foram conferidas (autores, título, veículo,
+% ano e páginas) contra os registros oficiais: Crossref (DOI), arXiv, OpenAlex, NIST e
+% os documentos originais.
+% Entradas da proposta (TCC I) que não puderam ser localizadas foram removidas.
+%----------------------------------------------------------------------------------
+
+%==================================================================================
+% Consenso, tolerância a falhas e replicação de máquina de estados
+%==================================================================================
+
+@article{lamport1982byzantine,
+  author    = {Leslie Lamport and Robert Shostak and Marshall Pease},
+  title     = {The {B}yzantine Generals Problem},
+  journal   = {ACM Transactions on Programming Languages and Systems},
+  volume    = {4},
+  number    = {3},
+  pages     = {382--401},
+  year      = {1982}
+}
+
+@article{fischer1985impossibility,
+  author    = {Michael J. Fischer and Nancy A. Lynch and Michael S. Paterson},
+  title     = {Impossibility of Distributed Consensus with One Faulty Process},
+  journal   = {Journal of the ACM},
+  volume    = {32},
+  number    = {2},
+  pages     = {374--382},
+  year      = {1985}
+}
+
+@article{dwork1988consensus,
+  author    = {Cynthia Dwork and Nancy Lynch and Larry Stockmeyer},
+  title     = {Consensus in the Presence of Partial Synchrony},
+  journal   = {Journal of the ACM},
+  volume    = {35},
+  number    = {2},
+  pages     = {288--323},
+  year      = {1988}
+}
+
+@article{schneider1990implementing,
+  author    = {Fred B. Schneider},
+  title     = {Implementing Fault-Tolerant Services Using the State Machine Approach: A Tutorial},
+  journal   = {ACM Computing Surveys},
+  volume    = {22},
+  number    = {4},
+  pages     = {299--319},
+  year      = {1990}
+}
+
+@book{cachin2011introduction,
+  author    = {Christian Cachin and Rachid Guerraoui and Lu{\'i}s Rodrigues},
+  title     = {Introduction to Reliable and Secure Distributed Programming},
+  edition   = {2},
+  publisher = {Springer},
+  address   = {Berlin},
+  year      = {2011}
+}
+
+@inproceedings{castro1999practical,
+  author    = {Miguel Castro and Barbara Liskov},
+  title     = {Practical {B}yzantine Fault Tolerance},
+  booktitle = {Proceedings of the 3rd Symposium on Operating Systems Design and Implementation (OSDI)},
+  pages     = {173--186},
+  year      = {1999}
+}
+
+@article{castro2002practical,
+  author    = {Miguel Castro and Barbara Liskov},
+  title     = {Practical {B}yzantine Fault Tolerance and Proactive Recovery},
+  journal   = {ACM Transactions on Computer Systems},
+  volume    = {20},
+  number    = {4},
+  pages     = {398--461},
+  year      = {2002}
+}
+
+@inproceedings{bessani2014state,
+  author    = {Alysson Bessani and Jo{\~a}o Sousa and Eduardo E. P. Alchieri},
+  title     = {State Machine Replication for the Masses with {BFT-SMaRt}},
+  booktitle = {Proceedings of the 44th Annual IEEE/IFIP International Conference on Dependable Systems and Networks (DSN)},
+  pages     = {355--362},
+  year      = {2014}
+}
+
+@inproceedings{sousa2012byzantine,
+  author    = {Jo{\~a}o Sousa and Alysson Bessani},
+  title     = {From {B}yzantine Consensus to {BFT} State Machine Replication: A Latency-Optimal Transformation},
+  booktitle = {Proceedings of the 9th European Dependable Computing Conference (EDCC)},
+  pages     = {37--48},
+  year      = {2012}
+}
+
+@inproceedings{bessani2013efficiency,
+  author    = {Alysson Bessani and Marcel Santos and Jo{\~a}o Felix and Nuno Neves and Miguel Correia},
+  title     = {On the Efficiency of Durable State Machine Replication},
+  booktitle = {Proceedings of the 2013 USENIX Annual Technical Conference (USENIX ATC)},
+  pages     = {169--180},
+  year      = {2013}
+}
+
+@inproceedings{clement2009making,
+  author    = {Allen Clement and Edmund Wong and Lorenzo Alvisi and Mike Dahlin and Mirco Marchetti},
+  title     = {Making {B}yzantine Fault Tolerant Systems Tolerate {B}yzantine Faults},
+  booktitle = {Proceedings of the 6th USENIX Symposium on Networked Systems Design and Implementation (NSDI)},
+  pages     = {153--168},
+  year      = {2009}
+}
+
+@inproceedings{yin2019hotstuff,
+  author    = {Maofan Yin and Dahlia Malkhi and Michael K. Reiter and Guy {Golan Gueta} and Ittai Abraham},
+  title     = {{HotStuff}: {BFT} Consensus with Linearity and Responsiveness},
+  booktitle = {Proceedings of the 2019 ACM Symposium on Principles of Distributed Computing (PODC)},
+  pages     = {347--356},
+  year      = {2019}
+}
+
+@inproceedings{gueta2019sbft,
+  author    = {Guy {Golan Gueta} and Ittai Abraham and Shelly Grossman and Dahlia Malkhi and Benny Pinkas and Michael Reiter and Dragos-Adrian Seredinschi and Orr Tamir and Alin Tomescu},
+  title     = {{SBFT}: A Scalable and Decentralized Trust Infrastructure},
+  booktitle = {Proceedings of the 49th Annual IEEE/IFIP International Conference on Dependable Systems and Networks (DSN)},
+  pages     = {568--580},
+  year      = {2019}
+}
+
+@inproceedings{boneh2001short,
+  author    = {Dan Boneh and Ben Lynn and Hovav Shacham},
+  title     = {Short Signatures from the {W}eil Pairing},
+  booktitle = {Advances in Cryptology -- ASIACRYPT 2001},
+  series    = {Lecture Notes in Computer Science},
+  volume    = {2248},
+  pages     = {514--532},
+  publisher = {Springer},
+  year      = {2001}
+}
+
+%==================================================================================
+% Criptografia clássica e ameaça quântica
+%==================================================================================
+
+@article{rivest1978method,
+  author    = {Ronald L. Rivest and Adi Shamir and Leonard Adleman},
+  title     = {A Method for Obtaining Digital Signatures and Public-Key Cryptosystems},
+  journal   = {Communications of the ACM},
+  volume    = {21},
+  number    = {2},
+  pages     = {120--126},
+  year      = {1978}
+}
+
+@techreport{nist2023fips186,
+  author      = {{National Institute of Standards and Technology}},
+  title       = {Digital Signature Standard ({DSS})},
+  type        = {FIPS PUB},
+  number      = {186-5},
+  institution = {U.S. Department of Commerce},
+  address     = {Gaithersburg, MD},
+  year        = {2023},
+  note        = {DOI: 10.6028/NIST.FIPS.186-5}
+}
+
+@article{shor1997polynomial,
+  author    = {Peter W. Shor},
+  title     = {Polynomial-Time Algorithms for Prime Factorization and Discrete Logarithms on a Quantum Computer},
+  journal   = {SIAM Journal on Computing},
+  volume    = {26},
+  number    = {5},
+  pages     = {1484--1509},
+  year      = {1997}
+}
+
+@inproceedings{grover1996fast,
+  author    = {Lov K. Grover},
+  title     = {A Fast Quantum Mechanical Algorithm for Database Search},
+  booktitle = {Proceedings of the 28th Annual ACM Symposium on Theory of Computing (STOC)},
+  pages     = {212--219},
+  year      = {1996}
+}
+
+@article{gidney2021factor,
+  author    = {Craig Gidney and Martin Eker{\aa}},
+  title     = {How to Factor 2048 Bit {RSA} Integers in 8 Hours Using 20 Million Noisy Qubits},
+  journal   = {Quantum},
+  volume    = {5},
+  pages     = {433},
+  year      = {2021}
+}
+
+@misc{gidney2025factor,
+  author        = {Craig Gidney},
+  title         = {How to Factor 2048 Bit {RSA} Integers with Less than a Million Noisy Qubits},
+  note          = {Preprint arXiv:2505.15917},
+  url           = {https://arxiv.org/abs/2505.15917},
+  urlaccessdate = {nov. 2026},
+  year          = {2025}
+}
+
+@article{mosca2018cybersecurity,
+  author    = {Michele Mosca},
+  title     = {Cybersecurity in an Era with Quantum Computers: Will We Be Ready?},
+  journal   = {IEEE Security \& Privacy},
+  volume    = {16},
+  number    = {5},
+  pages     = {38--41},
+  year      = {2018}
+}
+
+@article{bernstein2017post,
+  author    = {Daniel J. Bernstein and Tanja Lange},
+  title     = {Post-Quantum Cryptography},
+  journal   = {Nature},
+  volume    = {549},
+  number    = {7671},
+  pages     = {188--194},
+  year      = {2017}
+}
+
+%==================================================================================
+% Padrões e esquemas pós-quânticos
+%==================================================================================
+
+@techreport{nist2024fips203,
+  author      = {{National Institute of Standards and Technology}},
+  title       = {Module-Lattice-Based Key-Encapsulation Mechanism Standard},
+  type        = {FIPS PUB},
+  number      = {203},
+  institution = {U.S. Department of Commerce},
+  address     = {Gaithersburg, MD},
+  year        = {2024},
+  note        = {DOI: 10.6028/NIST.FIPS.203}
+}
+
+@techreport{nist2024fips204,
+  author      = {{National Institute of Standards and Technology}},
+  title       = {Module-Lattice-Based Digital Signature Standard},
+  type        = {FIPS PUB},
+  number      = {204},
+  institution = {U.S. Department of Commerce},
+  address     = {Gaithersburg, MD},
+  year        = {2024},
+  note        = {DOI: 10.6028/NIST.FIPS.204}
+}
+
+@techreport{nist2024fips205,
+  author      = {{National Institute of Standards and Technology}},
+  title       = {Stateless Hash-Based Digital Signature Standard},
+  type        = {FIPS PUB},
+  number      = {205},
+  institution = {U.S. Department of Commerce},
+  address     = {Gaithersburg, MD},
+  year        = {2024},
+  note        = {DOI: 10.6028/NIST.FIPS.205}
+}
+
+@techreport{nist2026ir8547,
+  author      = {Dustin Moody and Ray Perlner and Andrew Regenscheid and Angela Robinson and David Cooper},
+  title       = {Transition to Post-Quantum Cryptography Standards},
+  type        = {NIST IR},
+  number      = {8547},
+  institution = {National Institute of Standards and Technology},
+  address     = {Gaithersburg, MD},
+  year        = {2026},
+  note        = {DOI: 10.6028/NIST.IR.8547}
+}
+
+@article{ducas2018dilithium,
+  author    = {L{\'e}o Ducas and Eike Kiltz and Tancr{\`e}de Lepoint and Vadim Lyubashevsky and Peter Schwabe and Gregor Seiler and Damien Stehl{\'e}},
+  title     = {{CRYSTALS-Dilithium}: A Lattice-Based Digital Signature Scheme},
+  journal   = {IACR Transactions on Cryptographic Hardware and Embedded Systems},
+  volume    = {2018},
+  number    = {1},
+  pages     = {238--268},
+  year      = {2018}
+}
+
+@techreport{fouque2020falcon,
+  author      = {Pierre-Alain Fouque and Jeffrey Hoffstein and Paul Kirchner and Vadim Lyubashevsky and Thomas Pornin and Thomas Prest and Thomas Ricosset and Gregor Seiler and William Whyte and Zhenfei Zhang},
+  title       = {{Falcon}: Fast-{F}ourier Lattice-Based Compact Signatures over {NTRU}},
+  type        = {Especificação submetida ao processo de padronização PQC do NIST, versão},
+  number      = {1.2},
+  institution = {National Institute of Standards and Technology},
+  year        = {2020}
+}
+
+@inproceedings{bernstein2019sphincs,
+  author    = {Daniel J. Bernstein and Andreas H{\"u}lsing and Stefan K{\"o}lbl and Ruben Niederhagen and Joost Rijneveld and Peter Schwabe},
+  title     = {The {SPHINCS}+ Signature Framework},
+  booktitle = {Proceedings of the 2019 ACM SIGSAC Conference on Computer and Communications Security (CCS)},
+  pages     = {2129--2146},
+  year      = {2019}
+}
+
+@misc{bouncycastle,
+  author        = {{Legion of the Bouncy Castle}},
+  title         = {Bouncy Castle Crypto {APIs} for {J}ava},
+  note          = {Versão 1.77},
+  url           = {https://www.bouncycastle.org},
+  urlaccessdate = {nov. 2026},
+  year          = {2023}
+}
+
+%==================================================================================
+% Desempenho de PQC em protocolos e sistemas distribuídos (trabalhos relacionados)
+%==================================================================================
+
+@misc{schemitt2025assessing,
+  author        = {Alison Gon{\c{c}}alves Schemitt and Henrique Fan da Silva and Roben Castagna Lunardi and Diego Kreutz and Rodrigo Brand{\~a}o Mansilha and Avelino Francisco Zorzo},
+  title         = {Assessing the Impact of Post-Quantum Digital Signature Algorithms on Blockchains},
+  note          = {Preprint arXiv:2510.09271},
+  url           = {https://arxiv.org/abs/2510.09271},
+  urlaccessdate = {nov. 2026},
+  year          = {2025}
+}
+
+@inproceedings{sikeridis2020post,
+  author    = {Dimitrios Sikeridis and Panos Kampanakis and Michael Devetsikiotis},
+  title     = {Post-Quantum Authentication in {TLS} 1.3: A Performance Study},
+  booktitle = {Proceedings of the Network and Distributed System Security Symposium (NDSS)},
+  year      = {2020}
+}
+
+@inproceedings{paquin2020benchmarking,
+  author    = {Christian Paquin and Douglas Stebila and Goutam Tamvada},
+  title     = {Benchmarking Post-Quantum Cryptography in {TLS}},
+  booktitle = {Post-Quantum Cryptography (PQCrypto 2020)},
+  series    = {Lecture Notes in Computer Science},
+  volume    = {12100},
+  pages     = {72--91},
+  publisher = {Springer},
+  year      = {2020}
+}
+
+@inproceedings{raavi2021security,
+  author    = {Manohar Raavi and Simeon Wuthier and Pranav Chandramouli and Yaroslav Balytskyi and Xiaobo Zhou and Sang-Yoon Chang},
+  title     = {Security Comparisons and Performance Analyses of Post-Quantum Signature Algorithms},
+  booktitle = {Applied Cryptography and Network Security (ACNS 2021)},
+  series    = {Lecture Notes in Computer Science},
+  volume    = {12727},
+  pages     = {424--447},
+  publisher = {Springer},
+  year      = {2021}
+}
+
+@inproceedings{holcomb2021pqfabric,
+  author    = {Amelia Holcomb and Geovandro C. C. F. Pereira and Bhargav Das and Michele Mosca},
+  title     = {{PQFabric}: A Permissioned Blockchain Secure from Both Classical and Quantum Attacks},
+  booktitle = {Proceedings of the 2021 IEEE International Conference on Blockchain and Cryptocurrency (ICBC)},
+  pages     = {1--9},
+  year      = {2021}
+}
+
+@article{fernandez2020towards,
+  author    = {Tiago M. Fern{\'a}ndez-Caram{\'e}s and Paula Fraga-Lamas},
+  title     = {Towards Post-Quantum Blockchain: A Review on Blockchain Cryptography Resistant to Quantum Computing Attacks},
+  journal   = {IEEE Access},
+  volume    = {8},
+  pages     = {21091--21116},
+  year      = {2020}
+}
+
+@article{allende2023quantum,
+  author    = {Marcos Allende and Diego L{\'o}pez Le{\'o}n and Sergio Cer{\'o}n and others},
+  title     = {Quantum-Resistance in Blockchain Networks},
+  journal   = {Scientific Reports},
+  volume    = {13},
+  pages     = {5664},
+  year      = {2023}
+}
+
+@article{gomes2023fortifying,
+  author    = {Jorao Gomes and Sajjad Khan and Davor Svetinovic},
+  title     = {Fortifying the Blockchain: A Systematic Review and Classification of Post-Quantum Consensus Solutions for Enhanced Security and Resilience},
+  journal   = {IEEE Access},
+  volume    = {11},
+  pages     = {74088--74100},
+  year      = {2023}
+}
+
+@article{parida2023post,
+  author    = {Nikhil Kumar Parida and Chandrashekar Jatoth and V. Dinesh Reddy and Md. Muzakkir Hussain and Jamilurahman Faizi},
+  title     = {Post-Quantum Distributed Ledger Technology: A Systematic Survey},
+  journal   = {Scientific Reports},
+  volume    = {13},
+  pages     = {20729},
+  year      = {2023}
+}
+
+@inproceedings{nash2025sok,
+  author    = {Aleck Nash and Christian Eduardo {Terron Garcia} and Henry Chimal-Dzul and Kim-Kwang Raymond Choo},
+  title     = {{SoK}: Blockchain Consensus in the Quantum Age},
+  booktitle = {Proceedings of the 7th ACM International Symposium on Blockchain and Secure Critical Infrastructure (BSCI)},
+  pages     = {1--12},
+  year      = {2025},
+  note      = {DOI: 10.1145/3709016.3737798}
+}
+
+@misc{ko2026cad,
+  author        = {Hyug Jun Ko and Soo Hyuk Choi},
+  title         = {Consensus Authorization Digest ({CAD}) Enables Quantum-Resistant Blockchains for Any {PQC} Signature},
+  note          = {Preprint Research Square, DOI: 10.21203/rs.3.rs-8890873/v1},
+  url           = {https://doi.org/10.21203/rs.3.rs-8890873/v1},
+  urlaccessdate = {nov. 2026},
+  year          = {2026}
+}
+
+%==================================================================================
+% Redes, infraestrutura experimental e análise de desempenho
+%==================================================================================
+
+@inproceedings{kent1987fragmentation,
+  author    = {Christopher A. Kent and Jeffrey C. Mogul},
+  title     = {Fragmentation Considered Harmful},
+  booktitle = {Proceedings of the ACM SIGCOMM Workshop on Frontiers in Computer Communications Technology},
+  pages     = {390--401},
+  year      = {1987}
+}
+
+@inproceedings{duplyakin2019cloudlab,
+  author    = {Dmitry Duplyakin and Robert Ricci and Aleksander Maricq and Gary Wong and Jonathon Duerig and Eric Eide and Leigh Stoller and Mike Hibler and David Johnson and Kirk Webb and Aditya Akella and Kuangching Wang and Glenn Ricart and Larry Landweber and Chip Elliott and Michael Zink and Emmanuel Cecchet and Snigdhaswin Kar and Prabodh Mishra},
+  title     = {The Design and Operation of {CloudLab}},
+  booktitle = {Proceedings of the 2019 USENIX Annual Technical Conference (USENIX ATC)},
+  pages     = {1--14},
+  year      = {2019}
+}
+
+@book{jain1991art,
+  author    = {Raj Jain},
+  title     = {The Art of Computer Systems Performance Analysis: Techniques for Experimental Design, Measurement, Simulation, and Modeling},
+  publisher = {John Wiley \& Sons},
+  address   = {New York},
+  year      = {1991}
+}
+
+@article{little1961proof,
+  author    = {John D. C. Little},
+  title     = {A Proof for the Queuing Formula: {$L = \lambda W$}},
+  journal   = {Operations Research},
+  volume    = {9},
+  number    = {3},
+  pages     = {383--387},
+  year      = {1961}
+}
+
+@inproceedings{amdahl1967validity,
+  author    = {Gene M. Amdahl},
+  title     = {Validity of the Single Processor Approach to Achieving Large Scale Computing Capabilities},
+  booktitle = {Proceedings of the AFIPS Spring Joint Computer Conference},
+  pages     = {483--485},
+  year      = {1967}
+}
