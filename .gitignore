@@ -11,3 +11,8 @@ build
 # Ignore IntelliJ IDEA setting folder
 .idea
 /gradle.properties
+
+# Local archives (Overleaf exports, session backups) and Python bytecode
+TCC_*.zip
+QBFT-Smart_sessao_*.zip
+__pycache__/

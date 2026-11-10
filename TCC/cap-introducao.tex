@@ -1,0 +1,64 @@
+%----------------------------------------------------------------------------------
+% Capítulo 1 -- Introdução
+%----------------------------------------------------------------------------------
+\chapter{Introdução}
+\label{ch:introducao}
+
+Serviços que precisam permanecer corretos mesmo quando parte de seus componentes falha ou é comprometida por um atacante dependem de protocolos de consenso tolerantes a falhas bizantinas (\textit{Byzantine Fault Tolerance}, BFT). Esses protocolos permitem que um conjunto de réplicas concorde sobre a ordem em que as requisições são executadas, mesmo que algumas delas se comportem de forma arbitrária ou maliciosa~\cite{lamport1982byzantine,castro1999practical}. Desde o PBFT~\cite{castro1999practical}, essa classe de protocolos deixou de ser apenas um resultado teórico e passou a sustentar sistemas reais, como serviços de coordenação, bancos de dados replicados e plataformas de registro distribuído permissionadas~\cite{bessani2014state}.
+
+Por trás de cada decisão de um protocolo BFT há criptografia. Para que uma réplica correta não seja enganada por uma réplica maliciosa, as mensagens precisam ser autenticadas; e, em vários pontos do protocolo, essa autenticação precisa ser verificável por terceiros, o que exige assinaturas digitais. No BFT-SMaRt~\cite{bessani2014state}, a biblioteca utilizada neste trabalho, assinaturas autenticam as requisições dos clientes (quando habilitado), compõem as provas que atestam cada decisão de consenso e sustentam o protocolo de troca de líder. Atualmente, essas assinaturas são produzidas com esquemas clássicos, como o RSA~\cite{rivest1978method} e o ECDSA~\cite{nist2023fips186}.
+
+A segurança desses esquemas depende da dificuldade de fatorar inteiros grandes e de calcular logaritmos discretos, problemas que um computador quântico suficientemente grande resolveria em tempo polinomial com o algoritmo de Shor~\cite{shor1997polynomial}. Embora tal máquina ainda não exista, as estimativas de recursos necessários vêm caindo rapidamente: em 2021, estimava-se que fatorar uma chave RSA de 2048 bits exigiria cerca de 20 milhões de qubits físicos~\cite{gidney2021factor}; em 2025, a estimativa caiu para menos de um milhão~\cite{gidney2025factor}. Em resposta, o NIST concluiu em 2024 a padronização dos primeiros algoritmos pós-quânticos, entre eles o ML-DSA (FIPS 204) e o SLH-DSA (FIPS 205) para assinaturas digitais~\cite{nist2024fips204,nist2024fips205}, e o Falcon está em processo de padronização como FN-DSA. O mesmo instituto estabeleceu um cronograma de transição que descontinua os algoritmos de chave pública vulneráveis a partir de 2030 e os proíbe a partir de 2035~\cite{nist2026ir8547}.
+
+A substituição, entretanto, não é neutra do ponto de vista de desempenho. Uma assinatura ECDSA ocupa cerca de 64 bytes, enquanto uma assinatura ML-DSA-65 ocupa 3.309 bytes e uma SLH-DSA pode ultrapassar 17 mil bytes~\cite{nist2024fips204,nist2024fips205}. Os custos de assinar e de verificar também mudam, e não necessariamente na mesma direção: há esquemas pós-quânticos que verificam mais rápido que o ECDSA, mas assinam mais devagar, e vice-versa. Como protocolos BFT trocam mensagens entre todas as réplicas e acumulam assinaturas em certificados de quórum, é natural suspeitar que esses efeitos se amplifiquem no nível do sistema, seja pelo volume de dados transmitido, seja pelo processamento adicional nas réplicas.
+
+\section{Problema de pesquisa}
+\label{sec:problema}
+
+Grande parte das avaliações de algoritmos pós-quânticos mede custos isolados, como tempo de assinatura e verificação em um único núcleo, ou analisa protocolos de segurança de transporte, como o TLS~\cite{paquin2020benchmarking,sikeridis2020post}. Estudos voltados a \textit{blockchains} costumam projetar o efeito desses custos por simulação~\cite{schemitt2025assessing} ou discutir o problema de forma qualitativa~\cite{fernandez2020towards,gomes2023fortifying}. Falta, portanto, uma medição de ponta a ponta que mostre como as primitivas padronizadas se comportam dentro de um protocolo BFT real, sob carga, e que identifique \emph{qual recurso} passa a limitar o desempenho.
+
+Na proposta deste trabalho (TCC I), a hipótese de partida era de que o principal gargalo seria a rede: o tamanho das assinaturas, multiplicado pela comunicação entre todas as réplicas, inflaria os certificados de quórum, fragmentaria pacotes e reduziria a vazão. Este trabalho testa essa hipótese experimentalmente e, como se verá, a refina. A questão central que orienta a pesquisa é:
+
+\begin{quote}
+\textit{Qual é o impacto, em vazão e latência, de substituir as assinaturas clássicas por assinaturas pós-quânticas padronizadas em um protocolo BFT de uso real, e qual componente do sistema passa a limitar o desempenho?}
+\end{quote}
+
+Essa questão desdobra-se em quatro perguntas específicas:
+
+\begin{enumerate}
+    \item[\textbf{Q1.}] Quanto desempenho se perde ao trocar RSA e ECDSA por ML-DSA, Falcon e SLH-DSA, considerando separadamente cada papel que as assinaturas exercem no protocolo?
+    \item[\textbf{Q2.}] A degradação é causada principalmente pelo volume de dados transmitido (tamanho das assinaturas) ou pelo processamento (custo de assinar e verificar)?
+    \item[\textbf{Q3.}] Como o impacto evolui quando o número de réplicas aumenta?
+    \item[\textbf{Q4.}] Quais esquemas e quais decisões de projeto tornam a migração viável?
+\end{enumerate}
+
+\section{Objetivos}
+\label{sec:objetivos}
+
+O objetivo geral deste trabalho é \textbf{quantificar e explicar o impacto de desempenho da adoção de assinaturas digitais pós-quânticas no protocolo de consenso BFT do BFT-SMaRt}, identificando os gargalos resultantes e os cenários em que a migração é viável. Para isso, foram definidos os seguintes objetivos específicos:
+
+\begin{itemize}
+    \item integrar ao BFT-SMaRt os esquemas ML-DSA, Falcon e SLH-DSA de forma modular e configurável, sem alterar a lógica do protocolo de consenso;
+    \item definir uma metodologia experimental capaz de separar o custo de assinar, o custo de verificar e o custo de transmitir assinaturas;
+    \item medir vazão, latência, uso de processador e tráfego de rede em um ambiente \textit{bare-metal}, variando o algoritmo, a carga de clientes e o número de réplicas;
+    \item explicar os resultados com base no código do sistema e em modelos simples de desempenho, distinguindo efeitos de rede, de processamento e de serialização;
+    \item derivar recomendações práticas para a migração de protocolos BFT para criptografia pós-quântica.
+\end{itemize}
+
+\section{Contribuições}
+\label{sec:contribuicoes}
+
+As principais contribuições deste trabalho são:
+
+\begin{itemize}
+    \item \textbf{Integração modular de perfis pós-quânticos no BFT-SMaRt.} Um único parâmetro de configuração seleciona o esquema de assinatura (RSA, ECDSA, Falcon-512/1024, ML-DSA-44/65/87 ou SLH-DSA), incluindo geração e carregamento de chaves e registro dinâmico dos provedores criptográficos (Capítulo~\ref{ch:integracao}).
+    \item \textbf{Uma metodologia de três modos de operação} que isola o custo de assinar provas de consenso, o custo completo de autenticar clientes e o custo de verificação paralelizada, permitindo atribuir a degradação observada a causas específicas (Capítulo~\ref{ch:metodologia}).
+    \item \textbf{Uma avaliação experimental abrangente} em um cluster \textit{bare-metal} do CloudLab, com sete algoritmos, três modos, de 4 a 1.600 clientes e de 4 a 10 réplicas, totalizando 400 execuções do sistema distribuído (incluindo uma curva de saturação com sete réplicas e a injeção de falha do líder), complementadas por microbenchmarks de custo criptográfico, paralelismo e troca de líder (Capítulo~\ref{ch:resultados}).
+    \item \textbf{Uma análise de gargalo} que mostra que, nas escalas avaliadas, o limite de desempenho está no processamento sequencial de assinaturas, e não na rede, e que valida um modelo simples para o volume de bytes por operação, $(N-1)\cdot 2|\sigma|$.
+    \item \textbf{Recomendações de projeto} para a adoção de assinaturas pós-quânticas em protocolos BFT, como a paralelização da verificação, o uso de esquemas com assinatura rápida nas provas de consenso e o cuidado com custos fixos por chamada nas bibliotecas criptográficas.
+\end{itemize}
+
+\section{Organização do texto}
+\label{sec:organizacao}
+
+O restante deste documento está organizado da seguinte forma. O Capítulo~\ref{ch:fundamentacao} apresenta os fundamentos de consenso BFT, do BFT-SMaRt e da criptografia pós-quântica. O Capítulo~\ref{ch:trabalhos} discute os trabalhos relacionados. O Capítulo~\ref{ch:integracao} descreve a integração dos esquemas pós-quânticos ao BFT-SMaRt. O Capítulo~\ref{ch:metodologia} detalha a metodologia experimental, e o Capítulo~\ref{ch:resultados} apresenta e discute os resultados. Por fim, o Capítulo~\ref{ch:conclusao} resume as conclusões, as limitações e os trabalhos futuros.

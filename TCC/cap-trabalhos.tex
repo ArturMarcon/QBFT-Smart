@@ -1,0 +1,62 @@
+%----------------------------------------------------------------------------------
+% Capítulo 3 -- Trabalhos Relacionados
+%----------------------------------------------------------------------------------
+\chapter{Trabalhos Relacionados}
+\label{ch:trabalhos}
+
+A literatura sobre o impacto da criptografia pós-quântica em sistemas distribuídos pode ser organizada em quatro grupos: avaliações do custo isolado das primitivas, estudos sobre protocolos de rede, trabalhos sobre \textit{blockchains} e registros distribuídos e propostas de mitigação arquitetural. Este capítulo discute cada grupo e posiciona o presente trabalho em relação a eles.
+
+\section{Custo isolado das primitivas}
+
+Os primeiros estudos comparativos concentraram-se no desempenho dos próprios algoritmos. Raavi et al.~\cite{raavi2021security} compararam os três finalistas de assinatura da terceira rodada do processo do NIST (Dilithium, Falcon e Rainbow) quanto à segurança e ao desempenho, inclusive no estabelecimento de conexões TLS 1.3, evidenciando que não há um esquema dominante: o Dilithium foi o mais rápido, enquanto o Falcon gerou os menores certificados.
+
+Mais próximo deste trabalho, Schemitt et al.~\cite{schemitt2025assessing} avaliaram sete esquemas pós-quânticos, entre eles ML-DSA, Falcon e SLH-DSA, nos níveis de segurança 1 a 5, comparando-os ao ECDSA usado no Bitcoin e no Ethereum. Os autores mediram geração de chaves, assinatura e verificação e projetaram o efeito desses custos em uma simulação de \textit{blockchain}. Um resultado contraintuitivo é que, em níveis mais altos de segurança, alguns esquemas pós-quânticos superam o ECDSA; o ML-DSA, por exemplo, verificou assinaturas mais rápido que o ECDSA. Os autores desaconselham o SLH-DSA quando o desempenho é prioritário e, embora não tenham medido tamanhos, ressaltam que chaves e assinaturas maiores também precisam ser consideradas.
+
+Esses trabalhos fornecem a linha de base de custo de cada primitiva, mas não capturam efeitos que só aparecem dentro de um sistema em operação: em que \textit{thread} cada operação é executada, quantas vezes cada assinatura é transmitida e quais custos fixos acompanham cada chamada à biblioteca criptográfica. Como se verá no Capítulo~\ref{ch:resultados}, esses efeitos podem dominar o desempenho.
+
+\section{Criptografia pós-quântica em protocolos de rede}
+
+Um segundo grupo de trabalhos estudou a substituição de primitivas em protocolos de segurança de transporte. Paquin, Stebila e Tamvada~\cite{paquin2020benchmarking} mediram o estabelecimento de sessões TLS 1.3 com mecanismos de encapsulamento de chaves e assinaturas pós-quânticos sob diferentes condições de rede emuladas, mostrando que perdas de pacotes acima de 3--5\% passam a afetar significativamente os algoritmos cujas mensagens ocupam muitos pacotes, enquanto, em condições reais de rede, a latência esconde a maior parte do custo dos algoritmos de computação mais lenta. Sikeridis, Kampanakis e Devetsikiotis~\cite{sikeridis2020post} avaliaram a autenticação pós-quântica no TLS 1.3 e apontaram o Dilithium e o Falcon como os candidatos mais viáveis, destacando que cadeias de certificados grandes podem exceder a janela inicial de congestionamento do TCP e acrescentar viagens de ida e volta ao estabelecimento da conexão.
+
+Esses resultados são relevantes porque mostram que o efeito do tamanho depende do regime de rede. No BFT-SMaRt, entretanto, as conexões entre réplicas são de longa duração e as mensagens com assinaturas circulam continuamente no caso normal do protocolo, de modo que o custo relevante não é o do estabelecimento de sessões, mas o do processamento e da transmissão em regime permanente.
+
+\section{\textit{Blockchains} e registros distribuídos pós-quânticos}
+
+A preocupação com a ameaça quântica em \textit{blockchains} é documentada em revisões amplas. Fernández-Caramés e Fraga-Lamas~\cite{fernandez2020towards} analisaram a criptografia empregada em \textit{blockchains} e os esquemas pós-quânticos candidatos a substituí-la. Parida et al.~\cite{parida2023post} realizaram um levantamento sistemático sobre registros distribuídos pós-quânticos, e Gomes, Khan e Svetinovic~\cite{gomes2023fortifying} classificaram 29 estudos sobre consenso pós-quântico, concluindo que essas soluções podem fortalecer a segurança e a resiliência dos sistemas e discutindo as lacunas que persistem. Mais recentemente, Nash et al.~\cite{nash2025sok} sistematizaram a literatura de 2019 a 2024 sobre protocolos de consenso resistentes a ataques quânticos. Por serem revisões, esses trabalhos consolidam resultados da literatura em vez de produzir novas medições.
+
+Entre os trabalhos experimentais, Holcomb et al.~\cite{holcomb2021pqfabric} construíram o PQFabric, uma versão do Hyperledger Fabric com assinaturas híbridas (clássica e pós-quântica). Os autores concluíram que, com o algoritmo adequado, o desempenho é comparável ao do Fabric original, mas observaram que chaves e assinaturas grandes aumentam o tempo de \textit{hashing} a ponto de, em alguns casos, ele se tornar comparável ao tempo de assinar ou verificar, ou seja, um custo indireto que não aparece em microbenchmarks das primitivas. Allende et al.~\cite{allende2023quantum} propuseram e implantaram uma arquitetura resistente a ataques quânticos para uma rede de \textit{blockchain} permissionada baseada em Ethereum, combinando assinaturas pós-quânticas em transações com canais de comunicação pós-quânticos, e demonstraram sua viabilidade operacional.
+
+Esses estudos tratam majoritariamente das assinaturas de transações e da identidade dos participantes. Nenhum deles mede, sob carga controlada, o efeito de assinaturas pós-quânticas sobre as mensagens do próprio protocolo de ordenação BFT, nem separa o custo de assinar provas de consenso do custo de autenticar clientes.
+
+\section{Mitigações arquiteturais}
+
+Em protocolos BFT clássicos, a forma usual de conter o crescimento dos certificados de quórum é a agregação de assinaturas. O HotStuff~\cite{yin2019hotstuff} e o SBFT~\cite{gueta2019sbft} usam assinaturas de limiar para representar $2f+1$ votos com um único artefato de tamanho constante, reduzindo a comunicação para um padrão linear. Essas construções dependem de esquemas como o BLS~\cite{boneh2001short}, vulneráveis a computadores quânticos, e ainda não têm equivalentes pós-quânticos padronizados e compactos.
+
+Uma alternativa é retirar as assinaturas do caminho do consenso. Ko e Choi~\cite{ko2026cad} propuseram o \textit{Consensus Authorization Digest} (CAD), um resumo de tamanho fixo dos resultados da admissão de transações, calculado na camada de execução: o consenso passa a concordar apenas sobre a raiz desse resumo, e o material de assinatura deixa de ser registrado permanentemente pelos validadores. Os autores argumentam que a abordagem preserva a validade dos blocos e as propriedades de segurança e vivacidade do consenso para qualquer esquema de assinatura. Trata-se, contudo, de uma proposta ainda não revisada por pares.
+
+O presente trabalho adota uma postura complementar: em vez de alterar o protocolo, mede o impacto de uma substituição direta das primitivas (\textit{drop-in replacement}) em um protocolo BFT de uso real. Essa linha de base é necessária para avaliar mitigações como as descritas acima, pois indica qual recurso precisa ser aliviado. Como os resultados mostrarão, reduzir apenas o volume de bytes não seria suficiente nas escalas avaliadas, porque o primeiro gargalo a aparecer é o processamento sequencial de assinaturas.
+
+\section{Síntese}
+
+A Tabela~\ref{tab:relacionados} resume o posicionamento deste trabalho. Ele se diferencia por combinar três elementos ausentes nos estudos anteriores: a integração dos esquemas padronizados em um protocolo BFT real, a medição de ponta a ponta sob carga crescente em infraestrutura dedicada e uma análise que atribui a degradação a recursos específicos (rede, processamento paralelo ou etapa sequencial).
+
+\begin{table}[htb]
+\centering
+\caption{\label{tab:relacionados}Comparação entre os trabalhos relacionados e o presente trabalho.}
+\small
+\begin{tabular}{p{3.2cm}p{3.1cm}p{3.6cm}p{4.2cm}}
+\toprule
+\textbf{Trabalho} & \textbf{Objeto} & \textbf{Tipo de avaliação} & \textbf{Limitação em relação a este trabalho} \\
+\midrule
+Raavi et al.~\cite{raavi2021security} & primitivas de assinatura & análise de segurança, microbenchmarks e \textit{handshake} TLS & sem protocolo de consenso \\
+Schemitt et al.~\cite{schemitt2025assessing} & primitivas em \textit{blockchains} & microbenchmarks e simulação & sem protocolo BFT real \\
+Paquin et al.~\cite{paquin2020benchmarking}; Sikeridis et al.~\cite{sikeridis2020post} & TLS 1.3 & experimentos com rede emulada & foco no estabelecimento de sessões \\
+Holcomb et al.~\cite{holcomb2021pqfabric} & Hyperledger Fabric & implementação e medição & assinaturas híbridas na identidade; sem análise do protocolo de ordenação \\
+Allende et al.~\cite{allende2023quantum} & \textit{blockchain} permissionada & implantação e viabilidade & foco em transações e canais \\
+Revisões~\cite{fernandez2020towards,parida2023post,gomes2023fortifying,nash2025sok} & \textit{blockchains} e consenso & revisão de literatura & sem experimentos \\
+Ko e Choi~\cite{ko2026cad} & arquitetura de consenso & proposta (\textit{preprint}) & mitigação sem medição comparativa \\
+\midrule
+\textbf{Este trabalho} & BFT-SMaRt & integração, experimentos em \textit{bare-metal} e análise de gargalo & --- \\
+\bottomrule
+\end{tabular}
+\end{table}

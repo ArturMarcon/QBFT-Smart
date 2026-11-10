@@ -1,0 +1,192 @@
+%----------------------------------------------------------------------------------
+% Apêndices
+%----------------------------------------------------------------------------------
+\chapter{Resultados detalhados da campanha C1}
+\label{ap:c1}
+
+Este apêndice apresenta os valores médios de vazão e de latência de todas as configurações da campanha C1 ($N=4$), a partir dos quais foram construídas as Figuras~\ref{fig:lt-modo0}, \ref{fig:lt-modo2} e~\ref{fig:lt-modo1}, além do uso de recursos com 1.600 clientes. Nos Modos 0 e 1, cada valor é a média de duas repetições; no Modo 2, corresponde a uma execução. As colunas indicam o número total de clientes simultâneos, distribuídos igualmente entre quatro máquinas.
+
+\begin{table}[htb]
+\centering
+\caption{\label{tab:apx-m0}Vazão e latência média em função do número de clientes no Modo 0 (sem assinatura de clientes), com $N=4$ (campanha C1).}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrrrrrrr}
+\toprule
+\textbf{Esquema} & \textbf{4} & \textbf{20} & \textbf{40} & \textbf{100} & \textbf{200} & \textbf{400} & \textbf{800} & \textbf{1.200} & \textbf{1.600} \\
+\midrule
+\multicolumn{10}{l}{\textit{Vazão (operações/s)}} \\
+RSA-2048 & 681 & 2.654 & 4.303 & 10.806 & 18.358 & 24.763 & 35.975 & 43.368 & 49.759 \\
+ECDSA & 1.878 & 8.314 & 15.421 & 29.957 & 41.041 & 51.628 & 59.758 & 63.888 & 66.076 \\
+Falcon-512 & 724 & 2.674 & 4.630 & 10.773 & 17.767 & 25.640 & 35.346 & 42.499 & 49.011 \\
+Falcon-1024 & 394 & 1.543 & 2.760 & 6.782 & 13.154 & 17.823 & 27.562 & 33.524 & 38.819 \\
+ML-DSA-44 & 750 & 3.141 & 6.042 & 12.944 & 22.064 & 33.497 & 47.094 & 54.771 & 58.039 \\
+ML-DSA-65 & 570 & 2.291 & 4.348 & 10.055 & 17.263 & 26.822 & 40.021 & 46.513 & 52.616 \\
+ML-DSA-87 & 533 & 2.130 & 4.036 & 9.311 & 15.720 & 25.074 & 37.645 & 45.391 & 51.035 \\
+\midrule
+\multicolumn{10}{l}{\textit{Latência média (ms)}} \\
+RSA-2048 & 5,9 & 7,5 & 9,2 & 9,2 & 10,8 & 16,1 & 22,2 & 27,6 & 32,0 \\
+ECDSA & 2,1 & 2,4 & 2,6 & 3,3 & 4,8 & 7,7 & 13,0 & 18,0 & 22,8 \\
+Falcon-512 & 5,5 & 7,5 & 8,6 & 9,2 & 11,2 & 15,5 & 22,2 & 28,1 & 32,4 \\
+Falcon-1024 & 10,2 & 12,9 & 14,4 & 14,6 & 15,0 & 22,0 & 28,8 & 35,6 & 41,0 \\
+ML-DSA-44 & 5,3 & 6,3 & 6,6 & 7,6 & 8,9 & 11,7 & 16,8 & 21,6 & 26,9 \\
+ML-DSA-65 & 7,0 & 8,7 & 9,1 & 9,8 & 11,3 & 14,4 & 19,6 & 25,5 & 29,8 \\
+ML-DSA-87 & 7,5 & 9,4 & 9,8 & 10,6 & 12,5 & 15,5 & 20,9 & 26,2 & 30,9 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htb]
+\centering
+\caption{\label{tab:apx-m1}Vazão e latência média em função do número de clientes no Modo 1 (autenticação completa), com $N=4$ (campanha C1).}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrrrrrrr}
+\toprule
+\textbf{Esquema} & \textbf{4} & \textbf{20} & \textbf{40} & \textbf{100} & \textbf{200} & \textbf{400} & \textbf{800} & \textbf{1.200} & \textbf{1.600} \\
+\midrule
+\multicolumn{10}{l}{\textit{Vazão (operações/s)}} \\
+RSA-2048 & 369 & 1.401 & 2.403 & 2.930 & 6.079 & 9.470 & 12.696 & 13.006 & 13.074 \\
+ECDSA & 676 & 2.139 & 3.955 & 3.802 & 3.938 & 3.949 & 4.049 & 3.962 & 4.013 \\
+Falcon-512 & 279 & 1.032 & 1.744 & 2.285 & 2.214 & 2.257 & 2.150 & 2.167 & 2.147 \\
+Falcon-1024 & 157 & 574 & 1.005 & 1.783 & 1.802 & 1.797 & 1.830 & 1.766 & 1.772 \\
+ML-DSA-44 & 407 & 1.358 & 2.036 & 2.124 & 2.057 & 2.059 & 2.031 & 1.980 & 2.018 \\
+ML-DSA-65 & 279 & 938 & 1.443 & 1.692 & 1.714 & 1.695 & 1.695 & 1.665 & 1.639 \\
+ML-DSA-87 & 221 & 737 & 1.098 & 1.124 & 1.117 & 1.118 & 1.093 & 1.105 & 1.079 \\
+\midrule
+\multicolumn{10}{l}{\textit{Latência média (ms)}} \\
+RSA-2048 & 10,8 & 14,3 & 16,6 & 32,4 & 32,3 & 40,3 & 60,5 & 89,4 & 120,7 \\
+ECDSA & 5,9 & 9,3 & 10,1 & 26,3 & 50,6 & 101,2 & 197,3 & 302,3 & 399,3 \\
+Falcon-512 & 14,3 & 19,4 & 22,9 & 43,7 & 90,3 & 177,0 & 373,4 & 553,3 & 745,5 \\
+Falcon-1024 & 25,4 & 34,8 & 39,9 & 56,6 & 110,8 & 222,7 & 437,5 & 678,4 & 902,3 \\
+ML-DSA-44 & 9,8 & 14,7 & 19,6 & 47,1 & 97,2 & 194,4 & 394,0 & 603,8 & 795,7 \\
+ML-DSA-65 & 14,3 & 21,3 & 27,7 & 59,2 & 116,6 & 236,1 & 472,3 & 720,3 & 969,6 \\
+ML-DSA-87 & 18,1 & 27,1 & 36,4 & 89,1 & 179,0 & 356,9 & 728,6 & 1.086,6 & 1.468,1 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htb]
+\centering
+\caption{\label{tab:apx-m2}Vazão e latência média em função do número de clientes no Modo 2 (verificação paralelizada), com $N=4$ (campanha C1).}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrrrrrrr}
+\toprule
+\textbf{Esquema} & \textbf{4} & \textbf{20} & \textbf{40} & \textbf{100} & \textbf{200} & \textbf{400} & \textbf{800} & \textbf{1.200} & \textbf{1.600} \\
+\midrule
+\multicolumn{10}{l}{\textit{Vazão (operações/s)}} \\
+RSA-2048 & 856 & 2.673 & 4.108 & 9.287 & 15.997 & 23.115 & 34.853 & 42.387 & 47.828 \\
+ECDSA & 1.852 & 6.690 & 10.743 & 16.295 & 23.191 & 36.466 & 51.596 & 57.311 & 60.869 \\
+Falcon-512 & 797 & 2.895 & 4.278 & 8.738 & 14.963 & 22.606 & 34.766 & 50.464 & 63.509 \\
+Falcon-1024 & 548 & 1.764 & 2.537 & 5.391 & 9.058 & 14.275 & 25.733 & 43.806 & 51.713 \\
+ML-DSA-44 & 927 & 3.665 & 5.870 & 11.158 & 17.022 & 27.534 & 44.910 & 55.320 & 58.981 \\
+ML-DSA-65 & 653 & 2.698 & 4.070 & 7.827 & 12.046 & 22.002 & 36.602 & 42.464 & 47.501 \\
+ML-DSA-87 & 540 & 2.208 & 3.329 & 6.047 & 9.482 & 17.086 & 26.525 & 32.038 & 33.141 \\
+\midrule
+\multicolumn{10}{l}{\textit{Latência média (ms)}} \\
+RSA-2048 & 4,7 & 7,5 & 9,7 & 10,7 & 12,4 & 17,0 & 22,9 & 28,1 & 33,1 \\
+ECDSA & 2,1 & 3,0 & 3,7 & 5,8 & 8,0 & 9,9 & 14,4 & 20,3 & 25,8 \\
+Falcon-512 & 5,0 & 6,9 & 9,3 & 11,4 & 13,2 & 17,3 & 22,8 & 23,4 & 23,9 \\
+Falcon-1024 & 7,3 & 11,3 & 15,7 & 18,5 & 21,7 & 27,4 & 30,6 & 26,9 & 29,9 \\
+ML-DSA-44 & 4,3 & 5,4 & 6,8 & 8,8 & 11,4 & 13,8 & 16,5 & 20,7 & 26,5 \\
+ML-DSA-65 & 6,1 & 7,4 & 9,8 & 12,5 & 16,0 & 17,2 & 20,6 & 27,9 & 33,3 \\
+ML-DSA-87 & 7,4 & 9,0 & 12,0 & 16,1 & 20,0 & 21,6 & 28,1 & 35,8 & 48,3 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htb]
+\centering
+\caption{\label{tab:apx-recursos}Uso de recursos com 1.600 clientes e $N=4$ (campanha C1): utilização de processador do líder, taxa de transmissão do líder e utilização média de processador das máquinas de clientes. As utilizações são porcentagens das 40 \textit{threads} de hardware de cada máquina.}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrrrrrrr}
+\toprule
+ & \multicolumn{3}{c}{\textbf{Modo 0}} & \multicolumn{3}{c}{\textbf{Modo 1}} & \multicolumn{3}{c}{\textbf{Modo 2}} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(lr){8-10}
+\textbf{Esquema} & \textbf{CPU líder} & \textbf{MB/s} & \textbf{CPU cli.} & \textbf{CPU líder} & \textbf{MB/s} & \textbf{CPU cli.} & \textbf{CPU líder} & \textbf{MB/s} & \textbf{CPU cli.} \\
+\midrule
+RSA-2048 & 22,7 & 18,5 & 9,6 & 19,2 & 26,9 & 49,3 & 47,6 & 17,9 & 9,7 \\
+ECDSA & 27,4 & 24,4 & 12,8 & 13,7 & 3,6 & 3,4 & 65,5 & 22,7 & 12,9 \\
+Falcon-512 & 21,3 & 17,5 & 9,1 & 7,4 & 9,8 & 9,6 & 55,5 & 24,0 & 12,6 \\
+Falcon-1024 & 18,2 & 14,5 & 7,3 & 8,9 & 15,2 & 14,9 & 59,0 & 19,7 & 10,8 \\
+ML-DSA-44 & 25,5 & 22,1 & 11,4 & 9,1 & 31,4 & 5,1 & 65,3 & 22,8 & 12,9 \\
+ML-DSA-65 & 23,5 & 20,1 & 10,2 & 9,7 & 34,9 & 5,7 & 72,0 & 18,9 & 10,9 \\
+ML-DSA-87 & 22,9 & 19,7 & 10,1 & 8,7 & 32,1 & 3,9 & 78,3 & 14,0 & 8,2 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\chapter{Artefatos e reprodução dos experimentos}
+\label{ap:reproducao}
+
+O código-fonte da integração, os arquivos de configuração, os \textit{scripts} de orquestração e os resultados brutos estão disponíveis no repositório \url{https://github.com/ArturMarcon/QBFT-Smart}. A Tabela~\ref{tab:artefatos} relaciona os principais artefatos aos capítulos deste trabalho.
+
+\begin{table}[htb]
+\centering
+\caption{\label{tab:artefatos}Principais artefatos do repositório.}
+\small
+\begin{tabular}{p{6.4cm}p{7.6cm}}
+\toprule
+\textbf{Artefato} & \textbf{Função} \\
+\midrule
+\code{reconfiguration/util/Configuration} & interpretação do perfil criptográfico (\code{cryptoProfile}) \\
+\code{tom/util/TOMUtil} & registro dos provedores e criação dos objetos de assinatura \\
+\code{tom/util/PQCKeyGenerator} & geração de chaves pós-quânticas \\
+\code{tom/util/PQCKeyLoader} & carregamento de chaves pós-quânticas \\
+\code{demo/microbenchmarks/ThroughputLatency*} & servidor e cliente de carga (Modos 0, 1 e 2) \\
+\code{tom/util/CryptoCpuBenchmark} & microbenchmark M1 \\
+\code{tom/util/PaddingDecouplingExperiment} & microbenchmark M2 \\
+\code{tom/util/MultiThreadAndBatchCryptoBenchmark} & microbenchmark M3 \\
+\code{tom/util/ViewChangeCryptoBenchmark} & microbenchmark M4 \\
+\midrule
+\code{cloudlab/distributed\_orchestrator.py} & execução de uma configuração (modo, perfil, clientes, réplicas) \\
+\code{cloudlab/run\_scenarios.sh} & campanha C1 \\
+\code{cloudlab/run\_cluster\_scale.sh} & campanha C2 \\
+\code{cloudlab/run\_saturation\_curve\_n7.py} & campanha C3 \\
+\code{cloudlab/run\_fault\_injection\_view\_change.py} & campanha C4 \\
+\code{cloudlab/monitor.py} & coleta de utilização de processador e de rede \\
+\code{cloudlab/results/} & resultados brutos (\code{latency\_throughput.csv}, registros das campanhas) \\
+\bottomrule
+\end{tabular}
+
+\vspace{2pt}
+{\footnotesize As classes Java estão no pacote \code{bftsmart}, sob \code{src/main/java/bftsmart/}.}
+\end{table}
+
+A reprodução segue os passos abaixo, executados a partir da máquina coordenadora, com as máquinas do experimento acessíveis por SSH:
+
+\begin{enumerate}
+    \item compilar a biblioteca com \code{./gradlew installDist}, o que gera a distribuição em \code{build/install/QBFT-Smart};
+    \item gerar as chaves de um perfil com \code{./smartrun.sh bftsmart.tom.util.PQCKeyGenerator <perfil> <quantidade>}, por exemplo com o perfil \code{ML-DSA-44};
+    \item selecionar o perfil e o modo em \code{config/system.config}, por meio dos parâmetros \code{system.communication.cryptoProfile} e \code{system.communication.useSignatures} (os \textit{scripts} de orquestração fazem essa alteração automaticamente);
+    \item executar uma configuração isolada com \code{python3 cloudlab/distributed\_orchestrator.py <modo> <perfil> [clientes] [réplicas]} ou uma campanha completa com os \textit{scripts} da Tabela~\ref{tab:artefatos};
+    \item executar os microbenchmarks em uma única máquina com \code{./smartrun.sh bftsmart.tom.util.<classe>}, sem argumentos adicionais.
+\end{enumerate}
+
+Cada execução distribuída acrescenta uma linha ao arquivo \code{cloudlab/results/latency\_throughput.csv}, com o modo, o algoritmo, o número de réplicas e de clientes, a vazão, as latências e as métricas de recursos do líder e dos clientes. A vazão a ser usada é a medida nos clientes (coluna \code{client\_ops\_sec}), pelas razões discutidas na Seção~\ref{sec:qualidade}. Os \textit{scripts} gravam a configuração no diretório da distribuição, compartilhado pelas máquinas; como o \textit{script} da campanha C4 altera o temporizador de requisições para 2~s e não restaura o valor anterior, o valor de 15~s deve ser restabelecido antes de outras campanhas.
+
+Como as varreduras registravam os resultados no repositório a cada algoritmo concluído, o histórico de \textit{commits} permite identificar a versão do código usada em cada campanha, relacionada na Tabela~\ref{tab:versoes}. Execuções anteriores a essas versões, inclusive as preliminares mencionadas na Seção~\ref{sec:qualidade}, não fazem parte dos resultados.
+
+\begin{table}[htb]
+\centering
+\caption{\label{tab:versoes}Versão do código utilizada em cada campanha.}
+\small
+\begin{tabular}{p{4.6cm}p{2.0cm}p{1.8cm}p{6.4cm}}
+\toprule
+\textbf{Campanha} & \textbf{Data} & \textbf{\textit{Commit}} & \textbf{Observação} \\
+\midrule
+C1, primeira repetição dos Modos 0 e 1 & 12/10/2026 & \code{fb42576e} & utilização de processador agregada \\
+C1, segunda repetição dos Modos 0 e 1 & 12/10/2026 & \code{095fbf8e} & utilização também por núcleo \\
+C1, Modo 2 & 12/10/2026 & \code{1f31c35f} & após a correção das réplicas no Modo 2 \\
+M1 a M4 & 29/10/2026 & \code{cb32724b} & ECDSA do Bouncy Castle; até 40 \textit{threads} no M3 \\
+C2 & 29/10/2026 & \code{f3d6dcdd} & suporte a 7 e 10 réplicas \\
+C4 e C3, nesta ordem & 29/10/2026 & \code{c861854b} & \textit{scripts} de injeção de falhas e de saturação \\
+M1, SLH-DSA & 29/10/2026 & \code{433ba94d} & variantes 128s e 128f \\
+\bottomrule
+\end{tabular}
+
+\vspace{2pt}
+{\footnotesize Nas campanhas C2 a C4, os \textit{scripts} usados na máquina coordenadora só foram integrados ao histórico principal após a execução; a correspondência com as versões indicadas foi confirmada pelas mensagens dos registros de execução.}
+\end{table}
