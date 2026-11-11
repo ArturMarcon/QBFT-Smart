@@ -1,0 +1,838 @@
+2026-11-11 15:51:16.585+0000 -- Creating current view from configuration file
+2026-11-11 15:51:17.595+0000 -- SSL/TLS handshake complete!, Id:0  ## CipherSuite: TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256.
+2026-11-11 15:51:17.910+0000 -- ID = 1
+2026-11-11 15:51:17.910+0000 -- N = 4
+2026-11-11 15:51:17.910+0000 -- F = 1
+2026-11-11 15:51:17.910+0000 -- Port (client <-> server) = 11000
+2026-11-11 15:51:17.910+0000 -- Port (server <-> server) = 11001
+2026-11-11 15:51:17.910+0000 -- requestTimeout = 2000
+2026-11-11 15:51:17.910+0000 -- maxBatch = 2048
+2026-11-11 15:51:17.910+0000 -- Using Signatures
+2026-11-11 15:51:17.910+0000 -- Binded replica to IP address 0.0.0.0
+2026-11-11 15:51:17.910+0000 -- Optimizations:  Read-only Requests: disabled
+2026-11-11 15:51:17.910+0000 -- SSL/TLS enabled, protocol version: TLSv1.2
+2026-11-11 15:51:17.910+0000 -- In current view: ID:0; F:1; Processes:0(/10.10.1.1:11000),1(/10.10.1.2:11000),2(/10.10.1.3:11000),3(/10.10.1.4:11000),
+2026-11-11 15:51:17.936+0000 -- Retrieving State
+2026-11-11 15:51:22.962+0000 -- Replica state is up to date
+2026-11-11 15:51:22.962+0000 -- 
+2026-11-11 15:51:27.332+0000 -- Session Created, active clients=0
+2026-11-11 15:51:27.459+0000 -- Session Created, active clients=0
+2026-11-11 15:51:27.564+0000 -- Session Created, active clients=0
+2026-11-11 15:51:27.655+0000 -- Session Created, active clients=0
+2026-11-11 15:51:27.728+0000 -- Session Created, active clients=0
+2026-11-11 15:51:27.803+0000 -- Session Created, active clients=0
+2026-11-11 15:51:27.905+0000 -- Session Created, active clients=0
+2026-11-11 15:51:27.977+0000 -- Session Created, active clients=0
+2026-11-11 15:51:28.048+0000 -- Session Created, active clients=0
+2026-11-11 15:51:28.091+0000 -- Session Created, active clients=0
+2026-11-11 15:51:28.149+0000 -- Session Created, active clients=0
+2026-11-11 15:51:28.211+0000 -- Session Created, active clients=0
+2026-11-11 15:51:28.262+0000 -- Session Created, active clients=0
+2026-11-11 15:51:28.319+0000 -- Session Created, active clients=0
+2026-11-11 15:51:28.375+0000 -- Session Created, active clients=0
+2026-11-11 15:51:28.449+0000 -- Session Created, active clients=0
+2026-11-11 15:51:28.506+0000 -- Session Created, active clients=0
+2026-11-11 15:51:28.563+0000 -- Session Created, active clients=0
+2026-11-11 15:51:28.622+0000 -- Session Created, active clients=0
+2026-11-11 15:51:28.670+0000 -- Session Created, active clients=0
+2026-11-11 15:51:28.714+0000 -- Session Created, active clients=0
+2026-11-11 15:51:28.757+0000 -- Session Created, active clients=0
+2026-11-11 15:51:28.820+0000 -- Session Created, active clients=0
+2026-11-11 15:51:28.868+0000 -- Session Created, active clients=0
+2026-11-11 15:51:28.905+0000 -- Session Created, active clients=0
+2026-11-11 15:51:28.942+0000 -- Session Created, active clients=0
+2026-11-11 15:51:28.974+0000 -- Session Created, active clients=0
+2026-11-11 15:51:29.008+0000 -- Session Created, active clients=0
+2026-11-11 15:51:29.040+0000 -- Session Created, active clients=0
+2026-11-11 15:51:29.070+0000 -- Session Created, active clients=0
+2026-11-11 15:51:29.101+0000 -- Session Created, active clients=0
+2026-11-11 15:51:29.132+0000 -- Session Created, active clients=0
+2026-11-11 15:51:29.163+0000 -- Session Created, active clients=0
+2026-11-11 15:51:29.196+0000 -- Session Created, active clients=0
+2026-11-11 15:51:29.228+0000 -- Session Created, active clients=0
+2026-11-11 15:51:29.266+0000 -- Session Created, active clients=0
+2026-11-11 15:51:29.307+0000 -- Session Created, active clients=0
+2026-11-11 15:51:29.346+0000 -- Session Created, active clients=0
+2026-11-11 15:51:29.382+0000 -- Session Created, active clients=0
+2026-11-11 15:51:29.414+0000 -- Session Created, active clients=0
+2026-11-11 15:51:29.454+0000 -- Session Created, active clients=0
+2026-11-11 15:51:29.491+0000 -- Session Created, active clients=0
+2026-11-11 15:51:29.529+0000 -- Session Created, active clients=0
+2026-11-11 15:51:29.573+0000 -- Session Created, active clients=0
+2026-11-11 15:51:29.619+0000 -- Session Created, active clients=0
+2026-11-11 15:51:29.655+0000 -- Session Created, active clients=0
+2026-11-11 15:51:29.695+0000 -- Session Created, active clients=0
+2026-11-11 15:51:29.731+0000 -- Session Created, active clients=0
+2026-11-11 15:51:29.764+0000 -- Session Created, active clients=0
+2026-11-11 15:51:29.795+0000 -- Session Created, active clients=0
+2026-11-11 15:51:29.828+0000 -- Session Created, active clients=0
+2026-11-11 15:51:29.862+0000 -- Session Created, active clients=0
+2026-11-11 15:51:29.897+0000 -- Session Created, active clients=0
+2026-11-11 15:51:29.932+0000 -- Session Created, active clients=0
+2026-11-11 15:51:30.006+0000 -- Session Created, active clients=0
+2026-11-11 15:51:30.047+0000 -- Session Created, active clients=0
+2026-11-11 15:51:30.085+0000 -- Session Created, active clients=0
+2026-11-11 15:51:30.122+0000 -- Session Created, active clients=0
+2026-11-11 15:51:30.163+0000 -- Session Created, active clients=0
+2026-11-11 15:51:30.206+0000 -- Session Created, active clients=0
+2026-11-11 15:51:30.246+0000 -- Session Created, active clients=0
+2026-11-11 15:51:30.284+0000 -- Session Created, active clients=0
+2026-11-11 15:51:30.323+0000 -- Session Created, active clients=0
+2026-11-11 15:51:30.356+0000 -- Session Created, active clients=0
+2026-11-11 15:51:30.386+0000 -- Session Created, active clients=0
+2026-11-11 15:51:30.414+0000 -- Session Created, active clients=0
+2026-11-11 15:51:30.441+0000 -- Session Created, active clients=0
+2026-11-11 15:51:30.470+0000 -- Session Created, active clients=0
+2026-11-11 15:51:30.503+0000 -- Session Created, active clients=0
+2026-11-11 15:51:30.541+0000 -- Session Created, active clients=0
+2026-11-11 15:51:30.574+0000 -- Session Created, active clients=0
+2026-11-11 15:51:30.609+0000 -- Session Created, active clients=0
+2026-11-11 15:51:30.643+0000 -- Session Created, active clients=0
+2026-11-11 15:51:30.674+0000 -- Session Created, active clients=0
+2026-11-11 15:51:30.702+0000 -- Session Created, active clients=0
+2026-11-11 15:51:30.731+0000 -- Session Created, active clients=0
+2026-11-11 15:51:30.772+0000 -- Session Created, active clients=0
+2026-11-11 15:51:30.806+0000 -- Session Created, active clients=0
+2026-11-11 15:51:30.835+0000 -- Session Created, active clients=0
+2026-11-11 15:51:30.870+0000 -- Session Created, active clients=0
+2026-11-11 15:51:30.905+0000 -- Session Created, active clients=0
+2026-11-11 15:51:30.937+0000 -- Session Created, active clients=0
+2026-11-11 15:51:30.966+0000 -- Session Created, active clients=0
+2026-11-11 15:51:30.993+0000 -- Session Created, active clients=0
+2026-11-11 15:51:31.022+0000 -- Session Created, active clients=0
+2026-11-11 15:51:31.053+0000 -- Session Created, active clients=0
+2026-11-11 15:51:31.092+0000 -- Session Created, active clients=0
+2026-11-11 15:51:31.131+0000 -- Session Created, active clients=0
+2026-11-11 15:51:31.165+0000 -- Session Created, active clients=0
+2026-11-11 15:51:31.203+0000 -- Session Created, active clients=0
+2026-11-11 15:51:31.237+0000 -- Session Created, active clients=0
+2026-11-11 15:51:31.275+0000 -- Session Created, active clients=0
+2026-11-11 15:51:31.316+0000 -- Session Created, active clients=0
+2026-11-11 15:51:31.356+0000 -- Session Created, active clients=0
+2026-11-11 15:51:31.396+0000 -- Session Created, active clients=0
+2026-11-11 15:51:31.436+0000 -- Session Created, active clients=0
+2026-11-11 15:51:31.479+0000 -- Session Created, active clients=0
+2026-11-11 15:51:31.513+0000 -- Session Created, active clients=0
+2026-11-11 15:51:31.552+0000 -- Session Created, active clients=0
+2026-11-11 15:51:31.592+0000 -- Session Created, active clients=0
+2026-11-11 15:51:31.633+0000 -- Session Created, active clients=0
+2026-11-11 15:51:31.673+0000 -- Session Created, active clients=0
+2026-11-11 15:51:31.713+0000 -- Session Created, active clients=0
+2026-11-11 15:51:31.754+0000 -- Session Created, active clients=0
+2026-11-11 15:51:31.794+0000 -- Session Created, active clients=0
+2026-11-11 15:51:31.834+0000 -- Session Created, active clients=0
+2026-11-11 15:51:31.875+0000 -- Session Created, active clients=0
+2026-11-11 15:51:31.914+0000 -- Session Created, active clients=0
+2026-11-11 15:51:31.957+0000 -- Session Created, active clients=0
+2026-11-11 15:51:31.996+0000 -- Session Created, active clients=0
+2026-11-11 15:51:32.029+0000 -- Session Created, active clients=0
+2026-11-11 15:51:32.065+0000 -- Session Created, active clients=0
+2026-11-11 15:51:32.101+0000 -- Session Created, active clients=0
+2026-11-11 15:51:32.139+0000 -- Session Created, active clients=0
+2026-11-11 15:51:32.180+0000 -- Session Created, active clients=0
+2026-11-11 15:51:32.220+0000 -- Session Created, active clients=0
+2026-11-11 15:51:32.260+0000 -- Session Created, active clients=0
+2026-11-11 15:51:32.300+0000 -- Session Created, active clients=0
+2026-11-11 15:51:32.358+0000 -- Session Created, active clients=0
+2026-11-11 15:51:32.403+0000 -- Session Created, active clients=0
+2026-11-11 15:51:32.439+0000 -- Session Created, active clients=0
+2026-11-11 15:51:32.478+0000 -- Session Created, active clients=0
+2026-11-11 15:51:32.517+0000 -- Session Created, active clients=0
+2026-11-11 15:51:32.556+0000 -- Session Created, active clients=0
+2026-11-11 15:51:32.596+0000 -- Session Created, active clients=0
+2026-11-11 15:51:32.636+0000 -- Session Created, active clients=0
+2026-11-11 15:51:32.672+0000 -- Session Created, active clients=0
+2026-11-11 15:51:32.710+0000 -- Session Created, active clients=0
+2026-11-11 15:51:32.749+0000 -- Session Created, active clients=0
+2026-11-11 15:51:32.786+0000 -- Session Created, active clients=0
+2026-11-11 15:51:32.823+0000 -- Session Created, active clients=0
+2026-11-11 15:51:32.862+0000 -- Session Created, active clients=0
+2026-11-11 15:51:32.900+0000 -- Session Created, active clients=0
+2026-11-11 15:51:32.938+0000 -- Session Created, active clients=0
+2026-11-11 15:51:32.977+0000 -- Session Created, active clients=0
+2026-11-11 15:51:33.012+0000 -- Session Created, active clients=0
+2026-11-11 15:51:33.059+0000 -- Session Created, active clients=0
+2026-11-11 15:51:33.079+0000 -- Session Created, active clients=0
+2026-11-11 15:51:33.118+0000 -- Session Created, active clients=0
+2026-11-11 15:51:33.154+0000 -- Session Created, active clients=0
+2026-11-11 15:51:33.192+0000 -- Session Created, active clients=0
+2026-11-11 15:51:33.231+0000 -- Session Created, active clients=0
+2026-11-11 15:51:33.264+0000 -- Session Created, active clients=0
+2026-11-11 15:51:33.301+0000 -- Session Created, active clients=0
+2026-11-11 15:51:33.333+0000 -- Session Created, active clients=0
+2026-11-11 15:51:33.365+0000 -- Session Created, active clients=0
+2026-11-11 15:51:33.394+0000 -- Session Created, active clients=0
+2026-11-11 15:51:33.423+0000 -- Session Created, active clients=0
+2026-11-11 15:51:33.460+0000 -- Session Created, active clients=0
+2026-11-11 15:51:33.494+0000 -- Session Created, active clients=0
+2026-11-11 15:51:33.532+0000 -- Session Created, active clients=0
+2026-11-11 15:51:33.570+0000 -- Session Created, active clients=0
+2026-11-11 15:51:33.605+0000 -- Session Created, active clients=0
+2026-11-11 15:51:33.644+0000 -- Session Created, active clients=0
+2026-11-11 15:51:33.687+0000 -- Session Created, active clients=0
+2026-11-11 15:51:33.723+0000 -- Session Created, active clients=0
+2026-11-11 15:51:33.762+0000 -- Session Created, active clients=0
+2026-11-11 15:51:33.800+0000 -- Session Created, active clients=0
+2026-11-11 15:51:33.837+0000 -- Session Created, active clients=0
+2026-11-11 15:51:33.876+0000 -- Session Created, active clients=0
+2026-11-11 15:51:33.912+0000 -- Session Created, active clients=0
+2026-11-11 15:51:33.949+0000 -- Session Created, active clients=0
+2026-11-11 15:51:33.990+0000 -- Session Created, active clients=0
+2026-11-11 15:51:34.029+0000 -- Session Created, active clients=0
+2026-11-11 15:51:34.069+0000 -- Session Created, active clients=0
+2026-11-11 15:51:34.113+0000 -- Session Created, active clients=0
+2026-11-11 15:51:34.147+0000 -- Session Created, active clients=0
+2026-11-11 15:51:34.185+0000 -- Session Created, active clients=0
+2026-11-11 15:51:34.223+0000 -- Session Created, active clients=0
+2026-11-11 15:51:34.261+0000 -- Session Created, active clients=0
+2026-11-11 15:51:34.301+0000 -- Session Created, active clients=0
+2026-11-11 15:51:34.340+0000 -- Session Created, active clients=0
+2026-11-11 15:51:34.379+0000 -- Session Created, active clients=0
+2026-11-11 15:51:34.418+0000 -- Session Created, active clients=0
+2026-11-11 15:51:34.456+0000 -- Session Created, active clients=0
+2026-11-11 15:51:34.494+0000 -- Session Created, active clients=0
+2026-11-11 15:51:34.532+0000 -- Session Created, active clients=0
+2026-11-11 15:51:34.572+0000 -- Session Created, active clients=0
+2026-11-11 15:51:34.607+0000 -- Session Created, active clients=0
+2026-11-11 15:51:34.645+0000 -- Session Created, active clients=0
+2026-11-11 15:51:34.683+0000 -- Session Created, active clients=0
+2026-11-11 15:51:34.723+0000 -- Session Created, active clients=0
+2026-11-11 15:51:34.762+0000 -- Session Created, active clients=0
+2026-11-11 15:51:34.802+0000 -- Session Created, active clients=0
+2026-11-11 15:51:34.842+0000 -- Session Created, active clients=0
+2026-11-11 15:51:34.881+0000 -- Session Created, active clients=0
+2026-11-11 15:51:34.920+0000 -- Session Created, active clients=0
+2026-11-11 15:51:34.957+0000 -- Session Created, active clients=0
+2026-11-11 15:51:34.988+0000 -- Session Created, active clients=0
+2026-11-11 15:51:35.025+0000 -- Session Created, active clients=0
+2026-11-11 15:51:35.065+0000 -- Session Created, active clients=0
+2026-11-11 15:51:35.105+0000 -- Session Created, active clients=0
+2026-11-11 15:51:35.143+0000 -- Session Created, active clients=0
+2026-11-11 15:51:35.183+0000 -- Session Created, active clients=0
+2026-11-11 15:51:35.222+0000 -- Session Created, active clients=0
+2026-11-11 15:51:35.261+0000 -- Session Created, active clients=0
+2026-11-11 15:51:35.299+0000 -- Session Created, active clients=0
+2026-11-11 15:51:35.336+0000 -- Session Created, active clients=0
+2026-11-11 15:51:35.375+0000 -- Session Created, active clients=0
+2026-11-11 15:51:35.410+0000 -- Session Created, active clients=0
+2026-11-11 15:51:35.442+0000 -- Session Created, active clients=0
+2026-11-11 15:51:35.480+0000 -- Session Created, active clients=0
+2026-11-11 15:51:35.518+0000 -- Session Created, active clients=0
+2026-11-11 15:51:35.552+0000 -- Session Created, active clients=0
+2026-11-11 15:51:35.589+0000 -- Session Created, active clients=0
+2026-11-11 15:51:35.627+0000 -- Session Created, active clients=0
+2026-11-11 15:51:35.667+0000 -- Session Created, active clients=0
+2026-11-11 15:51:35.705+0000 -- Session Created, active clients=0
+2026-11-11 15:51:35.752+0000 -- Session Created, active clients=0
+2026-11-11 15:51:35.789+0000 -- Session Created, active clients=0
+2026-11-11 15:51:35.823+0000 -- Session Created, active clients=0
+2026-11-11 15:51:35.861+0000 -- Session Created, active clients=0
+2026-11-11 15:51:35.899+0000 -- Session Created, active clients=0
+2026-11-11 15:51:35.937+0000 -- Session Created, active clients=0
+2026-11-11 15:51:35.975+0000 -- Session Created, active clients=0
+2026-11-11 15:51:36.014+0000 -- Session Created, active clients=0
+2026-11-11 15:51:36.047+0000 -- Session Created, active clients=0
+2026-11-11 15:51:36.081+0000 -- Session Created, active clients=0
+2026-11-11 15:51:36.121+0000 -- Session Created, active clients=0
+2026-11-11 15:51:36.156+0000 -- Session Created, active clients=0
+2026-11-11 15:51:36.189+0000 -- Session Created, active clients=0
+2026-11-11 15:51:36.216+0000 -- Session Created, active clients=0
+2026-11-11 15:51:36.250+0000 -- Session Created, active clients=0
+2026-11-11 15:51:36.289+0000 -- Session Created, active clients=0
+2026-11-11 15:51:36.325+0000 -- Session Created, active clients=0
+2026-11-11 15:51:36.363+0000 -- Session Created, active clients=0
+2026-11-11 15:51:36.400+0000 -- Session Created, active clients=0
+2026-11-11 15:51:36.439+0000 -- Session Created, active clients=0
+2026-11-11 15:51:36.479+0000 -- Session Created, active clients=0
+2026-11-11 15:51:36.519+0000 -- Session Created, active clients=0
+2026-11-11 15:51:36.558+0000 -- Session Created, active clients=0
+2026-11-11 15:51:36.596+0000 -- Session Created, active clients=0
+2026-11-11 15:51:36.634+0000 -- Session Created, active clients=0
+2026-11-11 15:51:36.667+0000 -- Session Created, active clients=0
+2026-11-11 15:51:36.697+0000 -- Session Created, active clients=0
+2026-11-11 15:51:36.725+0000 -- Session Created, active clients=0
+2026-11-11 15:51:36.755+0000 -- Session Created, active clients=0
+2026-11-11 15:51:36.786+0000 -- Session Created, active clients=0
+2026-11-11 15:51:36.820+0000 -- Session Created, active clients=0
+2026-11-11 15:51:36.852+0000 -- Session Created, active clients=0
+2026-11-11 15:51:36.880+0000 -- Session Created, active clients=0
+2026-11-11 15:51:36.906+0000 -- Session Created, active clients=0
+2026-11-11 15:51:36.941+0000 -- Session Created, active clients=0
+2026-11-11 15:51:36.979+0000 -- Session Created, active clients=0
+2026-11-11 15:51:37.018+0000 -- Session Created, active clients=0
+2026-11-11 15:51:37.051+0000 -- Session Created, active clients=0
+2026-11-11 15:51:37.094+0000 -- Session Created, active clients=0
+2026-11-11 15:51:37.136+0000 -- Session Created, active clients=0
+2026-11-11 15:51:37.174+0000 -- Session Created, active clients=0
+2026-11-11 15:51:37.212+0000 -- Session Created, active clients=0
+2026-11-11 15:51:37.252+0000 -- Session Created, active clients=0
+2026-11-11 15:51:37.292+0000 -- Session Created, active clients=0
+2026-11-11 15:51:37.332+0000 -- Session Created, active clients=0
+2026-11-11 15:51:37.373+0000 -- Session Created, active clients=0
+2026-11-11 15:51:37.413+0000 -- Session Created, active clients=0
+2026-11-11 15:51:37.453+0000 -- Session Created, active clients=0
+2026-11-11 15:51:37.486+0000 -- Session Created, active clients=0
+2026-11-11 15:51:37.514+0000 -- Session Created, active clients=0
+2026-11-11 15:51:37.542+0000 -- Session Created, active clients=0
+2026-11-11 15:51:37.576+0000 -- Session Created, active clients=0
+2026-11-11 15:51:37.615+0000 -- Session Created, active clients=0
+2026-11-11 15:51:37.654+0000 -- Session Created, active clients=0
+2026-11-11 15:51:37.693+0000 -- Session Created, active clients=0
+2026-11-11 15:51:37.731+0000 -- Session Created, active clients=0
+2026-11-11 15:51:37.769+0000 -- Session Created, active clients=0
+2026-11-11 15:51:37.806+0000 -- Session Created, active clients=0
+2026-11-11 15:51:37.845+0000 -- Session Created, active clients=0
+2026-11-11 15:51:37.890+0000 -- Session Created, active clients=0
+2026-11-11 15:51:37.932+0000 -- Session Created, active clients=0
+2026-11-11 15:51:37.964+0000 -- Session Created, active clients=0
+2026-11-11 15:51:37.999+0000 -- Session Created, active clients=0
+2026-11-11 15:51:38.038+0000 -- Session Created, active clients=0
+2026-11-11 15:51:38.076+0000 -- Session Created, active clients=0
+2026-11-11 15:51:38.115+0000 -- Session Created, active clients=0
+2026-11-11 15:51:38.155+0000 -- Session Created, active clients=0
+2026-11-11 15:51:38.195+0000 -- Session Created, active clients=0
+2026-11-11 15:51:38.233+0000 -- Session Created, active clients=0
+2026-11-11 15:51:38.271+0000 -- Session Created, active clients=0
+2026-11-11 15:51:38.303+0000 -- Session Created, active clients=0
+2026-11-11 15:51:38.333+0000 -- Session Created, active clients=0
+2026-11-11 15:51:38.362+0000 -- Session Created, active clients=0
+2026-11-11 15:51:38.393+0000 -- Session Created, active clients=0
+2026-11-11 15:51:38.430+0000 -- Session Created, active clients=0
+2026-11-11 15:51:38.469+0000 -- Session Created, active clients=0
+2026-11-11 15:51:38.508+0000 -- Session Created, active clients=0
+2026-11-11 15:51:38.547+0000 -- Session Created, active clients=0
+2026-11-11 15:51:38.587+0000 -- Session Created, active clients=0
+2026-11-11 15:51:38.627+0000 -- Session Created, active clients=0
+2026-11-11 15:51:38.667+0000 -- Session Created, active clients=0
+2026-11-11 15:51:38.706+0000 -- Session Created, active clients=0
+2026-11-11 15:51:38.745+0000 -- Session Created, active clients=0
+2026-11-11 15:51:38.782+0000 -- Session Created, active clients=0
+2026-11-11 15:51:38.820+0000 -- Session Created, active clients=0
+2026-11-11 15:51:38.859+0000 -- Session Created, active clients=0
+2026-11-11 15:51:38.898+0000 -- Session Created, active clients=0
+2026-11-11 15:51:38.937+0000 -- Session Created, active clients=0
+2026-11-11 15:51:38.975+0000 -- Session Created, active clients=0
+2026-11-11 15:51:39.013+0000 -- Session Created, active clients=0
+2026-11-11 15:51:39.051+0000 -- Session Created, active clients=0
+2026-11-11 15:51:39.089+0000 -- Session Created, active clients=0
+2026-11-11 15:51:39.129+0000 -- Session Created, active clients=0
+2026-11-11 15:51:39.168+0000 -- Session Created, active clients=0
+2026-11-11 15:51:39.207+0000 -- Session Created, active clients=0
+2026-11-11 15:51:39.245+0000 -- Session Created, active clients=0
+2026-11-11 15:51:39.282+0000 -- Session Created, active clients=0
+2026-11-11 15:51:39.321+0000 -- Session Created, active clients=0
+2026-11-11 15:51:39.360+0000 -- Session Created, active clients=0
+2026-11-11 15:51:39.400+0000 -- Session Created, active clients=0
+2026-11-11 15:51:39.435+0000 -- Session Created, active clients=0
+2026-11-11 15:51:39.468+0000 -- Session Created, active clients=0
+2026-11-11 15:51:39.505+0000 -- Session Created, active clients=0
+2026-11-11 15:51:39.543+0000 -- Session Created, active clients=0
+2026-11-11 15:51:39.578+0000 -- Session Created, active clients=0
+2026-11-11 15:51:39.609+0000 -- Session Created, active clients=0
+2026-11-11 15:51:39.638+0000 -- Session Created, active clients=0
+2026-11-11 15:51:39.668+0000 -- Session Created, active clients=0
+2026-11-11 15:51:39.699+0000 -- Session Created, active clients=0
+2026-11-11 15:51:39.729+0000 -- Session Created, active clients=0
+2026-11-11 15:51:39.757+0000 -- Session Created, active clients=0
+2026-11-11 15:51:39.787+0000 -- Session Created, active clients=0
+2026-11-11 15:51:39.819+0000 -- Session Created, active clients=0
+2026-11-11 15:51:39.849+0000 -- Session Created, active clients=0
+2026-11-11 15:51:39.879+0000 -- Session Created, active clients=0
+2026-11-11 15:51:39.909+0000 -- Session Created, active clients=0
+2026-11-11 15:51:39.940+0000 -- Session Created, active clients=0
+2026-11-11 15:51:39.970+0000 -- Session Created, active clients=0
+2026-11-11 15:51:40.001+0000 -- Session Created, active clients=0
+2026-11-11 15:51:40.030+0000 -- Session Created, active clients=0
+2026-11-11 15:51:40.059+0000 -- Session Created, active clients=0
+2026-11-11 15:51:40.090+0000 -- Session Created, active clients=0
+2026-11-11 15:51:40.121+0000 -- Session Created, active clients=0
+2026-11-11 15:51:40.152+0000 -- Session Created, active clients=0
+2026-11-11 15:51:40.187+0000 -- Session Created, active clients=0
+2026-11-11 15:51:40.230+0000 -- Session Created, active clients=0
+2026-11-11 15:51:40.271+0000 -- Session Created, active clients=0
+2026-11-11 15:51:40.309+0000 -- Session Created, active clients=0
+2026-11-11 15:51:40.340+0000 -- Session Created, active clients=0
+2026-11-11 15:51:40.371+0000 -- Session Created, active clients=0
+2026-11-11 15:51:40.401+0000 -- Session Created, active clients=0
+2026-11-11 15:51:40.432+0000 -- Session Created, active clients=0
+2026-11-11 15:51:40.463+0000 -- Session Created, active clients=0
+2026-11-11 15:51:40.492+0000 -- Session Created, active clients=0
+2026-11-11 15:51:40.522+0000 -- Session Created, active clients=0
+2026-11-11 15:51:40.553+0000 -- Session Created, active clients=0
+2026-11-11 15:51:40.584+0000 -- Session Created, active clients=0
+2026-11-11 15:51:40.612+0000 -- Session Created, active clients=0
+2026-11-11 15:51:40.642+0000 -- Session Created, active clients=0
+2026-11-11 15:51:40.673+0000 -- Session Created, active clients=0
+2026-11-11 15:51:40.704+0000 -- Session Created, active clients=0
+2026-11-11 15:51:40.740+0000 -- Session Created, active clients=0
+2026-11-11 15:51:40.777+0000 -- Session Created, active clients=0
+2026-11-11 15:51:40.816+0000 -- Session Created, active clients=0
+2026-11-11 15:51:40.855+0000 -- Session Created, active clients=0
+2026-11-11 15:51:40.893+0000 -- Session Created, active clients=0
+2026-11-11 15:51:40.931+0000 -- Session Created, active clients=0
+2026-11-11 15:51:40.968+0000 -- Session Created, active clients=0
+2026-11-11 15:51:41.007+0000 -- Session Created, active clients=0
+2026-11-11 15:51:41.047+0000 -- Session Created, active clients=0
+2026-11-11 15:51:41.086+0000 -- Session Created, active clients=0
+2026-11-11 15:51:41.125+0000 -- Session Created, active clients=0
+2026-11-11 15:51:41.162+0000 -- Session Created, active clients=0
+2026-11-11 15:51:41.200+0000 -- Session Created, active clients=0
+2026-11-11 15:51:41.239+0000 -- Session Created, active clients=0
+2026-11-11 15:51:41.278+0000 -- Session Created, active clients=0
+2026-11-11 15:51:41.317+0000 -- Session Created, active clients=0
+2026-11-11 15:51:41.356+0000 -- Session Created, active clients=0
+2026-11-11 15:51:41.395+0000 -- Session Created, active clients=0
+2026-11-11 15:51:41.432+0000 -- Session Created, active clients=0
+2026-11-11 15:51:41.467+0000 -- Session Created, active clients=0
+2026-11-11 15:51:41.505+0000 -- Session Created, active clients=0
+2026-11-11 15:51:41.542+0000 -- Session Created, active clients=0
+2026-11-11 15:51:41.580+0000 -- Session Created, active clients=0
+2026-11-11 15:51:41.618+0000 -- Session Created, active clients=0
+2026-11-11 15:51:41.656+0000 -- Session Created, active clients=0
+2026-11-11 15:51:41.694+0000 -- Session Created, active clients=0
+2026-11-11 15:51:41.727+0000 -- Session Created, active clients=0
+2026-11-11 15:51:41.764+0000 -- Session Created, active clients=0
+2026-11-11 15:51:41.797+0000 -- Session Created, active clients=0
+2026-11-11 15:51:41.829+0000 -- Session Created, active clients=0
+2026-11-11 15:51:41.857+0000 -- Session Created, active clients=0
+2026-11-11 15:51:41.886+0000 -- Session Created, active clients=0
+2026-11-11 15:51:41.924+0000 -- Session Created, active clients=0
+2026-11-11 15:51:41.963+0000 -- Session Created, active clients=0
+2026-11-11 15:51:42.008+0000 -- Session Created, active clients=0
+2026-11-11 15:51:42.041+0000 -- Session Created, active clients=0
+2026-11-11 15:51:42.076+0000 -- Session Created, active clients=0
+2026-11-11 15:51:42.114+0000 -- Session Created, active clients=0
+2026-11-11 15:51:42.150+0000 -- Session Created, active clients=0
+2026-11-11 15:51:42.187+0000 -- Session Created, active clients=0
+2026-11-11 15:51:42.223+0000 -- Session Created, active clients=0
+2026-11-11 15:51:42.256+0000 -- Session Created, active clients=0
+2026-11-11 15:51:42.290+0000 -- Session Created, active clients=0
+2026-11-11 15:51:42.342+0000 -- Session Created, active clients=0
+2026-11-11 15:51:42.363+0000 -- Session Created, active clients=0
+2026-11-11 15:51:42.400+0000 -- Session Created, active clients=0
+2026-11-11 15:51:42.436+0000 -- Session Created, active clients=0
+2026-11-11 15:51:42.472+0000 -- Session Created, active clients=0
+2026-11-11 15:51:42.505+0000 -- Session Created, active clients=0
+2026-11-11 15:51:42.533+0000 -- Session Created, active clients=0
+2026-11-11 15:51:42.565+0000 -- Session Created, active clients=0
+2026-11-11 15:51:46.108+0000 -- The following requests timed out: [[7000:2129010859:1], [7001:1132115437:1], [7004:-1564278073:1], [7005:83170365:1], [7006:712989044:1], [7010:1537948111:1], [7013:-1955792282:1], [7014:-1731980920:1], [7015:-7477943:1], [7016:1666703398:1], [7018:1302789290:1], [702 [...]
+2026-11-11 15:51:46.108+0000 -- Forwarding requests [7000:2129010859:1] to leader
+2026-11-11 15:51:46.111+0000 -- Forwarding requests [7001:1132115437:1] to leader
+2026-11-11 15:51:46.111+0000 -- Forwarding requests [7004:-1564278073:1] to leader
+2026-11-11 15:51:46.111+0000 -- Forwarding requests [7005:83170365:1] to leader
+2026-11-11 15:51:46.112+0000 -- Forwarding requests [7006:712989044:1] to leader
+2026-11-11 15:51:46.112+0000 -- Forwarding requests [7010:1537948111:1] to leader
+2026-11-11 15:51:46.112+0000 -- Forwarding requests [7013:-1955792282:1] to leader
+2026-11-11 15:51:46.112+0000 -- Forwarding requests [7014:-1731980920:1] to leader
+2026-11-11 15:51:46.113+0000 -- Forwarding requests [7015:-7477943:1] to leader
+2026-11-11 15:51:46.113+0000 -- Forwarding requests [7016:1666703398:1] to leader
+2026-11-11 15:51:46.113+0000 -- Forwarding requests [7018:1302789290:1] to leader
+2026-11-11 15:51:46.113+0000 -- Forwarding requests [7020:1374317832:1] to leader
+2026-11-11 15:51:46.114+0000 -- Forwarding requests [7021:-1710487775:1] to leader
+2026-11-11 15:51:46.114+0000 -- Forwarding requests [7024:541254940:1] to leader
+2026-11-11 15:51:46.114+0000 -- Forwarding requests [7025:971030094:1] to leader
+2026-11-11 15:51:46.115+0000 -- Forwarding requests [7027:-1576945506:1] to leader
+2026-11-11 15:51:46.115+0000 -- Forwarding requests [7030:-1532263456:1] to leader
+2026-11-11 15:51:46.115+0000 -- Forwarding requests [7031:-1068129841:1] to leader
+2026-11-11 15:51:46.116+0000 -- Forwarding requests [7032:367906823:1] to leader
+2026-11-11 15:51:46.116+0000 -- Forwarding requests [7034:-1299850843:1] to leader
+2026-11-11 15:51:46.116+0000 -- Forwarding requests [7036:198233398:1] to leader
+2026-11-11 15:51:46.116+0000 -- Forwarding requests [7037:1706562880:1] to leader
+2026-11-11 15:51:46.116+0000 -- Forwarding requests [7038:-804240301:1] to leader
+2026-11-11 15:51:46.116+0000 -- Forwarding requests [7039:-1818647112:1] to leader
+2026-11-11 15:51:46.117+0000 -- Forwarding requests [7042:-115088948:1] to leader
+2026-11-11 15:51:46.117+0000 -- Forwarding requests [7047:1609820650:1] to leader
+2026-11-11 15:51:46.117+0000 -- Forwarding requests [7049:-985405148:1] to leader
+2026-11-11 15:51:46.117+0000 -- Forwarding requests [7051:-557711254:1] to leader
+2026-11-11 15:51:46.117+0000 -- Forwarding requests [7053:861590903:1] to leader
+2026-11-11 15:51:46.117+0000 -- Forwarding requests [7054:-480926073:1] to leader
+2026-11-11 15:51:46.118+0000 -- Forwarding requests [7057:-1022912472:1] to leader
+2026-11-11 15:51:46.118+0000 -- Forwarding requests [7058:-1940160482:1] to leader
+2026-11-11 15:51:46.118+0000 -- Forwarding requests [7059:-964064144:1] to leader
+2026-11-11 15:51:46.118+0000 -- Forwarding requests [7061:-789617389:1] to leader
+2026-11-11 15:51:46.118+0000 -- Forwarding requests [7062:1491698237:1] to leader
+2026-11-11 15:51:46.118+0000 -- Forwarding requests [7063:1229678827:1] to leader
+2026-11-11 15:51:46.118+0000 -- Forwarding requests [7064:-1876741398:1] to leader
+2026-11-11 15:51:46.119+0000 -- Forwarding requests [7065:-1791664603:1] to leader
+2026-11-11 15:51:46.119+0000 -- Forwarding requests [7067:2146397193:1] to leader
+2026-11-11 15:51:46.119+0000 -- Forwarding requests [7068:-182841:1] to leader
+2026-11-11 15:51:46.119+0000 -- Forwarding requests [7069:-286570802:1] to leader
+2026-11-11 15:51:46.119+0000 -- Forwarding requests [7073:1676559695:1] to leader
+2026-11-11 15:51:46.119+0000 -- Forwarding requests [7075:494431517:1] to leader
+2026-11-11 15:51:46.120+0000 -- Forwarding requests [7076:97817746:1] to leader
+2026-11-11 15:51:48.124+0000 -- The following requests timed out: [[7000:2129010859:1], [7001:1132115437:1], [7002:-1089347013:1], [7003:139654332:1], [7004:-1564278073:1], [7005:83170365:1], [7006:712989044:1], [7007:1444717315:1], [7008:748010275:1], [7009:1437940446:1], [7010:1537948111:1], [7011 [...]
+2026-11-11 15:51:48.124+0000 -- Forwarding requests [7002:-1089347013:1] to leader
+2026-11-11 15:51:48.124+0000 -- Forwarding requests [7003:139654332:1] to leader
+2026-11-11 15:51:48.124+0000 -- Forwarding requests [7007:1444717315:1] to leader
+2026-11-11 15:51:48.125+0000 -- Forwarding requests [7008:748010275:1] to leader
+2026-11-11 15:51:48.125+0000 -- Forwarding requests [7009:1437940446:1] to leader
+2026-11-11 15:51:48.125+0000 -- Forwarding requests [7011:1869600454:1] to leader
+2026-11-11 15:51:48.126+0000 -- Forwarding requests [7012:-446868901:1] to leader
+2026-11-11 15:51:48.126+0000 -- Forwarding requests [7017:-2066031209:1] to leader
+2026-11-11 15:51:48.126+0000 -- Forwarding requests [7019:-569257416:1] to leader
+2026-11-11 15:51:48.126+0000 -- Forwarding requests [7022:-861552495:1] to leader
+2026-11-11 15:51:48.127+0000 -- Forwarding requests [7023:831814627:1] to leader
+2026-11-11 15:51:48.127+0000 -- Forwarding requests [7026:-1990665631:1] to leader
+2026-11-11 15:51:48.127+0000 -- Forwarding requests [7028:391385637:1] to leader
+2026-11-11 15:51:48.127+0000 -- Forwarding requests [7029:693887982:1] to leader
+2026-11-11 15:51:48.128+0000 -- Forwarding requests [7033:3101164:1] to leader
+2026-11-11 15:51:48.128+0000 -- Forwarding requests [7035:-508407042:1] to leader
+2026-11-11 15:51:48.128+0000 -- Forwarding requests [7040:-1493740355:1] to leader
+2026-11-11 15:51:48.128+0000 -- Forwarding requests [7041:970073095:1] to leader
+2026-11-11 15:51:48.129+0000 -- Forwarding requests [7043:-864258955:1] to leader
+2026-11-11 15:51:48.129+0000 -- Forwarding requests [7044:-86508274:1] to leader
+2026-11-11 15:51:48.129+0000 -- Forwarding requests [7045:443695259:1] to leader
+2026-11-11 15:51:48.129+0000 -- Forwarding requests [7046:1787649091:1] to leader
+2026-11-11 15:51:48.130+0000 -- Forwarding requests [7048:-1949555166:1] to leader
+2026-11-11 15:51:48.130+0000 -- Forwarding requests [7050:936173934:1] to leader
+2026-11-11 15:51:48.130+0000 -- Forwarding requests [7052:1275602861:1] to leader
+2026-11-11 15:51:48.130+0000 -- Forwarding requests [7055:658213818:1] to leader
+2026-11-11 15:51:48.131+0000 -- Forwarding requests [7056:-1740476670:1] to leader
+2026-11-11 15:51:48.131+0000 -- Forwarding requests [7060:-1309016408:1] to leader
+2026-11-11 15:51:48.131+0000 -- Forwarding requests [7066:1537413887:1] to leader
+2026-11-11 15:51:48.131+0000 -- Forwarding requests [7070:-1396663285:1] to leader
+2026-11-11 15:51:48.132+0000 -- Forwarding requests [7071:-791304566:1] to leader
+2026-11-11 15:51:48.132+0000 -- Forwarding requests [7072:2140720004:1] to leader
+2026-11-11 15:51:48.132+0000 -- Forwarding requests [7074:52619831:1] to leader
+2026-11-11 15:51:48.132+0000 -- Forwarding requests [7077:-1550187813:1] to leader
+2026-11-11 15:51:48.132+0000 -- Forwarding requests [7078:-734785355:1] to leader
+2026-11-11 15:51:48.133+0000 -- Forwarding requests [7079:283972985:1] to leader
+2026-11-11 15:51:48.133+0000 -- Forwarding requests [7080:-364674369:1] to leader
+2026-11-11 15:51:48.133+0000 -- Forwarding requests [7081:1668596672:1] to leader
+2026-11-11 15:51:48.133+0000 -- Forwarding requests [7082:1880103023:1] to leader
+2026-11-11 15:51:48.134+0000 -- Forwarding requests [7083:1294451669:1] to leader
+2026-11-11 15:51:48.134+0000 -- Forwarding requests [7084:-2043415493:1] to leader
+2026-11-11 15:51:48.134+0000 -- Forwarding requests [7085:1793787959:1] to leader
+2026-11-11 15:51:48.134+0000 -- Forwarding requests [7086:533557879:1] to leader
+2026-11-11 15:51:48.134+0000 -- Forwarding requests [7087:1014123295:1] to leader
+2026-11-11 15:51:48.135+0000 -- Forwarding requests [7088:1581805227:1] to leader
+2026-11-11 15:51:48.135+0000 -- Forwarding requests [7089:641052565:1] to leader
+2026-11-11 15:51:48.135+0000 -- Forwarding requests [7090:521842634:1] to leader
+2026-11-11 15:51:48.135+0000 -- Forwarding requests [7091:862053266:1] to leader
+2026-11-11 15:51:48.135+0000 -- Forwarding requests [7092:1760705251:1] to leader
+2026-11-11 15:51:48.135+0000 -- Forwarding requests [7093:-510414753:1] to leader
+2026-11-11 15:51:48.135+0000 -- Forwarding requests [7094:372712819:1] to leader
+2026-11-11 15:51:48.135+0000 -- Forwarding requests [7095:-774767989:1] to leader
+2026-11-11 15:51:48.136+0000 -- Forwarding requests [7096:2090531785:1] to leader
+2026-11-11 15:51:48.136+0000 -- Forwarding requests [7097:-1575949116:1] to leader
+2026-11-11 15:51:48.136+0000 -- Forwarding requests [7098:-73575429:1] to leader
+2026-11-11 15:51:48.136+0000 -- Forwarding requests [7099:1085233741:1] to leader
+2026-11-11 15:51:48.136+0000 -- Forwarding requests [7100:409370130:1] to leader
+2026-11-11 15:51:48.136+0000 -- Forwarding requests [7101:693806463:1] to leader
+2026-11-11 15:51:48.137+0000 -- Forwarding requests [7102:1062888678:1] to leader
+2026-11-11 15:51:48.137+0000 -- Forwarding requests [7103:1871355949:1] to leader
+2026-11-11 15:51:48.137+0000 -- Forwarding requests [7104:1549715518:1] to leader
+2026-11-11 15:51:48.137+0000 -- Forwarding requests [7105:1138040878:1] to leader
+2026-11-11 15:51:48.137+0000 -- Forwarding requests [7106:1952993451:1] to leader
+2026-11-11 15:51:48.137+0000 -- Forwarding requests [7107:927469364:1] to leader
+2026-11-11 15:51:48.137+0000 -- Forwarding requests [7108:437611034:1] to leader
+2026-11-11 15:51:48.138+0000 -- Forwarding requests [7109:-1054926135:1] to leader
+2026-11-11 15:51:48.138+0000 -- Forwarding requests [7110:-28810214:1] to leader
+2026-11-11 15:51:48.138+0000 -- Forwarding requests [7111:-1119247170:1] to leader
+2026-11-11 15:51:48.138+0000 -- Forwarding requests [7112:631752447:1] to leader
+2026-11-11 15:51:48.138+0000 -- Forwarding requests [7113:1839804150:1] to leader
+2026-11-11 15:51:48.138+0000 -- Forwarding requests [7114:-1390361567:1] to leader
+2026-11-11 15:51:48.138+0000 -- Forwarding requests [7115:2053805121:1] to leader
+2026-11-11 15:51:48.139+0000 -- Forwarding requests [7116:-831270328:1] to leader
+2026-11-11 15:51:48.139+0000 -- Forwarding requests [7117:1252029745:1] to leader
+2026-11-11 15:51:48.139+0000 -- Forwarding requests [7118:178588710:1] to leader
+2026-11-11 15:51:48.139+0000 -- Forwarding requests [7119:414453145:1] to leader
+2026-11-11 15:51:48.139+0000 -- Forwarding requests [7120:1884354482:1] to leader
+2026-11-11 15:51:48.139+0000 -- Forwarding requests [7121:792742075:1] to leader
+2026-11-11 15:51:48.140+0000 -- Forwarding requests [7122:4903629:1] to leader
+2026-11-11 15:51:48.140+0000 -- Forwarding requests [7123:627058783:1] to leader
+2026-11-11 15:51:48.140+0000 -- Forwarding requests [7124:1851259277:1] to leader
+2026-11-11 15:51:48.140+0000 -- Forwarding requests [7125:-438491255:1] to leader
+2026-11-11 15:51:48.140+0000 -- Forwarding requests [7126:-925939381:1] to leader
+2026-11-11 15:51:48.140+0000 -- Forwarding requests [7127:-222775691:1] to leader
+2026-11-11 15:51:48.140+0000 -- Forwarding requests [7128:-1306768896:1] to leader
+2026-11-11 15:51:48.141+0000 -- Forwarding requests [7129:1342892796:1] to leader
+2026-11-11 15:51:48.141+0000 -- Forwarding requests [7130:781463730:1] to leader
+2026-11-11 15:51:48.141+0000 -- Forwarding requests [7131:1085718283:1] to leader
+2026-11-11 15:51:48.141+0000 -- Forwarding requests [7132:366029351:1] to leader
+2026-11-11 15:51:48.141+0000 -- Forwarding requests [7133:346242166:1] to leader
+2026-11-11 15:51:48.141+0000 -- Forwarding requests [7134:319854547:1] to leader
+2026-11-11 15:51:48.141+0000 -- Forwarding requests [7135:1652649760:1] to leader
+2026-11-11 15:51:48.141+0000 -- Forwarding requests [7136:-262073886:1] to leader
+2026-11-11 15:51:48.142+0000 -- Forwarding requests [7137:1823054159:1] to leader
+2026-11-11 15:51:48.142+0000 -- Forwarding requests [7138:739695574:1] to leader
+2026-11-11 15:51:48.142+0000 -- Forwarding requests [7139:1039169677:1] to leader
+2026-11-11 15:51:48.142+0000 -- Forwarding requests [7140:-1129231223:1] to leader
+2026-11-11 15:51:48.142+0000 -- Forwarding requests [7141:-36365249:1] to leader
+2026-11-11 15:51:48.142+0000 -- Forwarding requests [7142:557410254:1] to leader
+2026-11-11 15:51:48.142+0000 -- Forwarding requests [7143:-396438706:1] to leader
+2026-11-11 15:51:48.143+0000 -- Forwarding requests [7144:-242038818:1] to leader
+2026-11-11 15:51:48.143+0000 -- Forwarding requests [7145:29546444:1] to leader
+2026-11-11 15:51:48.143+0000 -- Forwarding requests [7146:1952690628:1] to leader
+2026-11-11 15:51:48.143+0000 -- Forwarding requests [7147:-1342814085:1] to leader
+2026-11-11 15:51:48.143+0000 -- Forwarding requests [7148:-156443559:1] to leader
+2026-11-11 15:51:48.143+0000 -- Forwarding requests [7149:1237193071:1] to leader
+2026-11-11 15:51:48.143+0000 -- Forwarding requests [7150:-1902437101:1] to leader
+2026-11-11 15:51:48.144+0000 -- Forwarding requests [7151:761536159:1] to leader
+2026-11-11 15:51:48.144+0000 -- Forwarding requests [7152:1601658504:1] to leader
+2026-11-11 15:51:48.144+0000 -- Forwarding requests [7153:97279077:1] to leader
+2026-11-11 15:51:48.144+0000 -- Forwarding requests [7154:1495914560:1] to leader
+2026-11-11 15:51:48.144+0000 -- Forwarding requests [7155:-1143692706:1] to leader
+2026-11-11 15:51:48.144+0000 -- Forwarding requests [7156:970323872:1] to leader
+2026-11-11 15:51:48.144+0000 -- Forwarding requests [7157:-1339344795:1] to leader
+2026-11-11 15:51:48.144+0000 -- Forwarding requests [7158:-1023918215:1] to leader
+2026-11-11 15:51:48.145+0000 -- Forwarding requests [7159:905716598:1] to leader
+2026-11-11 15:51:48.145+0000 -- Forwarding requests [7160:-823285083:1] to leader
+2026-11-11 15:51:48.145+0000 -- Forwarding requests [7161:849265403:1] to leader
+2026-11-11 15:51:48.145+0000 -- Forwarding requests [7162:-1881855085:1] to leader
+2026-11-11 15:51:48.145+0000 -- Forwarding requests [7163:814190492:1] to leader
+2026-11-11 15:51:48.145+0000 -- Forwarding requests [7164:1608322307:1] to leader
+2026-11-11 15:51:48.145+0000 -- Forwarding requests [7165:-1071024166:1] to leader
+2026-11-11 15:51:48.145+0000 -- Forwarding requests [7166:-1250282979:1] to leader
+2026-11-11 15:51:48.145+0000 -- Forwarding requests [7167:-540881020:1] to leader
+2026-11-11 15:51:48.145+0000 -- Forwarding requests [7168:-791367127:1] to leader
+2026-11-11 15:51:48.145+0000 -- Forwarding requests [7169:1707853044:1] to leader
+2026-11-11 15:51:48.145+0000 -- Forwarding requests [7170:832598650:1] to leader
+2026-11-11 15:51:48.145+0000 -- Forwarding requests [7171:-1503455753:1] to leader
+2026-11-11 15:51:48.146+0000 -- Forwarding requests [7172:-34906134:1] to leader
+2026-11-11 15:51:48.146+0000 -- Forwarding requests [7173:1536487904:1] to leader
+2026-11-11 15:51:48.146+0000 -- Forwarding requests [7174:2032720093:1] to leader
+2026-11-11 15:51:48.146+0000 -- Forwarding requests [7175:-530865808:1] to leader
+2026-11-11 15:51:48.146+0000 -- Forwarding requests [7176:-677371381:1] to leader
+2026-11-11 15:51:48.146+0000 -- Forwarding requests [7177:-1750260385:1] to leader
+2026-11-11 15:51:48.146+0000 -- Forwarding requests [7178:1605806131:1] to leader
+2026-11-11 15:51:48.146+0000 -- Forwarding requests [7179:1117921878:1] to leader
+2026-11-11 15:51:48.146+0000 -- Forwarding requests [7180:1283204954:1] to leader
+2026-11-11 15:51:48.146+0000 -- Forwarding requests [7181:1026428354:1] to leader
+2026-11-11 15:51:48.146+0000 -- Forwarding requests [7182:2026955763:1] to leader
+2026-11-11 15:51:48.146+0000 -- Forwarding requests [7183:-1349000565:1] to leader
+2026-11-11 15:51:48.147+0000 -- Forwarding requests [7184:1912853344:1] to leader
+2026-11-11 15:51:48.147+0000 -- Forwarding requests [7185:-684037256:1] to leader
+2026-11-11 15:51:48.147+0000 -- Forwarding requests [7186:-444324857:1] to leader
+2026-11-11 15:51:48.147+0000 -- Forwarding requests [7187:-1852205168:1] to leader
+2026-11-11 15:51:48.147+0000 -- Forwarding requests [7188:-1943271347:1] to leader
+2026-11-11 15:51:48.147+0000 -- Forwarding requests [7189:-881124288:1] to leader
+2026-11-11 15:51:48.147+0000 -- Forwarding requests [7190:-1617320475:1] to leader
+2026-11-11 15:51:48.147+0000 -- Forwarding requests [7191:-320369994:1] to leader
+2026-11-11 15:51:48.147+0000 -- Forwarding requests [7192:1343340952:1] to leader
+2026-11-11 15:51:48.147+0000 -- Forwarding requests [7193:1448642708:1] to leader
+2026-11-11 15:51:48.147+0000 -- Forwarding requests [7194:-1289239593:1] to leader
+2026-11-11 15:51:48.148+0000 -- Forwarding requests [7195:-291610872:1] to leader
+2026-11-11 15:51:48.148+0000 -- Forwarding requests [7196:-1495567081:1] to leader
+2026-11-11 15:51:48.148+0000 -- Forwarding requests [7197:1435181998:1] to leader
+2026-11-11 15:51:48.148+0000 -- Forwarding requests [7198:1949832784:1] to leader
+2026-11-11 15:51:48.148+0000 -- Forwarding requests [7199:600312854:1] to leader
+2026-11-11 15:51:48.148+0000 -- Forwarding requests [7200:1452763538:1] to leader
+2026-11-11 15:51:48.148+0000 -- Forwarding requests [7201:-1884285600:1] to leader
+2026-11-11 15:51:48.148+0000 -- Forwarding requests [7202:148131221:1] to leader
+2026-11-11 15:51:48.148+0000 -- Forwarding requests [7203:1704814670:1] to leader
+2026-11-11 15:51:48.148+0000 -- Forwarding requests [7204:-920142250:1] to leader
+2026-11-11 15:51:48.148+0000 -- Forwarding requests [7205:-2067314193:1] to leader
+2026-11-11 15:51:48.148+0000 -- Forwarding requests [7206:-822324315:1] to leader
+2026-11-11 15:51:48.149+0000 -- Forwarding requests [7207:-1953311526:1] to leader
+2026-11-11 15:51:48.149+0000 -- Forwarding requests [7208:1235511101:1] to leader
+2026-11-11 15:51:48.149+0000 -- Forwarding requests [7209:-245685257:1] to leader
+2026-11-11 15:51:48.149+0000 -- Forwarding requests [7210:1289859788:1] to leader
+2026-11-11 15:51:48.149+0000 -- Forwarding requests [7211:316370494:1] to leader
+2026-11-11 15:51:48.149+0000 -- Forwarding requests [7212:-1865377200:1] to leader
+2026-11-11 15:51:48.149+0000 -- Forwarding requests [7213:1724720550:1] to leader
+2026-11-11 15:51:48.149+0000 -- Forwarding requests [7214:-353322849:1] to leader
+2026-11-11 15:51:48.149+0000 -- Forwarding requests [7215:1847406220:1] to leader
+2026-11-11 15:51:48.149+0000 -- Forwarding requests [7216:-574554783:1] to leader
+2026-11-11 15:51:48.149+0000 -- Forwarding requests [7217:854789003:1] to leader
+2026-11-11 15:51:48.150+0000 -- Forwarding requests [7218:66020717:1] to leader
+2026-11-11 15:51:48.150+0000 -- Forwarding requests [7219:-238075566:1] to leader
+2026-11-11 15:51:48.150+0000 -- Forwarding requests [7220:681533679:1] to leader
+2026-11-11 15:51:48.150+0000 -- Forwarding requests [7221:-2052448635:1] to leader
+2026-11-11 15:51:48.150+0000 -- Forwarding requests [7222:-99334048:1] to leader
+2026-11-11 15:51:48.150+0000 -- Forwarding requests [7223:284394887:1] to leader
+2026-11-11 15:51:48.150+0000 -- Forwarding requests [7224:1496081751:1] to leader
+2026-11-11 15:51:48.150+0000 -- Forwarding requests [7225:1449756644:1] to leader
+2026-11-11 15:51:48.150+0000 -- Forwarding requests [7226:1052843071:1] to leader
+2026-11-11 15:51:48.150+0000 -- Forwarding requests [7227:-2054165252:1] to leader
+2026-11-11 15:51:48.150+0000 -- Forwarding requests [7228:1443109363:1] to leader
+2026-11-11 15:51:48.150+0000 -- Forwarding requests [7229:483670057:1] to leader
+2026-11-11 15:51:48.151+0000 -- Forwarding requests [7230:186532489:1] to leader
+2026-11-11 15:51:48.151+0000 -- Forwarding requests [7231:-176295111:1] to leader
+2026-11-11 15:51:48.151+0000 -- Forwarding requests [7232:-1829666273:1] to leader
+2026-11-11 15:51:48.151+0000 -- Forwarding requests [7233:1670462354:1] to leader
+2026-11-11 15:51:48.151+0000 -- Forwarding requests [7234:1391536921:1] to leader
+2026-11-11 15:51:48.151+0000 -- Forwarding requests [7235:-516192463:1] to leader
+2026-11-11 15:51:48.151+0000 -- Forwarding requests [7236:-1358654038:1] to leader
+2026-11-11 15:51:48.151+0000 -- Forwarding requests [7237:478672433:1] to leader
+2026-11-11 15:51:48.151+0000 -- Forwarding requests [7238:613846287:1] to leader
+2026-11-11 15:51:48.151+0000 -- Forwarding requests [7239:1291781442:1] to leader
+2026-11-11 15:51:48.151+0000 -- Forwarding requests [7240:991962925:1] to leader
+2026-11-11 15:51:48.151+0000 -- Forwarding requests [7241:348565781:1] to leader
+2026-11-11 15:51:48.151+0000 -- Forwarding requests [7242:-1887639198:1] to leader
+2026-11-11 15:51:48.151+0000 -- Forwarding requests [7243:1319441834:1] to leader
+2026-11-11 15:51:48.151+0000 -- Forwarding requests [7244:-521439688:1] to leader
+2026-11-11 15:51:48.152+0000 -- Forwarding requests [7245:1333274042:1] to leader
+2026-11-11 15:51:48.152+0000 -- Forwarding requests [7246:-1317550680:1] to leader
+2026-11-11 15:51:48.152+0000 -- Forwarding requests [7247:1057786900:1] to leader
+2026-11-11 15:51:48.152+0000 -- Forwarding requests [7248:987343486:1] to leader
+2026-11-11 15:51:48.152+0000 -- Forwarding requests [7249:1016598852:1] to leader
+2026-11-11 15:51:48.152+0000 -- Forwarding requests [7250:-1489144304:1] to leader
+2026-11-11 15:51:48.152+0000 -- Forwarding requests [7251:72064694:1] to leader
+2026-11-11 15:51:48.152+0000 -- Forwarding requests [7252:1380073701:1] to leader
+2026-11-11 15:51:48.152+0000 -- Forwarding requests [7253:-495107704:1] to leader
+2026-11-11 15:51:48.152+0000 -- Forwarding requests [7254:-1131815855:1] to leader
+2026-11-11 15:51:48.152+0000 -- Forwarding requests [7255:-1497936613:1] to leader
+2026-11-11 15:51:48.152+0000 -- Forwarding requests [7256:772647496:1] to leader
+2026-11-11 15:51:48.152+0000 -- Forwarding requests [7257:-446526047:1] to leader
+2026-11-11 15:51:48.152+0000 -- Forwarding requests [7258:1515390478:1] to leader
+2026-11-11 15:51:48.153+0000 -- Forwarding requests [7259:-435306087:1] to leader
+2026-11-11 15:51:48.153+0000 -- Forwarding requests [7260:492142029:1] to leader
+2026-11-11 15:51:48.153+0000 -- Forwarding requests [7261:-1513686097:1] to leader
+2026-11-11 15:51:48.153+0000 -- Forwarding requests [7262:-1030298737:1] to leader
+2026-11-11 15:51:48.153+0000 -- Forwarding requests [7263:410986909:1] to leader
+2026-11-11 15:51:48.153+0000 -- Forwarding requests [7264:310681515:1] to leader
+2026-11-11 15:51:48.153+0000 -- Forwarding requests [7265:-991344884:1] to leader
+2026-11-11 15:51:48.153+0000 -- Forwarding requests [7266:1080209354:1] to leader
+2026-11-11 15:51:48.153+0000 -- Forwarding requests [7267:396215463:1] to leader
+2026-11-11 15:51:48.153+0000 -- Forwarding requests [7268:-1156844159:1] to leader
+2026-11-11 15:51:48.153+0000 -- Forwarding requests [7269:1763276955:1] to leader
+2026-11-11 15:51:48.153+0000 -- Forwarding requests [7270:-1829777224:1] to leader
+2026-11-11 15:51:48.153+0000 -- Forwarding requests [7271:-1637954864:1] to leader
+2026-11-11 15:51:48.153+0000 -- Forwarding requests [7272:-1679983323:1] to leader
+2026-11-11 15:51:48.154+0000 -- Forwarding requests [7273:-1202846026:1] to leader
+2026-11-11 15:51:48.154+0000 -- Forwarding requests [7274:-1695419170:1] to leader
+2026-11-11 15:51:48.154+0000 -- Forwarding requests [7275:861996216:1] to leader
+2026-11-11 15:51:48.154+0000 -- Forwarding requests [7276:-1127897179:1] to leader
+2026-11-11 15:51:48.154+0000 -- Forwarding requests [7277:-838147588:1] to leader
+2026-11-11 15:51:48.154+0000 -- Forwarding requests [7278:471942627:1] to leader
+2026-11-11 15:51:48.154+0000 -- Forwarding requests [7279:-2067893696:1] to leader
+2026-11-11 15:51:48.154+0000 -- Forwarding requests [7280:198340636:1] to leader
+2026-11-11 15:51:48.154+0000 -- Forwarding requests [7281:-992271855:1] to leader
+2026-11-11 15:51:48.154+0000 -- Forwarding requests [7282:-331310994:1] to leader
+2026-11-11 15:51:48.154+0000 -- Forwarding requests [7283:1555219379:1] to leader
+2026-11-11 15:51:48.154+0000 -- Forwarding requests [7284:1375888134:1] to leader
+2026-11-11 15:51:48.154+0000 -- Forwarding requests [7285:928212269:1] to leader
+2026-11-11 15:51:48.154+0000 -- Forwarding requests [7286:657534507:1] to leader
+2026-11-11 15:51:48.155+0000 -- Forwarding requests [7287:-315020188:1] to leader
+2026-11-11 15:51:48.155+0000 -- Forwarding requests [7288:246565133:1] to leader
+2026-11-11 15:51:48.155+0000 -- Forwarding requests [7289:-957428636:1] to leader
+2026-11-11 15:51:48.155+0000 -- Forwarding requests [7290:-1726165233:1] to leader
+2026-11-11 15:51:48.155+0000 -- Forwarding requests [7291:1155069487:1] to leader
+2026-11-11 15:51:48.155+0000 -- Forwarding requests [7292:1102974308:1] to leader
+2026-11-11 15:51:48.155+0000 -- Forwarding requests [7293:-1358257223:1] to leader
+2026-11-11 15:51:48.155+0000 -- Forwarding requests [7294:-1874669757:1] to leader
+2026-11-11 15:51:48.155+0000 -- Forwarding requests [7295:-1291941743:1] to leader
+2026-11-11 15:51:48.155+0000 -- Forwarding requests [7296:-1906700989:1] to leader
+2026-11-11 15:51:48.155+0000 -- Forwarding requests [7297:-2063340734:1] to leader
+2026-11-11 15:51:48.155+0000 -- Forwarding requests [7298:-426784133:1] to leader
+2026-11-11 15:51:48.155+0000 -- Forwarding requests [7299:127241550:1] to leader
+2026-11-11 15:51:48.155+0000 -- Forwarding requests [7300:163511603:1] to leader
+2026-11-11 15:51:48.155+0000 -- Forwarding requests [7301:-1112359653:1] to leader
+2026-11-11 15:51:48.155+0000 -- Forwarding requests [7302:-1126538186:1] to leader
+2026-11-11 15:51:48.155+0000 -- Forwarding requests [7303:-522485008:1] to leader
+2026-11-11 15:51:48.155+0000 -- Forwarding requests [7304:730578772:1] to leader
+2026-11-11 15:51:48.155+0000 -- Forwarding requests [7305:-595626427:1] to leader
+2026-11-11 15:51:48.156+0000 -- Forwarding requests [7306:-1920851215:1] to leader
+2026-11-11 15:51:48.156+0000 -- Forwarding requests [7307:-1542698414:1] to leader
+2026-11-11 15:51:48.156+0000 -- Forwarding requests [7308:1641573224:1] to leader
+2026-11-11 15:51:48.156+0000 -- Forwarding requests [7309:1052357050:1] to leader
+2026-11-11 15:51:48.156+0000 -- Forwarding requests [7310:-207234718:1] to leader
+2026-11-11 15:51:48.156+0000 -- Forwarding requests [7311:659330889:1] to leader
+2026-11-11 15:51:48.156+0000 -- Forwarding requests [7312:1213555955:1] to leader
+2026-11-11 15:51:48.156+0000 -- Forwarding requests [7313:-1360805278:1] to leader
+2026-11-11 15:51:48.156+0000 -- Forwarding requests [7314:-1797821565:1] to leader
+2026-11-11 15:51:48.156+0000 -- Forwarding requests [7315:700691487:1] to leader
+2026-11-11 15:51:48.156+0000 -- Forwarding requests [7316:856925207:1] to leader
+2026-11-11 15:51:48.156+0000 -- Forwarding requests [7317:-1979039153:1] to leader
+2026-11-11 15:51:48.156+0000 -- Forwarding requests [7318:-257757937:1] to leader
+2026-11-11 15:51:48.156+0000 -- Forwarding requests [7319:-1691779456:1] to leader
+2026-11-11 15:51:48.156+0000 -- Forwarding requests [7320:747799749:1] to leader
+2026-11-11 15:51:48.156+0000 -- Forwarding requests [7321:-1148403915:1] to leader
+2026-11-11 15:51:48.156+0000 -- Forwarding requests [7322:-1888384299:1] to leader
+2026-11-11 15:51:48.156+0000 -- Forwarding requests [7323:1676229646:1] to leader
+2026-11-11 15:51:48.156+0000 -- Forwarding requests [7324:-62381404:1] to leader
+2026-11-11 15:51:48.156+0000 -- Forwarding requests [7325:1962632436:1] to leader
+2026-11-11 15:51:48.156+0000 -- Forwarding requests [7326:2132772041:1] to leader
+2026-11-11 15:51:48.157+0000 -- Forwarding requests [7327:500826074:1] to leader
+2026-11-11 15:51:48.157+0000 -- Forwarding requests [7328:-641294069:1] to leader
+2026-11-11 15:51:48.157+0000 -- Forwarding requests [7329:-145186190:1] to leader
+2026-11-11 15:51:48.157+0000 -- Forwarding requests [7330:-531016450:1] to leader
+2026-11-11 15:51:48.157+0000 -- Forwarding requests [7331:-2136353036:1] to leader
+2026-11-11 15:51:48.157+0000 -- Forwarding requests [7332:1996406044:1] to leader
+2026-11-11 15:51:48.157+0000 -- Forwarding requests [7333:802240584:1] to leader
+2026-11-11 15:51:48.157+0000 -- Forwarding requests [7334:152269518:1] to leader
+2026-11-11 15:51:48.157+0000 -- Forwarding requests [7335:1724213037:1] to leader
+2026-11-11 15:51:48.157+0000 -- Forwarding requests [7336:-1523603922:1] to leader
+2026-11-11 15:51:48.157+0000 -- Forwarding requests [7337:-1998680844:1] to leader
+2026-11-11 15:51:48.157+0000 -- Forwarding requests [7338:2040069329:1] to leader
+2026-11-11 15:51:48.157+0000 -- Forwarding requests [7339:1448806202:1] to leader
+2026-11-11 15:51:48.157+0000 -- Forwarding requests [7340:-50425837:1] to leader
+2026-11-11 15:51:48.157+0000 -- Forwarding requests [7341:779080413:1] to leader
+2026-11-11 15:51:48.157+0000 -- Forwarding requests [7342:1328117650:1] to leader
+2026-11-11 15:51:48.157+0000 -- Forwarding requests [7343:-687781899:1] to leader
+2026-11-11 15:51:48.157+0000 -- Forwarding requests [7344:-1790515877:1] to leader
+2026-11-11 15:51:48.157+0000 -- Forwarding requests [7345:-806439427:1] to leader
+2026-11-11 15:51:48.158+0000 -- Forwarding requests [7346:-18393525:1] to leader
+2026-11-11 15:51:48.158+0000 -- Forwarding requests [7347:1644147095:1] to leader
+2026-11-11 15:51:48.158+0000 -- Forwarding requests [7348:1725389823:1] to leader
+2026-11-11 15:51:48.158+0000 -- Forwarding requests [7349:-2072332403:1] to leader
+2026-11-11 15:51:48.158+0000 -- Forwarding requests [7350:-490875732:1] to leader
+2026-11-11 15:51:48.158+0000 -- Forwarding requests [7351:275905686:1] to leader
+2026-11-11 15:51:48.158+0000 -- Forwarding requests [7352:-784272047:1] to leader
+2026-11-11 15:51:48.158+0000 -- Forwarding requests [7353:-841369441:1] to leader
+2026-11-11 15:51:48.158+0000 -- Forwarding requests [7354:1419345019:1] to leader
+2026-11-11 15:51:48.158+0000 -- Forwarding requests [7355:2102986960:1] to leader
+2026-11-11 15:51:48.158+0000 -- Forwarding requests [7356:1835534052:1] to leader
+2026-11-11 15:51:48.158+0000 -- Forwarding requests [7357:-2098442137:1] to leader
+2026-11-11 15:51:48.158+0000 -- Forwarding requests [7358:-1684012727:1] to leader
+2026-11-11 15:51:48.158+0000 -- Forwarding requests [7359:-1254909901:1] to leader
+2026-11-11 15:51:48.158+0000 -- Forwarding requests [7360:-1551747267:1] to leader
+2026-11-11 15:51:48.158+0000 -- Forwarding requests [7361:1775099017:1] to leader
+2026-11-11 15:51:48.158+0000 -- Forwarding requests [7362:-1823003559:1] to leader
+2026-11-11 15:51:48.158+0000 -- Forwarding requests [7363:-1213960960:1] to leader
+2026-11-11 15:51:48.159+0000 -- Forwarding requests [7364:-138853269:1] to leader
+2026-11-11 15:51:48.159+0000 -- Forwarding requests [7365:-1337437507:1] to leader
+2026-11-11 15:51:48.159+0000 -- Forwarding requests [7366:2085031696:1] to leader
+2026-11-11 15:51:48.159+0000 -- Forwarding requests [7367:-655221696:1] to leader
+2026-11-11 15:51:48.159+0000 -- Forwarding requests [7368:-745638040:1] to leader
+2026-11-11 15:51:48.159+0000 -- Forwarding requests [7369:532508207:1] to leader
+2026-11-11 15:51:48.159+0000 -- Forwarding requests [7370:1895857242:1] to leader
+2026-11-11 15:51:48.159+0000 -- Forwarding requests [7371:1172948591:1] to leader
+2026-11-11 15:51:48.159+0000 -- Forwarding requests [7372:609164003:1] to leader
+2026-11-11 15:51:48.159+0000 -- Forwarding requests [7373:-264134604:1] to leader
+2026-11-11 15:51:48.159+0000 -- Forwarding requests [7374:-1644942910:1] to leader
+2026-11-11 15:51:48.159+0000 -- Forwarding requests [7375:1166216376:1] to leader
+2026-11-11 15:51:48.159+0000 -- Forwarding requests [7376:-1731505999:1] to leader
+2026-11-11 15:51:48.159+0000 -- Forwarding requests [7377:1613947893:1] to leader
+2026-11-11 15:51:48.159+0000 -- Forwarding requests [7378:-1487133066:1] to leader
+2026-11-11 15:51:48.159+0000 -- Forwarding requests [7379:2069441700:1] to leader
+2026-11-11 15:51:48.159+0000 -- Forwarding requests [7380:-383656271:1] to leader
+2026-11-11 15:51:48.159+0000 -- Forwarding requests [7381:2003608335:1] to leader
+2026-11-11 15:51:48.160+0000 -- Forwarding requests [7382:-1241357:1] to leader
+2026-11-11 15:51:48.160+0000 -- Forwarding requests [7383:-934093975:1] to leader
+2026-11-11 15:51:48.160+0000 -- Forwarding requests [7384:-800169051:1] to leader
+2026-11-11 15:51:48.160+0000 -- Forwarding requests [7385:1600965254:1] to leader
+2026-11-11 15:51:48.160+0000 -- Forwarding requests [7386:-1201365516:1] to leader
+2026-11-11 15:51:48.160+0000 -- Forwarding requests [7387:1111521617:1] to leader
+2026-11-11 15:51:48.160+0000 -- Forwarding requests [7388:749296234:1] to leader
+2026-11-11 15:51:48.160+0000 -- Forwarding requests [7389:-513306832:1] to leader
+2026-11-11 15:51:48.160+0000 -- Forwarding requests [7390:1597591071:1] to leader
+2026-11-11 15:51:48.160+0000 -- Forwarding requests [7391:-2031794711:1] to leader
+2026-11-11 15:51:48.160+0000 -- Forwarding requests [7392:-1803426600:1] to leader
+2026-11-11 15:51:48.160+0000 -- Forwarding requests [7393:-151014908:1] to leader
+2026-11-11 15:51:48.160+0000 -- Forwarding requests [7394:1223157407:1] to leader
+2026-11-11 15:51:48.160+0000 -- Forwarding requests [7395:234882704:1] to leader
+2026-11-11 15:51:48.160+0000 -- Forwarding requests [7396:-661948199:1] to leader
+2026-11-11 15:51:48.160+0000 -- Forwarding requests [7397:-353001070:1] to leader
+2026-11-11 15:51:48.160+0000 -- Forwarding requests [7398:1807650793:1] to leader
+2026-11-11 15:51:48.160+0000 -- Forwarding requests [7399:944559855:1] to leader
+2026-11-11 15:51:48.160+0000 -- Attempting to start leader change for requests [[7000:2129010859:1], [7001:1132115437:1], [7004:-1564278073:1], [7005:83170365:1], [7006:712989044:1], [7010:1537948111:1], [7013:-1955792282:1], [7014:-1731980920:1], [7015:-7477943:1], [7016:1666703398:1], [7018:130278 [...]
+2026-11-11 15:51:48.161+0000 -- Sending STOP message to install regency 1 with 44 request(s) to relay
+2026-11-11 15:51:48.162+0000 -- Received leader change message of type STOP for regency 1 from replica 2
+2026-11-11 15:51:48.163+0000 -- Last regency: 0, next regency: 1
+2026-11-11 15:51:48.168+0000 -- Received leader change message of type STOP for regency 1 from replica 3
+2026-11-11 15:51:48.168+0000 -- Last regency: 0, next regency: 1
+2026-11-11 15:51:48.211+0000 -- Received leader change message of type STOPDATA for regency 1 from replica 3
+2026-11-11 15:51:48.211+0000 -- Last regency: 1, next regency: 1
+2026-11-11 15:51:48.215+0000 -- Received leader change message of type STOPDATA for regency 1 from replica 2
+2026-11-11 15:51:48.215+0000 -- Last regency: 1, next regency: 1
+2026-11-11 15:51:48.230+0000 -- Sending SYNC message for regency 1
+2026-11-11 15:51:48.230+0000 -- Installed proof of last decided consensus 2
+2026-11-11 15:51:48.236+0000 -- Sending WRITE message for CID 3, timestamp 1, value [-2, 113, 70, -12, -40, -60, -99, -31, -93, 94, 40, 89, -69, -54, -15, -71, 25, 52, 124, -18, 24, 62, -74, 15, 4, 61, -91, -52, -4, -20, 66, 14]
+2026-11-11 15:51:48.629+0000 -- Connection refused
+2026-11-11 15:51:49.375+0000 -- First PROPOSE by this replica: CID 4 with 6 request(s)
+2026-11-11 15:51:50.396+0000 -- BATCHSTATS t=1794412310393 window_ms=1018 instances=6 requests=563 avg=93.83 max=237
+2026-11-11 15:51:51.289+0000 -- Connection refused
+2026-11-11 15:51:51.408+0000 -- BATCHSTATS t=1794412311407 window_ms=1014 instances=12 requests=504 avg=42.00 max=198
+2026-11-11 15:51:52.407+0000 -- BATCHSTATS t=1794412312407 window_ms=1000 instances=18 requests=544 avg=30.22 max=135
