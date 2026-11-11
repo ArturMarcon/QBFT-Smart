@@ -1,0 +1,3 @@
+timestamp,cluster_size,mode,algorithm,clients,server_avg_ops_sec,server_peak_ops_sec,client_ops_sec,lat_avg_ms,lat_p50_ms,lat_p90_ms,lat_p99_ms,leader_cpu_pct,replicas_cpu_avg_pct,replicas_cpu_max_pct,clients_cpu_avg_pct,leader_tx_MBps,leader_rx_MBps,replicas_tx_avg_MBps,replicas_rx_avg_MBps
+20261111-042841,4,1,ML-DSA-44,1600,1746.57,1818.18,1885.63,848.27,846.86,912.72,953.40,8.36,7.89,8.36,4.52,29.15,9.76,7.85,16.81
+20261111-043035,4,1,ECDSA,1600,4001.02,4347.83,3986.60,403.28,396.12,448.83,506.03,13.60,13.02,13.60,3.29,3.59,1.24,1.84,1.85
