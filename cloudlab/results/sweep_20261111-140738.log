@@ -1245,3 +1245,4 @@ Traceback (most recent call last):
   File "/proj/ddc-PG0/Marcon/QBFT-Smart/cloudlab/plot_latency_throughput.py", line 29, in <module>
     with open(csv_path) as f:
 FileNotFoundError: [Errno 2] No such file or directory: 'p99'
+[git] pushed results (final (plots))
