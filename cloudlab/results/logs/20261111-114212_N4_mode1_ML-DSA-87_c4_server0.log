@@ -1,0 +1,101 @@
+# code=71903ac8 key_cache=true request_timeout_ms=15000 clients_on=10.10.1.5,10.10.1.6,10.10.1.7,10.10.1.8
+2026-11-11 17:41:48.635+0000 -- BATCHSTATS t=1794418908630 window_ms=1007 instances=117 requests=211 avg=1.80 max=3
+--- Measurements after 8000 ops (500 samples) ---
+Throughput = 211.59543 operations/sec (Maximum observed: 239.80815 ops/sec)
+Total latency = 8819.727056 (+/- 2370) us 
+Consensus latency = 0.0 (+/- 0) us 
+Pre-consensus latency = 0.0 (+/- 0) us 
+Pos-consensus latency = 2.766405769461377E10 (+/- 0) us 
+Propose latency = 0.0 (+/- 0) us 
+Write latency = 0.0 (+/- 0) us 
+Accept latency = 0.0 (+/- 0) us 
+Batch average size = 1.8315018315018314 (+/- 0) requests
+2026-11-11 17:41:49.640+0000 -- BATCHSTATS t=1794418909638 window_ms=1008 instances=118 requests=220 avg=1.86 max=4
+2026-11-11 17:41:50.645+0000 -- BATCHSTATS t=1794418910644 window_ms=1006 instances=124 requests=224 avg=1.81 max=4
+--- Measurements after 8500 ops (500 samples) ---
+Throughput = 227.37608 operations/sec (Maximum observed: 239.80815 ops/sec)
+Total latency = 8060.331496000001 (+/- 2180) us 
+Consensus latency = 0.0 (+/- 0) us 
+Pre-consensus latency = 0.0 (+/- 0) us 
+Pos-consensus latency = 2.766636490893735E10 (+/- 0) us 
+Propose latency = 0.0 (+/- 0) us 
+Write latency = 0.0 (+/- 0) us 
+Accept latency = 0.0 (+/- 0) us 
+Batch average size = 1.8014440433212997 (+/- 0) requests
+2026-11-11 17:41:51.647+0000 -- BATCHSTATS t=1794418911646 window_ms=1002 instances=135 requests=237 avg=1.76 max=3
+2026-11-11 17:41:52.653+0000 -- BATCHSTATS t=1794418912652 window_ms=1006 instances=127 requests=224 avg=1.76 max=4
+--- Measurements after 9000 ops (500 samples) ---
+Throughput = 226.34676 operations/sec (Maximum observed: 239.80815 ops/sec)
+Total latency = 8026.328388 (+/- 2727) us 
+Consensus latency = 0.0 (+/- 0) us 
+Pre-consensus latency = 0.0 (+/- 0) us 
+Pos-consensus latency = 2.7668541971057575E10 (+/- 0) us 
+Propose latency = 0.0 (+/- 0) us 
+Write latency = 0.0 (+/- 0) us 
+Accept latency = 0.0 (+/- 0) us 
+Batch average size = 1.7361111111111112 (+/- 0) requests
+2026-11-11 17:41:53.658+0000 -- BATCHSTATS t=1794418913658 window_ms=1006 instances=133 requests=229 avg=1.72 max=3
+2026-11-11 17:41:53.665+0000 -- Performing checkpoint for consensus 5119
+2026-11-11 17:41:54.659+0000 -- BATCHSTATS t=1794418914659 window_ms=1001 instances=131 requests=233 avg=1.78 max=4
+--- Measurements after 9500 ops (500 samples) ---
+Throughput = 235.51578 operations/sec (Maximum observed: 239.80815 ops/sec)
+Total latency = 7551.19729 (+/- 2161) us 
+Consensus latency = 0.0 (+/- 0) us 
+Pre-consensus latency = 0.0 (+/- 0) us 
+Pos-consensus latency = 2.7670727912186626E10 (+/- 0) us 
+Propose latency = 0.0 (+/- 0) us 
+Write latency = 0.0 (+/- 0) us 
+Accept latency = 0.0 (+/- 0) us 
+Batch average size = 1.7543859649122806 (+/- 0) requests
+2026-11-11 17:41:55.664+0000 -- BATCHSTATS t=1794418915663 window_ms=1004 instances=139 requests=242 avg=1.74 max=4
+2026-11-11 17:41:56.664+0000 -- BATCHSTATS t=1794418916664 window_ms=1001 instances=149 requests=254 avg=1.70 max=4
+--- Measurements after 10000 ops (500 samples) ---
+Throughput = 249.62556 operations/sec (Maximum observed: 249.62556 ops/sec)
+Total latency = 6975.250145999999 (+/- 1918) us 
+Consensus latency = 0.0 (+/- 0) us 
+Pre-consensus latency = 0.0 (+/- 0) us 
+Pos-consensus latency = 2.7672770964719593E10 (+/- 0) us 
+Propose latency = 0.0 (+/- 0) us 
+Write latency = 0.0 (+/- 0) us 
+Accept latency = 0.0 (+/- 0) us 
+Batch average size = 1.7216494845360826 (+/- 0) requests
+2026-11-11 17:41:57.665+0000 -- BATCHSTATS t=1794418917665 window_ms=1001 instances=141 requests=245 avg=1.74 max=4
+2026-11-11 17:41:58.669+0000 -- BATCHSTATS t=1794418918668 window_ms=1003 instances=138 requests=241 avg=1.75 max=4
+2026-11-11 17:41:59.672+0000 -- BATCHSTATS t=1794418919672 window_ms=1004 instances=139 requests=235 avg=1.69 max=3
+--- Measurements after 10500 ops (500 samples) ---
+Throughput = 237.98192 operations/sec (Maximum observed: 249.62556 ops/sec)
+Total latency = 7442.4069660000005 (+/- 1962) us 
+Consensus latency = 0.0 (+/- 0) us 
+Pre-consensus latency = 0.0 (+/- 0) us 
+Pos-consensus latency = 2.7674827436960686E10 (+/- 0) us 
+Propose latency = 0.0 (+/- 0) us 
+Write latency = 0.0 (+/- 0) us 
+Accept latency = 0.0 (+/- 0) us 
+Batch average size = 1.7206896551724138 (+/- 0) requests
+2026-11-11 17:42:00.674+0000 -- BATCHSTATS t=1794418920673 window_ms=1001 instances=136 requests=239 avg=1.76 max=4
+2026-11-11 17:42:01.017+0000 -- Performing checkpoint for consensus 6143
+2026-11-11 17:42:01.677+0000 -- BATCHSTATS t=1794418921676 window_ms=1003 instances=153 requests=245 avg=1.60 max=3
+--- Measurements after 11000 ops (500 samples) ---
+Throughput = 239.57834 operations/sec (Maximum observed: 249.62556 ops/sec)
+Total latency = 7327.971868 (+/- 1998) us 
+Consensus latency = 0.0 (+/- 0) us 
+Pre-consensus latency = 0.0 (+/- 0) us 
+Pos-consensus latency = 2.7676919862404655E10 (+/- 0) us 
+Propose latency = 0.0 (+/- 0) us 
+Write latency = 0.0 (+/- 0) us 
+Accept latency = 0.0 (+/- 0) us 
+Batch average size = 1.6789297658862876 (+/- 0) requests
+2026-11-11 17:42:02.678+0000 -- BATCHSTATS t=1794418922677 window_ms=1001 instances=131 requests=229 avg=1.75 max=4
+2026-11-11 17:42:03.689+0000 -- BATCHSTATS t=1794418923688 window_ms=1011 instances=119 requests=217 avg=1.82 max=4
+--- Measurements after 11500 ops (500 samples) ---
+Throughput = 218.53146 operations/sec (Maximum observed: 249.62556 ops/sec)
+Total latency = 8377.64985 (+/- 2636) us 
+Consensus latency = 0.0 (+/- 0) us 
+Pre-consensus latency = 0.0 (+/- 0) us 
+Pos-consensus latency = 2.7679085290994904E10 (+/- 0) us 
+Propose latency = 0.0 (+/- 0) us 
+Write latency = 0.0 (+/- 0) us 
+Accept latency = 0.0 (+/- 0) us 
+Batch average size = 1.8043478260869565 (+/- 0) requests
+2026-11-11 17:42:04.696+0000 -- BATCHSTATS t=1794418924696 window_ms=1008 instances=124 requests=223 avg=1.80 max=4
+2026-11-11 17:42:05.698+0000 -- BATCHSTATS t=1794418925697 window_ms=1001 instances=132 requests=234 avg=1.77 max=4
