@@ -19,6 +19,10 @@ REQUEST_TIMEOUT_MS = int(os.environ.get("REQUEST_TIMEOUT_MS", "15000"))
 # KEY_CACHE=false reproduces the old key loading (file re-read per key request). Those
 # runs go to latency_throughput_nocache.csv so they never mix with the main CSV.
 KEY_CACHE = os.environ.get("KEY_CACHE", "true").strip().lower() != "false"
+# REQUEST_SIZE pads every client request with that many bytes (default 0). It is used for a
+# control run: Mode 0 requests as large as a PQC signature, with nothing signed or verified per
+# request. Those runs go to latency_throughput_payload.csv, with the size in an extra column.
+REQUEST_SIZE = int(os.environ.get("REQUEST_SIZE", "0"))
 REMOTE_DIR = "/proj/ddc-PG0/Marcon/QBFT-Smart"
 DIST_DIR = f"{REMOTE_DIR}/build/install/QBFT-Smart"
 
@@ -187,8 +191,8 @@ def run_distributed_clients(total_clients, use_signatures):
         for stale in (f"{DIST_DIR}/latencies_{client_id}.txt", f"{DIST_DIR}/client_{i}.log"):
             if os.path.exists(stale):
                 os.remove(stale)
-        # 60 second duration (incl. 30 second warmup), 0 byte payload
-        cmd = f"ssh -A -o StrictHostKeyChecking=no {os.environ.get('USER')}@{ip} 'cd {DIST_DIR} && ulimit -n 65536 && ./smartrun.sh bftsmart.demo.microbenchmarks.ThroughputLatencyClient {client_id} {clients_per_node} 2000 0 0 false false {sign_arg} --duration 60 --warmup 30 > client_{i}.log 2>&1'"
+        # 60 second duration (incl. 30 second warmup), REQUEST_SIZE-byte payload (0 by default)
+        cmd = f"ssh -A -o StrictHostKeyChecking=no {os.environ.get('USER')}@{ip} 'cd {DIST_DIR} && ulimit -n 65536 && ./smartrun.sh bftsmart.demo.microbenchmarks.ThroughputLatencyClient {client_id} {clients_per_node} 2000 {REQUEST_SIZE} 0 false false {sign_arg} --duration 60 --warmup 30 > client_{i}.log 2>&1'"
         p = subprocess.Popen(cmd, shell=True)
         processes.append(p)
     
@@ -302,8 +306,13 @@ def save_results(mode, algo, clients, num_replicas, avg, peak, client_tput, lat,
     logs_dir = os.path.join(results_dir, "logs")
     os.makedirs(logs_dir, exist_ok=True)
     ts = time.strftime("%Y%m%d-%H%M%S")
-    tag = "" if KEY_CACHE else "_nocache"
-    csv_path = os.path.join(results_dir, "latency_throughput.csv" if KEY_CACHE else "latency_throughput_nocache.csv")
+    tag = ("" if KEY_CACHE else "_nocache") + (f"_req{REQUEST_SIZE}" if REQUEST_SIZE else "")
+    csv_name = "latency_throughput.csv" if KEY_CACHE else "latency_throughput_nocache.csv"
+    if REQUEST_SIZE:
+        csv_name = csv_name.replace(".csv", "_payload.csv")
+    csv_path = os.path.join(results_dir, csv_name)
+    size_hdr = ",request_size_B" if REQUEST_SIZE else ""
+    size_col = f",{REQUEST_SIZE}" if REQUEST_SIZE else ""
     if os.path.exists(csv_path):
         with open(csv_path) as f:
             header = f.readline()
@@ -325,15 +334,16 @@ def save_results(mode, algo, clients, num_replicas, avg, peak, client_tput, lat,
             f.write("timestamp,cluster_size,mode,algorithm,clients,server_avg_ops_sec,server_peak_ops_sec,"
                     "client_ops_sec,lat_avg_ms,lat_p50_ms,lat_p90_ms,lat_p99_ms,"
                     "leader_cpu_pct,replicas_cpu_avg_pct,replicas_cpu_max_pct,clients_cpu_avg_pct,"
-                    "leader_tx_MBps,leader_rx_MBps,replicas_tx_avg_MBps,replicas_rx_avg_MBps\n")
+                    f"leader_tx_MBps,leader_rx_MBps,replicas_tx_avg_MBps,replicas_rx_avg_MBps{size_hdr}\n")
         l = lat or {}
         f.write(f"{ts},{num_replicas},{mode},{algo},{clients},{fmt(avg)},{fmt(peak)},{fmt(client_tput)},"
                 f"{fmt(l.get('avg'))},{fmt(l.get('p50'))},{fmt(l.get('p90'))},{fmt(l.get('p99'))},"
-                + ",".join(fmt(v) for v in res_cols) + "\n")
+                + ",".join(fmt(v) for v in res_cols) + size_col + "\n")
     run_name = f"{ts}_N{num_replicas}_mode{mode}_{algo}_c{clients}{tag}"
     with open(os.path.join(logs_dir, f"{run_name}_server0.log"), "w") as f:
         f.write(f"# code={code_version()} key_cache={str(KEY_CACHE).lower()} "
-                f"request_timeout_ms={REQUEST_TIMEOUT_MS} clients_on={','.join(CLIENT_NODES)}\n")
+                f"request_timeout_ms={REQUEST_TIMEOUT_MS} request_size={REQUEST_SIZE} "
+                f"clients_on={','.join(CLIENT_NODES)}\n")
         f.write(log_text or "")
     if batch_text:
         with open(os.path.join(logs_dir, f"{run_name}_batchstats.log"), "w") as f:
@@ -362,6 +372,7 @@ def main():
     
     set_cluster_size(replicas)
     print(f"Code {code_version()} | key cache {'on' if KEY_CACHE else 'OFF'} | request timeout {REQUEST_TIMEOUT_MS} ms "
+          f"| request payload {REQUEST_SIZE} B "
           f"| replicas {REPLICA_NODES} | clients {CLIENT_NODES}")
     kill_all()
     generate_config(mode, algo, replicas)
