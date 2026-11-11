@@ -1,0 +1,24 @@
+# M4_msgvar_20261111 bftsmart.tom.util.ViewChangeCryptoBenchmark | host client | code 1ce08438 | openjdk version "17.0.21.0.3" 2026-10-24 | start 2026-11-11T12:37:56-06:00
+==========================================================================================
+  BENCHMARK: IMPACTO DA CRIPTOGRAFIA NO VIEW CHANGE (MODO ZERO-TRUST)
+  Modela o fluxo real do BFT-SMaRt (Acceptor Proofs + STOP Messages + Quorum Verification)
+  Hardware: amd64 | Iteracoes: 100
+  Cada ciclo assina mensagens diferentes (o ML-DSA assina de forma deterministica no BC)
+==========================================================================================
+Gerando chaves para replicas (10 nós)... Pronto!
+
+Algoritmo    | Tamanho Cluster  | Tempo Assinaturas  | Verificacao Lider  | Latencia Total  
+             | (N e Quorum)     | (Provas + STOP)    | (Validar Quorum)   | (Bloqueio VC)   
+------------------------------------------------------------------------------------------
+RSA-2048     | N=4 (Q=3)        |            3.49 ms |            0.44 ms |          3.93 ms
+RSA-2048     | N=7 (Q=5)        |            3.47 ms |            0.67 ms |          4.14 ms
+RSA-2048     | N=10 (Q=7)       |            3.43 ms |            0.89 ms |          4.32 ms
+------------------------------------------------------------------------------------------
+ECDSA-P256   | N=4 (Q=3)        |            2.12 ms |           12.08 ms |         14.21 ms
+ECDSA-P256   | N=7 (Q=5)        |            2.08 ms |           19.86 ms |         21.93 ms
+ECDSA-P256   | N=10 (Q=7)       |            2.08 ms |           27.87 ms |         29.96 ms
+------------------------------------------------------------------------------------------
+ECDSA-BC     | N=4 (Q=3)        |            0.40 ms |            1.95 ms |          2.36 ms
+ECDSA-BC     | N=7 (Q=5)        |            0.38 ms |            2.91 ms |          3.29 ms
+ECDSA-BC     | N=10 (Q=7)       |            0.37 ms |            3.88 ms |          4.24 ms
+------------------------------------------------------------------------------------------
