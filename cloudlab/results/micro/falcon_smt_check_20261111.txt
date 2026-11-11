@@ -1,0 +1,38 @@
+# Falcon-512 superlinear M3 scaling: check on the coordinator (c220g5, 2x Xeon Silver 4114,
+# 20 cores / 40 hardware threads, governor powersave, JDK 17.0.21, BC 1.77), 2026-11-11 ~18:00 UTC,
+# cluster idle. Program: FalconScale.java (same directory): Falcon-512 verify of one 250-byte
+# message, one Signature per thread, every verify() result checked, 8 s per point after 5 s warm-up.
+#
+# M3 on node0 (M3_20261111.txt) gave speedup 21.0x at 20 threads and 46.7x at 40 threads; the
+# other schemes stay at <= 25x.
+
+## Unpinned, whole machine
+threads=1 ops/s=5146 per_thread=5146 gc_ms=9
+threads=20 ops/s=113183 per_thread=5659 gc_ms=45
+threads=40 ops/s=259656 per_thread=6491 gc_ms=54
+threads=1 ops/s=5492 per_thread=5492 gc_ms=0
+threads=40 ops/s=261634 per_thread=6541 gc_ms=57
+# Clock sampled from /proc/cpuinfo: 2.5 GHz on busy cores in both the 1-thread and the
+# 40-thread points (the all-core turbo), so frequency does not explain it.
+
+## Ruled out
+# GC: default G1, -Xms4g -Xmx4g -Xmn2g, and ParallelGC all gave 5.0-5.2k op/s at 1 thread.
+# NUMA socket: 1/4/8 threads pinned to socket 0 (cpus 0-9) or socket 1 (cpus 10-19): 5.1-5.6k per thread on both.
+# Busy package (uncore clock): 1 thread on cpu 5, other 38 cpus idle: 5.1k / 4.9k;
+#   with the 38 cpus running a spin loop: 5.2k / 5.3k (+5%, not +27%).
+
+## SMT (cpu N and N+20 are the two hardware threads of one core)
+# 2 threads on the same core (cpus 5,25):
+threads=2 ops/s=12456 per_thread=6228 gc_ms=15
+threads=2 ops/s=12784 per_thread=6392 gc_ms=18
+# 2 threads on two cores (cpus 5,6):
+threads=2 ops/s=10128 per_thread=5064 gc_ms=27
+threads=2 ops/s=10709 per_thread=5355 gc_ms=9
+
+## Conclusion
+# Reproduced on a second machine, so it is not an M3 measurement artifact. Two Falcon-512
+# verifiers sharing one core deliver ~12.6k op/s, more than two on separate cores (~10.4k) and
+# about 2.4x one thread alone. The superlinear points (>= 20 threads) are where threads start to
+# share cores. The mechanism inside the core was not identified. Report the 40-thread Falcon
+# point as measured, but do not read it as "Falcon parallelizes better than linear"; the
+# 1-20 thread range is the clean comparison between schemes.
