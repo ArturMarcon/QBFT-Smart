@@ -418,7 +418,13 @@ As varreduras fazem push dos próprios resultados. Este commit cobre o que roda 
 
 ## 12. Resto da reserva de 11/11
 
-Status às 13h30 CST: A, B e C rodaram; D, E e F não. O D (SLH-DSA) foi descartado: o custo do SLH-DSA é estável (assinatura 1,77–1,79 s no 128s e 77,9–79,3 ms no 128f em quatro execuções do M1), então o resultado no protocolo é previsível, e a Seção 6.8 já trata o caso. Basta precisar a frase da conclusão (ver o fim desta seção). Ordem sugerida (~50 min no total):
+Status às 14h CST: A, B, C e D rodaram; E e F não. O D (SLH-DSA, 13h24–13h53 CST, 17 execuções) confirma a Seção 6.8, com o temporizador de 15 s e sem troca de líder:
+- 128f, Modo 0: 7,6 mil op/s com 1.600 clientes; instância de ~108 ms (piso de 78 ms da assinatura do ACCEPT), latência de ~150–210 ms; CPU das réplicas em ~6%.
+- 128f, Modo 2: 4,5 mil op/s; CPU das réplicas em ~89% (verificação de 4,4 ms por requisição).
+- 128f, Modo 1: ~220 op/s a partir de 100 clientes (V2 sequencial, 1/4,5 ms).
+- 128s, Modo 0: ~107 op/s com 400 clientes; instância de ~1,9 s, latência de ~3,6 s.
+
+Ordem sugerida (~50 min no total):
 
 | # | O que | Execuções | Tempo | Para quê |
 |---|---|---|---|---|
@@ -453,4 +459,4 @@ MODES="3" CLIENTS="800 1600" ./cloudlab/run_scenarios.sh   # 14 execuções
 
 ### Texto: SLH-DSA
 
-A frase da conclusão ([cap-conclusao.tex:11](TCC/cap-conclusao.tex#L11)) atribui ao SLH-DSA em geral algo que vale para o 128s com o temporizador padrão de 2 s. Sugestão: "o SLH-DSA é inadequado para o caminho crítico: na variante 128s, o custo de assinatura, próximo do temporizador padrão de 2 s, levou a trocas de regência sucessivas sem progresso, e a variante 128f impõe um piso de 78 ms a cada instância".
+Na Seção 6.8, trocar as projeções pelos números medidos acima (um parágrafo curto, sem figura nova) e preencher a linha do SLH-DSA na tabela de síntese. A frase da conclusão ([cap-conclusao.tex:11](TCC/cap-conclusao.tex#L11)) atribui ao SLH-DSA em geral algo que vale para o 128s com o temporizador padrão de 2 s. Sugestão: "o SLH-DSA é inadequado para o caminho crítico: na variante 128s, o custo de assinatura, próximo do temporizador padrão de 2 s, levou a trocas de regência sucessivas sem progresso, e a variante 128f impõe um piso de 78 ms a cada instância".
