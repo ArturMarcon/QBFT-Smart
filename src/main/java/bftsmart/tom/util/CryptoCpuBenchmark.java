@@ -52,10 +52,13 @@ public class CryptoCpuBenchmark {
 
         byte[] payload = new byte[payloadSize];
         for (int i = 0; i < payload.length; i++) payload[i] = (byte) (i % 127);
+        // Signed in the warm-up and sign loops; nextMessage() changes it before every signature.
+        byte[] msg = payload.clone();
 
         System.out.println("=========================================================================================");
         System.out.println("  PQC vs Classical Cryptography: CPU Benchmark (Sign vs Verify)");
         System.out.println("  Iterations: " + iterations + " (Warmup: " + warmup + ") | Payload: " + payloadSize + " bytes");
+        System.out.println("  Sign: a different message per signature (ML-DSA signs deterministically in BC)");
         System.out.println("  Hardware: " + System.getProperty("os.arch") + " | Cores: " + Runtime.getRuntime().availableProcessors());
         System.out.println("  JVM: " + System.getProperty("java.version") + " (" + System.getProperty("java.vendor") + ")");
         System.out.println("=========================================================================================");
@@ -135,23 +138,34 @@ public class CryptoCpuBenchmark {
 
             // Warmup JIT
             for (int i = 0; i < s.warmup; i++) {
+                nextMessage(msg, i);
                 signer.initSign(s.keyPair.getPrivate());
-                signer.update(payload);
+                signer.update(msg);
                 byte[] sig = signer.sign();
 
                 verifier.initVerify(s.keyPair.getPublic());
-                verifier.update(payload);
+                verifier.update(msg);
                 verifier.verify(sig);
             }
 
-            // Benchmark Sign
+            // Benchmark Sign. Every iteration signs a different message. ML-DSA (Dilithium) signs
+            // deterministically here, and its cost depends on the number of rejection-sampling
+            // rounds, which is fixed for a given key and message: signing one fixed message would
+            // time a single random draw of that number, not the average cost.
+            byte[] lastSig = null;
             long startSign = System.nanoTime();
             for (int i = 0; i < s.iterations; i++) {
+                nextMessage(msg, s.warmup + i);
                 signer.initSign(s.keyPair.getPrivate());
-                signer.update(payload);
-                sampleSig = signer.sign();
+                signer.update(msg);
+                lastSig = signer.sign();
             }
             long endSign = System.nanoTime();
+            verifier.initVerify(s.keyPair.getPublic());
+            verifier.update(msg);
+            if (!verifier.verify(lastSig)) {
+                throw new IllegalStateException("Signature over a varied message failed for " + s.name);
+            }
             double avgSignUs = (double) (endSign - startSign) / (s.iterations * 1000.0);
             double signOpsPerSec = 1000000.0 / avgSignUs;
 
@@ -170,5 +184,12 @@ public class CryptoCpuBenchmark {
                     s.name, pubKeyLen, sigLen, avgSignUs, avgVerifyUs, signOpsPerSec, verifyOpsPerSec);
         }
         System.out.println("=========================================================================================");
+    }
+
+    /** Writes the counter into the first 8 bytes of msg, so that consecutive signatures cover different messages. */
+    private static void nextMessage(byte[] msg, long counter) {
+        for (int b = 0; b < 8; b++) {
+            msg[b] = (byte) (counter >>> (8 * b));
+        }
     }
 }

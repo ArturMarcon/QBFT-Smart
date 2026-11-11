@@ -113,6 +113,7 @@ public class ViewChangeCryptoBenchmark {
         System.out.println("  BENCHMARK: IMPACTO DA CRIPTOGRAFIA NO VIEW CHANGE (MODO ZERO-TRUST)");
         System.out.println("  Modela o fluxo real do BFT-SMaRt (Acceptor Proofs + STOP Messages + Quorum Verification)");
         System.out.println("  Hardware: " + System.getProperty("os.arch") + " | Iteracoes: " + iterations);
+        System.out.println("  Cada ciclo assina mensagens diferentes (o ML-DSA assina de forma deterministica no BC)");
         System.out.println("==========================================================================================");
 
         List<Scheme> schemes = new ArrayList<>();
@@ -153,6 +154,7 @@ public class ViewChangeCryptoBenchmark {
 
         byte[] lastConsensusData = "DecisionValue_Consensus_CID_1000_PayloadData".getBytes();
         byte[] stopMessageData = "STOP_Regency_1_Timestamp_9999999".getBytes();
+        long msgCounter = 0; // cada ciclo assina mensagens diferentes (ver withCounter)
 
         for (Scheme s : schemes) {
             for (int N : clusterSizes) {
@@ -161,7 +163,8 @@ public class ViewChangeCryptoBenchmark {
 
                 // Warmup
                 for (int w = 0; w < warmup; w++) {
-                    runViewChangeCycle(s, N, quorum, lastConsensusData, stopMessageData);
+                    msgCounter++;
+                    runViewChangeCycle(s, N, quorum, withCounter(lastConsensusData, msgCounter), withCounter(stopMessageData, msgCounter));
                 }
 
                 // Benchmark
@@ -169,7 +172,8 @@ public class ViewChangeCryptoBenchmark {
                 long totalVerifyNs = 0;
 
                 for (int it = 0; it < iterations; it++) {
-                    long[] res = runViewChangeCycle(s, N, quorum, lastConsensusData, stopMessageData);
+                    msgCounter++;
+                    long[] res = runViewChangeCycle(s, N, quorum, withCounter(lastConsensusData, msgCounter), withCounter(stopMessageData, msgCounter));
                     totalSignNs += res[0];
                     totalVerifyNs += res[1];
                 }
@@ -185,6 +189,19 @@ public class ViewChangeCryptoBenchmark {
             System.out.println("------------------------------------------------------------------------------------------");
         }
         System.out.println("==========================================================================================");
+    }
+
+    /**
+     * Copia a mensagem e acrescenta o contador, para que cada ciclo assine mensagens diferentes.
+     * O ML-DSA assina de forma deterministica no BC, e o custo depende do numero de rodadas da
+     * amostragem por rejeicao, que e fixo para uma dada chave e mensagem.
+     */
+    private static byte[] withCounter(byte[] base, long counter) {
+        byte[] m = Arrays.copyOf(base, base.length + 8);
+        for (int b = 0; b < 8; b++) {
+            m[base.length + b] = (byte) (counter >>> (8 * b));
+        }
+        return m;
     }
 
     /**

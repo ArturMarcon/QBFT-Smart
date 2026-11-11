@@ -117,14 +117,25 @@ def kill_all():
     print("Waiting 5 seconds for old TCP sockets to clear (TIME_WAIT)...")
     time.sleep(5)
 
+# Mode 3 is Mode 1 without the application-level payload signature: clients still sign each
+# request (A1) and the replicas verify it in parallel before ordering (V1), but there is no
+# second signature checked in the delivery thread (V2). The replicas run with useSignatures=1.
+def protocol_use_signatures(mode):
+    return 1 if mode == 3 else mode
+
+def payload_sign_arg(mode):
+    # Only Mode 1 signs the payload ("default" in ThroughputLatencyServer/Client); 0, 2 and 3 use "nosig".
+    return "default" if mode == 1 else "nosig"
+
 def generate_config(use_signatures, algo, num_replicas=4):
-    print(f"Configuring system for useSignatures={use_signatures}, algorithm={algo}, replicas={num_replicas}...")
+    print(f"Configuring system for mode {use_signatures} (useSignatures={protocol_use_signatures(use_signatures)}, "
+          f"payload {payload_sign_arg(use_signatures)}), algorithm={algo}, replicas={num_replicas}...")
     f_faults = (num_replicas - 1) // 3
     # Update system.config locally before we sync it
     with open(f"{DIST_DIR}/config/system.config", "r") as f:
         content = f.read()
     
-    content = re.sub(r"system\.communication\.useSignatures\s*=.*", f"system.communication.useSignatures = {use_signatures}", content)
+    content = re.sub(r"system\.communication\.useSignatures\s*=.*", f"system.communication.useSignatures = {protocol_use_signatures(use_signatures)}", content)
     content = re.sub(r"system\.communication\.defaultkeys\s*=.*", "system.communication.defaultkeys = true", content)
     content = re.sub(r"system\.communication\.cryptoProfile\s*=.*", f"system.communication.cryptoProfile = {algo}", content)
     content = re.sub(r"system\.totalordermulticast\.maxbatchsize\s*=.*", "system.totalordermulticast.maxbatchsize = 2048", content)
@@ -149,7 +160,7 @@ def generate_config(use_signatures, algo, num_replicas=4):
 
 def start_replicas(use_signatures):
     print(f"Starting {len(REPLICA_NODES)} Replicas...")
-    sign_arg = "nosig" if (use_signatures == 0 or use_signatures == 2) else "default"
+    sign_arg = payload_sign_arg(use_signatures)
     for i, ip in enumerate(REPLICA_NODES):
         cmd = f"ssh -f -A -o StrictHostKeyChecking=no {os.environ.get('USER')}@{ip} 'cd {DIST_DIR} && ulimit -n 65536 && nohup ./smartrun.sh bftsmart.demo.microbenchmarks.ThroughputLatencyServer {i} 500 128 1024 false {sign_arg} </dev/null > server_{i}.log 2>&1 &'"
         subprocess.Popen(cmd, shell=True)
@@ -166,8 +177,9 @@ def run_distributed_clients(total_clients, use_signatures):
     clients_per_node = max(1, total_clients // len(CLIENT_NODES))
     
     processes = []
-    # In Mode 0 and Mode 2, clients do not sign requests (nosig); in Mode 1 they sign (default)
-    sign_arg = "nosig" if (use_signatures == 0 or use_signatures == 2) else "default"
+    # Only in Mode 1 do clients sign the payload (default); in Modes 0, 2 and 3 they send nosig.
+    # In Mode 3 the client proxy still signs each request (A1), because useSignatures=1.
+    sign_arg = payload_sign_arg(use_signatures)
     launch_time = time.time()
     for i, ip in enumerate(CLIENT_NODES):
         client_id = client_base_id(i)
@@ -339,7 +351,7 @@ def save_results(mode, algo, clients, num_replicas, avg, peak, client_tput, lat,
 def main():
     if len(sys.argv) < 3:
         print("Usage: python3 distributed_orchestrator.py [use_signatures_mode] [algorithm] [num_clients=1600] [num_replicas=4]")
-        print("Modes: 0 (MACs), 1 (Full Sigs), 2 (Server Sigs Only)")
+        print("Modes: 0 (MACs), 1 (Full Sigs), 2 (Server Sigs Only), 3 (Mode 1 without the payload signature)")
         print("Algorithms: RSA, ECDSA, Falcon-512, ML-DSA-44, etc.")
         sys.exit(1)
         
