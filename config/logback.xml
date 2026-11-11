@@ -7,7 +7,8 @@
 		</encoder>
 	</appender>
 
-	<!-- Logging to console wih minimal output -->
+	<!-- Logging to console wih minimal output. The timestamp (with UTC offset) is parsed by
+	     cloudlab/run_fault_injection_view_change.py to time the leader change. -->
 	<appender name="MIN-STDOUT" class="ch.qos.logback.core.ConsoleAppender">
 		<target>System.out</target>
 		<filter class="ch.qos.logback.classic.filter.LevelFilter">
@@ -21,7 +22,7 @@
 			<onMismatch>DENY</onMismatch>
 		</filter>
 		<encoder>
-			<pattern> -- %msg%n</pattern>
+			<pattern>%d{yyyy-MM-dd HH:mm:ss.SSSZ} -- %msg%n</pattern>
 		</encoder>
 	</appender>
 
@@ -31,7 +32,7 @@
 			<level>WARN</level>
 		</filter>
 		<encoder>
-			<pattern> -- %msg%n</pattern>
+			<pattern>%d{yyyy-MM-dd HH:mm:ss.SSSZ} -- %msg%n</pattern>
 		</encoder>
 	</appender>
 

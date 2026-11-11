@@ -113,6 +113,16 @@ public final class TOMLayer extends Thread implements RequestReceiver {
 
     private final Synchronizer syncher;
 
+    // Consensus batch-size statistics, printed by the leader once per second as
+    // "BATCHSTATS t=<epoch ms> window_ms=.. instances=.. requests=.. avg=.. max=..".
+    // Only touched by this thread: createPropose() calls from the leader-change
+    // code use a Decision with consensus id -1 and are not counted.
+    private long batchStatsWindowStart = -1;
+    private int batchStatsInstances = 0;
+    private long batchStatsRequests = 0;
+    private int batchStatsMax = 0;
+    private boolean firstProposeLogged = false;
+
     /**
      * Creates a new instance of TOMulticastLayer
      *
@@ -410,12 +420,37 @@ public final class TOMLayer extends Thread implements RequestReceiver {
         if (dec.getConsensusId() > -1) { // if this is from the leader change, it doesnt matter
             dec.firstMessageProposed = pendingRequests.getFirst();
             dec.firstMessageProposed.consensusStartTime = System.nanoTime();
+            recordBatchStats(dec.getConsensusId(), numberOfMessages);
         }
         dec.batchSize = numberOfMessages;
 
         logger.debug("Creating a PROPOSE with " + numberOfMessages + " msgs");
 
         return bb.makeBatch(pendingRequests, numberOfNonces, System.currentTimeMillis(), controller.getStaticConf().getUseSignatures() == 1);
+    }
+
+    private void recordBatchStats(int cid, int requests) {
+        long now = System.currentTimeMillis();
+        if (!firstProposeLogged) {
+            // Marks when this replica starts proposing as leader (used by the C4 failover script)
+            logger.info("First PROPOSE by this replica: CID {} with {} request(s)", cid, requests);
+            firstProposeLogged = true;
+        }
+        if (batchStatsWindowStart < 0) batchStatsWindowStart = now;
+        batchStatsInstances++;
+        batchStatsRequests += requests;
+        if (requests > batchStatsMax) batchStatsMax = requests;
+        long window = now - batchStatsWindowStart;
+        if (window >= 1000) {
+            logger.info("BATCHSTATS t={} window_ms={} instances={} requests={} avg={} max={}", now, window,
+                    batchStatsInstances, batchStatsRequests,
+                    String.format(java.util.Locale.ROOT, "%.2f", (double) batchStatsRequests / batchStatsInstances),
+                    batchStatsMax);
+            batchStatsWindowStart = now;
+            batchStatsInstances = 0;
+            batchStatsRequests = 0;
+            batchStatsMax = 0;
+        }
     }
 
     /**

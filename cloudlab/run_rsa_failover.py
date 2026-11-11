@@ -1,3 +1,6 @@
+# LEGACY (2026-10): one-off patch of the RSA row in the OLD view_change_failover_results.csv.
+# Do not use for the rerun: run_fault_injection_view_change.py now measures differently
+# (timestamped logs) and writes view_change_c4_timestamped.csv; mixing both would be wrong.
 import sys
 import os
 sys.path.append("/proj/ddc-PG0/Marcon/QBFT-Smart")

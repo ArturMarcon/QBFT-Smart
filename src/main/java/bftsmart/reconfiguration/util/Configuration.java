@@ -23,6 +23,7 @@ import java.security.PublicKey;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.StringTokenizer;
+import java.util.concurrent.ConcurrentHashMap;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -70,6 +71,17 @@ public class Configuration {
 	protected boolean defaultKeys = false;
 
 	protected boolean useReadOnlyRequests;
+
+	// Key cache. The KeyLoaders rebuild the key object on every call: PQCKeyLoader
+	// re-reads and decodes the key file, and the RSA/ECDSA loaders with defaultkeys
+	// decode their built-in key string again. The signed-request path asks for a key
+	// per request (e.g. ThroughputLatencyServer in useSignatures = 1). Keys do not
+	// change while the process runs, so each one is loaded once.
+	// Set system.communication.keyCache = false for the old behaviour.
+	protected boolean keyCache = true;
+	private final ConcurrentHashMap<Integer, PublicKey> publicKeyCache = new ConcurrentHashMap<>();
+	private volatile PublicKey ownPublicKey;
+	private volatile PrivateKey ownPrivateKey;
 
 	public Configuration(int procId, KeyLoader loader) {
 		logger = LoggerFactory.getLogger(this.getClass());
@@ -190,6 +202,9 @@ public class Configuration {
 			} else {
 				useReadOnlyRequests = (s.equalsIgnoreCase("true"));
 			}
+
+			s = (String) configs.remove("system.communication.keyCache");
+			keyCache = (s == null) || !s.equalsIgnoreCase("false");
 
 			if (keyLoader == null) {
 				String loaderArg = (cryptoProfile != null && defaultKeyLoader.contains("PQCKeyLoader")) ? cryptoProfile : signatureAlgorithm;
@@ -323,33 +338,55 @@ public class Configuration {
 		this.hosts.add(id, host, port, portRR);
 	}
 
-	public PublicKey getPublicKey() {
-		try {
-			return keyLoader.loadPublicKey();
-		} catch (Exception e) {
-			logger.error("Could not load public key", e);
-			return null;
-		}
+	public final boolean useKeyCache() {
+		return keyCache;
+	}
 
+	// Two threads may load the same key concurrently the first time; both get an
+	// equivalent key and one of them is kept. Failed loads (null) are not cached.
+	public PublicKey getPublicKey() {
+		PublicKey key = keyCache ? ownPublicKey : null;
+		if (key == null) {
+			try {
+				key = keyLoader.loadPublicKey();
+			} catch (Exception e) {
+				logger.error("Could not load public key", e);
+				return null;
+			}
+			if (keyCache) ownPublicKey = key;
+		}
+		return key;
 	}
 
 	public PublicKey getPublicKey(int id) {
-		try {
-			return keyLoader.loadPublicKey(id);
-		} catch (Exception e) {
-			logger.error("Could not load public key", e);
-			return null;
+		PublicKey key = keyCache ? publicKeyCache.get(id) : null;
+		if (key == null) {
+			try {
+				key = keyLoader.loadPublicKey(id);
+			} catch (Exception e) {
+				logger.error("Could not load public key", e);
+				return null;
+			}
+			if (keyCache && key != null) {
+				PublicKey previous = publicKeyCache.putIfAbsent(id, key);
+				if (previous != null) key = previous;
+			}
 		}
-
+		return key;
 	}
 
 	public PrivateKey getPrivateKey() {
-		try {
-			return keyLoader.loadPrivateKey();
-		} catch (Exception e) {
-			logger.error("Could not load private key", e);
-			return null;
+		PrivateKey key = keyCache ? ownPrivateKey : null;
+		if (key == null) {
+			try {
+				key = keyLoader.loadPrivateKey();
+			} catch (Exception e) {
+				logger.error("Could not load private key", e);
+				return null;
+			}
+			if (keyCache) ownPrivateKey = key;
 		}
+		return key;
 	}
 
 	private void loadConfig() {

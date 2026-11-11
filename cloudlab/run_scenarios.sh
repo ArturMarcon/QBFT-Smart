@@ -12,6 +12,11 @@
 
 cd "$(dirname "$0")/.." || exit 1
 
+# The GitHub repo is private: without credentials git must fail at once instead of
+# waiting for a password on the terminal (which would freeze the sweep inside tmux).
+export GIT_TERMINAL_PROMPT=0
+export GIT_SSH_COMMAND="ssh -o BatchMode=yes"
+
 ALGOS=${ALGOS:-"RSA ECDSA Falcon-512 Falcon-1024 ML-DSA-44 ML-DSA-65 ML-DSA-87"}
 MODES=${MODES:-"2"}
 CLIENTS=${CLIENTS:-"4 20 40 100 200 400 800 1200 1600"}   # total clients, split over 4 client nodes
