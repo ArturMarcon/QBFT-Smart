@@ -1,0 +1,18 @@
+# M1_msgvar_20261111_1 bftsmart.tom.util.CryptoCpuBenchmark | host client | code 1ce08438 | openjdk version "17.0.21.0.3" 2026-10-24 | start 2026-11-11T12:15:06-06:00
+=========================================================================================
+  PQC vs Classical Cryptography: CPU Benchmark (Sign vs Verify)
+  Iterations: 10000 (Warmup: 2000) | Payload: 250 bytes
+  Sign: a different message per signature (ML-DSA signs deterministically in BC)
+  Hardware: amd64 | Cores: 40
+  JVM: 17.0.21.0.3 (Ubuntu)
+=========================================================================================
+Algorithm    | Pubkey(B)    | SigSize(B)   | Sign(us)   | Verify(us) | Signs/sec    | Verifs/sec  
+-----------------------------------------------------------------------------------------
+RSA-2048     | 294          | 256          |     1717.5 |       63.0 |          582 |        15864
+ECDSA-P256   | 91           | 71           |     1039.0 |     1983.0 |          962 |          504
+ECDSA-BC     | 88           | 72           |      164.8 |      203.5 |         6066 |         4913
+Falcon-512   | 915          | 656          |     1629.9 |      178.6 |          614 |         5600
+Falcon-1024  | 1811         | 1273         |     3297.6 |      253.4 |          303 |         3947
+ML-DSA-44    | 1336         | 2420         |      749.8 |      209.7 |         1334 |         4769
+ML-DSA-65    | 1976         | 3309         |     1180.5 |      331.0 |          847 |         3021
+ML-DSA-87    | 2616         | 4627         |     1451.1 |      568.7 |          689 |         1759

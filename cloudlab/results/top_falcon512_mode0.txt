@@ -1,0 +1,1974 @@
+top - 12:15:56 up  8:15,  0 users,  load average: 0.71, 0.21, 0.84
+Threads: 159 total,  18 running, 141 sleeping,   0 stopped,   0 zombie
+%Cpu(s): 11.7 us,  6.7 sy,  0.0 ni, 78.8 id,  0.0 wa,  0.0 hi,  2.8 si,  0.0 st
+MiB Mem : 192060.6 total, 186561.6 free,   3240.5 used,   2258.5 buff/cache
+MiB Swap:   8192.8 total,   8192.8 free,      0.0 used. 187590.2 avail Mem 
+
+    PID USER      PR  NI    VIRT    RES    SHR S  %CPU  %MEM     TIME+ COMMAND
+ 400599 Marcon    20   0   43.5g   1.8g  23372 R  46.7   1.0   0:01.95 Deliver+
+ 400546 Marcon    20   0   43.5g   1.8g  23372 S  26.7   1.0   0:07.08 C2 Comp+
+ 400601 Marcon    20   0   43.5g   1.8g  23372 S  26.7   1.0   0:01.15 Server +
+ 400684 Marcon    20   0   43.5g   1.8g  23372 R  26.7   1.0   0:03.10 pool-1-+
+ 400731 Marcon    20   0   43.5g   1.8g  23372 S  26.7   1.0   0:00.09 C1 Comp+
+ 400607 Marcon    20   0   43.5g   1.8g  23372 R  20.0   1.0   0:00.38 Thread-9
+ 400654 Marcon    20   0   43.5g   1.8g  23372 S  20.0   1.0   0:00.39 nioEven+
+ 400714 Marcon    20   0   43.5g   1.8g  23372 S  20.0   1.0   0:00.62 C1 Comp+
+ 400547 Marcon    20   0   43.5g   1.8g  23372 S  13.3   1.0   0:01.69 C1 Comp+
+ 400600 Marcon    20   0   43.5g   1.8g  23372 S  13.3   1.0   0:01.01 TOM Lay+
+ 400604 Marcon    20   0   43.5g   1.8g  23372 S  13.3   1.0   0:00.40 Thread-6
+ 400605 Marcon    20   0   43.5g   1.8g  23372 S  13.3   1.0   0:00.39 Thread-7
+ 400608 Marcon    20   0   43.5g   1.8g  23372 S  13.3   1.0   0:00.38 Thread-+
+ 400609 Marcon    20   0   43.5g   1.8g  23372 S  13.3   1.0   0:00.35 Thread-+
+ 400614 Marcon    20   0   43.5g   1.8g  23372 S  13.3   1.0   0:00.39 Thread-+
+ 400617 Marcon    20   0   43.5g   1.8g  23372 S  13.3   1.0   0:00.33 Thread-+
+ 400621 Marcon    20   0   43.5g   1.8g  23372 S  13.3   1.0   0:00.39 nioEven+
+ 400622 Marcon    20   0   43.5g   1.8g  23372 S  13.3   1.0   0:00.40 nioEven+
+ 400623 Marcon    20   0   43.5g   1.8g  23372 R  13.3   1.0   0:00.37 nioEven+
+ 400625 Marcon    20   0   43.5g   1.8g  23372 S  13.3   1.0   0:00.40 nioEven+
+ 400626 Marcon    20   0   43.5g   1.8g  23372 S  13.3   1.0   0:00.39 nioEven+
+ 400629 Marcon    20   0   43.5g   1.8g  23372 S  13.3   1.0   0:00.41 nioEven+
+ 400630 Marcon    20   0   43.5g   1.8g  23372 S  13.3   1.0   0:00.39 nioEven+
+ 400631 Marcon    20   0   43.5g   1.8g  23372 S  13.3   1.0   0:00.35 nioEven+
+ 400632 Marcon    20   0   43.5g   1.8g  23372 S  13.3   1.0   0:00.39 nioEven+
+ 400636 Marcon    20   0   43.5g   1.8g  23372 S  13.3   1.0   0:00.41 nioEven+
+ 400637 Marcon    20   0   43.5g   1.8g  23372 R  13.3   1.0   0:00.39 nioEven+
+ 400638 Marcon    20   0   43.5g   1.8g  23372 R  13.3   1.0   0:00.38 nioEven+
+ 400640 Marcon    20   0   43.5g   1.8g  23372 S  13.3   1.0   0:00.38 nioEven+
+ 400644 Marcon    20   0   43.5g   1.8g  23372 R  13.3   1.0   0:00.40 nioEven+
+ 400645 Marcon    20   0   43.5g   1.8g  23372 S  13.3   1.0   0:00.39 nioEven+
+ 400652 Marcon    20   0   43.5g   1.8g  23372 S  13.3   1.0   0:00.39 nioEven+
+ 400653 Marcon    20   0   43.5g   1.8g  23372 S  13.3   1.0   0:00.40 nioEven+
+ 400655 Marcon    20   0   43.5g   1.8g  23372 R  13.3   1.0   0:00.38 nioEven+
+ 400656 Marcon    20   0   43.5g   1.8g  23372 S  13.3   1.0   0:00.39 nioEven+
+ 400732 Marcon    20   0   43.5g   1.8g  23372 S  13.3   1.0   0:00.09 C1 Comp+
+ 400563 Marcon    20   0   43.5g   1.8g  23372 S   6.7   1.0   0:00.17 Receive+
+ 400567 Marcon    20   0   43.5g   1.8g  23372 S   6.7   1.0   0:00.17 Receive+
+ 400606 Marcon    20   0   43.5g   1.8g  23372 S   6.7   1.0   0:00.34 Thread-8
+ 400610 Marcon    20   0   43.5g   1.8g  23372 S   6.7   1.0   0:00.34 Thread-+
+ 400611 Marcon    20   0   43.5g   1.8g  23372 R   6.7   1.0   0:00.39 Thread-+
+ 400613 Marcon    20   0   43.5g   1.8g  23372 R   6.7   1.0   0:00.34 Thread-+
+ 400615 Marcon    20   0   43.5g   1.8g  23372 S   6.7   1.0   0:00.35 Thread-+
+ 400616 Marcon    20   0   43.5g   1.8g  23372 R   6.7   1.0   0:00.37 Thread-+
+ 400619 Marcon    20   0   43.5g   1.8g  23372 R   6.7   1.0   0:00.37 nioEven+
+ 400620 Marcon    20   0   43.5g   1.8g  23372 S   6.7   1.0   0:00.40 nioEven+
+ 400624 Marcon    20   0   43.5g   1.8g  23372 S   6.7   1.0   0:00.38 nioEven+
+ 400627 Marcon    20   0   43.5g   1.8g  23372 S   6.7   1.0   0:00.36 nioEven+
+ 400628 Marcon    20   0   43.5g   1.8g  23372 S   6.7   1.0   0:00.38 nioEven+
+ 400633 Marcon    20   0   43.5g   1.8g  23372 R   6.7   1.0   0:00.38 nioEven+
+ 400635 Marcon    20   0   43.5g   1.8g  23372 R   6.7   1.0   0:00.37 nioEven+
+ 400639 Marcon    20   0   43.5g   1.8g  23372 S   6.7   1.0   0:00.38 nioEven+
+ 400641 Marcon    20   0   43.5g   1.8g  23372 R   6.7   1.0   0:00.37 nioEven+
+ 400642 Marcon    20   0   43.5g   1.8g  23372 S   6.7   1.0   0:00.40 nioEven+
+ 400643 Marcon    20   0   43.5g   1.8g  23372 S   6.7   1.0   0:00.38 nioEven+
+ 400646 Marcon    20   0   43.5g   1.8g  23372 S   6.7   1.0   0:00.40 nioEven+
+ 400647 Marcon    20   0   43.5g   1.8g  23372 R   6.7   1.0   0:00.39 nioEven+
+ 400648 Marcon    20   0   43.5g   1.8g  23372 S   6.7   1.0   0:00.38 nioEven+
+ 400649 Marcon    20   0   43.5g   1.8g  23372 S   6.7   1.0   0:00.38 nioEven+
+ 400650 Marcon    20   0   43.5g   1.8g  23372 S   6.7   1.0   0:00.39 nioEven+
+ 400651 Marcon    20   0   43.5g   1.8g  23372 R   6.7   1.0   0:00.38 nioEven+
+ 400657 Marcon    20   0   43.5g   1.8g  23372 S   6.7   1.0   0:00.39 nioEven+
+ 400658 Marcon    20   0   43.5g   1.8g  23372 S   6.7   1.0   0:00.39 nioEven+
+ 400676 Marcon    20   0   43.5g   1.8g  23372 S   6.7   1.0   0:00.05 ForkJoi+
+ 400677 Marcon    20   0   43.5g   1.8g  23372 S   6.7   1.0   0:00.05 ForkJoi+
+ 400681 Marcon    20   0   43.5g   1.8g  23372 S   6.7   1.0   0:00.04 ForkJoi+
+ 400712 Marcon    20   0   43.5g   1.8g  23372 S   6.7   1.0   0:00.02 ForkJoi+
+ 400719 Marcon    20   0   43.5g   1.8g  23372 S   6.7   1.0   0:00.02 ForkJoi+
+ 400533 Marcon    20   0   43.5g   1.8g  23372 S   0.0   1.0   0:00.01 java
+ 400534 Marcon    20   0   43.5g   1.8g  23372 S   0.0   1.0   0:02.08 java
+ 400535 Marcon    20   0   43.5g   1.8g  23372 S   0.0   1.0   0:00.04 GC Thre+
+ 400536 Marcon    20   0   43.5g   1.8g  23372 S   0.0   1.0   0:00.00 G1 Main+
+ 400537 Marcon    20   0   43.5g   1.8g  23372 S   0.0   1.0   0:00.00 G1 Conc+
+ 400538 Marcon    20   0   43.5g   1.8g  23372 S   0.0   1.0   0:00.00 G1 Refi+
+ 400539 Marcon    20   0   43.5g   1.8g  23372 S   0.0   1.0   0:00.00 G1 Serv+
+ 400540 Marcon    20   0   43.5g   1.8g  23372 S   0.0   1.0   0:00.02 VM Thre+
+ 400541 Marcon    20   0   43.5g   1.8g  23372 S   0.0   1.0   0:00.00 Referen+
+ 400542 Marcon    20   0   43.5g   1.8g  23372 S   0.0   1.0   0:00.00 Finaliz+
+ 400543 Marcon    20   0   43.5g   1.8g  23372 S   0.0   1.0   0:00.00 Signal +
+ 400544 Marcon    20   0   43.5g   1.8g  23372 S   0.0   1.0   0:00.00 Service+
+ 400545 Marcon    20   0   43.5g   1.8g  23372 S   0.0   1.0   0:00.00 Monitor+
+ 400548 Marcon    20   0   43.5g   1.8g  23372 S   0.0   1.0   0:00.11 Sweeper+
+ 400549 Marcon    20   0   43.5g   1.8g  23372 S   0.0   1.0   0:00.00 Notific+
+ 400550 Marcon    20   0   43.5g   1.8g  23372 S   0.0   1.0   0:00.02 VM Peri+
+ 400551 Marcon    20   0   43.5g   1.8g  23372 S   0.0   1.0   0:00.00 Common-+
+ 400557 Marcon    20   0   43.5g   1.8g  23372 S   0.0   1.0   0:00.00 AsyncAp+
+ 400562 Marcon    20   0   43.5g   1.8g  23372 R   0.0   1.0   0:00.21 Sender +
+ 400564 Marcon    20   0   43.5g   1.8g  23372 S   0.0   1.0   0:00.20 Sender +
+ 400565 Marcon    20   0   43.5g   1.8g  23372 S   0.0   1.0   0:00.16 Receive+
+ 400566 Marcon    20   0   43.5g   1.8g  23372 S   0.0   1.0   0:00.20 Sender +
+ 400568 Marcon    20   0   43.5g   1.8g  23372 S   0.0   1.0   0:00.24 Thread-1
+ 400569 Marcon    20   0   43.5g   1.8g  23372 S   0.0   1.0   0:00.04 GC Thre+
+ 400570 Marcon    20   0   43.5g   1.8g  23372 S   0.0   1.0   0:00.04 GC Thre+
+ 400571 Marcon    20   0   43.5g   1.8g  23372 S   0.0   1.0   0:00.04 GC Thre+
+ 400572 Marcon    20   0   43.5g   1.8g  23372 S   0.0   1.0   0:00.03 GC Thre+
+ 400573 Marcon    20   0   43.5g   1.8g  23372 S   0.0   1.0   0:00.03 GC Thre+
+ 400574 Marcon    20   0   43.5g   1.8g  23372 S   0.0   1.0   0:00.03 GC Thre+
+ 400575 Marcon    20   0   43.5g   1.8g  23372 S   0.0   1.0   0:00.04 GC Thre+
+ 400576 Marcon    20   0   43.5g   1.8g  23372 S   0.0   1.0   0:00.03 GC Thre+
+ 400577 Marcon    20   0   43.5g   1.8g  23372 S   0.0   1.0   0:00.04 GC Thre+
+ 400578 Marcon    20   0   43.5g   1.8g  23372 S   0.0   1.0   0:00.03 GC Thre+
+ 400579 Marcon    20   0   43.5g   1.8g  23372 S   0.0   1.0   0:00.04 GC Thre+
+ 400580 Marcon    20   0   43.5g   1.8g  23372 S   0.0   1.0   0:00.03 GC Thre+
+ 400581 Marcon    20   0   43.5g   1.8g  23372 S   0.0   1.0   0:00.03 GC Thre+
+ 400582 Marcon    20   0   43.5g   1.8g  23372 S   0.0   1.0   0:00.04 GC Thre+
+ 400583 Marcon    20   0   43.5g   1.8g  23372 S   0.0   1.0   0:00.04 GC Thre+
+ 400584 Marcon    20   0   43.5g   1.8g  23372 S   0.0   1.0   0:00.04 GC Thre+
+ 400585 Marcon    20   0   43.5g   1.8g  23372 S   0.0   1.0   0:00.04 GC Thre+
+ 400586 Marcon    20   0   43.5g   1.8g  23372 S   0.0   1.0   0:00.03 GC Thre+
+ 400587 Marcon    20   0   43.5g   1.8g  23372 S   0.0   1.0   0:00.04 GC Thre+
+ 400588 Marcon    20   0   43.5g   1.8g  23372 S   0.0   1.0   0:00.04 GC Thre+
+ 400589 Marcon    20   0   43.5g   1.8g  23372 S   0.0   1.0   0:00.03 GC Thre+
+ 400590 Marcon    20   0   43.5g   1.8g  23372 S   0.0   1.0   0:00.04 GC Thre+
+ 400591 Marcon    20   0   43.5g   1.8g  23372 S   0.0   1.0   0:00.04 GC Thre+
+ 400592 Marcon    20   0   43.5g   1.8g  23372 S   0.0   1.0   0:00.04 GC Thre+
+ 400593 Marcon    20   0   43.5g   1.8g  23372 S   0.0   1.0   0:00.03 GC Thre+
+ 400594 Marcon    20   0   43.5g   1.8g  23372 S   0.0   1.0   0:00.04 GC Thre+
+ 400595 Marcon    20   0   43.5g   1.8g  23372 S   0.0   1.0   0:00.03 GC Thre+
+ 400597 Marcon    20   0   43.5g   1.8g  23372 S   0.0   1.0   0:00.36 nioEven+
+ 400598 Marcon    20   0   43.5g   1.8g  23372 S   0.0   1.0   0:00.00 request+
+ 400602 Marcon    20   0   43.5g   1.8g  23372 S   0.0   1.0   0:00.37 Thread-4
+ 400603 Marcon    20   0   43.5g   1.8g  23372 S   0.0   1.0   0:00.35 Thread-5
+ 400612 Marcon    20   0   43.5g   1.8g  23372 S   0.0   1.0   0:00.33 Thread-+
+ 400634 Marcon    20   0   43.5g   1.8g  23372 S   0.0   1.0   0:00.38 nioEven+
+ 400678 Marcon    20   0   43.5g   1.8g  23372 S   0.0   1.0   0:00.04 ForkJoi+
+ 400679 Marcon    20   0   43.5g   1.8g  23372 S   0.0   1.0   0:00.04 ForkJoi+
+ 400680 Marcon    20   0   43.5g   1.8g  23372 S   0.0   1.0   0:00.04 ForkJoi+
+ 400682 Marcon    20   0   43.5g   1.8g  23372 S   0.0   1.0   0:00.04 ForkJoi+
+ 400683 Marcon    20   0   43.5g   1.8g  23372 S   0.0   1.0   0:00.03 ForkJoi+
+ 400687 Marcon    20   0   43.5g   1.8g  23372 S   0.0   1.0   0:00.04 ForkJoi+
+ 400688 Marcon    20   0   43.5g   1.8g  23372 S   0.0   1.0   0:00.04 ForkJoi+
+ 400689 Marcon    20   0   43.5g   1.8g  23372 S   0.0   1.0   0:00.04 ForkJoi+
+ 400690 Marcon    20   0   43.5g   1.8g  23372 S   0.0   1.0   0:00.04 ForkJoi+
+ 400691 Marcon    20   0   43.5g   1.8g  23372 S   0.0   1.0   0:00.03 ForkJoi+
+ 400692 Marcon    20   0   43.5g   1.8g  23372 S   0.0   1.0   0:00.04 ForkJoi+
+ 400693 Marcon    20   0   43.5g   1.8g  23372 S   0.0   1.0   0:00.04 ForkJoi+
+ 400694 Marcon    20   0   43.5g   1.8g  23372 S   0.0   1.0   0:00.03 ForkJoi+
+ 400695 Marcon    20   0   43.5g   1.8g  23372 S   0.0   1.0   0:00.03 ForkJoi+
+ 400696 Marcon    20   0   43.5g   1.8g  23372 S   0.0   1.0   0:00.02 ForkJoi+
+ 400697 Marcon    20   0   43.5g   1.8g  23372 S   0.0   1.0   0:00.03 ForkJoi+
+ 400698 Marcon    20   0   43.5g   1.8g  23372 S   0.0   1.0   0:00.02 ForkJoi+
+ 400699 Marcon    20   0   43.5g   1.8g  23372 S   0.0   1.0   0:00.02 ForkJoi+
+ 400700 Marcon    20   0   43.5g   1.8g  23372 S   0.0   1.0   0:00.01 ForkJoi+
+ 400705 Marcon    20   0   43.5g   1.8g  23372 S   0.0   1.0   0:00.02 ForkJoi+
+ 400706 Marcon    20   0   43.5g   1.8g  23372 S   0.0   1.0   0:00.02 ForkJoi+
+ 400707 Marcon    20   0   43.5g   1.8g  23372 S   0.0   1.0   0:00.02 ForkJoi+
+ 400708 Marcon    20   0   43.5g   1.8g  23372 S   0.0   1.0   0:00.01 ForkJoi+
+ 400709 Marcon    20   0   43.5g   1.8g  23372 S   0.0   1.0   0:00.01 ForkJoi+
+ 400710 Marcon    20   0   43.5g   1.8g  23372 S   0.0   1.0   0:00.01 ForkJoi+
+ 400711 Marcon    20   0   43.5g   1.8g  23372 S   0.0   1.0   0:00.01 ForkJoi+
+ 400713 Marcon    20   0   43.5g   1.8g  23372 S   0.0   1.0   0:00.02 ForkJoi+
+ 400720 Marcon    20   0   43.5g   1.8g  23372 S   0.0   1.0   0:00.01 ForkJoi+
+ 400721 Marcon    20   0   43.5g   1.8g  23372 S   0.0   1.0   0:00.02 ForkJoi+
+ 400722 Marcon    20   0   43.5g   1.8g  23372 S   0.0   1.0   0:00.01 ForkJoi+
+ 400723 Marcon    20   0   43.5g   1.8g  23372 S   0.0   1.0   0:00.01 ForkJoi+
+ 400724 Marcon    20   0   43.5g   1.8g  23372 S   0.0   1.0   0:00.01 ForkJoi+
+ 400729 Marcon    20   0   43.5g   1.8g  23372 S   0.0   1.0   0:00.02 ForkJoi+
+ 400730 Marcon    20   0   43.5g   1.8g  23372 S   0.0   1.0   0:00.01 ForkJoi+
+ 400734 Marcon    20   0   43.5g   1.8g  23372 S   0.0   1.0   0:00.01 ForkJoi+
+
+top - 12:16:01 up  8:15,  0 users,  load average: 1.13, 0.31, 0.87
+Threads: 156 total,   4 running, 152 sleeping,   0 stopped,   0 zombie
+%Cpu(s): 11.5 us,  6.2 sy,  0.0 ni, 80.1 id,  0.0 wa,  0.0 hi,  2.1 si,  0.0 st
+MiB Mem : 192060.6 total, 186442.0 free,   3359.9 used,   2258.7 buff/cache
+MiB Swap:   8192.8 total,   8192.8 free,      0.0 used. 187470.8 avail Mem 
+
+    PID USER      PR  NI    VIRT    RES    SHR S  %CPU  %MEM     TIME+ COMMAND
+ 400599 Marcon    20   0   43.5g   1.9g  23372 R  45.1   1.0   0:04.22 Deliver+
+ 400546 Marcon    20   0   43.5g   1.9g  23372 S  43.1   1.0   0:09.25 C2 Comp+
+ 400684 Marcon    20   0   43.5g   1.9g  23372 R  29.8   1.0   0:04.60 pool-1-+
+ 400601 Marcon    20   0   43.5g   1.9g  23372 S  25.8   1.0   0:02.45 Server +
+ 400633 Marcon    20   0   43.5g   1.9g  23372 R  10.5   1.0   0:00.91 nioEven+
+ 400600 Marcon    20   0   43.5g   1.9g  23372 S  10.3   1.0   0:01.53 TOM Lay+
+ 400625 Marcon    20   0   43.5g   1.9g  23372 S  10.1   1.0   0:00.91 nioEven+
+ 400626 Marcon    20   0   43.5g   1.9g  23372 R  10.1   1.0   0:00.90 nioEven+
+ 400611 Marcon    20   0   43.5g   1.9g  23372 S   9.9   1.0   0:00.89 Thread-+
+ 400614 Marcon    20   0   43.5g   1.9g  23372 S   9.9   1.0   0:00.89 Thread-+
+ 400624 Marcon    20   0   43.5g   1.9g  23372 S   9.9   1.0   0:00.88 nioEven+
+ 400641 Marcon    20   0   43.5g   1.9g  23372 S   9.9   1.0   0:00.87 nioEven+
+ 400642 Marcon    20   0   43.5g   1.9g  23372 S   9.9   1.0   0:00.90 nioEven+
+ 400645 Marcon    20   0   43.5g   1.9g  23372 S   9.9   1.0   0:00.89 nioEven+
+ 400646 Marcon    20   0   43.5g   1.9g  23372 S   9.9   1.0   0:00.90 nioEven+
+ 400650 Marcon    20   0   43.5g   1.9g  23372 S   9.9   1.0   0:00.89 nioEven+
+ 400654 Marcon    20   0   43.5g   1.9g  23372 S   9.9   1.0   0:00.89 nioEven+
+ 400656 Marcon    20   0   43.5g   1.9g  23372 S   9.9   1.0   0:00.89 nioEven+
+ 400604 Marcon    20   0   43.5g   1.9g  23372 S   9.7   1.0   0:00.89 Thread-6
+ 400628 Marcon    20   0   43.5g   1.9g  23372 S   9.7   1.0   0:00.87 nioEven+
+ 400630 Marcon    20   0   43.5g   1.9g  23372 S   9.7   1.0   0:00.88 nioEven+
+ 400634 Marcon    20   0   43.5g   1.9g  23372 S   9.7   1.0   0:00.87 nioEven+
+ 400637 Marcon    20   0   43.5g   1.9g  23372 S   9.7   1.0   0:00.88 nioEven+
+ 400638 Marcon    20   0   43.5g   1.9g  23372 S   9.7   1.0   0:00.87 nioEven+
+ 400655 Marcon    20   0   43.5g   1.9g  23372 S   9.7   1.0   0:00.87 nioEven+
+ 400658 Marcon    20   0   43.5g   1.9g  23372 S   9.7   1.0   0:00.88 nioEven+
+ 400620 Marcon    20   0   43.5g   1.9g  23372 S   9.5   1.0   0:00.88 nioEven+
+ 400622 Marcon    20   0   43.5g   1.9g  23372 S   9.5   1.0   0:00.88 nioEven+
+ 400629 Marcon    20   0   43.5g   1.9g  23372 S   9.5   1.0   0:00.89 nioEven+
+ 400632 Marcon    20   0   43.5g   1.9g  23372 S   9.5   1.0   0:00.87 nioEven+
+ 400643 Marcon    20   0   43.5g   1.9g  23372 S   9.5   1.0   0:00.86 nioEven+
+ 400649 Marcon    20   0   43.5g   1.9g  23372 S   9.5   1.0   0:00.86 nioEven+
+ 400651 Marcon    20   0   43.5g   1.9g  23372 S   9.5   1.0   0:00.86 nioEven+
+ 400652 Marcon    20   0   43.5g   1.9g  23372 S   9.5   1.0   0:00.87 nioEven+
+ 400657 Marcon    20   0   43.5g   1.9g  23372 S   9.5   1.0   0:00.87 nioEven+
+ 400621 Marcon    20   0   43.5g   1.9g  23372 S   9.3   1.0   0:00.86 nioEven+
+ 400623 Marcon    20   0   43.5g   1.9g  23372 S   9.3   1.0   0:00.84 nioEven+
+ 400635 Marcon    20   0   43.5g   1.9g  23372 S   9.3   1.0   0:00.84 nioEven+
+ 400636 Marcon    20   0   43.5g   1.9g  23372 S   9.3   1.0   0:00.88 nioEven+
+ 400640 Marcon    20   0   43.5g   1.9g  23372 S   9.3   1.0   0:00.85 nioEven+
+ 400648 Marcon    20   0   43.5g   1.9g  23372 S   9.3   1.0   0:00.85 nioEven+
+ 400613 Marcon    20   0   43.5g   1.9g  23372 S   9.1   1.0   0:00.80 Thread-+
+ 400627 Marcon    20   0   43.5g   1.9g  23372 S   9.1   1.0   0:00.82 nioEven+
+ 400639 Marcon    20   0   43.5g   1.9g  23372 S   9.1   1.0   0:00.84 nioEven+
+ 400644 Marcon    20   0   43.5g   1.9g  23372 S   9.1   1.0   0:00.86 nioEven+
+ 400653 Marcon    20   0   43.5g   1.9g  23372 S   9.1   1.0   0:00.86 nioEven+
+ 400607 Marcon    20   0   43.5g   1.9g  23372 S   8.9   1.0   0:00.83 Thread-9
+ 400619 Marcon    20   0   43.5g   1.9g  23372 S   8.9   1.0   0:00.82 nioEven+
+ 400631 Marcon    20   0   43.5g   1.9g  23372 S   8.9   1.0   0:00.80 nioEven+
+ 400647 Marcon    20   0   43.5g   1.9g  23372 S   8.9   1.0   0:00.84 nioEven+
+ 400602 Marcon    20   0   43.5g   1.9g  23372 S   8.7   1.0   0:00.81 Thread-4
+ 400616 Marcon    20   0   43.5g   1.9g  23372 S   8.7   1.0   0:00.81 Thread-+
+ 400603 Marcon    20   0   43.5g   1.9g  23372 S   8.5   1.0   0:00.78 Thread-5
+ 400605 Marcon    20   0   43.5g   1.9g  23372 S   8.5   1.0   0:00.82 Thread-7
+ 400606 Marcon    20   0   43.5g   1.9g  23372 S   8.5   1.0   0:00.77 Thread-8
+ 400610 Marcon    20   0   43.5g   1.9g  23372 S   8.5   1.0   0:00.77 Thread-+
+ 400612 Marcon    20   0   43.5g   1.9g  23372 S   8.5   1.0   0:00.76 Thread-+
+ 400615 Marcon    20   0   43.5g   1.9g  23372 S   8.5   1.0   0:00.78 Thread-+
+ 400617 Marcon    20   0   43.5g   1.9g  23372 S   8.5   1.0   0:00.76 Thread-+
+ 400608 Marcon    20   0   43.5g   1.9g  23372 S   8.3   1.0   0:00.80 Thread-+
+ 400609 Marcon    20   0   43.5g   1.9g  23372 S   8.3   1.0   0:00.77 Thread-+
+ 400562 Marcon    20   0   43.5g   1.9g  23372 S   2.4   1.0   0:00.33 Sender +
+ 400564 Marcon    20   0   43.5g   1.9g  23372 S   2.2   1.0   0:00.31 Sender +
+ 400563 Marcon    20   0   43.5g   1.9g  23372 S   2.0   1.0   0:00.27 Receive+
+ 400566 Marcon    20   0   43.5g   1.9g  23372 S   2.0   1.0   0:00.30 Sender +
+ 400565 Marcon    20   0   43.5g   1.9g  23372 S   1.8   1.0   0:00.25 Receive+
+ 400567 Marcon    20   0   43.5g   1.9g  23372 S   1.8   1.0   0:00.26 Receive+
+ 400572 Marcon    20   0   43.5g   1.9g  23372 S   1.4   1.0   0:00.10 GC Thre+
+ 400574 Marcon    20   0   43.5g   1.9g  23372 S   1.4   1.0   0:00.10 GC Thre+
+ 400576 Marcon    20   0   43.5g   1.9g  23372 S   1.4   1.0   0:00.10 GC Thre+
+ 400586 Marcon    20   0   43.5g   1.9g  23372 S   1.4   1.0   0:00.10 GC Thre+
+ 400595 Marcon    20   0   43.5g   1.9g  23372 S   1.4   1.0   0:00.10 GC Thre+
+ 400569 Marcon    20   0   43.5g   1.9g  23372 S   1.2   1.0   0:00.10 GC Thre+
+ 400571 Marcon    20   0   43.5g   1.9g  23372 S   1.2   1.0   0:00.10 GC Thre+
+ 400573 Marcon    20   0   43.5g   1.9g  23372 S   1.2   1.0   0:00.09 GC Thre+
+ 400577 Marcon    20   0   43.5g   1.9g  23372 S   1.2   1.0   0:00.10 GC Thre+
+ 400578 Marcon    20   0   43.5g   1.9g  23372 S   1.2   1.0   0:00.09 GC Thre+
+ 400580 Marcon    20   0   43.5g   1.9g  23372 S   1.2   1.0   0:00.09 GC Thre+
+ 400581 Marcon    20   0   43.5g   1.9g  23372 S   1.2   1.0   0:00.09 GC Thre+
+ 400587 Marcon    20   0   43.5g   1.9g  23372 S   1.2   1.0   0:00.10 GC Thre+
+ 400589 Marcon    20   0   43.5g   1.9g  23372 S   1.2   1.0   0:00.09 GC Thre+
+ 400590 Marcon    20   0   43.5g   1.9g  23372 S   1.2   1.0   0:00.10 GC Thre+
+ 400591 Marcon    20   0   43.5g   1.9g  23372 S   1.2   1.0   0:00.10 GC Thre+
+ 400593 Marcon    20   0   43.5g   1.9g  23372 S   1.2   1.0   0:00.09 GC Thre+
+ 400535 Marcon    20   0   43.5g   1.9g  23372 S   1.0   1.0   0:00.09 GC Thre+
+ 400570 Marcon    20   0   43.5g   1.9g  23372 S   1.0   1.0   0:00.09 GC Thre+
+ 400575 Marcon    20   0   43.5g   1.9g  23372 S   1.0   1.0   0:00.09 GC Thre+
+ 400579 Marcon    20   0   43.5g   1.9g  23372 S   1.0   1.0   0:00.09 GC Thre+
+ 400582 Marcon    20   0   43.5g   1.9g  23372 S   1.0   1.0   0:00.09 GC Thre+
+ 400583 Marcon    20   0   43.5g   1.9g  23372 S   1.0   1.0   0:00.09 GC Thre+
+ 400584 Marcon    20   0   43.5g   1.9g  23372 S   1.0   1.0   0:00.09 GC Thre+
+ 400585 Marcon    20   0   43.5g   1.9g  23372 S   1.0   1.0   0:00.09 GC Thre+
+ 400588 Marcon    20   0   43.5g   1.9g  23372 S   1.0   1.0   0:00.09 GC Thre+
+ 400592 Marcon    20   0   43.5g   1.9g  23372 S   1.0   1.0   0:00.09 GC Thre+
+ 400594 Marcon    20   0   43.5g   1.9g  23372 S   1.0   1.0   0:00.09 GC Thre+
+ 400698 Marcon    20   0   43.5g   1.9g  23372 S   1.0   1.0   0:00.07 ForkJoi+
+ 400700 Marcon    20   0   43.5g   1.9g  23372 S   1.0   1.0   0:00.06 ForkJoi+
+ 400547 Marcon    20   0   43.5g   1.9g  23372 S   0.8   1.0   0:01.73 C1 Comp+
+ 400677 Marcon    20   0   43.5g   1.9g  23372 S   0.8   1.0   0:00.09 ForkJoi+
+ 400679 Marcon    20   0   43.5g   1.9g  23372 S   0.8   1.0   0:00.08 ForkJoi+
+ 400680 Marcon    20   0   43.5g   1.9g  23372 S   0.8   1.0   0:00.08 ForkJoi+
+ 400683 Marcon    20   0   43.5g   1.9g  23372 S   0.8   1.0   0:00.07 ForkJoi+
+ 400687 Marcon    20   0   43.5g   1.9g  23372 S   0.8   1.0   0:00.08 ForkJoi+
+ 400690 Marcon    20   0   43.5g   1.9g  23372 S   0.8   1.0   0:00.08 ForkJoi+
+ 400692 Marcon    20   0   43.5g   1.9g  23372 S   0.8   1.0   0:00.08 ForkJoi+
+ 400693 Marcon    20   0   43.5g   1.9g  23372 S   0.8   1.0   0:00.08 ForkJoi+
+ 400694 Marcon    20   0   43.5g   1.9g  23372 S   0.8   1.0   0:00.07 ForkJoi+
+ 400695 Marcon    20   0   43.5g   1.9g  23372 S   0.8   1.0   0:00.07 ForkJoi+
+ 400696 Marcon    20   0   43.5g   1.9g  23372 S   0.8   1.0   0:00.06 ForkJoi+
+ 400699 Marcon    20   0   43.5g   1.9g  23372 S   0.8   1.0   0:00.06 ForkJoi+
+ 400708 Marcon    20   0   43.5g   1.9g  23372 S   0.8   1.0   0:00.05 ForkJoi+
+ 400709 Marcon    20   0   43.5g   1.9g  23372 S   0.8   1.0   0:00.05 ForkJoi+
+ 400710 Marcon    20   0   43.5g   1.9g  23372 S   0.8   1.0   0:00.05 ForkJoi+
+ 400712 Marcon    20   0   43.5g   1.9g  23372 S   0.8   1.0   0:00.06 ForkJoi+
+ 400719 Marcon    20   0   43.5g   1.9g  23372 S   0.8   1.0   0:00.06 ForkJoi+
+ 400720 Marcon    20   0   43.5g   1.9g  23372 S   0.8   1.0   0:00.05 ForkJoi+
+ 400722 Marcon    20   0   43.5g   1.9g  23372 S   0.8   1.0   0:00.05 ForkJoi+
+ 400723 Marcon    20   0   43.5g   1.9g  23372 S   0.8   1.0   0:00.05 ForkJoi+
+ 400724 Marcon    20   0   43.5g   1.9g  23372 S   0.8   1.0   0:00.05 ForkJoi+
+ 400730 Marcon    20   0   43.5g   1.9g  23372 S   0.8   1.0   0:00.05 ForkJoi+
+ 400734 Marcon    20   0   43.5g   1.9g  23372 S   0.8   1.0   0:00.05 ForkJoi+
+ 400676 Marcon    20   0   43.5g   1.9g  23372 S   0.6   1.0   0:00.08 ForkJoi+
+ 400678 Marcon    20   0   43.5g   1.9g  23372 S   0.6   1.0   0:00.07 ForkJoi+
+ 400681 Marcon    20   0   43.5g   1.9g  23372 S   0.6   1.0   0:00.07 ForkJoi+
+ 400682 Marcon    20   0   43.5g   1.9g  23372 S   0.6   1.0   0:00.07 ForkJoi+
+ 400688 Marcon    20   0   43.5g   1.9g  23372 S   0.6   1.0   0:00.07 ForkJoi+
+ 400689 Marcon    20   0   43.5g   1.9g  23372 S   0.6   1.0   0:00.07 ForkJoi+
+ 400691 Marcon    20   0   43.5g   1.9g  23372 S   0.6   1.0   0:00.06 ForkJoi+
+ 400697 Marcon    20   0   43.5g   1.9g  23372 S   0.6   1.0   0:00.06 ForkJoi+
+ 400705 Marcon    20   0   43.5g   1.9g  23372 S   0.6   1.0   0:00.05 ForkJoi+
+ 400706 Marcon    20   0   43.5g   1.9g  23372 S   0.6   1.0   0:00.05 ForkJoi+
+ 400707 Marcon    20   0   43.5g   1.9g  23372 S   0.6   1.0   0:00.05 ForkJoi+
+ 400711 Marcon    20   0   43.5g   1.9g  23372 S   0.6   1.0   0:00.04 ForkJoi+
+ 400713 Marcon    20   0   43.5g   1.9g  23372 S   0.6   1.0   0:00.05 ForkJoi+
+ 400721 Marcon    20   0   43.5g   1.9g  23372 S   0.6   1.0   0:00.05 ForkJoi+
+ 400729 Marcon    20   0   43.5g   1.9g  23372 S   0.6   1.0   0:00.05 ForkJoi+
+ 400540 Marcon    20   0   43.5g   1.9g  23372 S   0.2   1.0   0:00.03 VM Thre+
+ 400533 Marcon    20   0   43.5g   1.9g  23372 S   0.0   1.0   0:00.01 java
+ 400534 Marcon    20   0   43.5g   1.9g  23372 S   0.0   1.0   0:02.08 java
+ 400536 Marcon    20   0   43.5g   1.9g  23372 S   0.0   1.0   0:00.00 G1 Main+
+ 400537 Marcon    20   0   43.5g   1.9g  23372 S   0.0   1.0   0:00.00 G1 Conc+
+ 400538 Marcon    20   0   43.5g   1.9g  23372 S   0.0   1.0   0:00.00 G1 Refi+
+ 400539 Marcon    20   0   43.5g   1.9g  23372 S   0.0   1.0   0:00.00 G1 Serv+
+ 400541 Marcon    20   0   43.5g   1.9g  23372 S   0.0   1.0   0:00.00 Referen+
+ 400542 Marcon    20   0   43.5g   1.9g  23372 S   0.0   1.0   0:00.00 Finaliz+
+ 400543 Marcon    20   0   43.5g   1.9g  23372 S   0.0   1.0   0:00.00 Signal +
+ 400544 Marcon    20   0   43.5g   1.9g  23372 S   0.0   1.0   0:00.00 Service+
+ 400545 Marcon    20   0   43.5g   1.9g  23372 S   0.0   1.0   0:00.00 Monitor+
+ 400548 Marcon    20   0   43.5g   1.9g  23372 S   0.0   1.0   0:00.11 Sweeper+
+ 400549 Marcon    20   0   43.5g   1.9g  23372 S   0.0   1.0   0:00.00 Notific+
+ 400550 Marcon    20   0   43.5g   1.9g  23372 S   0.0   1.0   0:00.02 VM Peri+
+ 400551 Marcon    20   0   43.5g   1.9g  23372 S   0.0   1.0   0:00.00 Common-+
+ 400557 Marcon    20   0   43.5g   1.9g  23372 S   0.0   1.0   0:00.00 AsyncAp+
+ 400568 Marcon    20   0   43.5g   1.9g  23372 S   0.0   1.0   0:00.24 Thread-1
+ 400597 Marcon    20   0   43.5g   1.9g  23372 S   0.0   1.0   0:00.36 nioEven+
+ 400598 Marcon    20   0   43.5g   1.9g  23372 S   0.0   1.0   0:00.00 request+
+
+top - 12:16:06 up  8:15,  0 users,  load average: 1.28, 0.36, 0.88
+Threads: 156 total,   0 running, 156 sleeping,   0 stopped,   0 zombie
+%Cpu(s): 10.6 us,  6.3 sy,  0.0 ni, 80.8 id,  0.0 wa,  0.0 hi,  2.2 si,  0.0 st
+MiB Mem : 192060.6 total, 186108.5 free,   3693.2 used,   2258.9 buff/cache
+MiB Swap:   8192.8 total,   8192.8 free,      0.0 used. 187137.5 avail Mem 
+
+    PID USER      PR  NI    VIRT    RES    SHR S  %CPU  %MEM     TIME+ COMMAND
+ 400599 Marcon    20   0   43.5g   2.2g  23436 S  46.8   1.2   0:06.57 Deliver+
+ 400684 Marcon    20   0   43.5g   2.2g  23436 S  42.2   1.2   0:06.72 pool-1-+
+ 400601 Marcon    20   0   43.5g   2.2g  23436 S  26.9   1.2   0:03.80 Server +
+ 400546 Marcon    20   0   43.5g   2.2g  23436 S  19.1   1.2   0:10.21 C2 Comp+
+ 400600 Marcon    20   0   43.5g   2.2g  23436 S  12.7   1.2   0:02.17 TOM Lay+
+ 400626 Marcon    20   0   43.5g   2.2g  23436 S   9.8   1.2   0:01.39 nioEven+
+ 400629 Marcon    20   0   43.5g   2.2g  23436 S   9.8   1.2   0:01.38 nioEven+
+ 400620 Marcon    20   0   43.5g   2.2g  23436 S   9.6   1.2   0:01.36 nioEven+
+ 400622 Marcon    20   0   43.5g   2.2g  23436 S   9.6   1.2   0:01.36 nioEven+
+ 400624 Marcon    20   0   43.5g   2.2g  23436 S   9.6   1.2   0:01.36 nioEven+
+ 400643 Marcon    20   0   43.5g   2.2g  23436 S   9.6   1.2   0:01.34 nioEven+
+ 400645 Marcon    20   0   43.5g   2.2g  23436 S   9.6   1.2   0:01.37 nioEven+
+ 400646 Marcon    20   0   43.5g   2.2g  23436 S   9.6   1.2   0:01.38 nioEven+
+ 400650 Marcon    20   0   43.5g   2.2g  23436 S   9.6   1.2   0:01.37 nioEven+
+ 400610 Marcon    20   0   43.5g   2.2g  23436 S   9.4   1.2   0:01.24 Thread-+
+ 400621 Marcon    20   0   43.5g   2.2g  23436 S   9.4   1.2   0:01.33 nioEven+
+ 400625 Marcon    20   0   43.5g   2.2g  23436 S   9.4   1.2   0:01.38 nioEven+
+ 400630 Marcon    20   0   43.5g   2.2g  23436 S   9.4   1.2   0:01.35 nioEven+
+ 400632 Marcon    20   0   43.5g   2.2g  23436 S   9.4   1.2   0:01.34 nioEven+
+ 400634 Marcon    20   0   43.5g   2.2g  23436 S   9.4   1.2   0:01.34 nioEven+
+ 400637 Marcon    20   0   43.5g   2.2g  23436 S   9.4   1.2   0:01.35 nioEven+
+ 400641 Marcon    20   0   43.5g   2.2g  23436 S   9.4   1.2   0:01.34 nioEven+
+ 400642 Marcon    20   0   43.5g   2.2g  23436 S   9.4   1.2   0:01.37 nioEven+
+ 400648 Marcon    20   0   43.5g   2.2g  23436 S   9.4   1.2   0:01.32 nioEven+
+ 400652 Marcon    20   0   43.5g   2.2g  23436 S   9.4   1.2   0:01.34 nioEven+
+ 400655 Marcon    20   0   43.5g   2.2g  23436 S   9.4   1.2   0:01.34 nioEven+
+ 400656 Marcon    20   0   43.5g   2.2g  23436 S   9.4   1.2   0:01.36 nioEven+
+ 400657 Marcon    20   0   43.5g   2.2g  23436 S   9.4   1.2   0:01.34 nioEven+
+ 400658 Marcon    20   0   43.5g   2.2g  23436 S   9.4   1.2   0:01.35 nioEven+
+ 400628 Marcon    20   0   43.5g   2.2g  23436 S   9.2   1.2   0:01.33 nioEven+
+ 400633 Marcon    20   0   43.5g   2.2g  23436 S   9.2   1.2   0:01.37 nioEven+
+ 400636 Marcon    20   0   43.5g   2.2g  23436 S   9.2   1.2   0:01.34 nioEven+
+ 400638 Marcon    20   0   43.5g   2.2g  23436 S   9.2   1.2   0:01.33 nioEven+
+ 400649 Marcon    20   0   43.5g   2.2g  23436 S   9.2   1.2   0:01.32 nioEven+
+ 400654 Marcon    20   0   43.5g   2.2g  23436 S   9.2   1.2   0:01.35 nioEven+
+ 400623 Marcon    20   0   43.5g   2.2g  23436 S   9.0   1.2   0:01.29 nioEven+
+ 400635 Marcon    20   0   43.5g   2.2g  23436 S   9.0   1.2   0:01.29 nioEven+
+ 400639 Marcon    20   0   43.5g   2.2g  23436 S   9.0   1.2   0:01.29 nioEven+
+ 400644 Marcon    20   0   43.5g   2.2g  23436 S   9.0   1.2   0:01.31 nioEven+
+ 400647 Marcon    20   0   43.5g   2.2g  23436 S   9.0   1.2   0:01.29 nioEven+
+ 400651 Marcon    20   0   43.5g   2.2g  23436 S   9.0   1.2   0:01.31 nioEven+
+ 400653 Marcon    20   0   43.5g   2.2g  23436 S   9.0   1.2   0:01.31 nioEven+
+ 400627 Marcon    20   0   43.5g   2.2g  23436 S   8.8   1.2   0:01.26 nioEven+
+ 400640 Marcon    20   0   43.5g   2.2g  23436 S   8.8   1.2   0:01.29 nioEven+
+ 400611 Marcon    20   0   43.5g   2.2g  23436 S   8.6   1.2   0:01.32 Thread-+
+ 400619 Marcon    20   0   43.5g   2.2g  23436 S   8.6   1.2   0:01.25 nioEven+
+ 400602 Marcon    20   0   43.5g   2.2g  23436 S   8.4   1.2   0:01.23 Thread-4
+ 400604 Marcon    20   0   43.5g   2.2g  23436 S   8.4   1.2   0:01.31 Thread-6
+ 400607 Marcon    20   0   43.5g   2.2g  23436 S   8.4   1.2   0:01.25 Thread-9
+ 400616 Marcon    20   0   43.5g   2.2g  23436 S   8.4   1.2   0:01.23 Thread-+
+ 400617 Marcon    20   0   43.5g   2.2g  23436 S   8.4   1.2   0:01.18 Thread-+
+ 400631 Marcon    20   0   43.5g   2.2g  23436 S   8.4   1.2   0:01.22 nioEven+
+ 400603 Marcon    20   0   43.5g   2.2g  23436 S   8.2   1.2   0:01.19 Thread-5
+ 400606 Marcon    20   0   43.5g   2.2g  23436 S   8.2   1.2   0:01.18 Thread-8
+ 400608 Marcon    20   0   43.5g   2.2g  23436 S   8.2   1.2   0:01.21 Thread-+
+ 400609 Marcon    20   0   43.5g   2.2g  23436 S   8.2   1.2   0:01.18 Thread-+
+ 400615 Marcon    20   0   43.5g   2.2g  23436 S   8.2   1.2   0:01.19 Thread-+
+ 400605 Marcon    20   0   43.5g   2.2g  23436 S   8.0   1.2   0:01.22 Thread-7
+ 400612 Marcon    20   0   43.5g   2.2g  23436 S   8.0   1.2   0:01.16 Thread-+
+ 400613 Marcon    20   0   43.5g   2.2g  23436 S   8.0   1.2   0:01.20 Thread-+
+ 400614 Marcon    20   0   43.5g   2.2g  23436 S   8.0   1.2   0:01.29 Thread-+
+ 400562 Marcon    20   0   43.5g   2.2g  23436 S   2.4   1.2   0:00.45 Sender +
+ 400564 Marcon    20   0   43.5g   2.2g  23436 S   2.2   1.2   0:00.42 Sender +
+ 400565 Marcon    20   0   43.5g   2.2g  23436 S   1.8   1.2   0:00.34 Receive+
+ 400566 Marcon    20   0   43.5g   2.2g  23436 S   1.8   1.2   0:00.39 Sender +
+ 400567 Marcon    20   0   43.5g   2.2g  23436 S   1.6   1.2   0:00.34 Receive+
+ 400563 Marcon    20   0   43.5g   2.2g  23436 S   1.4   1.2   0:00.34 Receive+
+ 400681 Marcon    20   0   43.5g   2.2g  23436 S   1.0   1.2   0:00.12 ForkJoi+
+ 400705 Marcon    20   0   43.5g   2.2g  23436 S   1.0   1.2   0:00.10 ForkJoi+
+ 400706 Marcon    20   0   43.5g   2.2g  23436 S   1.0   1.2   0:00.10 ForkJoi+
+ 400535 Marcon    20   0   43.5g   2.2g  23436 S   0.8   1.2   0:00.13 GC Thre+
+ 400547 Marcon    20   0   43.5g   2.2g  23436 S   0.8   1.2   0:01.77 C1 Comp+
+ 400570 Marcon    20   0   43.5g   2.2g  23436 S   0.8   1.2   0:00.13 GC Thre+
+ 400575 Marcon    20   0   43.5g   2.2g  23436 S   0.8   1.2   0:00.13 GC Thre+
+ 400578 Marcon    20   0   43.5g   2.2g  23436 S   0.8   1.2   0:00.13 GC Thre+
+ 400579 Marcon    20   0   43.5g   2.2g  23436 S   0.8   1.2   0:00.13 GC Thre+
+ 400582 Marcon    20   0   43.5g   2.2g  23436 S   0.8   1.2   0:00.13 GC Thre+
+ 400583 Marcon    20   0   43.5g   2.2g  23436 S   0.8   1.2   0:00.13 GC Thre+
+ 400584 Marcon    20   0   43.5g   2.2g  23436 S   0.8   1.2   0:00.13 GC Thre+
+ 400585 Marcon    20   0   43.5g   2.2g  23436 S   0.8   1.2   0:00.13 GC Thre+
+ 400589 Marcon    20   0   43.5g   2.2g  23436 S   0.8   1.2   0:00.13 GC Thre+
+ 400592 Marcon    20   0   43.5g   2.2g  23436 S   0.8   1.2   0:00.13 GC Thre+
+ 400593 Marcon    20   0   43.5g   2.2g  23436 S   0.8   1.2   0:00.13 GC Thre+
+ 400676 Marcon    20   0   43.5g   2.2g  23436 S   0.8   1.2   0:00.12 ForkJoi+
+ 400678 Marcon    20   0   43.5g   2.2g  23436 S   0.8   1.2   0:00.11 ForkJoi+
+ 400679 Marcon    20   0   43.5g   2.2g  23436 S   0.8   1.2   0:00.12 ForkJoi+
+ 400682 Marcon    20   0   43.5g   2.2g  23436 S   0.8   1.2   0:00.11 ForkJoi+
+ 400683 Marcon    20   0   43.5g   2.2g  23436 S   0.8   1.2   0:00.11 ForkJoi+
+ 400688 Marcon    20   0   43.5g   2.2g  23436 S   0.8   1.2   0:00.11 ForkJoi+
+ 400689 Marcon    20   0   43.5g   2.2g  23436 S   0.8   1.2   0:00.11 ForkJoi+
+ 400691 Marcon    20   0   43.5g   2.2g  23436 S   0.8   1.2   0:00.10 ForkJoi+
+ 400694 Marcon    20   0   43.5g   2.2g  23436 S   0.8   1.2   0:00.11 ForkJoi+
+ 400695 Marcon    20   0   43.5g   2.2g  23436 S   0.8   1.2   0:00.11 ForkJoi+
+ 400696 Marcon    20   0   43.5g   2.2g  23436 S   0.8   1.2   0:00.10 ForkJoi+
+ 400710 Marcon    20   0   43.5g   2.2g  23436 S   0.8   1.2   0:00.09 ForkJoi+
+ 400711 Marcon    20   0   43.5g   2.2g  23436 S   0.8   1.2   0:00.08 ForkJoi+
+ 400713 Marcon    20   0   43.5g   2.2g  23436 S   0.8   1.2   0:00.09 ForkJoi+
+ 400719 Marcon    20   0   43.5g   2.2g  23436 S   0.8   1.2   0:00.10 ForkJoi+
+ 400720 Marcon    20   0   43.5g   2.2g  23436 S   0.8   1.2   0:00.09 ForkJoi+
+ 400721 Marcon    20   0   43.5g   2.2g  23436 S   0.8   1.2   0:00.09 ForkJoi+
+ 400723 Marcon    20   0   43.5g   2.2g  23436 S   0.8   1.2   0:00.09 ForkJoi+
+ 400724 Marcon    20   0   43.5g   2.2g  23436 S   0.8   1.2   0:00.09 ForkJoi+
+ 400729 Marcon    20   0   43.5g   2.2g  23436 S   0.8   1.2   0:00.09 ForkJoi+
+ 400730 Marcon    20   0   43.5g   2.2g  23436 S   0.8   1.2   0:00.09 ForkJoi+
+ 400569 Marcon    20   0   43.5g   2.2g  23436 S   0.6   1.2   0:00.13 GC Thre+
+ 400571 Marcon    20   0   43.5g   2.2g  23436 S   0.6   1.2   0:00.13 GC Thre+
+ 400572 Marcon    20   0   43.5g   2.2g  23436 S   0.6   1.2   0:00.13 GC Thre+
+ 400573 Marcon    20   0   43.5g   2.2g  23436 S   0.6   1.2   0:00.12 GC Thre+
+ 400574 Marcon    20   0   43.5g   2.2g  23436 S   0.6   1.2   0:00.13 GC Thre+
+ 400576 Marcon    20   0   43.5g   2.2g  23436 S   0.6   1.2   0:00.13 GC Thre+
+ 400577 Marcon    20   0   43.5g   2.2g  23436 S   0.6   1.2   0:00.13 GC Thre+
+ 400580 Marcon    20   0   43.5g   2.2g  23436 S   0.6   1.2   0:00.12 GC Thre+
+ 400581 Marcon    20   0   43.5g   2.2g  23436 S   0.6   1.2   0:00.12 GC Thre+
+ 400586 Marcon    20   0   43.5g   2.2g  23436 S   0.6   1.2   0:00.13 GC Thre+
+ 400587 Marcon    20   0   43.5g   2.2g  23436 S   0.6   1.2   0:00.13 GC Thre+
+ 400588 Marcon    20   0   43.5g   2.2g  23436 S   0.6   1.2   0:00.12 GC Thre+
+ 400590 Marcon    20   0   43.5g   2.2g  23436 S   0.6   1.2   0:00.13 GC Thre+
+ 400591 Marcon    20   0   43.5g   2.2g  23436 S   0.6   1.2   0:00.13 GC Thre+
+ 400594 Marcon    20   0   43.5g   2.2g  23436 S   0.6   1.2   0:00.12 GC Thre+
+ 400595 Marcon    20   0   43.5g   2.2g  23436 S   0.6   1.2   0:00.13 GC Thre+
+ 400677 Marcon    20   0   43.5g   2.2g  23436 S   0.6   1.2   0:00.12 ForkJoi+
+ 400680 Marcon    20   0   43.5g   2.2g  23436 S   0.6   1.2   0:00.11 ForkJoi+
+ 400687 Marcon    20   0   43.5g   2.2g  23436 S   0.6   1.2   0:00.11 ForkJoi+
+ 400690 Marcon    20   0   43.5g   2.2g  23436 S   0.6   1.2   0:00.11 ForkJoi+
+ 400692 Marcon    20   0   43.5g   2.2g  23436 S   0.6   1.2   0:00.11 ForkJoi+
+ 400693 Marcon    20   0   43.5g   2.2g  23436 S   0.6   1.2   0:00.11 ForkJoi+
+ 400697 Marcon    20   0   43.5g   2.2g  23436 S   0.6   1.2   0:00.09 ForkJoi+
+ 400698 Marcon    20   0   43.5g   2.2g  23436 S   0.6   1.2   0:00.10 ForkJoi+
+ 400699 Marcon    20   0   43.5g   2.2g  23436 S   0.6   1.2   0:00.09 ForkJoi+
+ 400700 Marcon    20   0   43.5g   2.2g  23436 S   0.6   1.2   0:00.09 ForkJoi+
+ 400707 Marcon    20   0   43.5g   2.2g  23436 S   0.6   1.2   0:00.08 ForkJoi+
+ 400708 Marcon    20   0   43.5g   2.2g  23436 S   0.6   1.2   0:00.08 ForkJoi+
+ 400709 Marcon    20   0   43.5g   2.2g  23436 S   0.6   1.2   0:00.08 ForkJoi+
+ 400712 Marcon    20   0   43.5g   2.2g  23436 S   0.6   1.2   0:00.09 ForkJoi+
+ 400722 Marcon    20   0   43.5g   2.2g  23436 S   0.6   1.2   0:00.08 ForkJoi+
+ 400734 Marcon    20   0   43.5g   2.2g  23436 S   0.6   1.2   0:00.08 ForkJoi+
+ 400550 Marcon    20   0   43.5g   2.2g  23436 S   0.4   1.2   0:00.04 VM Peri+
+ 400533 Marcon    20   0   43.5g   2.2g  23436 S   0.0   1.2   0:00.01 java
+ 400534 Marcon    20   0   43.5g   2.2g  23436 S   0.0   1.2   0:02.08 java
+ 400536 Marcon    20   0   43.5g   2.2g  23436 S   0.0   1.2   0:00.00 G1 Main+
+ 400537 Marcon    20   0   43.5g   2.2g  23436 S   0.0   1.2   0:00.00 G1 Conc+
+ 400538 Marcon    20   0   43.5g   2.2g  23436 S   0.0   1.2   0:00.00 G1 Refi+
+ 400539 Marcon    20   0   43.5g   2.2g  23436 S   0.0   1.2   0:00.00 G1 Serv+
+ 400540 Marcon    20   0   43.5g   2.2g  23436 S   0.0   1.2   0:00.03 VM Thre+
+ 400541 Marcon    20   0   43.5g   2.2g  23436 S   0.0   1.2   0:00.00 Referen+
+ 400542 Marcon    20   0   43.5g   2.2g  23436 S   0.0   1.2   0:00.00 Finaliz+
+ 400543 Marcon    20   0   43.5g   2.2g  23436 S   0.0   1.2   0:00.00 Signal +
+ 400544 Marcon    20   0   43.5g   2.2g  23436 S   0.0   1.2   0:00.00 Service+
+ 400545 Marcon    20   0   43.5g   2.2g  23436 S   0.0   1.2   0:00.00 Monitor+
+ 400548 Marcon    20   0   43.5g   2.2g  23436 S   0.0   1.2   0:00.11 Sweeper+
+ 400549 Marcon    20   0   43.5g   2.2g  23436 S   0.0   1.2   0:00.00 Notific+
+ 400551 Marcon    20   0   43.5g   2.2g  23436 S   0.0   1.2   0:00.00 Common-+
+ 400557 Marcon    20   0   43.5g   2.2g  23436 S   0.0   1.2   0:00.00 AsyncAp+
+ 400568 Marcon    20   0   43.5g   2.2g  23436 S   0.0   1.2   0:00.24 Thread-1
+ 400597 Marcon    20   0   43.5g   2.2g  23436 S   0.0   1.2   0:00.36 nioEven+
+ 400598 Marcon    20   0   43.5g   2.2g  23436 S   0.0   1.2   0:00.00 request+
+
+top - 12:16:11 up  8:15,  0 users,  load average: 1.26, 0.37, 0.88
+Threads: 156 total,  14 running, 142 sleeping,   0 stopped,   0 zombie
+%Cpu(s): 11.1 us,  6.0 sy,  0.0 ni, 80.5 id,  0.0 wa,  0.0 hi,  2.4 si,  0.0 st
+MiB Mem : 192060.6 total, 186025.3 free,   3776.3 used,   2259.0 buff/cache
+MiB Swap:   8192.8 total,   8192.8 free,      0.0 used. 187054.4 avail Mem 
+
+    PID USER      PR  NI    VIRT    RES    SHR S  %CPU  %MEM     TIME+ COMMAND
+ 400599 Marcon    20   0   43.5g   2.3g  23436 R  46.0   1.2   0:08.88 Deliver+
+ 400684 Marcon    20   0   43.5g   2.3g  23436 R  28.5   1.2   0:08.15 pool-1-+
+ 400601 Marcon    20   0   43.5g   2.3g  23436 S  26.7   1.2   0:05.14 Server +
+ 400650 Marcon    20   0   43.5g   2.3g  23436 S  10.8   1.2   0:01.91 nioEven+
+ 400624 Marcon    20   0   43.5g   2.3g  23436 R  10.6   1.2   0:01.89 nioEven+
+ 400626 Marcon    20   0   43.5g   2.3g  23436 R  10.6   1.2   0:01.92 nioEven+
+ 400629 Marcon    20   0   43.5g   2.3g  23436 S  10.6   1.2   0:01.91 nioEven+
+ 400638 Marcon    20   0   43.5g   2.3g  23436 S  10.6   1.2   0:01.86 nioEven+
+ 400621 Marcon    20   0   43.5g   2.3g  23436 R  10.4   1.2   0:01.85 nioEven+
+ 400622 Marcon    20   0   43.5g   2.3g  23436 S  10.4   1.2   0:01.88 nioEven+
+ 400628 Marcon    20   0   43.5g   2.3g  23436 S  10.4   1.2   0:01.85 nioEven+
+ 400630 Marcon    20   0   43.5g   2.3g  23436 R  10.4   1.2   0:01.87 nioEven+
+ 400632 Marcon    20   0   43.5g   2.3g  23436 S  10.4   1.2   0:01.86 nioEven+
+ 400636 Marcon    20   0   43.5g   2.3g  23436 S  10.4   1.2   0:01.86 nioEven+
+ 400640 Marcon    20   0   43.5g   2.3g  23436 S  10.4   1.2   0:01.81 nioEven+
+ 400645 Marcon    20   0   43.5g   2.3g  23436 S  10.4   1.2   0:01.89 nioEven+
+ 400648 Marcon    20   0   43.5g   2.3g  23436 S  10.4   1.2   0:01.84 nioEven+
+ 400654 Marcon    20   0   43.5g   2.3g  23436 R  10.4   1.2   0:01.87 nioEven+
+ 400655 Marcon    20   0   43.5g   2.3g  23436 S  10.4   1.2   0:01.86 nioEven+
+ 400658 Marcon    20   0   43.5g   2.3g  23436 S  10.4   1.2   0:01.87 nioEven+
+ 400620 Marcon    20   0   43.5g   2.3g  23436 S  10.2   1.2   0:01.87 nioEven+
+ 400625 Marcon    20   0   43.5g   2.3g  23436 S  10.2   1.2   0:01.89 nioEven+
+ 400635 Marcon    20   0   43.5g   2.3g  23436 S  10.2   1.2   0:01.80 nioEven+
+ 400641 Marcon    20   0   43.5g   2.3g  23436 S  10.2   1.2   0:01.85 nioEven+
+ 400643 Marcon    20   0   43.5g   2.3g  23436 S  10.2   1.2   0:01.85 nioEven+
+ 400644 Marcon    20   0   43.5g   2.3g  23436 S  10.2   1.2   0:01.82 nioEven+
+ 400646 Marcon    20   0   43.5g   2.3g  23436 R  10.2   1.2   0:01.89 nioEven+
+ 400647 Marcon    20   0   43.5g   2.3g  23436 S  10.2   1.2   0:01.80 nioEven+
+ 400651 Marcon    20   0   43.5g   2.3g  23436 S  10.2   1.2   0:01.82 nioEven+
+ 400657 Marcon    20   0   43.5g   2.3g  23436 S  10.2   1.2   0:01.85 nioEven+
+ 400600 Marcon    20   0   43.5g   2.3g  23436 S  10.0   1.2   0:02.67 TOM Lay+
+ 400627 Marcon    20   0   43.5g   2.3g  23436 S  10.0   1.2   0:01.76 nioEven+
+ 400634 Marcon    20   0   43.5g   2.3g  23436 S  10.0   1.2   0:01.84 nioEven+
+ 400637 Marcon    20   0   43.5g   2.3g  23436 S  10.0   1.2   0:01.85 nioEven+
+ 400639 Marcon    20   0   43.5g   2.3g  23436 S  10.0   1.2   0:01.79 nioEven+
+ 400642 Marcon    20   0   43.5g   2.3g  23436 S  10.0   1.2   0:01.87 nioEven+
+ 400649 Marcon    20   0   43.5g   2.3g  23436 S  10.0   1.2   0:01.82 nioEven+
+ 400656 Marcon    20   0   43.5g   2.3g  23436 S  10.0   1.2   0:01.86 nioEven+
+ 400619 Marcon    20   0   43.5g   2.3g  23436 S   9.8   1.2   0:01.74 nioEven+
+ 400631 Marcon    20   0   43.5g   2.3g  23436 S   9.8   1.2   0:01.71 nioEven+
+ 400633 Marcon    20   0   43.5g   2.3g  23436 S   9.8   1.2   0:01.86 nioEven+
+ 400652 Marcon    20   0   43.5g   2.3g  23436 S   9.8   1.2   0:01.83 nioEven+
+ 400653 Marcon    20   0   43.5g   2.3g  23436 S   9.6   1.2   0:01.79 nioEven+
+ 400602 Marcon    20   0   43.5g   2.3g  23436 S   9.4   1.2   0:01.70 Thread-4
+ 400612 Marcon    20   0   43.5g   2.3g  23436 S   9.4   1.2   0:01.63 Thread-+
+ 400614 Marcon    20   0   43.5g   2.3g  23436 S   9.4   1.2   0:01.76 Thread-+
+ 400623 Marcon    20   0   43.5g   2.3g  23436 R   9.4   1.2   0:01.76 nioEven+
+ 400603 Marcon    20   0   43.5g   2.3g  23436 R   9.2   1.2   0:01.65 Thread-5
+ 400604 Marcon    20   0   43.5g   2.3g  23436 S   9.2   1.2   0:01.77 Thread-6
+ 400605 Marcon    20   0   43.5g   2.3g  23436 S   9.2   1.2   0:01.68 Thread-7
+ 400606 Marcon    20   0   43.5g   2.3g  23436 R   9.2   1.2   0:01.64 Thread-8
+ 400607 Marcon    20   0   43.5g   2.3g  23436 S   9.2   1.2   0:01.71 Thread-9
+ 400609 Marcon    20   0   43.5g   2.3g  23436 S   9.2   1.2   0:01.64 Thread-+
+ 400610 Marcon    20   0   43.5g   2.3g  23436 R   9.2   1.2   0:01.70 Thread-+
+ 400611 Marcon    20   0   43.5g   2.3g  23436 S   9.2   1.2   0:01.78 Thread-+
+ 400613 Marcon    20   0   43.5g   2.3g  23436 R   9.2   1.2   0:01.66 Thread-+
+ 400615 Marcon    20   0   43.5g   2.3g  23436 S   9.2   1.2   0:01.65 Thread-+
+ 400617 Marcon    20   0   43.5g   2.3g  23436 S   9.2   1.2   0:01.64 Thread-+
+ 400608 Marcon    20   0   43.5g   2.3g  23436 S   9.0   1.2   0:01.66 Thread-+
+ 400616 Marcon    20   0   43.5g   2.3g  23436 R   9.0   1.2   0:01.68 Thread-+
+ 400546 Marcon    20   0   43.5g   2.3g  23436 S   8.6   1.2   0:10.64 C2 Comp+
+ 400562 Marcon    20   0   43.5g   2.3g  23436 S   2.0   1.2   0:00.55 Sender +
+ 400564 Marcon    20   0   43.5g   2.3g  23436 S   1.8   1.2   0:00.51 Sender +
+ 400566 Marcon    20   0   43.5g   2.3g  23436 S   1.8   1.2   0:00.48 Sender +
+ 400567 Marcon    20   0   43.5g   2.3g  23436 S   1.8   1.2   0:00.43 Receive+
+ 400563 Marcon    20   0   43.5g   2.3g  23436 S   1.6   1.2   0:00.42 Receive+
+ 400565 Marcon    20   0   43.5g   2.3g  23436 S   1.6   1.2   0:00.42 Receive+
+ 400573 Marcon    20   0   43.5g   2.3g  23436 S   1.2   1.2   0:00.18 GC Thre+
+ 400588 Marcon    20   0   43.5g   2.3g  23436 S   1.2   1.2   0:00.18 GC Thre+
+ 400594 Marcon    20   0   43.5g   2.3g  23436 S   1.2   1.2   0:00.18 GC Thre+
+ 400535 Marcon    20   0   43.5g   2.3g  23436 S   1.0   1.2   0:00.18 GC Thre+
+ 400569 Marcon    20   0   43.5g   2.3g  23436 S   1.0   1.2   0:00.18 GC Thre+
+ 400570 Marcon    20   0   43.5g   2.3g  23436 S   1.0   1.2   0:00.18 GC Thre+
+ 400572 Marcon    20   0   43.5g   2.3g  23436 S   1.0   1.2   0:00.18 GC Thre+
+ 400574 Marcon    20   0   43.5g   2.3g  23436 S   1.0   1.2   0:00.18 GC Thre+
+ 400575 Marcon    20   0   43.5g   2.3g  23436 S   1.0   1.2   0:00.18 GC Thre+
+ 400576 Marcon    20   0   43.5g   2.3g  23436 S   1.0   1.2   0:00.18 GC Thre+
+ 400577 Marcon    20   0   43.5g   2.3g  23436 S   1.0   1.2   0:00.18 GC Thre+
+ 400578 Marcon    20   0   43.5g   2.3g  23436 S   1.0   1.2   0:00.18 GC Thre+
+ 400579 Marcon    20   0   43.5g   2.3g  23436 S   1.0   1.2   0:00.18 GC Thre+
+ 400580 Marcon    20   0   43.5g   2.3g  23436 S   1.0   1.2   0:00.17 GC Thre+
+ 400581 Marcon    20   0   43.5g   2.3g  23436 S   1.0   1.2   0:00.17 GC Thre+
+ 400582 Marcon    20   0   43.5g   2.3g  23436 S   1.0   1.2   0:00.18 GC Thre+
+ 400583 Marcon    20   0   43.5g   2.3g  23436 S   1.0   1.2   0:00.18 GC Thre+
+ 400584 Marcon    20   0   43.5g   2.3g  23436 S   1.0   1.2   0:00.18 GC Thre+
+ 400585 Marcon    20   0   43.5g   2.3g  23436 S   1.0   1.2   0:00.18 GC Thre+
+ 400586 Marcon    20   0   43.5g   2.3g  23436 S   1.0   1.2   0:00.18 GC Thre+
+ 400587 Marcon    20   0   43.5g   2.3g  23436 S   1.0   1.2   0:00.18 GC Thre+
+ 400589 Marcon    20   0   43.5g   2.3g  23436 S   1.0   1.2   0:00.18 GC Thre+
+ 400591 Marcon    20   0   43.5g   2.3g  23436 S   1.0   1.2   0:00.18 GC Thre+
+ 400592 Marcon    20   0   43.5g   2.3g  23436 S   1.0   1.2   0:00.18 GC Thre+
+ 400593 Marcon    20   0   43.5g   2.3g  23436 S   1.0   1.2   0:00.18 GC Thre+
+ 400595 Marcon    20   0   43.5g   2.3g  23436 S   1.0   1.2   0:00.18 GC Thre+
+ 400678 Marcon    20   0   43.5g   2.3g  23436 S   1.0   1.2   0:00.16 ForkJoi+
+ 400688 Marcon    20   0   43.5g   2.3g  23436 S   1.0   1.2   0:00.16 ForkJoi+
+ 400696 Marcon    20   0   43.5g   2.3g  23436 S   1.0   1.2   0:00.15 ForkJoi+
+ 400697 Marcon    20   0   43.5g   2.3g  23436 S   1.0   1.2   0:00.14 ForkJoi+
+ 400707 Marcon    20   0   43.5g   2.3g  23436 S   1.0   1.2   0:00.13 ForkJoi+
+ 400708 Marcon    20   0   43.5g   2.3g  23436 S   1.0   1.2   0:00.13 ForkJoi+
+ 400720 Marcon    20   0   43.5g   2.3g  23436 S   1.0   1.2   0:00.14 ForkJoi+
+ 400722 Marcon    20   0   43.5g   2.3g  23436 S   1.0   1.2   0:00.13 ForkJoi+
+ 400734 Marcon    20   0   43.5g   2.3g  23436 S   1.0   1.2   0:00.13 ForkJoi+
+ 400571 Marcon    20   0   43.5g   2.3g  23436 S   0.8   1.2   0:00.17 GC Thre+
+ 400590 Marcon    20   0   43.5g   2.3g  23436 S   0.8   1.2   0:00.17 GC Thre+
+ 400676 Marcon    20   0   43.5g   2.3g  23436 S   0.8   1.2   0:00.16 ForkJoi+
+ 400677 Marcon    20   0   43.5g   2.3g  23436 S   0.8   1.2   0:00.16 ForkJoi+
+ 400679 Marcon    20   0   43.5g   2.3g  23436 S   0.8   1.2   0:00.16 ForkJoi+
+ 400680 Marcon    20   0   43.5g   2.3g  23436 S   0.8   1.2   0:00.15 ForkJoi+
+ 400681 Marcon    20   0   43.5g   2.3g  23436 S   0.8   1.2   0:00.16 ForkJoi+
+ 400682 Marcon    20   0   43.5g   2.3g  23436 S   0.8   1.2   0:00.15 ForkJoi+
+ 400683 Marcon    20   0   43.5g   2.3g  23436 S   0.8   1.2   0:00.15 ForkJoi+
+ 400687 Marcon    20   0   43.5g   2.3g  23436 S   0.8   1.2   0:00.15 ForkJoi+
+ 400689 Marcon    20   0   43.5g   2.3g  23436 S   0.8   1.2   0:00.15 ForkJoi+
+ 400690 Marcon    20   0   43.5g   2.3g  23436 S   0.8   1.2   0:00.15 ForkJoi+
+ 400691 Marcon    20   0   43.5g   2.3g  23436 S   0.8   1.2   0:00.14 ForkJoi+
+ 400692 Marcon    20   0   43.5g   2.3g  23436 S   0.8   1.2   0:00.15 ForkJoi+
+ 400693 Marcon    20   0   43.5g   2.3g  23436 S   0.8   1.2   0:00.15 ForkJoi+
+ 400694 Marcon    20   0   43.5g   2.3g  23436 S   0.8   1.2   0:00.15 ForkJoi+
+ 400695 Marcon    20   0   43.5g   2.3g  23436 S   0.8   1.2   0:00.15 ForkJoi+
+ 400698 Marcon    20   0   43.5g   2.3g  23436 S   0.8   1.2   0:00.14 ForkJoi+
+ 400699 Marcon    20   0   43.5g   2.3g  23436 S   0.8   1.2   0:00.13 ForkJoi+
+ 400700 Marcon    20   0   43.5g   2.3g  23436 S   0.8   1.2   0:00.13 ForkJoi+
+ 400705 Marcon    20   0   43.5g   2.3g  23436 S   0.8   1.2   0:00.14 ForkJoi+
+ 400706 Marcon    20   0   43.5g   2.3g  23436 S   0.8   1.2   0:00.14 ForkJoi+
+ 400709 Marcon    20   0   43.5g   2.3g  23436 S   0.8   1.2   0:00.12 ForkJoi+
+ 400710 Marcon    20   0   43.5g   2.3g  23436 S   0.8   1.2   0:00.13 ForkJoi+
+ 400711 Marcon    20   0   43.5g   2.3g  23436 S   0.8   1.2   0:00.12 ForkJoi+
+ 400712 Marcon    20   0   43.5g   2.3g  23436 S   0.8   1.2   0:00.13 ForkJoi+
+ 400713 Marcon    20   0   43.5g   2.3g  23436 S   0.8   1.2   0:00.13 ForkJoi+
+ 400719 Marcon    20   0   43.5g   2.3g  23436 S   0.8   1.2   0:00.14 ForkJoi+
+ 400721 Marcon    20   0   43.5g   2.3g  23436 S   0.8   1.2   0:00.13 ForkJoi+
+ 400723 Marcon    20   0   43.5g   2.3g  23436 S   0.8   1.2   0:00.13 ForkJoi+
+ 400724 Marcon    20   0   43.5g   2.3g  23436 S   0.8   1.2   0:00.13 ForkJoi+
+ 400729 Marcon    20   0   43.5g   2.3g  23436 S   0.8   1.2   0:00.13 ForkJoi+
+ 400730 Marcon    20   0   43.5g   2.3g  23436 S   0.8   1.2   0:00.13 ForkJoi+
+ 400547 Marcon    20   0   43.5g   2.3g  23436 S   0.4   1.2   0:01.79 C1 Comp+
+ 400540 Marcon    20   0   43.5g   2.3g  23436 S   0.2   1.2   0:00.04 VM Thre+
+ 400533 Marcon    20   0   43.5g   2.3g  23436 S   0.0   1.2   0:00.01 java
+ 400534 Marcon    20   0   43.5g   2.3g  23436 S   0.0   1.2   0:02.08 java
+ 400536 Marcon    20   0   43.5g   2.3g  23436 S   0.0   1.2   0:00.00 G1 Main+
+ 400537 Marcon    20   0   43.5g   2.3g  23436 S   0.0   1.2   0:00.00 G1 Conc+
+ 400538 Marcon    20   0   43.5g   2.3g  23436 S   0.0   1.2   0:00.00 G1 Refi+
+ 400539 Marcon    20   0   43.5g   2.3g  23436 S   0.0   1.2   0:00.00 G1 Serv+
+ 400541 Marcon    20   0   43.5g   2.3g  23436 S   0.0   1.2   0:00.00 Referen+
+ 400542 Marcon    20   0   43.5g   2.3g  23436 S   0.0   1.2   0:00.00 Finaliz+
+ 400543 Marcon    20   0   43.5g   2.3g  23436 S   0.0   1.2   0:00.00 Signal +
+ 400544 Marcon    20   0   43.5g   2.3g  23436 S   0.0   1.2   0:00.00 Service+
+ 400545 Marcon    20   0   43.5g   2.3g  23436 S   0.0   1.2   0:00.00 Monitor+
+ 400548 Marcon    20   0   43.5g   2.3g  23436 S   0.0   1.2   0:00.11 Sweeper+
+ 400549 Marcon    20   0   43.5g   2.3g  23436 S   0.0   1.2   0:00.00 Notific+
+ 400550 Marcon    20   0   43.5g   2.3g  23436 S   0.0   1.2   0:00.04 VM Peri+
+ 400551 Marcon    20   0   43.5g   2.3g  23436 S   0.0   1.2   0:00.00 Common-+
+ 400557 Marcon    20   0   43.5g   2.3g  23436 S   0.0   1.2   0:00.00 AsyncAp+
+ 400568 Marcon    20   0   43.5g   2.3g  23436 S   0.0   1.2   0:00.24 Thread-1
+ 400597 Marcon    20   0   43.5g   2.3g  23436 S   0.0   1.2   0:00.36 nioEven+
+ 400598 Marcon    20   0   43.5g   2.3g  23436 S   0.0   1.2   0:00.00 request+
+
+top - 12:16:16 up  8:15,  0 users,  load average: 2.76, 0.69, 0.98
+Threads: 156 total,  22 running, 134 sleeping,   0 stopped,   0 zombie
+%Cpu(s): 12.6 us,  6.3 sy,  0.0 ni, 78.4 id,  0.0 wa,  0.0 hi,  2.6 si,  0.0 st
+MiB Mem : 192060.6 total, 185961.2 free,   3840.2 used,   2259.3 buff/cache
+MiB Swap:   8192.8 total,   8192.8 free,      0.0 used. 186990.5 avail Mem 
+
+    PID USER      PR  NI    VIRT    RES    SHR S  %CPU  %MEM     TIME+ COMMAND
+ 400599 Marcon    20   0   43.5g   2.4g  23436 R  51.7   1.3   0:11.48 Deliver+
+ 400684 Marcon    20   0   43.5g   2.4g  23436 R  30.0   1.3   0:09.66 pool-1-+
+ 400601 Marcon    20   0   43.5g   2.4g  23436 R  29.4   1.3   0:06.62 Server +
+ 400625 Marcon    20   0   43.5g   2.4g  23436 S  11.9   1.3   0:02.49 nioEven+
+ 400630 Marcon    20   0   43.5g   2.4g  23436 S  11.5   1.3   0:02.45 nioEven+
+ 400641 Marcon    20   0   43.5g   2.4g  23436 S  11.5   1.3   0:02.43 nioEven+
+ 400655 Marcon    20   0   43.5g   2.4g  23436 R  11.5   1.3   0:02.44 nioEven+
+ 400621 Marcon    20   0   43.5g   2.4g  23436 S  11.3   1.3   0:02.42 nioEven+
+ 400622 Marcon    20   0   43.5g   2.4g  23436 S  11.3   1.3   0:02.45 nioEven+
+ 400626 Marcon    20   0   43.5g   2.4g  23436 S  11.3   1.3   0:02.49 nioEven+
+ 400629 Marcon    20   0   43.5g   2.4g  23436 S  11.3   1.3   0:02.48 nioEven+
+ 400633 Marcon    20   0   43.5g   2.4g  23436 S  11.3   1.3   0:02.43 nioEven+
+ 400636 Marcon    20   0   43.5g   2.4g  23436 R  11.3   1.3   0:02.43 nioEven+
+ 400638 Marcon    20   0   43.5g   2.4g  23436 R  11.3   1.3   0:02.43 nioEven+
+ 400643 Marcon    20   0   43.5g   2.4g  23436 S  11.3   1.3   0:02.42 nioEven+
+ 400644 Marcon    20   0   43.5g   2.4g  23436 S  11.3   1.3   0:02.39 nioEven+
+ 400645 Marcon    20   0   43.5g   2.4g  23436 S  11.3   1.3   0:02.46 nioEven+
+ 400646 Marcon    20   0   43.5g   2.4g  23436 R  11.3   1.3   0:02.46 nioEven+
+ 400650 Marcon    20   0   43.5g   2.4g  23436 S  11.3   1.3   0:02.48 nioEven+
+ 400658 Marcon    20   0   43.5g   2.4g  23436 S  11.3   1.3   0:02.44 nioEven+
+ 400620 Marcon    20   0   43.5g   2.4g  23436 S  11.1   1.3   0:02.43 nioEven+
+ 400648 Marcon    20   0   43.5g   2.4g  23436 S  11.1   1.3   0:02.40 nioEven+
+ 400649 Marcon    20   0   43.5g   2.4g  23436 R  11.1   1.3   0:02.38 nioEven+
+ 400654 Marcon    20   0   43.5g   2.4g  23436 R  11.1   1.3   0:02.43 nioEven+
+ 400619 Marcon    20   0   43.5g   2.4g  23436 S  10.9   1.3   0:02.29 nioEven+
+ 400624 Marcon    20   0   43.5g   2.4g  23436 S  10.9   1.3   0:02.44 nioEven+
+ 400628 Marcon    20   0   43.5g   2.4g  23436 S  10.9   1.3   0:02.40 nioEven+
+ 400631 Marcon    20   0   43.5g   2.4g  23436 S  10.9   1.3   0:02.26 nioEven+
+ 400632 Marcon    20   0   43.5g   2.4g  23436 R  10.9   1.3   0:02.41 nioEven+
+ 400634 Marcon    20   0   43.5g   2.4g  23436 S  10.9   1.3   0:02.39 nioEven+
+ 400637 Marcon    20   0   43.5g   2.4g  23436 R  10.9   1.3   0:02.40 nioEven+
+ 400639 Marcon    20   0   43.5g   2.4g  23436 R  10.9   1.3   0:02.34 nioEven+
+ 400640 Marcon    20   0   43.5g   2.4g  23436 S  10.9   1.3   0:02.36 nioEven+
+ 400642 Marcon    20   0   43.5g   2.4g  23436 R  10.9   1.3   0:02.42 nioEven+
+ 400647 Marcon    20   0   43.5g   2.4g  23436 R  10.9   1.3   0:02.35 nioEven+
+ 400651 Marcon    20   0   43.5g   2.4g  23436 R  10.9   1.3   0:02.37 nioEven+
+ 400657 Marcon    20   0   43.5g   2.4g  23436 S  10.9   1.3   0:02.40 nioEven+
+ 400627 Marcon    20   0   43.5g   2.4g  23436 R  10.7   1.3   0:02.30 nioEven+
+ 400635 Marcon    20   0   43.5g   2.4g  23436 S  10.7   1.3   0:02.34 nioEven+
+ 400653 Marcon    20   0   43.5g   2.4g  23436 S  10.7   1.3   0:02.33 nioEven+
+ 400656 Marcon    20   0   43.5g   2.4g  23436 S  10.7   1.3   0:02.40 nioEven+
+ 400600 Marcon    20   0   43.5g   2.4g  23436 S  10.5   1.3   0:03.20 TOM Lay+
+ 400652 Marcon    20   0   43.5g   2.4g  23436 R  10.5   1.3   0:02.36 nioEven+
+ 400607 Marcon    20   0   43.5g   2.4g  23436 S  10.3   1.3   0:02.23 Thread-9
+ 400609 Marcon    20   0   43.5g   2.4g  23436 R  10.3   1.3   0:02.16 Thread-+
+ 400613 Marcon    20   0   43.5g   2.4g  23436 S  10.3   1.3   0:02.18 Thread-+
+ 400602 Marcon    20   0   43.5g   2.4g  23436 R  10.1   1.3   0:02.21 Thread-4
+ 400603 Marcon    20   0   43.5g   2.4g  23436 S  10.1   1.3   0:02.16 Thread-5
+ 400604 Marcon    20   0   43.5g   2.4g  23436 R  10.1   1.3   0:02.28 Thread-6
+ 400605 Marcon    20   0   43.5g   2.4g  23436 S  10.1   1.3   0:02.19 Thread-7
+ 400611 Marcon    20   0   43.5g   2.4g  23436 S  10.1   1.3   0:02.29 Thread-+
+ 400612 Marcon    20   0   43.5g   2.4g  23436 S  10.1   1.3   0:02.14 Thread-+
+ 400614 Marcon    20   0   43.5g   2.4g  23436 R  10.1   1.3   0:02.27 Thread-+
+ 400615 Marcon    20   0   43.5g   2.4g  23436 S  10.1   1.3   0:02.16 Thread-+
+ 400616 Marcon    20   0   43.5g   2.4g  23436 R  10.1   1.3   0:02.19 Thread-+
+ 400617 Marcon    20   0   43.5g   2.4g  23436 S  10.1   1.3   0:02.15 Thread-+
+ 400606 Marcon    20   0   43.5g   2.4g  23436 S   9.9   1.3   0:02.14 Thread-8
+ 400608 Marcon    20   0   43.5g   2.4g  23436 S   9.9   1.3   0:02.16 Thread-+
+ 400610 Marcon    20   0   43.5g   2.4g  23436 S   9.9   1.3   0:02.20 Thread-+
+ 400623 Marcon    20   0   43.5g   2.4g  23436 S   9.9   1.3   0:02.26 nioEven+
+ 400546 Marcon    20   0   43.5g   2.4g  23436 S   7.8   1.3   0:11.03 C2 Comp+
+ 400564 Marcon    20   0   43.5g   2.4g  23436 S   2.0   1.3   0:00.61 Sender +
+ 400566 Marcon    20   0   43.5g   2.4g  23436 S   2.0   1.3   0:00.58 Sender +
+ 400562 Marcon    20   0   43.5g   2.4g  23436 S   1.8   1.3   0:00.64 Sender +
+ 400563 Marcon    20   0   43.5g   2.4g  23436 S   1.6   1.3   0:00.50 Receive+
+ 400565 Marcon    20   0   43.5g   2.4g  23436 S   1.6   1.3   0:00.50 Receive+
+ 400567 Marcon    20   0   43.5g   2.4g  23436 S   1.6   1.3   0:00.51 Receive+
+ 400678 Marcon    20   0   43.5g   2.4g  23436 S   1.2   1.3   0:00.22 ForkJoi+
+ 400687 Marcon    20   0   43.5g   2.4g  23436 S   1.2   1.3   0:00.21 ForkJoi+
+ 400690 Marcon    20   0   43.5g   2.4g  23436 S   1.2   1.3   0:00.21 ForkJoi+
+ 400692 Marcon    20   0   43.5g   2.4g  23436 S   1.2   1.3   0:00.21 ForkJoi+
+ 400698 Marcon    20   0   43.5g   2.4g  23436 S   1.2   1.3   0:00.20 ForkJoi+
+ 400700 Marcon    20   0   43.5g   2.4g  23436 S   1.2   1.3   0:00.19 ForkJoi+
+ 400709 Marcon    20   0   43.5g   2.4g  23436 S   1.2   1.3   0:00.18 ForkJoi+
+ 400676 Marcon    20   0   43.5g   2.4g  23436 S   1.0   1.3   0:00.21 ForkJoi+
+ 400677 Marcon    20   0   43.5g   2.4g  23436 S   1.0   1.3   0:00.21 ForkJoi+
+ 400679 Marcon    20   0   43.5g   2.4g  23436 S   1.0   1.3   0:00.21 ForkJoi+
+ 400680 Marcon    20   0   43.5g   2.4g  23436 S   1.0   1.3   0:00.20 ForkJoi+
+ 400682 Marcon    20   0   43.5g   2.4g  23436 S   1.0   1.3   0:00.20 ForkJoi+
+ 400689 Marcon    20   0   43.5g   2.4g  23436 S   1.0   1.3   0:00.20 ForkJoi+
+ 400691 Marcon    20   0   43.5g   2.4g  23436 S   1.0   1.3   0:00.19 ForkJoi+
+ 400693 Marcon    20   0   43.5g   2.4g  23436 S   1.0   1.3   0:00.20 ForkJoi+
+ 400694 Marcon    20   0   43.5g   2.4g  23436 S   1.0   1.3   0:00.20 ForkJoi+
+ 400695 Marcon    20   0   43.5g   2.4g  23436 S   1.0   1.3   0:00.20 ForkJoi+
+ 400696 Marcon    20   0   43.5g   2.4g  23436 S   1.0   1.3   0:00.20 ForkJoi+
+ 400699 Marcon    20   0   43.5g   2.4g  23436 S   1.0   1.3   0:00.18 ForkJoi+
+ 400705 Marcon    20   0   43.5g   2.4g  23436 S   1.0   1.3   0:00.19 ForkJoi+
+ 400706 Marcon    20   0   43.5g   2.4g  23436 S   1.0   1.3   0:00.19 ForkJoi+
+ 400708 Marcon    20   0   43.5g   2.4g  23436 S   1.0   1.3   0:00.18 ForkJoi+
+ 400710 Marcon    20   0   43.5g   2.4g  23436 S   1.0   1.3   0:00.18 ForkJoi+
+ 400711 Marcon    20   0   43.5g   2.4g  23436 S   1.0   1.3   0:00.17 ForkJoi+
+ 400712 Marcon    20   0   43.5g   2.4g  23436 S   1.0   1.3   0:00.18 ForkJoi+
+ 400713 Marcon    20   0   43.5g   2.4g  23436 S   1.0   1.3   0:00.18 ForkJoi+
+ 400721 Marcon    20   0   43.5g   2.4g  23436 S   1.0   1.3   0:00.18 ForkJoi+
+ 400723 Marcon    20   0   43.5g   2.4g  23436 S   1.0   1.3   0:00.18 ForkJoi+
+ 400724 Marcon    20   0   43.5g   2.4g  23436 S   1.0   1.3   0:00.18 ForkJoi+
+ 400570 Marcon    20   0   43.5g   2.4g  23436 S   0.8   1.3   0:00.22 GC Thre+
+ 400571 Marcon    20   0   43.5g   2.4g  23436 S   0.8   1.3   0:00.21 GC Thre+
+ 400590 Marcon    20   0   43.5g   2.4g  23436 S   0.8   1.3   0:00.21 GC Thre+
+ 400681 Marcon    20   0   43.5g   2.4g  23436 S   0.8   1.3   0:00.20 ForkJoi+
+ 400683 Marcon    20   0   43.5g   2.4g  23436 S   0.8   1.3   0:00.19 ForkJoi+
+ 400688 Marcon    20   0   43.5g   2.4g  23436 S   0.8   1.3   0:00.20 ForkJoi+
+ 400697 Marcon    20   0   43.5g   2.4g  23436 S   0.8   1.3   0:00.18 ForkJoi+
+ 400707 Marcon    20   0   43.5g   2.4g  23436 S   0.8   1.3   0:00.17 ForkJoi+
+ 400719 Marcon    20   0   43.5g   2.4g  23436 S   0.8   1.3   0:00.18 ForkJoi+
+ 400720 Marcon    20   0   43.5g   2.4g  23436 S   0.8   1.3   0:00.18 ForkJoi+
+ 400722 Marcon    20   0   43.5g   2.4g  23436 S   0.8   1.3   0:00.17 ForkJoi+
+ 400729 Marcon    20   0   43.5g   2.4g  23436 S   0.8   1.3   0:00.17 ForkJoi+
+ 400730 Marcon    20   0   43.5g   2.4g  23436 S   0.8   1.3   0:00.17 ForkJoi+
+ 400734 Marcon    20   0   43.5g   2.4g  23436 S   0.8   1.3   0:00.17 ForkJoi+
+ 400535 Marcon    20   0   43.5g   2.4g  23436 S   0.6   1.3   0:00.21 GC Thre+
+ 400569 Marcon    20   0   43.5g   2.4g  23436 S   0.6   1.3   0:00.21 GC Thre+
+ 400572 Marcon    20   0   43.5g   2.4g  23436 S   0.6   1.3   0:00.21 GC Thre+
+ 400574 Marcon    20   0   43.5g   2.4g  23436 S   0.6   1.3   0:00.21 GC Thre+
+ 400575 Marcon    20   0   43.5g   2.4g  23436 S   0.6   1.3   0:00.21 GC Thre+
+ 400576 Marcon    20   0   43.5g   2.4g  23436 S   0.6   1.3   0:00.21 GC Thre+
+ 400577 Marcon    20   0   43.5g   2.4g  23436 S   0.6   1.3   0:00.21 GC Thre+
+ 400579 Marcon    20   0   43.5g   2.4g  23436 S   0.6   1.3   0:00.21 GC Thre+
+ 400580 Marcon    20   0   43.5g   2.4g  23436 S   0.6   1.3   0:00.20 GC Thre+
+ 400581 Marcon    20   0   43.5g   2.4g  23436 S   0.6   1.3   0:00.20 GC Thre+
+ 400582 Marcon    20   0   43.5g   2.4g  23436 S   0.6   1.3   0:00.21 GC Thre+
+ 400583 Marcon    20   0   43.5g   2.4g  23436 S   0.6   1.3   0:00.21 GC Thre+
+ 400584 Marcon    20   0   43.5g   2.4g  23436 S   0.6   1.3   0:00.21 GC Thre+
+ 400585 Marcon    20   0   43.5g   2.4g  23436 S   0.6   1.3   0:00.21 GC Thre+
+ 400586 Marcon    20   0   43.5g   2.4g  23436 S   0.6   1.3   0:00.21 GC Thre+
+ 400587 Marcon    20   0   43.5g   2.4g  23436 S   0.6   1.3   0:00.21 GC Thre+
+ 400588 Marcon    20   0   43.5g   2.4g  23436 S   0.6   1.3   0:00.21 GC Thre+
+ 400589 Marcon    20   0   43.5g   2.4g  23436 S   0.6   1.3   0:00.21 GC Thre+
+ 400591 Marcon    20   0   43.5g   2.4g  23436 S   0.6   1.3   0:00.21 GC Thre+
+ 400592 Marcon    20   0   43.5g   2.4g  23436 S   0.6   1.3   0:00.21 GC Thre+
+ 400593 Marcon    20   0   43.5g   2.4g  23436 S   0.6   1.3   0:00.21 GC Thre+
+ 400594 Marcon    20   0   43.5g   2.4g  23436 S   0.6   1.3   0:00.21 GC Thre+
+ 400595 Marcon    20   0   43.5g   2.4g  23436 S   0.6   1.3   0:00.21 GC Thre+
+ 400573 Marcon    20   0   43.5g   2.4g  23436 S   0.4   1.3   0:00.20 GC Thre+
+ 400578 Marcon    20   0   43.5g   2.4g  23436 S   0.4   1.3   0:00.20 GC Thre+
+ 400540 Marcon    20   0   43.5g   2.4g  23436 S   0.2   1.3   0:00.05 VM Thre+
+ 400547 Marcon    20   0   43.5g   2.4g  23436 S   0.2   1.3   0:01.80 C1 Comp+
+ 400533 Marcon    20   0   43.5g   2.4g  23436 S   0.0   1.3   0:00.01 java
+ 400534 Marcon    20   0   43.5g   2.4g  23436 S   0.0   1.3   0:02.08 java
+ 400536 Marcon    20   0   43.5g   2.4g  23436 S   0.0   1.3   0:00.00 G1 Main+
+ 400537 Marcon    20   0   43.5g   2.4g  23436 S   0.0   1.3   0:00.00 G1 Conc+
+ 400538 Marcon    20   0   43.5g   2.4g  23436 S   0.0   1.3   0:00.00 G1 Refi+
+ 400539 Marcon    20   0   43.5g   2.4g  23436 S   0.0   1.3   0:00.00 G1 Serv+
+ 400541 Marcon    20   0   43.5g   2.4g  23436 S   0.0   1.3   0:00.00 Referen+
+ 400542 Marcon    20   0   43.5g   2.4g  23436 S   0.0   1.3   0:00.00 Finaliz+
+ 400543 Marcon    20   0   43.5g   2.4g  23436 S   0.0   1.3   0:00.00 Signal +
+ 400544 Marcon    20   0   43.5g   2.4g  23436 S   0.0   1.3   0:00.00 Service+
+ 400545 Marcon    20   0   43.5g   2.4g  23436 S   0.0   1.3   0:00.00 Monitor+
+ 400548 Marcon    20   0   43.5g   2.4g  23436 S   0.0   1.3   0:00.11 Sweeper+
+ 400549 Marcon    20   0   43.5g   2.4g  23436 S   0.0   1.3   0:00.00 Notific+
+ 400550 Marcon    20   0   43.5g   2.4g  23436 S   0.0   1.3   0:00.04 VM Peri+
+ 400551 Marcon    20   0   43.5g   2.4g  23436 S   0.0   1.3   0:00.00 Common-+
+ 400557 Marcon    20   0   43.5g   2.4g  23436 S   0.0   1.3   0:00.00 AsyncAp+
+ 400568 Marcon    20   0   43.5g   2.4g  23436 S   0.0   1.3   0:00.24 Thread-1
+ 400597 Marcon    20   0   43.5g   2.4g  23436 S   0.0   1.3   0:00.36 nioEven+
+ 400598 Marcon    20   0   43.5g   2.4g  23436 S   0.0   1.3   0:00.00 request+
+
+top - 12:16:21 up  8:15,  0 users,  load average: 3.90, 0.96, 1.07
+Threads: 156 total,  18 running, 138 sleeping,   0 stopped,   0 zombie
+%Cpu(s): 12.4 us,  6.6 sy,  0.0 ni, 78.5 id,  0.0 wa,  0.0 hi,  2.6 si,  0.0 st
+MiB Mem : 192060.6 total, 185816.7 free,   3984.4 used,   2259.5 buff/cache
+MiB Swap:   8192.8 total,   8192.8 free,      0.0 used. 186846.2 avail Mem 
+
+    PID USER      PR  NI    VIRT    RES    SHR S  %CPU  %MEM     TIME+ COMMAND
+ 400599 Marcon    20   0   43.5g   2.5g  23436 R  51.2   1.3   0:14.05 Deliver+
+ 400601 Marcon    20   0   43.5g   2.5g  23436 R  30.1   1.3   0:08.13 Server +
+ 400684 Marcon    20   0   43.5g   2.5g  23436 R  29.7   1.3   0:11.15 pool-1-+
+ 400546 Marcon    20   0   43.5g   2.5g  23436 S  13.3   1.3   0:11.70 C2 Comp+
+ 400629 Marcon    20   0   43.5g   2.5g  23436 S  11.8   1.3   0:03.07 nioEven+
+ 400621 Marcon    20   0   43.5g   2.5g  23436 S  11.6   1.3   0:03.00 nioEven+
+ 400625 Marcon    20   0   43.5g   2.5g  23436 R  11.6   1.3   0:03.07 nioEven+
+ 400645 Marcon    20   0   43.5g   2.5g  23436 S  11.6   1.3   0:03.04 nioEven+
+ 400646 Marcon    20   0   43.5g   2.5g  23436 S  11.6   1.3   0:03.04 nioEven+
+ 400657 Marcon    20   0   43.5g   2.5g  23436 S  11.6   1.3   0:02.98 nioEven+
+ 400624 Marcon    20   0   43.5g   2.5g  23436 S  11.4   1.3   0:03.01 nioEven+
+ 400626 Marcon    20   0   43.5g   2.5g  23436 S  11.4   1.3   0:03.06 nioEven+
+ 400630 Marcon    20   0   43.5g   2.5g  23436 S  11.4   1.3   0:03.02 nioEven+
+ 400633 Marcon    20   0   43.5g   2.5g  23436 S  11.4   1.3   0:03.00 nioEven+
+ 400641 Marcon    20   0   43.5g   2.5g  23436 S  11.4   1.3   0:03.00 nioEven+
+ 400650 Marcon    20   0   43.5g   2.5g  23436 S  11.4   1.3   0:03.05 nioEven+
+ 400654 Marcon    20   0   43.5g   2.5g  23436 S  11.4   1.3   0:03.00 nioEven+
+ 400658 Marcon    20   0   43.5g   2.5g  23436 S  11.4   1.3   0:03.01 nioEven+
+ 400620 Marcon    20   0   43.5g   2.5g  23436 S  11.2   1.3   0:02.99 nioEven+
+ 400622 Marcon    20   0   43.5g   2.5g  23436 R  11.2   1.3   0:03.01 nioEven+
+ 400636 Marcon    20   0   43.5g   2.5g  23436 R  11.2   1.3   0:02.99 nioEven+
+ 400638 Marcon    20   0   43.5g   2.5g  23436 S  11.2   1.3   0:02.99 nioEven+
+ 400640 Marcon    20   0   43.5g   2.5g  23436 S  11.2   1.3   0:02.92 nioEven+
+ 400644 Marcon    20   0   43.5g   2.5g  23436 S  11.2   1.3   0:02.95 nioEven+
+ 400649 Marcon    20   0   43.5g   2.5g  23436 R  11.2   1.3   0:02.94 nioEven+
+ 400655 Marcon    20   0   43.5g   2.5g  23436 S  11.2   1.3   0:03.00 nioEven+
+ 400619 Marcon    20   0   43.5g   2.5g  23436 R  11.0   1.3   0:02.84 nioEven+
+ 400628 Marcon    20   0   43.5g   2.5g  23436 S  11.0   1.3   0:02.95 nioEven+
+ 400635 Marcon    20   0   43.5g   2.5g  23436 S  11.0   1.3   0:02.89 nioEven+
+ 400637 Marcon    20   0   43.5g   2.5g  23436 S  11.0   1.3   0:02.95 nioEven+
+ 400639 Marcon    20   0   43.5g   2.5g  23436 S  11.0   1.3   0:02.89 nioEven+
+ 400643 Marcon    20   0   43.5g   2.5g  23436 S  11.0   1.3   0:02.97 nioEven+
+ 400648 Marcon    20   0   43.5g   2.5g  23436 R  11.0   1.3   0:02.95 nioEven+
+ 400651 Marcon    20   0   43.5g   2.5g  23436 S  11.0   1.3   0:02.92 nioEven+
+ 400652 Marcon    20   0   43.5g   2.5g  23436 R  11.0   1.3   0:02.91 nioEven+
+ 400653 Marcon    20   0   43.5g   2.5g  23436 S  11.0   1.3   0:02.88 nioEven+
+ 400656 Marcon    20   0   43.5g   2.5g  23436 S  11.0   1.3   0:02.95 nioEven+
+ 400600 Marcon    20   0   43.5g   2.5g  23436 S  10.8   1.3   0:03.74 TOM Lay+
+ 400632 Marcon    20   0   43.5g   2.5g  23436 S  10.8   1.3   0:02.95 nioEven+
+ 400634 Marcon    20   0   43.5g   2.5g  23436 S  10.8   1.3   0:02.93 nioEven+
+ 400642 Marcon    20   0   43.5g   2.5g  23436 S  10.8   1.3   0:02.96 nioEven+
+ 400647 Marcon    20   0   43.5g   2.5g  23436 S  10.6   1.3   0:02.88 nioEven+
+ 400617 Marcon    20   0   43.5g   2.5g  23436 S  10.4   1.3   0:02.67 Thread-+
+ 400627 Marcon    20   0   43.5g   2.5g  23436 R  10.4   1.3   0:02.82 nioEven+
+ 400610 Marcon    20   0   43.5g   2.5g  23436 R  10.2   1.3   0:02.71 Thread-+
+ 400611 Marcon    20   0   43.5g   2.5g  23436 S  10.2   1.3   0:02.80 Thread-+
+ 400614 Marcon    20   0   43.5g   2.5g  23436 S  10.2   1.3   0:02.78 Thread-+
+ 400615 Marcon    20   0   43.5g   2.5g  23436 R  10.2   1.3   0:02.67 Thread-+
+ 400616 Marcon    20   0   43.5g   2.5g  23436 S  10.2   1.3   0:02.70 Thread-+
+ 400623 Marcon    20   0   43.5g   2.5g  23436 R  10.2   1.3   0:02.77 nioEven+
+ 400631 Marcon    20   0   43.5g   2.5g  23436 S  10.2   1.3   0:02.77 nioEven+
+ 400602 Marcon    20   0   43.5g   2.5g  23436 R  10.0   1.3   0:02.71 Thread-4
+ 400603 Marcon    20   0   43.5g   2.5g  23436 S  10.0   1.3   0:02.66 Thread-5
+ 400604 Marcon    20   0   43.5g   2.5g  23436 S  10.0   1.3   0:02.78 Thread-6
+ 400605 Marcon    20   0   43.5g   2.5g  23436 R  10.0   1.3   0:02.69 Thread-7
+ 400606 Marcon    20   0   43.5g   2.5g  23436 S  10.0   1.3   0:02.64 Thread-8
+ 400607 Marcon    20   0   43.5g   2.5g  23436 R  10.0   1.3   0:02.73 Thread-9
+ 400608 Marcon    20   0   43.5g   2.5g  23436 S  10.0   1.3   0:02.66 Thread-+
+ 400609 Marcon    20   0   43.5g   2.5g  23436 S  10.0   1.3   0:02.66 Thread-+
+ 400612 Marcon    20   0   43.5g   2.5g  23436 S  10.0   1.3   0:02.64 Thread-+
+ 400613 Marcon    20   0   43.5g   2.5g  23436 R  10.0   1.3   0:02.68 Thread-+
+ 400562 Marcon    20   0   43.5g   2.5g  23436 S   2.0   1.3   0:00.74 Sender +
+ 400566 Marcon    20   0   43.5g   2.5g  23436 S   2.0   1.3   0:00.68 Sender +
+ 400563 Marcon    20   0   43.5g   2.5g  23436 S   1.8   1.3   0:00.59 Receive+
+ 400564 Marcon    20   0   43.5g   2.5g  23436 S   1.8   1.3   0:00.70 Sender +
+ 400565 Marcon    20   0   43.5g   2.5g  23436 S   1.8   1.3   0:00.59 Receive+
+ 400567 Marcon    20   0   43.5g   2.5g  23436 S   1.6   1.3   0:00.59 Receive+
+ 400535 Marcon    20   0   43.5g   2.5g  23436 S   1.2   1.3   0:00.27 GC Thre+
+ 400578 Marcon    20   0   43.5g   2.5g  23436 S   1.2   1.3   0:00.26 GC Thre+
+ 400580 Marcon    20   0   43.5g   2.5g  23436 S   1.2   1.3   0:00.26 GC Thre+
+ 400581 Marcon    20   0   43.5g   2.5g  23436 S   1.2   1.3   0:00.26 GC Thre+
+ 400586 Marcon    20   0   43.5g   2.5g  23436 S   1.2   1.3   0:00.27 GC Thre+
+ 400587 Marcon    20   0   43.5g   2.5g  23436 S   1.2   1.3   0:00.27 GC Thre+
+ 400680 Marcon    20   0   43.5g   2.5g  23436 S   1.2   1.3   0:00.26 ForkJoi+
+ 400681 Marcon    20   0   43.5g   2.5g  23436 S   1.2   1.3   0:00.26 ForkJoi+
+ 400683 Marcon    20   0   43.5g   2.5g  23436 S   1.2   1.3   0:00.25 ForkJoi+
+ 400688 Marcon    20   0   43.5g   2.5g  23436 S   1.2   1.3   0:00.26 ForkJoi+
+ 400708 Marcon    20   0   43.5g   2.5g  23436 S   1.2   1.3   0:00.24 ForkJoi+
+ 400712 Marcon    20   0   43.5g   2.5g  23436 S   1.2   1.3   0:00.24 ForkJoi+
+ 400569 Marcon    20   0   43.5g   2.5g  23436 S   1.0   1.3   0:00.26 GC Thre+
+ 400571 Marcon    20   0   43.5g   2.5g  23436 S   1.0   1.3   0:00.26 GC Thre+
+ 400572 Marcon    20   0   43.5g   2.5g  23436 S   1.0   1.3   0:00.26 GC Thre+
+ 400573 Marcon    20   0   43.5g   2.5g  23436 S   1.0   1.3   0:00.25 GC Thre+
+ 400574 Marcon    20   0   43.5g   2.5g  23436 S   1.0   1.3   0:00.26 GC Thre+
+ 400575 Marcon    20   0   43.5g   2.5g  23436 S   1.0   1.3   0:00.26 GC Thre+
+ 400576 Marcon    20   0   43.5g   2.5g  23436 S   1.0   1.3   0:00.26 GC Thre+
+ 400577 Marcon    20   0   43.5g   2.5g  23436 S   1.0   1.3   0:00.26 GC Thre+
+ 400579 Marcon    20   0   43.5g   2.5g  23436 S   1.0   1.3   0:00.26 GC Thre+
+ 400582 Marcon    20   0   43.5g   2.5g  23436 S   1.0   1.3   0:00.26 GC Thre+
+ 400583 Marcon    20   0   43.5g   2.5g  23436 S   1.0   1.3   0:00.26 GC Thre+
+ 400584 Marcon    20   0   43.5g   2.5g  23436 S   1.0   1.3   0:00.26 GC Thre+
+ 400585 Marcon    20   0   43.5g   2.5g  23436 S   1.0   1.3   0:00.26 GC Thre+
+ 400588 Marcon    20   0   43.5g   2.5g  23436 S   1.0   1.3   0:00.26 GC Thre+
+ 400589 Marcon    20   0   43.5g   2.5g  23436 S   1.0   1.3   0:00.26 GC Thre+
+ 400590 Marcon    20   0   43.5g   2.5g  23436 S   1.0   1.3   0:00.26 GC Thre+
+ 400591 Marcon    20   0   43.5g   2.5g  23436 S   1.0   1.3   0:00.26 GC Thre+
+ 400592 Marcon    20   0   43.5g   2.5g  23436 S   1.0   1.3   0:00.26 GC Thre+
+ 400593 Marcon    20   0   43.5g   2.5g  23436 S   1.0   1.3   0:00.26 GC Thre+
+ 400595 Marcon    20   0   43.5g   2.5g  23436 S   1.0   1.3   0:00.26 GC Thre+
+ 400676 Marcon    20   0   43.5g   2.5g  23436 S   1.0   1.3   0:00.26 ForkJoi+
+ 400677 Marcon    20   0   43.5g   2.5g  23436 S   1.0   1.3   0:00.26 ForkJoi+
+ 400679 Marcon    20   0   43.5g   2.5g  23436 S   1.0   1.3   0:00.26 ForkJoi+
+ 400682 Marcon    20   0   43.5g   2.5g  23436 S   1.0   1.3   0:00.25 ForkJoi+
+ 400691 Marcon    20   0   43.5g   2.5g  23436 S   1.0   1.3   0:00.24 ForkJoi+
+ 400693 Marcon    20   0   43.5g   2.5g  23436 S   1.0   1.3   0:00.25 ForkJoi+
+ 400697 Marcon    20   0   43.5g   2.5g  23436 S   1.0   1.3   0:00.23 ForkJoi+
+ 400699 Marcon    20   0   43.5g   2.5g  23436 S   1.0   1.3   0:00.23 ForkJoi+
+ 400705 Marcon    20   0   43.5g   2.5g  23436 S   1.0   1.3   0:00.24 ForkJoi+
+ 400706 Marcon    20   0   43.5g   2.5g  23436 S   1.0   1.3   0:00.24 ForkJoi+
+ 400707 Marcon    20   0   43.5g   2.5g  23436 S   1.0   1.3   0:00.22 ForkJoi+
+ 400710 Marcon    20   0   43.5g   2.5g  23436 S   1.0   1.3   0:00.23 ForkJoi+
+ 400711 Marcon    20   0   43.5g   2.5g  23436 S   1.0   1.3   0:00.22 ForkJoi+
+ 400713 Marcon    20   0   43.5g   2.5g  23436 S   1.0   1.3   0:00.23 ForkJoi+
+ 400719 Marcon    20   0   43.5g   2.5g  23436 S   1.0   1.3   0:00.23 ForkJoi+
+ 400720 Marcon    20   0   43.5g   2.5g  23436 S   1.0   1.3   0:00.23 ForkJoi+
+ 400721 Marcon    20   0   43.5g   2.5g  23436 S   1.0   1.3   0:00.23 ForkJoi+
+ 400722 Marcon    20   0   43.5g   2.5g  23436 S   1.0   1.3   0:00.22 ForkJoi+
+ 400723 Marcon    20   0   43.5g   2.5g  23436 S   1.0   1.3   0:00.23 ForkJoi+
+ 400724 Marcon    20   0   43.5g   2.5g  23436 S   1.0   1.3   0:00.23 ForkJoi+
+ 400729 Marcon    20   0   43.5g   2.5g  23436 S   1.0   1.3   0:00.22 ForkJoi+
+ 400730 Marcon    20   0   43.5g   2.5g  23436 S   1.0   1.3   0:00.22 ForkJoi+
+ 400734 Marcon    20   0   43.5g   2.5g  23436 S   1.0   1.3   0:00.22 ForkJoi+
+ 400570 Marcon    20   0   43.5g   2.5g  23436 S   0.8   1.3   0:00.26 GC Thre+
+ 400594 Marcon    20   0   43.5g   2.5g  23436 S   0.8   1.3   0:00.25 GC Thre+
+ 400678 Marcon    20   0   43.5g   2.5g  23436 S   0.8   1.3   0:00.26 ForkJoi+
+ 400687 Marcon    20   0   43.5g   2.5g  23436 S   0.8   1.3   0:00.25 ForkJoi+
+ 400689 Marcon    20   0   43.5g   2.5g  23436 S   0.8   1.3   0:00.24 ForkJoi+
+ 400690 Marcon    20   0   43.5g   2.5g  23436 S   0.8   1.3   0:00.25 ForkJoi+
+ 400692 Marcon    20   0   43.5g   2.5g  23436 S   0.8   1.3   0:00.25 ForkJoi+
+ 400694 Marcon    20   0   43.5g   2.5g  23436 S   0.8   1.3   0:00.24 ForkJoi+
+ 400695 Marcon    20   0   43.5g   2.5g  23436 S   0.8   1.3   0:00.24 ForkJoi+
+ 400696 Marcon    20   0   43.5g   2.5g  23436 S   0.8   1.3   0:00.24 ForkJoi+
+ 400698 Marcon    20   0   43.5g   2.5g  23436 S   0.8   1.3   0:00.24 ForkJoi+
+ 400700 Marcon    20   0   43.5g   2.5g  23436 S   0.8   1.3   0:00.23 ForkJoi+
+ 400709 Marcon    20   0   43.5g   2.5g  23436 S   0.8   1.3   0:00.22 ForkJoi+
+ 400547 Marcon    20   0   43.5g   2.5g  23436 S   0.6   1.3   0:01.83 C1 Comp+
+ 400539 Marcon    20   0   43.5g   2.5g  23436 S   0.2   1.3   0:00.01 G1 Serv+
+ 400550 Marcon    20   0   43.5g   2.5g  23436 S   0.2   1.3   0:00.05 VM Peri+
+ 400533 Marcon    20   0   43.5g   2.5g  23436 S   0.0   1.3   0:00.01 java
+ 400534 Marcon    20   0   43.5g   2.5g  23436 S   0.0   1.3   0:02.08 java
+ 400536 Marcon    20   0   43.5g   2.5g  23436 S   0.0   1.3   0:00.00 G1 Main+
+ 400537 Marcon    20   0   43.5g   2.5g  23436 S   0.0   1.3   0:00.00 G1 Conc+
+ 400538 Marcon    20   0   43.5g   2.5g  23436 S   0.0   1.3   0:00.00 G1 Refi+
+ 400540 Marcon    20   0   43.5g   2.5g  23436 S   0.0   1.3   0:00.05 VM Thre+
+ 400541 Marcon    20   0   43.5g   2.5g  23436 S   0.0   1.3   0:00.00 Referen+
+ 400542 Marcon    20   0   43.5g   2.5g  23436 S   0.0   1.3   0:00.00 Finaliz+
+ 400543 Marcon    20   0   43.5g   2.5g  23436 S   0.0   1.3   0:00.00 Signal +
+ 400544 Marcon    20   0   43.5g   2.5g  23436 S   0.0   1.3   0:00.00 Service+
+ 400545 Marcon    20   0   43.5g   2.5g  23436 S   0.0   1.3   0:00.00 Monitor+
+ 400548 Marcon    20   0   43.5g   2.5g  23436 S   0.0   1.3   0:00.11 Sweeper+
+ 400549 Marcon    20   0   43.5g   2.5g  23436 S   0.0   1.3   0:00.00 Notific+
+ 400551 Marcon    20   0   43.5g   2.5g  23436 S   0.0   1.3   0:00.00 Common-+
+ 400557 Marcon    20   0   43.5g   2.5g  23436 S   0.0   1.3   0:00.00 AsyncAp+
+ 400568 Marcon    20   0   43.5g   2.5g  23436 S   0.0   1.3   0:00.24 Thread-1
+ 400597 Marcon    20   0   43.5g   2.5g  23436 S   0.0   1.3   0:00.36 nioEven+
+ 400598 Marcon    20   0   43.5g   2.5g  23436 S   0.0   1.3   0:00.00 request+
+
+top - 12:16:26 up  8:15,  0 users,  load average: 4.15, 1.06, 1.10
+Threads: 156 total,  13 running, 143 sleeping,   0 stopped,   0 zombie
+%Cpu(s): 10.8 us,  6.6 sy,  0.0 ni, 80.2 id,  0.0 wa,  0.0 hi,  2.3 si,  0.0 st
+MiB Mem : 192060.6 total, 185766.0 free,   4034.9 used,   2259.7 buff/cache
+MiB Swap:   8192.8 total,   8192.8 free,      0.0 used. 186795.8 avail Mem 
+
+    PID USER      PR  NI    VIRT    RES    SHR S  %CPU  %MEM     TIME+ COMMAND
+ 400599 Marcon    20   0   43.5g   2.5g  23436 R  48.6   1.4   0:16.49 Deliver+
+ 400684 Marcon    20   0   43.5g   2.5g  23436 R  39.8   1.4   0:13.15 pool-1-+
+ 400601 Marcon    20   0   43.5g   2.5g  23436 R  28.5   1.4   0:09.56 Server +
+ 400546 Marcon    20   0   43.5g   2.5g  23436 S  12.7   1.4   0:12.34 C2 Comp+
+ 400600 Marcon    20   0   43.5g   2.5g  23436 S  12.7   1.4   0:04.38 TOM Lay+
+ 400630 Marcon    20   0   43.5g   2.5g  23436 S  10.6   1.4   0:03.55 nioEven+
+ 400649 Marcon    20   0   43.5g   2.5g  23436 S  10.6   1.4   0:03.47 nioEven+
+ 400621 Marcon    20   0   43.5g   2.5g  23436 S  10.4   1.4   0:03.52 nioEven+
+ 400629 Marcon    20   0   43.5g   2.5g  23436 S  10.4   1.4   0:03.59 nioEven+
+ 400641 Marcon    20   0   43.5g   2.5g  23436 S  10.4   1.4   0:03.52 nioEven+
+ 400625 Marcon    20   0   43.5g   2.5g  23436 S  10.2   1.4   0:03.58 nioEven+
+ 400628 Marcon    20   0   43.5g   2.5g  23436 R  10.2   1.4   0:03.46 nioEven+
+ 400633 Marcon    20   0   43.5g   2.5g  23436 S  10.2   1.4   0:03.51 nioEven+
+ 400636 Marcon    20   0   43.5g   2.5g  23436 S  10.2   1.4   0:03.50 nioEven+
+ 400638 Marcon    20   0   43.5g   2.5g  23436 S  10.2   1.4   0:03.50 nioEven+
+ 400645 Marcon    20   0   43.5g   2.5g  23436 S  10.2   1.4   0:03.55 nioEven+
+ 400654 Marcon    20   0   43.5g   2.5g  23436 S  10.2   1.4   0:03.51 nioEven+
+ 400658 Marcon    20   0   43.5g   2.5g  23436 S  10.2   1.4   0:03.52 nioEven+
+ 400620 Marcon    20   0   43.5g   2.5g  23436 S  10.0   1.4   0:03.49 nioEven+
+ 400624 Marcon    20   0   43.5g   2.5g  23436 R  10.0   1.4   0:03.51 nioEven+
+ 400626 Marcon    20   0   43.5g   2.5g  23436 S  10.0   1.4   0:03.56 nioEven+
+ 400632 Marcon    20   0   43.5g   2.5g  23436 S  10.0   1.4   0:03.45 nioEven+
+ 400642 Marcon    20   0   43.5g   2.5g  23436 S  10.0   1.4   0:03.46 nioEven+
+ 400650 Marcon    20   0   43.5g   2.5g  23436 S  10.0   1.4   0:03.55 nioEven+
+ 400655 Marcon    20   0   43.5g   2.5g  23436 S  10.0   1.4   0:03.50 nioEven+
+ 400656 Marcon    20   0   43.5g   2.5g  23436 S  10.0   1.4   0:03.45 nioEven+
+ 400657 Marcon    20   0   43.5g   2.5g  23436 S  10.0   1.4   0:03.48 nioEven+
+ 400622 Marcon    20   0   43.5g   2.5g  23436 S   9.8   1.4   0:03.50 nioEven+
+ 400637 Marcon    20   0   43.5g   2.5g  23436 S   9.8   1.4   0:03.44 nioEven+
+ 400639 Marcon    20   0   43.5g   2.5g  23436 R   9.8   1.4   0:03.38 nioEven+
+ 400640 Marcon    20   0   43.5g   2.5g  23436 S   9.8   1.4   0:03.41 nioEven+
+ 400643 Marcon    20   0   43.5g   2.5g  23436 S   9.8   1.4   0:03.46 nioEven+
+ 400644 Marcon    20   0   43.5g   2.5g  23436 S   9.8   1.4   0:03.44 nioEven+
+ 400646 Marcon    20   0   43.5g   2.5g  23436 R   9.8   1.4   0:03.53 nioEven+
+ 400648 Marcon    20   0   43.5g   2.5g  23436 S   9.8   1.4   0:03.44 nioEven+
+ 400651 Marcon    20   0   43.5g   2.5g  23436 S   9.8   1.4   0:03.41 nioEven+
+ 400652 Marcon    20   0   43.5g   2.5g  23436 S   9.8   1.4   0:03.40 nioEven+
+ 400653 Marcon    20   0   43.5g   2.5g  23436 S   9.8   1.4   0:03.37 nioEven+
+ 400619 Marcon    20   0   43.5g   2.5g  23436 S   9.6   1.4   0:03.32 nioEven+
+ 400627 Marcon    20   0   43.5g   2.5g  23436 R   9.6   1.4   0:03.30 nioEven+
+ 400634 Marcon    20   0   43.5g   2.5g  23436 S   9.6   1.4   0:03.41 nioEven+
+ 400631 Marcon    20   0   43.5g   2.5g  23436 S   9.4   1.4   0:03.24 nioEven+
+ 400635 Marcon    20   0   43.5g   2.5g  23436 S   9.4   1.4   0:03.36 nioEven+
+ 400647 Marcon    20   0   43.5g   2.5g  23436 S   9.4   1.4   0:03.35 nioEven+
+ 400610 Marcon    20   0   43.5g   2.5g  23436 R   9.2   1.4   0:03.17 Thread-+
+ 400612 Marcon    20   0   43.5g   2.5g  23436 S   9.2   1.4   0:03.10 Thread-+
+ 400623 Marcon    20   0   43.5g   2.5g  23436 S   9.2   1.4   0:03.23 nioEven+
+ 400602 Marcon    20   0   43.5g   2.5g  23436 S   8.8   1.4   0:03.15 Thread-4
+ 400604 Marcon    20   0   43.5g   2.5g  23436 S   8.8   1.4   0:03.22 Thread-6
+ 400605 Marcon    20   0   43.5g   2.5g  23436 S   8.8   1.4   0:03.13 Thread-7
+ 400606 Marcon    20   0   43.5g   2.5g  23436 R   8.8   1.4   0:03.08 Thread-8
+ 400607 Marcon    20   0   43.5g   2.5g  23436 R   8.8   1.4   0:03.17 Thread-9
+ 400608 Marcon    20   0   43.5g   2.5g  23436 S   8.8   1.4   0:03.10 Thread-+
+ 400609 Marcon    20   0   43.5g   2.5g  23436 S   8.8   1.4   0:03.10 Thread-+
+ 400613 Marcon    20   0   43.5g   2.5g  23436 R   8.8   1.4   0:03.12 Thread-+
+ 400615 Marcon    20   0   43.5g   2.5g  23436 S   8.8   1.4   0:03.11 Thread-+
+ 400617 Marcon    20   0   43.5g   2.5g  23436 S   8.8   1.4   0:03.11 Thread-+
+ 400603 Marcon    20   0   43.5g   2.5g  23436 S   8.6   1.4   0:03.09 Thread-5
+ 400614 Marcon    20   0   43.5g   2.5g  23436 S   8.6   1.4   0:03.21 Thread-+
+ 400616 Marcon    20   0   43.5g   2.5g  23436 S   8.6   1.4   0:03.13 Thread-+
+ 400611 Marcon    20   0   43.5g   2.5g  23436 S   8.4   1.4   0:03.22 Thread-+
+ 400562 Marcon    20   0   43.5g   2.5g  23436 S   2.2   1.4   0:00.85 Sender +
+ 400564 Marcon    20   0   43.5g   2.5g  23436 S   1.8   1.4   0:00.79 Sender +
+ 400563 Marcon    20   0   43.5g   2.5g  23436 R   1.6   1.4   0:00.67 Receive+
+ 400565 Marcon    20   0   43.5g   2.5g  23436 S   1.6   1.4   0:00.67 Receive+
+ 400566 Marcon    20   0   43.5g   2.5g  23436 S   1.6   1.4   0:00.76 Sender +
+ 400567 Marcon    20   0   43.5g   2.5g  23436 S   1.6   1.4   0:00.67 Receive+
+ 400571 Marcon    20   0   43.5g   2.5g  23436 S   1.0   1.4   0:00.31 GC Thre+
+ 400573 Marcon    20   0   43.5g   2.5g  23436 S   1.0   1.4   0:00.30 GC Thre+
+ 400575 Marcon    20   0   43.5g   2.5g  23436 S   1.0   1.4   0:00.31 GC Thre+
+ 400576 Marcon    20   0   43.5g   2.5g  23436 S   1.0   1.4   0:00.31 GC Thre+
+ 400577 Marcon    20   0   43.5g   2.5g  23436 S   1.0   1.4   0:00.31 GC Thre+
+ 400578 Marcon    20   0   43.5g   2.5g  23436 S   1.0   1.4   0:00.31 GC Thre+
+ 400579 Marcon    20   0   43.5g   2.5g  23436 S   1.0   1.4   0:00.31 GC Thre+
+ 400581 Marcon    20   0   43.5g   2.5g  23436 S   1.0   1.4   0:00.31 GC Thre+
+ 400582 Marcon    20   0   43.5g   2.5g  23436 S   1.0   1.4   0:00.31 GC Thre+
+ 400583 Marcon    20   0   43.5g   2.5g  23436 S   1.0   1.4   0:00.31 GC Thre+
+ 400584 Marcon    20   0   43.5g   2.5g  23436 S   1.0   1.4   0:00.31 GC Thre+
+ 400588 Marcon    20   0   43.5g   2.5g  23436 S   1.0   1.4   0:00.31 GC Thre+
+ 400589 Marcon    20   0   43.5g   2.5g  23436 S   1.0   1.4   0:00.31 GC Thre+
+ 400591 Marcon    20   0   43.5g   2.5g  23436 S   1.0   1.4   0:00.31 GC Thre+
+ 400592 Marcon    20   0   43.5g   2.5g  23436 S   1.0   1.4   0:00.31 GC Thre+
+ 400594 Marcon    20   0   43.5g   2.5g  23436 S   1.0   1.4   0:00.30 GC Thre+
+ 400676 Marcon    20   0   43.5g   2.5g  23436 S   1.0   1.4   0:00.31 ForkJoi+
+ 400677 Marcon    20   0   43.5g   2.5g  23436 S   1.0   1.4   0:00.31 ForkJoi+
+ 400682 Marcon    20   0   43.5g   2.5g  23436 S   1.0   1.4   0:00.30 ForkJoi+
+ 400688 Marcon    20   0   43.5g   2.5g  23436 S   1.0   1.4   0:00.31 ForkJoi+
+ 400689 Marcon    20   0   43.5g   2.5g  23436 S   1.0   1.4   0:00.29 ForkJoi+
+ 400690 Marcon    20   0   43.5g   2.5g  23436 S   1.0   1.4   0:00.30 ForkJoi+
+ 400691 Marcon    20   0   43.5g   2.5g  23436 S   1.0   1.4   0:00.29 ForkJoi+
+ 400694 Marcon    20   0   43.5g   2.5g  23436 S   1.0   1.4   0:00.29 ForkJoi+
+ 400695 Marcon    20   0   43.5g   2.5g  23436 S   1.0   1.4   0:00.29 ForkJoi+
+ 400696 Marcon    20   0   43.5g   2.5g  23436 S   1.0   1.4   0:00.29 ForkJoi+
+ 400697 Marcon    20   0   43.5g   2.5g  23436 S   1.0   1.4   0:00.28 ForkJoi+
+ 400705 Marcon    20   0   43.5g   2.5g  23436 S   1.0   1.4   0:00.29 ForkJoi+
+ 400706 Marcon    20   0   43.5g   2.5g  23436 S   1.0   1.4   0:00.29 ForkJoi+
+ 400707 Marcon    20   0   43.5g   2.5g  23436 S   1.0   1.4   0:00.27 ForkJoi+
+ 400709 Marcon    20   0   43.5g   2.5g  23436 S   1.0   1.4   0:00.27 ForkJoi+
+ 400719 Marcon    20   0   43.5g   2.5g  23436 S   1.0   1.4   0:00.28 ForkJoi+
+ 400724 Marcon    20   0   43.5g   2.5g  23436 S   1.0   1.4   0:00.28 ForkJoi+
+ 400730 Marcon    20   0   43.5g   2.5g  23436 S   1.0   1.4   0:00.27 ForkJoi+
+ 400734 Marcon    20   0   43.5g   2.5g  23436 S   1.0   1.4   0:00.27 ForkJoi+
+ 400548 Marcon    20   0   43.5g   2.5g  23436 S   0.8   1.4   0:00.15 Sweeper+
+ 400569 Marcon    20   0   43.5g   2.5g  23436 S   0.8   1.4   0:00.30 GC Thre+
+ 400570 Marcon    20   0   43.5g   2.5g  23436 S   0.8   1.4   0:00.30 GC Thre+
+ 400572 Marcon    20   0   43.5g   2.5g  23436 S   0.8   1.4   0:00.30 GC Thre+
+ 400574 Marcon    20   0   43.5g   2.5g  23436 S   0.8   1.4   0:00.30 GC Thre+
+ 400580 Marcon    20   0   43.5g   2.5g  23436 S   0.8   1.4   0:00.30 GC Thre+
+ 400585 Marcon    20   0   43.5g   2.5g  23436 S   0.8   1.4   0:00.30 GC Thre+
+ 400590 Marcon    20   0   43.5g   2.5g  23436 S   0.8   1.4   0:00.30 GC Thre+
+ 400593 Marcon    20   0   43.5g   2.5g  23436 S   0.8   1.4   0:00.30 GC Thre+
+ 400595 Marcon    20   0   43.5g   2.5g  23436 S   0.8   1.4   0:00.30 GC Thre+
+ 400678 Marcon    20   0   43.5g   2.5g  23436 S   0.8   1.4   0:00.30 ForkJoi+
+ 400679 Marcon    20   0   43.5g   2.5g  23436 S   0.8   1.4   0:00.30 ForkJoi+
+ 400680 Marcon    20   0   43.5g   2.5g  23436 S   0.8   1.4   0:00.30 ForkJoi+
+ 400681 Marcon    20   0   43.5g   2.5g  23436 S   0.8   1.4   0:00.30 ForkJoi+
+ 400683 Marcon    20   0   43.5g   2.5g  23436 S   0.8   1.4   0:00.29 ForkJoi+
+ 400687 Marcon    20   0   43.5g   2.5g  23436 S   0.8   1.4   0:00.29 ForkJoi+
+ 400692 Marcon    20   0   43.5g   2.5g  23436 S   0.8   1.4   0:00.29 ForkJoi+
+ 400693 Marcon    20   0   43.5g   2.5g  23436 S   0.8   1.4   0:00.29 ForkJoi+
+ 400698 Marcon    20   0   43.5g   2.5g  23436 S   0.8   1.4   0:00.28 ForkJoi+
+ 400700 Marcon    20   0   43.5g   2.5g  23436 S   0.8   1.4   0:00.27 ForkJoi+
+ 400708 Marcon    20   0   43.5g   2.5g  23436 S   0.8   1.4   0:00.28 ForkJoi+
+ 400710 Marcon    20   0   43.5g   2.5g  23436 S   0.8   1.4   0:00.27 ForkJoi+
+ 400711 Marcon    20   0   43.5g   2.5g  23436 S   0.8   1.4   0:00.26 ForkJoi+
+ 400712 Marcon    20   0   43.5g   2.5g  23436 S   0.8   1.4   0:00.28 ForkJoi+
+ 400713 Marcon    20   0   43.5g   2.5g  23436 S   0.8   1.4   0:00.27 ForkJoi+
+ 400720 Marcon    20   0   43.5g   2.5g  23436 S   0.8   1.4   0:00.27 ForkJoi+
+ 400721 Marcon    20   0   43.5g   2.5g  23436 S   0.8   1.4   0:00.27 ForkJoi+
+ 400722 Marcon    20   0   43.5g   2.5g  23436 S   0.8   1.4   0:00.26 ForkJoi+
+ 400723 Marcon    20   0   43.5g   2.5g  23436 S   0.8   1.4   0:00.27 ForkJoi+
+ 400729 Marcon    20   0   43.5g   2.5g  23436 S   0.8   1.4   0:00.26 ForkJoi+
+ 400535 Marcon    20   0   43.5g   2.5g  23436 S   0.6   1.4   0:00.30 GC Thre+
+ 400586 Marcon    20   0   43.5g   2.5g  23436 S   0.6   1.4   0:00.30 GC Thre+
+ 400587 Marcon    20   0   43.5g   2.5g  23436 S   0.6   1.4   0:00.30 GC Thre+
+ 400699 Marcon    20   0   43.5g   2.5g  23436 S   0.6   1.4   0:00.26 ForkJoi+
+ 400547 Marcon    20   0   43.5g   2.5g  23436 S   0.2   1.4   0:01.84 C1 Comp+
+ 400533 Marcon    20   0   43.5g   2.5g  23436 S   0.0   1.4   0:00.01 java
+ 400534 Marcon    20   0   43.5g   2.5g  23436 S   0.0   1.4   0:02.08 java
+ 400536 Marcon    20   0   43.5g   2.5g  23436 S   0.0   1.4   0:00.00 G1 Main+
+ 400537 Marcon    20   0   43.5g   2.5g  23436 S   0.0   1.4   0:00.00 G1 Conc+
+ 400538 Marcon    20   0   43.5g   2.5g  23436 S   0.0   1.4   0:00.00 G1 Refi+
+ 400539 Marcon    20   0   43.5g   2.5g  23436 S   0.0   1.4   0:00.01 G1 Serv+
+ 400540 Marcon    20   0   43.5g   2.5g  23436 S   0.0   1.4   0:00.05 VM Thre+
+ 400541 Marcon    20   0   43.5g   2.5g  23436 S   0.0   1.4   0:00.00 Referen+
+ 400542 Marcon    20   0   43.5g   2.5g  23436 S   0.0   1.4   0:00.00 Finaliz+
+ 400543 Marcon    20   0   43.5g   2.5g  23436 S   0.0   1.4   0:00.00 Signal +
+ 400544 Marcon    20   0   43.5g   2.5g  23436 S   0.0   1.4   0:00.00 Service+
+ 400545 Marcon    20   0   43.5g   2.5g  23436 S   0.0   1.4   0:00.00 Monitor+
+ 400549 Marcon    20   0   43.5g   2.5g  23436 S   0.0   1.4   0:00.00 Notific+
+ 400550 Marcon    20   0   43.5g   2.5g  23436 S   0.0   1.4   0:00.05 VM Peri+
+ 400551 Marcon    20   0   43.5g   2.5g  23436 S   0.0   1.4   0:00.00 Common-+
+ 400557 Marcon    20   0   43.5g   2.5g  23436 S   0.0   1.4   0:00.00 AsyncAp+
+ 400568 Marcon    20   0   43.5g   2.5g  23436 S   0.0   1.4   0:00.24 Thread-1
+ 400597 Marcon    20   0   43.5g   2.5g  23436 S   0.0   1.4   0:00.36 nioEven+
+ 400598 Marcon    20   0   43.5g   2.5g  23436 S   0.0   1.4   0:00.00 request+
+
+top - 12:16:32 up  8:15,  0 users,  load average: 4.06, 1.10, 1.11
+Threads: 157 total,   1 running, 156 sleeping,   0 stopped,   0 zombie
+%Cpu(s): 12.3 us,  6.6 sy,  0.0 ni, 78.3 id,  0.0 wa,  0.0 hi,  2.7 si,  0.0 st
+MiB Mem : 192060.6 total, 185265.6 free,   4535.1 used,   2259.9 buff/cache
+MiB Swap:   8192.8 total,   8192.8 free,      0.0 used. 186295.5 avail Mem 
+
+    PID USER      PR  NI    VIRT    RES    SHR S  %CPU  %MEM     TIME+ COMMAND
+ 400599 Marcon    20   0   43.5g   3.0g  23436 S  53.1   1.6   0:19.16 Deliver+
+ 400684 Marcon    20   0   43.5g   3.0g  23436 S  37.2   1.6   0:15.02 pool-1-+
+ 400601 Marcon    20   0   43.5g   3.0g  23436 S  30.4   1.6   0:11.09 Server +
+ 400613 Marcon    20   0   43.5g   3.0g  23436 S  12.1   1.6   0:03.73 Thread-+
+ 400600 Marcon    20   0   43.5g   3.0g  23436 S  11.7   1.6   0:04.97 TOM Lay+
+ 400629 Marcon    20   0   43.5g   3.0g  23436 S  11.5   1.6   0:04.17 nioEven+
+ 400645 Marcon    20   0   43.5g   3.0g  23436 S  11.5   1.6   0:04.13 nioEven+
+ 400626 Marcon    20   0   43.5g   3.0g  23436 S  11.3   1.6   0:04.13 nioEven+
+ 400633 Marcon    20   0   43.5g   3.0g  23436 S  11.3   1.6   0:04.08 nioEven+
+ 400657 Marcon    20   0   43.5g   3.0g  23436 S  11.3   1.6   0:04.05 nioEven+
+ 400620 Marcon    20   0   43.5g   3.0g  23436 R  11.1   1.6   0:04.05 nioEven+
+ 400625 Marcon    20   0   43.5g   3.0g  23436 S  11.1   1.6   0:04.14 nioEven+
+ 400630 Marcon    20   0   43.5g   3.0g  23436 S  11.1   1.6   0:04.11 nioEven+
+ 400634 Marcon    20   0   43.5g   3.0g  23436 S  11.1   1.6   0:03.97 nioEven+
+ 400636 Marcon    20   0   43.5g   3.0g  23436 S  11.1   1.6   0:04.06 nioEven+
+ 400637 Marcon    20   0   43.5g   3.0g  23436 S  11.1   1.6   0:04.00 nioEven+
+ 400638 Marcon    20   0   43.5g   3.0g  23436 S  11.1   1.6   0:04.06 nioEven+
+ 400640 Marcon    20   0   43.5g   3.0g  23436 S  11.1   1.6   0:03.97 nioEven+
+ 400641 Marcon    20   0   43.5g   3.0g  23436 S  11.1   1.6   0:04.08 nioEven+
+ 400642 Marcon    20   0   43.5g   3.0g  23436 S  11.1   1.6   0:04.02 nioEven+
+ 400643 Marcon    20   0   43.5g   3.0g  23436 S  11.1   1.6   0:04.02 nioEven+
+ 400650 Marcon    20   0   43.5g   3.0g  23436 S  11.1   1.6   0:04.11 nioEven+
+ 400653 Marcon    20   0   43.5g   3.0g  23436 S  11.1   1.6   0:03.93 nioEven+
+ 400656 Marcon    20   0   43.5g   3.0g  23436 S  11.1   1.6   0:04.01 nioEven+
+ 400658 Marcon    20   0   43.5g   3.0g  23436 S  11.1   1.6   0:04.08 nioEven+
+ 400621 Marcon    20   0   43.5g   3.0g  23436 S  10.9   1.6   0:04.07 nioEven+
+ 400622 Marcon    20   0   43.5g   3.0g  23436 S  10.9   1.6   0:04.05 nioEven+
+ 400624 Marcon    20   0   43.5g   3.0g  23436 S  10.9   1.6   0:04.06 nioEven+
+ 400646 Marcon    20   0   43.5g   3.0g  23436 S  10.9   1.6   0:04.08 nioEven+
+ 400651 Marcon    20   0   43.5g   3.0g  23436 S  10.9   1.6   0:03.96 nioEven+
+ 400652 Marcon    20   0   43.5g   3.0g  23436 S  10.9   1.6   0:03.95 nioEven+
+ 400654 Marcon    20   0   43.5g   3.0g  23436 S  10.9   1.6   0:04.06 nioEven+
+ 400655 Marcon    20   0   43.5g   3.0g  23436 S  10.9   1.6   0:04.05 nioEven+
+ 400619 Marcon    20   0   43.5g   3.0g  23436 S  10.7   1.6   0:03.86 nioEven+
+ 400623 Marcon    20   0   43.5g   3.0g  23436 S  10.7   1.6   0:03.77 nioEven+
+ 400628 Marcon    20   0   43.5g   3.0g  23436 S  10.7   1.6   0:04.00 nioEven+
+ 400632 Marcon    20   0   43.5g   3.0g  23436 S  10.7   1.6   0:03.99 nioEven+
+ 400635 Marcon    20   0   43.5g   3.0g  23436 S  10.7   1.6   0:03.90 nioEven+
+ 400639 Marcon    20   0   43.5g   3.0g  23436 S  10.7   1.6   0:03.92 nioEven+
+ 400644 Marcon    20   0   43.5g   3.0g  23436 S  10.7   1.6   0:03.98 nioEven+
+ 400647 Marcon    20   0   43.5g   3.0g  23436 S  10.7   1.6   0:03.89 nioEven+
+ 400648 Marcon    20   0   43.5g   3.0g  23436 S  10.7   1.6   0:03.98 nioEven+
+ 400649 Marcon    20   0   43.5g   3.0g  23436 S  10.7   1.6   0:04.01 nioEven+
+ 400631 Marcon    20   0   43.5g   3.0g  23436 S  10.5   1.6   0:03.77 nioEven+
+ 400602 Marcon    20   0   43.5g   3.0g  23436 S  10.3   1.6   0:03.67 Thread-4
+ 400604 Marcon    20   0   43.5g   3.0g  23436 S  10.3   1.6   0:03.74 Thread-6
+ 400603 Marcon    20   0   43.5g   3.0g  23436 S  10.1   1.6   0:03.60 Thread-5
+ 400605 Marcon    20   0   43.5g   3.0g  23436 S  10.1   1.6   0:03.64 Thread-7
+ 400606 Marcon    20   0   43.5g   3.0g  23436 S  10.1   1.6   0:03.59 Thread-8
+ 400609 Marcon    20   0   43.5g   3.0g  23436 S  10.1   1.6   0:03.61 Thread-+
+ 400610 Marcon    20   0   43.5g   3.0g  23436 S  10.1   1.6   0:03.68 Thread-+
+ 400612 Marcon    20   0   43.5g   3.0g  23436 S  10.1   1.6   0:03.61 Thread-+
+ 400614 Marcon    20   0   43.5g   3.0g  23436 S  10.1   1.6   0:03.72 Thread-+
+ 400615 Marcon    20   0   43.5g   3.0g  23436 S  10.1   1.6   0:03.62 Thread-+
+ 400616 Marcon    20   0   43.5g   3.0g  23436 S  10.1   1.6   0:03.64 Thread-+
+ 400617 Marcon    20   0   43.5g   3.0g  23436 S  10.1   1.6   0:03.62 Thread-+
+ 400627 Marcon    20   0   43.5g   3.0g  23436 S  10.1   1.6   0:03.81 nioEven+
+ 400607 Marcon    20   0   43.5g   3.0g  23436 S   9.9   1.6   0:03.67 Thread-9
+ 400608 Marcon    20   0   43.5g   3.0g  23436 S   9.9   1.6   0:03.60 Thread-+
+ 400611 Marcon    20   0   43.5g   3.0g  23436 S   9.9   1.6   0:03.72 Thread-+
+ 400546 Marcon    20   0   43.5g   3.0g  23436 S   5.2   1.6   0:12.60 C2 Comp+
+ 400566 Marcon    20   0   43.5g   3.0g  23436 S   2.4   1.6   0:00.88 Sender +
+ 400562 Marcon    20   0   43.5g   3.0g  23436 S   2.0   1.6   0:00.95 Sender +
+ 400564 Marcon    20   0   43.5g   3.0g  23436 S   2.0   1.6   0:00.89 Sender +
+ 400567 Marcon    20   0   43.5g   3.0g  23436 S   1.6   1.6   0:00.75 Receive+
+ 400563 Marcon    20   0   43.5g   3.0g  23436 S   1.4   1.6   0:00.74 Receive+
+ 400565 Marcon    20   0   43.5g   3.0g  23436 S   1.4   1.6   0:00.74 Receive+
+ 400678 Marcon    20   0   43.5g   3.0g  23436 S   1.2   1.6   0:00.36 ForkJoi+
+ 400699 Marcon    20   0   43.5g   3.0g  23436 S   1.2   1.6   0:00.32 ForkJoi+
+ 400535 Marcon    20   0   43.5g   3.0g  23436 S   1.0   1.6   0:00.35 GC Thre+
+ 400569 Marcon    20   0   43.5g   3.0g  23436 S   1.0   1.6   0:00.35 GC Thre+
+ 400570 Marcon    20   0   43.5g   3.0g  23436 S   1.0   1.6   0:00.35 GC Thre+
+ 400572 Marcon    20   0   43.5g   3.0g  23436 S   1.0   1.6   0:00.35 GC Thre+
+ 400574 Marcon    20   0   43.5g   3.0g  23436 S   1.0   1.6   0:00.35 GC Thre+
+ 400586 Marcon    20   0   43.5g   3.0g  23436 S   1.0   1.6   0:00.35 GC Thre+
+ 400587 Marcon    20   0   43.5g   3.0g  23436 S   1.0   1.6   0:00.35 GC Thre+
+ 400595 Marcon    20   0   43.5g   3.0g  23436 S   1.0   1.6   0:00.35 GC Thre+
+ 400676 Marcon    20   0   43.5g   3.0g  23436 S   1.0   1.6   0:00.36 ForkJoi+
+ 400679 Marcon    20   0   43.5g   3.0g  23436 S   1.0   1.6   0:00.35 ForkJoi+
+ 400680 Marcon    20   0   43.5g   3.0g  23436 S   1.0   1.6   0:00.35 ForkJoi+
+ 400681 Marcon    20   0   43.5g   3.0g  23436 S   1.0   1.6   0:00.35 ForkJoi+
+ 400682 Marcon    20   0   43.5g   3.0g  23436 S   1.0   1.6   0:00.35 ForkJoi+
+ 400687 Marcon    20   0   43.5g   3.0g  23436 S   1.0   1.6   0:00.34 ForkJoi+
+ 400690 Marcon    20   0   43.5g   3.0g  23436 S   1.0   1.6   0:00.35 ForkJoi+
+ 400692 Marcon    20   0   43.5g   3.0g  23436 S   1.0   1.6   0:00.34 ForkJoi+
+ 400693 Marcon    20   0   43.5g   3.0g  23436 S   1.0   1.6   0:00.34 ForkJoi+
+ 400694 Marcon    20   0   43.5g   3.0g  23436 S   1.0   1.6   0:00.34 ForkJoi+
+ 400695 Marcon    20   0   43.5g   3.0g  23436 S   1.0   1.6   0:00.34 ForkJoi+
+ 400696 Marcon    20   0   43.5g   3.0g  23436 S   1.0   1.6   0:00.34 ForkJoi+
+ 400697 Marcon    20   0   43.5g   3.0g  23436 S   1.0   1.6   0:00.33 ForkJoi+
+ 400698 Marcon    20   0   43.5g   3.0g  23436 S   1.0   1.6   0:00.33 ForkJoi+
+ 400700 Marcon    20   0   43.5g   3.0g  23436 S   1.0   1.6   0:00.32 ForkJoi+
+ 400707 Marcon    20   0   43.5g   3.0g  23436 S   1.0   1.6   0:00.32 ForkJoi+
+ 400709 Marcon    20   0   43.5g   3.0g  23436 S   1.0   1.6   0:00.32 ForkJoi+
+ 400710 Marcon    20   0   43.5g   3.0g  23436 S   1.0   1.6   0:00.32 ForkJoi+
+ 400711 Marcon    20   0   43.5g   3.0g  23436 S   1.0   1.6   0:00.31 ForkJoi+
+ 400712 Marcon    20   0   43.5g   3.0g  23436 S   1.0   1.6   0:00.33 ForkJoi+
+ 400713 Marcon    20   0   43.5g   3.0g  23436 S   1.0   1.6   0:00.32 ForkJoi+
+ 400720 Marcon    20   0   43.5g   3.0g  23436 S   1.0   1.6   0:00.32 ForkJoi+
+ 400721 Marcon    20   0   43.5g   3.0g  23436 S   1.0   1.6   0:00.32 ForkJoi+
+ 400722 Marcon    20   0   43.5g   3.0g  23436 S   1.0   1.6   0:00.31 ForkJoi+
+ 400730 Marcon    20   0   43.5g   3.0g  23436 S   1.0   1.6   0:00.32 ForkJoi+
+ 400734 Marcon    20   0   43.5g   3.0g  23436 S   1.0   1.6   0:00.32 ForkJoi+
+ 400571 Marcon    20   0   43.5g   3.0g  23436 S   0.8   1.6   0:00.35 GC Thre+
+ 400573 Marcon    20   0   43.5g   3.0g  23436 S   0.8   1.6   0:00.34 GC Thre+
+ 400576 Marcon    20   0   43.5g   3.0g  23436 S   0.8   1.6   0:00.35 GC Thre+
+ 400577 Marcon    20   0   43.5g   3.0g  23436 S   0.8   1.6   0:00.35 GC Thre+
+ 400578 Marcon    20   0   43.5g   3.0g  23436 S   0.8   1.6   0:00.35 GC Thre+
+ 400579 Marcon    20   0   43.5g   3.0g  23436 S   0.8   1.6   0:00.35 GC Thre+
+ 400580 Marcon    20   0   43.5g   3.0g  23436 S   0.8   1.6   0:00.34 GC Thre+
+ 400582 Marcon    20   0   43.5g   3.0g  23436 S   0.8   1.6   0:00.35 GC Thre+
+ 400583 Marcon    20   0   43.5g   3.0g  23436 S   0.8   1.6   0:00.35 GC Thre+
+ 400585 Marcon    20   0   43.5g   3.0g  23436 S   0.8   1.6   0:00.34 GC Thre+
+ 400588 Marcon    20   0   43.5g   3.0g  23436 S   0.8   1.6   0:00.35 GC Thre+
+ 400589 Marcon    20   0   43.5g   3.0g  23436 S   0.8   1.6   0:00.35 GC Thre+
+ 400590 Marcon    20   0   43.5g   3.0g  23436 S   0.8   1.6   0:00.34 GC Thre+
+ 400591 Marcon    20   0   43.5g   3.0g  23436 S   0.8   1.6   0:00.35 GC Thre+
+ 400593 Marcon    20   0   43.5g   3.0g  23436 S   0.8   1.6   0:00.34 GC Thre+
+ 400594 Marcon    20   0   43.5g   3.0g  23436 S   0.8   1.6   0:00.34 GC Thre+
+ 400677 Marcon    20   0   43.5g   3.0g  23436 S   0.8   1.6   0:00.35 ForkJoi+
+ 400688 Marcon    20   0   43.5g   3.0g  23436 S   0.8   1.6   0:00.35 ForkJoi+
+ 400689 Marcon    20   0   43.5g   3.0g  23436 S   0.8   1.6   0:00.33 ForkJoi+
+ 400705 Marcon    20   0   43.5g   3.0g  23436 S   0.8   1.6   0:00.33 ForkJoi+
+ 400706 Marcon    20   0   43.5g   3.0g  23436 S   0.8   1.6   0:00.33 ForkJoi+
+ 400708 Marcon    20   0   43.5g   3.0g  23436 S   0.8   1.6   0:00.32 ForkJoi+
+ 400719 Marcon    20   0   43.5g   3.0g  23436 S   0.8   1.6   0:00.32 ForkJoi+
+ 400723 Marcon    20   0   43.5g   3.0g  23436 S   0.8   1.6   0:00.31 ForkJoi+
+ 400724 Marcon    20   0   43.5g   3.0g  23436 S   0.8   1.6   0:00.32 ForkJoi+
+ 400729 Marcon    20   0   43.5g   3.0g  23436 S   0.8   1.6   0:00.30 ForkJoi+
+ 400575 Marcon    20   0   43.5g   3.0g  23436 S   0.6   1.6   0:00.34 GC Thre+
+ 400581 Marcon    20   0   43.5g   3.0g  23436 S   0.6   1.6   0:00.34 GC Thre+
+ 400584 Marcon    20   0   43.5g   3.0g  23436 S   0.6   1.6   0:00.34 GC Thre+
+ 400592 Marcon    20   0   43.5g   3.0g  23436 S   0.6   1.6   0:00.34 GC Thre+
+ 400683 Marcon    20   0   43.5g   3.0g  23436 S   0.6   1.6   0:00.32 ForkJoi+
+ 400691 Marcon    20   0   43.5g   3.0g  23436 S   0.6   1.6   0:00.32 ForkJoi+
+ 400547 Marcon    20   0   43.5g   3.0g  23436 S   0.4   1.6   0:01.86 C1 Comp+
+ 400540 Marcon    20   0   43.5g   3.0g  23436 S   0.2   1.6   0:00.06 VM Thre+
+ 400533 Marcon    20   0   43.5g   3.0g  23436 S   0.0   1.6   0:00.01 java
+ 400534 Marcon    20   0   43.5g   3.0g  23436 S   0.0   1.6   0:02.08 java
+ 400536 Marcon    20   0   43.5g   3.0g  23436 S   0.0   1.6   0:00.00 G1 Main+
+ 400537 Marcon    20   0   43.5g   3.0g  23436 S   0.0   1.6   0:00.00 G1 Conc+
+ 400538 Marcon    20   0   43.5g   3.0g  23436 S   0.0   1.6   0:00.00 G1 Refi+
+ 400539 Marcon    20   0   43.5g   3.0g  23436 S   0.0   1.6   0:00.01 G1 Serv+
+ 400541 Marcon    20   0   43.5g   3.0g  23436 S   0.0   1.6   0:00.00 Referen+
+ 400542 Marcon    20   0   43.5g   3.0g  23436 S   0.0   1.6   0:00.00 Finaliz+
+ 400543 Marcon    20   0   43.5g   3.0g  23436 S   0.0   1.6   0:00.00 Signal +
+ 400544 Marcon    20   0   43.5g   3.0g  23436 S   0.0   1.6   0:00.00 Service+
+ 400545 Marcon    20   0   43.5g   3.0g  23436 S   0.0   1.6   0:00.00 Monitor+
+ 400548 Marcon    20   0   43.5g   3.0g  23436 S   0.0   1.6   0:00.15 Sweeper+
+ 400549 Marcon    20   0   43.5g   3.0g  23436 S   0.0   1.6   0:00.00 Notific+
+ 400550 Marcon    20   0   43.5g   3.0g  23436 S   0.0   1.6   0:00.05 VM Peri+
+ 400551 Marcon    20   0   43.5g   3.0g  23436 S   0.0   1.6   0:00.00 Common-+
+ 400557 Marcon    20   0   43.5g   3.0g  23436 S   0.0   1.6   0:00.00 AsyncAp+
+ 400568 Marcon    20   0   43.5g   3.0g  23436 S   0.0   1.6   0:00.24 Thread-1
+ 400597 Marcon    20   0   43.5g   3.0g  23436 S   0.0   1.6   0:00.36 nioEven+
+ 400598 Marcon    20   0   43.5g   3.0g  23436 S   0.0   1.6   0:00.00 request+
+ 400776 Marcon    20   0   43.5g   3.0g  23436 S   0.0   1.6   0:00.00 C1 Comp+
+
+top - 12:16:37 up  8:15,  0 users,  load average: 5.25, 1.39, 1.21
+Threads: 156 total,   0 running, 156 sleeping,   0 stopped,   0 zombie
+%Cpu(s): 12.8 us,  6.7 sy,  0.0 ni, 77.7 id,  0.0 wa,  0.0 hi,  2.7 si,  0.0 st
+MiB Mem : 192060.6 total, 185261.7 free,   4538.8 used,   2260.1 buff/cache
+MiB Swap:   8192.8 total,   8192.8 free,      0.0 used. 186291.8 avail Mem 
+
+    PID USER      PR  NI    VIRT    RES    SHR S  %CPU  %MEM     TIME+ COMMAND
+ 400599 Marcon    20   0   43.5g   3.0g  23436 S  54.6   1.6   0:21.90 Deliver+
+ 400601 Marcon    20   0   43.5g   3.0g  23436 S  31.9   1.6   0:12.69 Server +
+ 400684 Marcon    20   0   43.5g   3.0g  23436 S  31.9   1.6   0:16.62 pool-1-+
+ 400613 Marcon    20   0   43.5g   3.0g  23436 S  13.9   1.6   0:04.43 Thread-+
+ 400629 Marcon    20   0   43.5g   3.0g  23436 S  12.7   1.6   0:04.81 nioEven+
+ 400637 Marcon    20   0   43.5g   3.0g  23436 S  12.2   1.6   0:04.61 nioEven+
+ 400641 Marcon    20   0   43.5g   3.0g  23436 S  12.2   1.6   0:04.69 nioEven+
+ 400642 Marcon    20   0   43.5g   3.0g  23436 S  12.2   1.6   0:04.63 nioEven+
+ 400622 Marcon    20   0   43.5g   3.0g  23436 S  12.0   1.6   0:04.65 nioEven+
+ 400625 Marcon    20   0   43.5g   3.0g  23436 S  12.0   1.6   0:04.74 nioEven+
+ 400626 Marcon    20   0   43.5g   3.0g  23436 S  12.0   1.6   0:04.73 nioEven+
+ 400643 Marcon    20   0   43.5g   3.0g  23436 S  12.0   1.6   0:04.62 nioEven+
+ 400645 Marcon    20   0   43.5g   3.0g  23436 S  12.0   1.6   0:04.73 nioEven+
+ 400650 Marcon    20   0   43.5g   3.0g  23436 S  12.0   1.6   0:04.71 nioEven+
+ 400658 Marcon    20   0   43.5g   3.0g  23436 S  12.0   1.6   0:04.68 nioEven+
+ 400620 Marcon    20   0   43.5g   3.0g  23436 S  11.8   1.6   0:04.64 nioEven+
+ 400621 Marcon    20   0   43.5g   3.0g  23436 S  11.8   1.6   0:04.66 nioEven+
+ 400633 Marcon    20   0   43.5g   3.0g  23436 S  11.8   1.6   0:04.67 nioEven+
+ 400634 Marcon    20   0   43.5g   3.0g  23436 S  11.8   1.6   0:04.56 nioEven+
+ 400636 Marcon    20   0   43.5g   3.0g  23436 S  11.8   1.6   0:04.65 nioEven+
+ 400640 Marcon    20   0   43.5g   3.0g  23436 S  11.8   1.6   0:04.56 nioEven+
+ 400649 Marcon    20   0   43.5g   3.0g  23436 S  11.8   1.6   0:04.60 nioEven+
+ 400657 Marcon    20   0   43.5g   3.0g  23436 S  11.8   1.6   0:04.64 nioEven+
+ 400623 Marcon    20   0   43.5g   3.0g  23436 S  11.6   1.6   0:04.35 nioEven+
+ 400624 Marcon    20   0   43.5g   3.0g  23436 S  11.6   1.6   0:04.64 nioEven+
+ 400628 Marcon    20   0   43.5g   3.0g  23436 S  11.6   1.6   0:04.58 nioEven+
+ 400630 Marcon    20   0   43.5g   3.0g  23436 S  11.6   1.6   0:04.69 nioEven+
+ 400635 Marcon    20   0   43.5g   3.0g  23436 S  11.6   1.6   0:04.48 nioEven+
+ 400638 Marcon    20   0   43.5g   3.0g  23436 S  11.6   1.6   0:04.64 nioEven+
+ 400639 Marcon    20   0   43.5g   3.0g  23436 S  11.6   1.6   0:04.50 nioEven+
+ 400646 Marcon    20   0   43.5g   3.0g  23436 S  11.6   1.6   0:04.66 nioEven+
+ 400647 Marcon    20   0   43.5g   3.0g  23436 S  11.6   1.6   0:04.47 nioEven+
+ 400651 Marcon    20   0   43.5g   3.0g  23436 S  11.6   1.6   0:04.54 nioEven+
+ 400652 Marcon    20   0   43.5g   3.0g  23436 S  11.6   1.6   0:04.53 nioEven+
+ 400653 Marcon    20   0   43.5g   3.0g  23436 S  11.6   1.6   0:04.51 nioEven+
+ 400655 Marcon    20   0   43.5g   3.0g  23436 S  11.6   1.6   0:04.63 nioEven+
+ 400656 Marcon    20   0   43.5g   3.0g  23436 S  11.6   1.6   0:04.59 nioEven+
+ 400600 Marcon    20   0   43.5g   3.0g  23436 S  11.4   1.6   0:05.54 TOM Lay+
+ 400644 Marcon    20   0   43.5g   3.0g  23436 S  11.4   1.6   0:04.55 nioEven+
+ 400619 Marcon    20   0   43.5g   3.0g  23436 S  11.2   1.6   0:04.42 nioEven+
+ 400631 Marcon    20   0   43.5g   3.0g  23436 S  11.2   1.6   0:04.33 nioEven+
+ 400632 Marcon    20   0   43.5g   3.0g  23436 S  11.2   1.6   0:04.55 nioEven+
+ 400648 Marcon    20   0   43.5g   3.0g  23436 S  11.2   1.6   0:04.54 nioEven+
+ 400654 Marcon    20   0   43.5g   3.0g  23436 S  11.2   1.6   0:04.62 nioEven+
+ 400614 Marcon    20   0   43.5g   3.0g  23436 S  11.0   1.6   0:04.27 Thread-+
+ 400616 Marcon    20   0   43.5g   3.0g  23436 S  11.0   1.6   0:04.19 Thread-+
+ 400627 Marcon    20   0   43.5g   3.0g  23436 S  11.0   1.6   0:04.36 nioEven+
+ 400603 Marcon    20   0   43.5g   3.0g  23436 S  10.8   1.6   0:04.14 Thread-5
+ 400605 Marcon    20   0   43.5g   3.0g  23436 S  10.8   1.6   0:04.18 Thread-7
+ 400608 Marcon    20   0   43.5g   3.0g  23436 S  10.8   1.6   0:04.14 Thread-+
+ 400609 Marcon    20   0   43.5g   3.0g  23436 S  10.8   1.6   0:04.15 Thread-+
+ 400610 Marcon    20   0   43.5g   3.0g  23436 S  10.8   1.6   0:04.22 Thread-+
+ 400615 Marcon    20   0   43.5g   3.0g  23436 S  10.8   1.6   0:04.16 Thread-+
+ 400602 Marcon    20   0   43.5g   3.0g  23436 S  10.6   1.6   0:04.20 Thread-4
+ 400604 Marcon    20   0   43.5g   3.0g  23436 S  10.6   1.6   0:04.27 Thread-6
+ 400606 Marcon    20   0   43.5g   3.0g  23436 S  10.6   1.6   0:04.12 Thread-8
+ 400607 Marcon    20   0   43.5g   3.0g  23436 S  10.6   1.6   0:04.20 Thread-9
+ 400611 Marcon    20   0   43.5g   3.0g  23436 S  10.6   1.6   0:04.25 Thread-+
+ 400612 Marcon    20   0   43.5g   3.0g  23436 S  10.6   1.6   0:04.14 Thread-+
+ 400617 Marcon    20   0   43.5g   3.0g  23436 S  10.6   1.6   0:04.15 Thread-+
+ 400562 Marcon    20   0   43.5g   3.0g  23436 S   2.2   1.6   0:01.06 Sender +
+ 400564 Marcon    20   0   43.5g   3.0g  23436 S   2.2   1.6   0:01.00 Sender +
+ 400566 Marcon    20   0   43.5g   3.0g  23436 S   2.0   1.6   0:00.98 Sender +
+ 400563 Marcon    20   0   43.5g   3.0g  23436 S   1.8   1.6   0:00.83 Receive+
+ 400565 Marcon    20   0   43.5g   3.0g  23436 S   1.8   1.6   0:00.83 Receive+
+ 400567 Marcon    20   0   43.5g   3.0g  23436 S   1.8   1.6   0:00.84 Receive+
+ 400546 Marcon    20   0   43.5g   3.0g  23436 S   1.2   1.6   0:12.66 C2 Comp+
+ 400677 Marcon    20   0   43.5g   3.0g  23436 S   1.2   1.6   0:00.41 ForkJoi+
+ 400683 Marcon    20   0   43.5g   3.0g  23436 S   1.2   1.6   0:00.38 ForkJoi+
+ 400688 Marcon    20   0   43.5g   3.0g  23436 S   1.2   1.6   0:00.41 ForkJoi+
+ 400689 Marcon    20   0   43.5g   3.0g  23436 S   1.2   1.6   0:00.39 ForkJoi+
+ 400691 Marcon    20   0   43.5g   3.0g  23436 S   1.2   1.6   0:00.38 ForkJoi+
+ 400696 Marcon    20   0   43.5g   3.0g  23436 S   1.2   1.6   0:00.40 ForkJoi+
+ 400698 Marcon    20   0   43.5g   3.0g  23436 S   1.2   1.6   0:00.39 ForkJoi+
+ 400700 Marcon    20   0   43.5g   3.0g  23436 S   1.2   1.6   0:00.38 ForkJoi+
+ 400706 Marcon    20   0   43.5g   3.0g  23436 S   1.2   1.6   0:00.39 ForkJoi+
+ 400708 Marcon    20   0   43.5g   3.0g  23436 S   1.2   1.6   0:00.38 ForkJoi+
+ 400713 Marcon    20   0   43.5g   3.0g  23436 S   1.2   1.6   0:00.38 ForkJoi+
+ 400719 Marcon    20   0   43.5g   3.0g  23436 S   1.2   1.6   0:00.38 ForkJoi+
+ 400722 Marcon    20   0   43.5g   3.0g  23436 S   1.2   1.6   0:00.37 ForkJoi+
+ 400723 Marcon    20   0   43.5g   3.0g  23436 S   1.2   1.6   0:00.37 ForkJoi+
+ 400724 Marcon    20   0   43.5g   3.0g  23436 S   1.2   1.6   0:00.38 ForkJoi+
+ 400729 Marcon    20   0   43.5g   3.0g  23436 S   1.2   1.6   0:00.36 ForkJoi+
+ 400676 Marcon    20   0   43.5g   3.0g  23436 S   1.0   1.6   0:00.41 ForkJoi+
+ 400680 Marcon    20   0   43.5g   3.0g  23436 S   1.0   1.6   0:00.40 ForkJoi+
+ 400681 Marcon    20   0   43.5g   3.0g  23436 S   1.0   1.6   0:00.40 ForkJoi+
+ 400682 Marcon    20   0   43.5g   3.0g  23436 S   1.0   1.6   0:00.40 ForkJoi+
+ 400687 Marcon    20   0   43.5g   3.0g  23436 S   1.0   1.6   0:00.39 ForkJoi+
+ 400692 Marcon    20   0   43.5g   3.0g  23436 S   1.0   1.6   0:00.39 ForkJoi+
+ 400694 Marcon    20   0   43.5g   3.0g  23436 S   1.0   1.6   0:00.39 ForkJoi+
+ 400699 Marcon    20   0   43.5g   3.0g  23436 S   1.0   1.6   0:00.37 ForkJoi+
+ 400705 Marcon    20   0   43.5g   3.0g  23436 S   1.0   1.6   0:00.38 ForkJoi+
+ 400707 Marcon    20   0   43.5g   3.0g  23436 S   1.0   1.6   0:00.37 ForkJoi+
+ 400709 Marcon    20   0   43.5g   3.0g  23436 S   1.0   1.6   0:00.37 ForkJoi+
+ 400710 Marcon    20   0   43.5g   3.0g  23436 S   1.0   1.6   0:00.37 ForkJoi+
+ 400711 Marcon    20   0   43.5g   3.0g  23436 S   1.0   1.6   0:00.36 ForkJoi+
+ 400712 Marcon    20   0   43.5g   3.0g  23436 S   1.0   1.6   0:00.38 ForkJoi+
+ 400720 Marcon    20   0   43.5g   3.0g  23436 S   1.0   1.6   0:00.37 ForkJoi+
+ 400721 Marcon    20   0   43.5g   3.0g  23436 S   1.0   1.6   0:00.37 ForkJoi+
+ 400730 Marcon    20   0   43.5g   3.0g  23436 S   1.0   1.6   0:00.37 ForkJoi+
+ 400734 Marcon    20   0   43.5g   3.0g  23436 S   1.0   1.6   0:00.37 ForkJoi+
+ 400678 Marcon    20   0   43.5g   3.0g  23436 S   0.8   1.6   0:00.40 ForkJoi+
+ 400679 Marcon    20   0   43.5g   3.0g  23436 S   0.8   1.6   0:00.39 ForkJoi+
+ 400690 Marcon    20   0   43.5g   3.0g  23436 S   0.8   1.6   0:00.39 ForkJoi+
+ 400693 Marcon    20   0   43.5g   3.0g  23436 S   0.8   1.6   0:00.38 ForkJoi+
+ 400695 Marcon    20   0   43.5g   3.0g  23436 S   0.8   1.6   0:00.38 ForkJoi+
+ 400697 Marcon    20   0   43.5g   3.0g  23436 S   0.8   1.6   0:00.37 ForkJoi+
+ 400575 Marcon    20   0   43.5g   3.0g  23436 S   0.6   1.6   0:00.37 GC Thre+
+ 400585 Marcon    20   0   43.5g   3.0g  23436 S   0.6   1.6   0:00.37 GC Thre+
+ 400569 Marcon    20   0   43.5g   3.0g  23436 S   0.4   1.6   0:00.37 GC Thre+
+ 400570 Marcon    20   0   43.5g   3.0g  23436 S   0.4   1.6   0:00.37 GC Thre+
+ 400571 Marcon    20   0   43.5g   3.0g  23436 S   0.4   1.6   0:00.37 GC Thre+
+ 400572 Marcon    20   0   43.5g   3.0g  23436 S   0.4   1.6   0:00.37 GC Thre+
+ 400573 Marcon    20   0   43.5g   3.0g  23436 S   0.4   1.6   0:00.36 GC Thre+
+ 400574 Marcon    20   0   43.5g   3.0g  23436 S   0.4   1.6   0:00.37 GC Thre+
+ 400576 Marcon    20   0   43.5g   3.0g  23436 S   0.4   1.6   0:00.37 GC Thre+
+ 400577 Marcon    20   0   43.5g   3.0g  23436 S   0.4   1.6   0:00.37 GC Thre+
+ 400578 Marcon    20   0   43.5g   3.0g  23436 S   0.4   1.6   0:00.37 GC Thre+
+ 400579 Marcon    20   0   43.5g   3.0g  23436 S   0.4   1.6   0:00.37 GC Thre+
+ 400580 Marcon    20   0   43.5g   3.0g  23436 S   0.4   1.6   0:00.36 GC Thre+
+ 400581 Marcon    20   0   43.5g   3.0g  23436 S   0.4   1.6   0:00.36 GC Thre+
+ 400582 Marcon    20   0   43.5g   3.0g  23436 S   0.4   1.6   0:00.37 GC Thre+
+ 400583 Marcon    20   0   43.5g   3.0g  23436 S   0.4   1.6   0:00.37 GC Thre+
+ 400584 Marcon    20   0   43.5g   3.0g  23436 S   0.4   1.6   0:00.36 GC Thre+
+ 400586 Marcon    20   0   43.5g   3.0g  23436 S   0.4   1.6   0:00.37 GC Thre+
+ 400588 Marcon    20   0   43.5g   3.0g  23436 S   0.4   1.6   0:00.37 GC Thre+
+ 400589 Marcon    20   0   43.5g   3.0g  23436 S   0.4   1.6   0:00.37 GC Thre+
+ 400590 Marcon    20   0   43.5g   3.0g  23436 S   0.4   1.6   0:00.36 GC Thre+
+ 400591 Marcon    20   0   43.5g   3.0g  23436 S   0.4   1.6   0:00.37 GC Thre+
+ 400592 Marcon    20   0   43.5g   3.0g  23436 S   0.4   1.6   0:00.36 GC Thre+
+ 400593 Marcon    20   0   43.5g   3.0g  23436 S   0.4   1.6   0:00.36 GC Thre+
+ 400594 Marcon    20   0   43.5g   3.0g  23436 S   0.4   1.6   0:00.36 GC Thre+
+ 400595 Marcon    20   0   43.5g   3.0g  23436 S   0.4   1.6   0:00.37 GC Thre+
+ 400535 Marcon    20   0   43.5g   3.0g  23436 S   0.2   1.6   0:00.36 GC Thre+
+ 400539 Marcon    20   0   43.5g   3.0g  23436 S   0.2   1.6   0:00.02 G1 Serv+
+ 400540 Marcon    20   0   43.5g   3.0g  23436 S   0.2   1.6   0:00.07 VM Thre+
+ 400587 Marcon    20   0   43.5g   3.0g  23436 S   0.2   1.6   0:00.36 GC Thre+
+ 400533 Marcon    20   0   43.5g   3.0g  23436 S   0.0   1.6   0:00.01 java
+ 400534 Marcon    20   0   43.5g   3.0g  23436 S   0.0   1.6   0:02.08 java
+ 400536 Marcon    20   0   43.5g   3.0g  23436 S   0.0   1.6   0:00.00 G1 Main+
+ 400537 Marcon    20   0   43.5g   3.0g  23436 S   0.0   1.6   0:00.00 G1 Conc+
+ 400538 Marcon    20   0   43.5g   3.0g  23436 S   0.0   1.6   0:00.00 G1 Refi+
+ 400541 Marcon    20   0   43.5g   3.0g  23436 S   0.0   1.6   0:00.00 Referen+
+ 400542 Marcon    20   0   43.5g   3.0g  23436 S   0.0   1.6   0:00.00 Finaliz+
+ 400543 Marcon    20   0   43.5g   3.0g  23436 S   0.0   1.6   0:00.00 Signal +
+ 400544 Marcon    20   0   43.5g   3.0g  23436 S   0.0   1.6   0:00.00 Service+
+ 400545 Marcon    20   0   43.5g   3.0g  23436 S   0.0   1.6   0:00.00 Monitor+
+ 400547 Marcon    20   0   43.5g   3.0g  23436 S   0.0   1.6   0:01.86 C1 Comp+
+ 400548 Marcon    20   0   43.5g   3.0g  23436 S   0.0   1.6   0:00.15 Sweeper+
+ 400549 Marcon    20   0   43.5g   3.0g  23436 S   0.0   1.6   0:00.00 Notific+
+ 400550 Marcon    20   0   43.5g   3.0g  23436 S   0.0   1.6   0:00.05 VM Peri+
+ 400551 Marcon    20   0   43.5g   3.0g  23436 S   0.0   1.6   0:00.00 Common-+
+ 400557 Marcon    20   0   43.5g   3.0g  23436 S   0.0   1.6   0:00.00 AsyncAp+
+ 400568 Marcon    20   0   43.5g   3.0g  23436 S   0.0   1.6   0:00.24 Thread-1
+ 400597 Marcon    20   0   43.5g   3.0g  23436 S   0.0   1.6   0:00.36 nioEven+
+ 400598 Marcon    20   0   43.5g   3.0g  23436 S   0.0   1.6   0:00.00 request+
+
+top - 12:16:42 up  8:15,  0 users,  load average: 4.91, 1.39, 1.21
+Threads: 156 total,   1 running, 155 sleeping,   0 stopped,   0 zombie
+%Cpu(s): 13.1 us,  7.0 sy,  0.0 ni, 77.1 id,  0.0 wa,  0.0 hi,  2.7 si,  0.0 st
+MiB Mem : 192060.6 total, 185105.7 free,   4694.6 used,   2260.3 buff/cache
+MiB Swap:   8192.8 total,   8192.8 free,      0.0 used. 186136.1 avail Mem 
+
+    PID USER      PR  NI    VIRT    RES    SHR S  %CPU  %MEM     TIME+ COMMAND
+ 400599 Marcon    20   0   43.5g   3.2g  23436 S  53.6   1.7   0:24.59 Deliver+
+ 400601 Marcon    20   0   43.5g   3.2g  23436 S  32.5   1.7   0:14.32 Server +
+ 400684 Marcon    20   0   43.5g   3.2g  23436 S  31.5   1.7   0:18.20 pool-1-+
+ 400613 Marcon    20   0   43.5g   3.2g  23436 S  14.1   1.7   0:05.14 Thread-+
+ 400629 Marcon    20   0   43.5g   3.2g  23436 S  12.7   1.7   0:05.45 nioEven+
+ 400642 Marcon    20   0   43.5g   3.2g  23436 S  12.5   1.7   0:05.26 nioEven+
+ 400625 Marcon    20   0   43.5g   3.2g  23436 S  12.4   1.7   0:05.36 nioEven+
+ 400626 Marcon    20   0   43.5g   3.2g  23436 S  12.4   1.7   0:05.35 nioEven+
+ 400633 Marcon    20   0   43.5g   3.2g  23436 S  12.4   1.7   0:05.29 nioEven+
+ 400637 Marcon    20   0   43.5g   3.2g  23436 S  12.4   1.7   0:05.23 nioEven+
+ 400641 Marcon    20   0   43.5g   3.2g  23436 S  12.4   1.7   0:05.31 nioEven+
+ 400645 Marcon    20   0   43.5g   3.2g  23436 S  12.4   1.7   0:05.35 nioEven+
+ 400634 Marcon    20   0   43.5g   3.2g  23436 S  12.2   1.7   0:05.17 nioEven+
+ 400636 Marcon    20   0   43.5g   3.2g  23436 S  12.2   1.7   0:05.26 nioEven+
+ 400639 Marcon    20   0   43.5g   3.2g  23436 S  12.2   1.7   0:05.11 nioEven+
+ 400643 Marcon    20   0   43.5g   3.2g  23436 S  12.2   1.7   0:05.23 nioEven+
+ 400646 Marcon    20   0   43.5g   3.2g  23436 S  12.2   1.7   0:05.27 nioEven+
+ 400649 Marcon    20   0   43.5g   3.2g  23436 S  12.2   1.7   0:05.21 nioEven+
+ 400650 Marcon    20   0   43.5g   3.2g  23436 S  12.2   1.7   0:05.32 nioEven+
+ 400654 Marcon    20   0   43.5g   3.2g  23436 S  12.2   1.7   0:05.23 nioEven+
+ 400655 Marcon    20   0   43.5g   3.2g  23436 S  12.2   1.7   0:05.24 nioEven+
+ 400656 Marcon    20   0   43.5g   3.2g  23436 S  12.2   1.7   0:05.20 nioEven+
+ 400657 Marcon    20   0   43.5g   3.2g  23436 S  12.2   1.7   0:05.25 nioEven+
+ 400603 Marcon    20   0   43.5g   3.2g  23436 S  12.0   1.7   0:04.74 Thread-5
+ 400619 Marcon    20   0   43.5g   3.2g  23436 S  12.0   1.7   0:05.02 nioEven+
+ 400621 Marcon    20   0   43.5g   3.2g  23436 S  12.0   1.7   0:05.26 nioEven+
+ 400628 Marcon    20   0   43.5g   3.2g  23436 S  12.0   1.7   0:05.18 nioEven+
+ 400630 Marcon    20   0   43.5g   3.2g  23436 S  12.0   1.7   0:05.29 nioEven+
+ 400635 Marcon    20   0   43.5g   3.2g  23436 S  12.0   1.7   0:05.08 nioEven+
+ 400651 Marcon    20   0   43.5g   3.2g  23436 S  12.0   1.7   0:05.14 nioEven+
+ 400652 Marcon    20   0   43.5g   3.2g  23436 S  12.0   1.7   0:05.13 nioEven+
+ 400653 Marcon    20   0   43.5g   3.2g  23436 S  12.0   1.7   0:05.11 nioEven+
+ 400658 Marcon    20   0   43.5g   3.2g  23436 S  12.0   1.7   0:05.28 nioEven+
+ 400622 Marcon    20   0   43.5g   3.2g  23436 R  11.8   1.7   0:05.24 nioEven+
+ 400623 Marcon    20   0   43.5g   3.2g  23436 S  11.8   1.7   0:04.94 nioEven+
+ 400631 Marcon    20   0   43.5g   3.2g  23436 S  11.8   1.7   0:04.92 nioEven+
+ 400638 Marcon    20   0   43.5g   3.2g  23436 S  11.8   1.7   0:05.23 nioEven+
+ 400640 Marcon    20   0   43.5g   3.2g  23436 S  11.8   1.7   0:05.15 nioEven+
+ 400648 Marcon    20   0   43.5g   3.2g  23436 S  11.8   1.7   0:05.13 nioEven+
+ 400600 Marcon    20   0   43.5g   3.2g  23436 S  11.6   1.7   0:06.12 TOM Lay+
+ 400620 Marcon    20   0   43.5g   3.2g  23436 S  11.6   1.7   0:05.22 nioEven+
+ 400624 Marcon    20   0   43.5g   3.2g  23436 S  11.6   1.7   0:05.22 nioEven+
+ 400644 Marcon    20   0   43.5g   3.2g  23436 S  11.6   1.7   0:05.13 nioEven+
+ 400647 Marcon    20   0   43.5g   3.2g  23436 S  11.6   1.7   0:05.05 nioEven+
+ 400632 Marcon    20   0   43.5g   3.2g  23436 S  11.4   1.7   0:05.12 nioEven+
+ 400616 Marcon    20   0   43.5g   3.2g  23436 S  11.2   1.7   0:04.75 Thread-+
+ 400627 Marcon    20   0   43.5g   3.2g  23436 S  11.2   1.7   0:04.92 nioEven+
+ 400602 Marcon    20   0   43.5g   3.2g  23436 S  11.0   1.7   0:04.75 Thread-4
+ 400606 Marcon    20   0   43.5g   3.2g  23436 S  11.0   1.7   0:04.67 Thread-8
+ 400608 Marcon    20   0   43.5g   3.2g  23436 S  11.0   1.7   0:04.69 Thread-+
+ 400617 Marcon    20   0   43.5g   3.2g  23436 S  11.0   1.7   0:04.70 Thread-+
+ 400604 Marcon    20   0   43.5g   3.2g  23436 S  10.8   1.7   0:04.81 Thread-6
+ 400605 Marcon    20   0   43.5g   3.2g  23436 S  10.8   1.7   0:04.72 Thread-7
+ 400607 Marcon    20   0   43.5g   3.2g  23436 S  10.8   1.7   0:04.74 Thread-9
+ 400609 Marcon    20   0   43.5g   3.2g  23436 S  10.8   1.7   0:04.69 Thread-+
+ 400610 Marcon    20   0   43.5g   3.2g  23436 S  10.8   1.7   0:04.76 Thread-+
+ 400611 Marcon    20   0   43.5g   3.2g  23436 S  10.8   1.7   0:04.79 Thread-+
+ 400612 Marcon    20   0   43.5g   3.2g  23436 S  10.8   1.7   0:04.68 Thread-+
+ 400614 Marcon    20   0   43.5g   3.2g  23436 S  10.8   1.7   0:04.81 Thread-+
+ 400615 Marcon    20   0   43.5g   3.2g  23436 S  10.8   1.7   0:04.70 Thread-+
+ 400546 Marcon    20   0   43.5g   3.2g  23436 S   2.6   1.7   0:12.79 C2 Comp+
+ 400562 Marcon    20   0   43.5g   3.2g  23436 S   2.0   1.7   0:01.16 Sender +
+ 400564 Marcon    20   0   43.5g   3.2g  23436 S   2.0   1.7   0:01.10 Sender +
+ 400566 Marcon    20   0   43.5g   3.2g  23436 S   2.0   1.7   0:01.08 Sender +
+ 400563 Marcon    20   0   43.5g   3.2g  23436 S   1.8   1.7   0:00.92 Receive+
+ 400565 Marcon    20   0   43.5g   3.2g  23436 S   1.8   1.7   0:00.92 Receive+
+ 400567 Marcon    20   0   43.5g   3.2g  23436 S   1.8   1.7   0:00.93 Receive+
+ 400587 Marcon    20   0   43.5g   3.2g  23436 S   1.4   1.7   0:00.43 GC Thre+
+ 400590 Marcon    20   0   43.5g   3.2g  23436 S   1.4   1.7   0:00.43 GC Thre+
+ 400535 Marcon    20   0   43.5g   3.2g  23436 S   1.2   1.7   0:00.42 GC Thre+
+ 400570 Marcon    20   0   43.5g   3.2g  23436 S   1.2   1.7   0:00.43 GC Thre+
+ 400572 Marcon    20   0   43.5g   3.2g  23436 S   1.2   1.7   0:00.43 GC Thre+
+ 400573 Marcon    20   0   43.5g   3.2g  23436 S   1.2   1.7   0:00.42 GC Thre+
+ 400576 Marcon    20   0   43.5g   3.2g  23436 S   1.2   1.7   0:00.43 GC Thre+
+ 400578 Marcon    20   0   43.5g   3.2g  23436 S   1.2   1.7   0:00.43 GC Thre+
+ 400580 Marcon    20   0   43.5g   3.2g  23436 S   1.2   1.7   0:00.42 GC Thre+
+ 400581 Marcon    20   0   43.5g   3.2g  23436 S   1.2   1.7   0:00.42 GC Thre+
+ 400582 Marcon    20   0   43.5g   3.2g  23436 S   1.2   1.7   0:00.43 GC Thre+
+ 400584 Marcon    20   0   43.5g   3.2g  23436 S   1.2   1.7   0:00.42 GC Thre+
+ 400591 Marcon    20   0   43.5g   3.2g  23436 S   1.2   1.7   0:00.43 GC Thre+
+ 400592 Marcon    20   0   43.5g   3.2g  23436 S   1.2   1.7   0:00.42 GC Thre+
+ 400593 Marcon    20   0   43.5g   3.2g  23436 S   1.2   1.7   0:00.42 GC Thre+
+ 400594 Marcon    20   0   43.5g   3.2g  23436 S   1.2   1.7   0:00.42 GC Thre+
+ 400676 Marcon    20   0   43.5g   3.2g  23436 S   1.2   1.7   0:00.47 ForkJoi+
+ 400678 Marcon    20   0   43.5g   3.2g  23436 S   1.2   1.7   0:00.46 ForkJoi+
+ 400679 Marcon    20   0   43.5g   3.2g  23436 S   1.2   1.7   0:00.45 ForkJoi+
+ 400681 Marcon    20   0   43.5g   3.2g  23436 S   1.2   1.7   0:00.46 ForkJoi+
+ 400689 Marcon    20   0   43.5g   3.2g  23436 S   1.2   1.7   0:00.45 ForkJoi+
+ 400692 Marcon    20   0   43.5g   3.2g  23436 S   1.2   1.7   0:00.45 ForkJoi+
+ 400695 Marcon    20   0   43.5g   3.2g  23436 S   1.2   1.7   0:00.44 ForkJoi+
+ 400709 Marcon    20   0   43.5g   3.2g  23436 S   1.2   1.7   0:00.43 ForkJoi+
+ 400712 Marcon    20   0   43.5g   3.2g  23436 S   1.2   1.7   0:00.44 ForkJoi+
+ 400720 Marcon    20   0   43.5g   3.2g  23436 S   1.2   1.7   0:00.43 ForkJoi+
+ 400723 Marcon    20   0   43.5g   3.2g  23436 S   1.2   1.7   0:00.43 ForkJoi+
+ 400569 Marcon    20   0   43.5g   3.2g  23436 S   1.0   1.7   0:00.42 GC Thre+
+ 400571 Marcon    20   0   43.5g   3.2g  23436 S   1.0   1.7   0:00.42 GC Thre+
+ 400574 Marcon    20   0   43.5g   3.2g  23436 S   1.0   1.7   0:00.42 GC Thre+
+ 400575 Marcon    20   0   43.5g   3.2g  23436 S   1.0   1.7   0:00.42 GC Thre+
+ 400577 Marcon    20   0   43.5g   3.2g  23436 S   1.0   1.7   0:00.42 GC Thre+
+ 400579 Marcon    20   0   43.5g   3.2g  23436 S   1.0   1.7   0:00.42 GC Thre+
+ 400583 Marcon    20   0   43.5g   3.2g  23436 S   1.0   1.7   0:00.42 GC Thre+
+ 400585 Marcon    20   0   43.5g   3.2g  23436 S   1.0   1.7   0:00.42 GC Thre+
+ 400586 Marcon    20   0   43.5g   3.2g  23436 S   1.0   1.7   0:00.42 GC Thre+
+ 400588 Marcon    20   0   43.5g   3.2g  23436 S   1.0   1.7   0:00.42 GC Thre+
+ 400589 Marcon    20   0   43.5g   3.2g  23436 S   1.0   1.7   0:00.42 GC Thre+
+ 400595 Marcon    20   0   43.5g   3.2g  23436 S   1.0   1.7   0:00.42 GC Thre+
+ 400677 Marcon    20   0   43.5g   3.2g  23436 S   1.0   1.7   0:00.46 ForkJoi+
+ 400680 Marcon    20   0   43.5g   3.2g  23436 S   1.0   1.7   0:00.45 ForkJoi+
+ 400683 Marcon    20   0   43.5g   3.2g  23436 S   1.0   1.7   0:00.43 ForkJoi+
+ 400687 Marcon    20   0   43.5g   3.2g  23436 S   1.0   1.7   0:00.44 ForkJoi+
+ 400690 Marcon    20   0   43.5g   3.2g  23436 S   1.0   1.7   0:00.44 ForkJoi+
+ 400693 Marcon    20   0   43.5g   3.2g  23436 S   1.0   1.7   0:00.43 ForkJoi+
+ 400694 Marcon    20   0   43.5g   3.2g  23436 S   1.0   1.7   0:00.44 ForkJoi+
+ 400696 Marcon    20   0   43.5g   3.2g  23436 S   1.0   1.7   0:00.45 ForkJoi+
+ 400697 Marcon    20   0   43.5g   3.2g  23436 S   1.0   1.7   0:00.42 ForkJoi+
+ 400698 Marcon    20   0   43.5g   3.2g  23436 S   1.0   1.7   0:00.44 ForkJoi+
+ 400699 Marcon    20   0   43.5g   3.2g  23436 S   1.0   1.7   0:00.42 ForkJoi+
+ 400705 Marcon    20   0   43.5g   3.2g  23436 S   1.0   1.7   0:00.43 ForkJoi+
+ 400706 Marcon    20   0   43.5g   3.2g  23436 S   1.0   1.7   0:00.44 ForkJoi+
+ 400708 Marcon    20   0   43.5g   3.2g  23436 S   1.0   1.7   0:00.43 ForkJoi+
+ 400710 Marcon    20   0   43.5g   3.2g  23436 S   1.0   1.7   0:00.42 ForkJoi+
+ 400711 Marcon    20   0   43.5g   3.2g  23436 S   1.0   1.7   0:00.41 ForkJoi+
+ 400713 Marcon    20   0   43.5g   3.2g  23436 S   1.0   1.7   0:00.43 ForkJoi+
+ 400719 Marcon    20   0   43.5g   3.2g  23436 S   1.0   1.7   0:00.43 ForkJoi+
+ 400721 Marcon    20   0   43.5g   3.2g  23436 S   1.0   1.7   0:00.42 ForkJoi+
+ 400729 Marcon    20   0   43.5g   3.2g  23436 S   1.0   1.7   0:00.41 ForkJoi+
+ 400730 Marcon    20   0   43.5g   3.2g  23436 S   1.0   1.7   0:00.42 ForkJoi+
+ 400734 Marcon    20   0   43.5g   3.2g  23436 S   1.0   1.7   0:00.42 ForkJoi+
+ 400682 Marcon    20   0   43.5g   3.2g  23436 S   0.8   1.7   0:00.44 ForkJoi+
+ 400688 Marcon    20   0   43.5g   3.2g  23436 S   0.8   1.7   0:00.45 ForkJoi+
+ 400691 Marcon    20   0   43.5g   3.2g  23436 S   0.8   1.7   0:00.42 ForkJoi+
+ 400700 Marcon    20   0   43.5g   3.2g  23436 S   0.8   1.7   0:00.42 ForkJoi+
+ 400707 Marcon    20   0   43.5g   3.2g  23436 S   0.8   1.7   0:00.41 ForkJoi+
+ 400722 Marcon    20   0   43.5g   3.2g  23436 S   0.8   1.7   0:00.41 ForkJoi+
+ 400724 Marcon    20   0   43.5g   3.2g  23436 S   0.8   1.7   0:00.42 ForkJoi+
+ 400540 Marcon    20   0   43.5g   3.2g  23436 S   0.2   1.7   0:00.08 VM Thre+
+ 400550 Marcon    20   0   43.5g   3.2g  23436 S   0.2   1.7   0:00.06 VM Peri+
+ 400533 Marcon    20   0   43.5g   3.2g  23436 S   0.0   1.7   0:00.01 java
+ 400534 Marcon    20   0   43.5g   3.2g  23436 S   0.0   1.7   0:02.08 java
+ 400536 Marcon    20   0   43.5g   3.2g  23436 S   0.0   1.7   0:00.00 G1 Main+
+ 400537 Marcon    20   0   43.5g   3.2g  23436 S   0.0   1.7   0:00.00 G1 Conc+
+ 400538 Marcon    20   0   43.5g   3.2g  23436 S   0.0   1.7   0:00.00 G1 Refi+
+ 400539 Marcon    20   0   43.5g   3.2g  23436 S   0.0   1.7   0:00.02 G1 Serv+
+ 400541 Marcon    20   0   43.5g   3.2g  23436 S   0.0   1.7   0:00.00 Referen+
+ 400542 Marcon    20   0   43.5g   3.2g  23436 S   0.0   1.7   0:00.00 Finaliz+
+ 400543 Marcon    20   0   43.5g   3.2g  23436 S   0.0   1.7   0:00.00 Signal +
+ 400544 Marcon    20   0   43.5g   3.2g  23436 S   0.0   1.7   0:00.00 Service+
+ 400545 Marcon    20   0   43.5g   3.2g  23436 S   0.0   1.7   0:00.00 Monitor+
+ 400547 Marcon    20   0   43.5g   3.2g  23436 S   0.0   1.7   0:01.86 C1 Comp+
+ 400548 Marcon    20   0   43.5g   3.2g  23436 S   0.0   1.7   0:00.15 Sweeper+
+ 400549 Marcon    20   0   43.5g   3.2g  23436 S   0.0   1.7   0:00.00 Notific+
+ 400551 Marcon    20   0   43.5g   3.2g  23436 S   0.0   1.7   0:00.00 Common-+
+ 400557 Marcon    20   0   43.5g   3.2g  23436 S   0.0   1.7   0:00.00 AsyncAp+
+ 400568 Marcon    20   0   43.5g   3.2g  23436 S   0.0   1.7   0:00.24 Thread-1
+ 400597 Marcon    20   0   43.5g   3.2g  23436 S   0.0   1.7   0:00.36 nioEven+
+ 400598 Marcon    20   0   43.5g   3.2g  23436 S   0.0   1.7   0:00.00 request+
+
+top - 12:16:47 up  8:16,  0 users,  load average: 5.72, 1.61, 1.28
+Threads: 156 total,   9 running, 147 sleeping,   0 stopped,   0 zombie
+%Cpu(s): 12.7 us,  7.2 sy,  0.0 ni, 77.4 id,  0.0 wa,  0.0 hi,  2.7 si,  0.0 st
+MiB Mem : 192060.6 total, 185089.4 free,   4710.6 used,   2260.6 buff/cache
+MiB Swap:   8192.8 total,   8192.8 free,      0.0 used. 186120.0 avail Mem 
+
+    PID USER      PR  NI    VIRT    RES    SHR S  %CPU  %MEM     TIME+ COMMAND
+ 400599 Marcon    20   0   43.5g   3.2g  23436 S  53.3   1.7   0:27.27 Deliver+
+ 400684 Marcon    20   0   43.5g   3.2g  23436 S  31.2   1.7   0:19.77 pool-1-+
+ 400601 Marcon    20   0   43.5g   3.2g  23436 R  30.8   1.7   0:15.87 Server +
+ 400603 Marcon    20   0   43.5g   3.2g  23436 S  13.7   1.7   0:05.43 Thread-5
+ 400613 Marcon    20   0   43.5g   3.2g  23436 S  13.3   1.7   0:05.81 Thread-+
+ 400621 Marcon    20   0   43.5g   3.2g  23436 S  11.9   1.7   0:05.86 nioEven+
+ 400624 Marcon    20   0   43.5g   3.2g  23436 S  11.9   1.7   0:05.82 nioEven+
+ 400633 Marcon    20   0   43.5g   3.2g  23436 S  11.9   1.7   0:05.89 nioEven+
+ 400650 Marcon    20   0   43.5g   3.2g  23436 R  11.9   1.7   0:05.92 nioEven+
+ 400622 Marcon    20   0   43.5g   3.2g  23436 S  11.7   1.7   0:05.83 nioEven+
+ 400629 Marcon    20   0   43.5g   3.2g  23436 S  11.7   1.7   0:06.04 nioEven+
+ 400630 Marcon    20   0   43.5g   3.2g  23436 S  11.7   1.7   0:05.88 nioEven+
+ 400637 Marcon    20   0   43.5g   3.2g  23436 S  11.7   1.7   0:05.82 nioEven+
+ 400641 Marcon    20   0   43.5g   3.2g  23436 R  11.7   1.7   0:05.90 nioEven+
+ 400642 Marcon    20   0   43.5g   3.2g  23436 S  11.7   1.7   0:05.85 nioEven+
+ 400645 Marcon    20   0   43.5g   3.2g  23436 S  11.7   1.7   0:05.94 nioEven+
+ 400646 Marcon    20   0   43.5g   3.2g  23436 S  11.7   1.7   0:05.86 nioEven+
+ 400654 Marcon    20   0   43.5g   3.2g  23436 S  11.7   1.7   0:05.82 nioEven+
+ 400657 Marcon    20   0   43.5g   3.2g  23436 S  11.7   1.7   0:05.84 nioEven+
+ 400620 Marcon    20   0   43.5g   3.2g  23436 S  11.5   1.7   0:05.80 nioEven+
+ 400625 Marcon    20   0   43.5g   3.2g  23436 S  11.5   1.7   0:05.94 nioEven+
+ 400626 Marcon    20   0   43.5g   3.2g  23436 S  11.5   1.7   0:05.93 nioEven+
+ 400628 Marcon    20   0   43.5g   3.2g  23436 S  11.5   1.7   0:05.76 nioEven+
+ 400634 Marcon    20   0   43.5g   3.2g  23436 S  11.5   1.7   0:05.75 nioEven+
+ 400636 Marcon    20   0   43.5g   3.2g  23436 S  11.5   1.7   0:05.84 nioEven+
+ 400638 Marcon    20   0   43.5g   3.2g  23436 R  11.5   1.7   0:05.81 nioEven+
+ 400647 Marcon    20   0   43.5g   3.2g  23436 S  11.5   1.7   0:05.63 nioEven+
+ 400648 Marcon    20   0   43.5g   3.2g  23436 S  11.5   1.7   0:05.71 nioEven+
+ 400649 Marcon    20   0   43.5g   3.2g  23436 R  11.5   1.7   0:05.79 nioEven+
+ 400652 Marcon    20   0   43.5g   3.2g  23436 S  11.5   1.7   0:05.71 nioEven+
+ 400655 Marcon    20   0   43.5g   3.2g  23436 S  11.5   1.7   0:05.82 nioEven+
+ 400656 Marcon    20   0   43.5g   3.2g  23436 S  11.5   1.7   0:05.78 nioEven+
+ 400658 Marcon    20   0   43.5g   3.2g  23436 S  11.5   1.7   0:05.86 nioEven+
+ 400639 Marcon    20   0   43.5g   3.2g  23436 S  11.3   1.7   0:05.68 nioEven+
+ 400644 Marcon    20   0   43.5g   3.2g  23436 R  11.3   1.7   0:05.70 nioEven+
+ 400651 Marcon    20   0   43.5g   3.2g  23436 S  11.3   1.7   0:05.71 nioEven+
+ 400653 Marcon    20   0   43.5g   3.2g  23436 R  11.3   1.7   0:05.68 nioEven+
+ 400600 Marcon    20   0   43.5g   3.2g  23436 S  11.1   1.7   0:06.68 TOM Lay+
+ 400623 Marcon    20   0   43.5g   3.2g  23436 S  11.1   1.7   0:05.50 nioEven+
+ 400635 Marcon    20   0   43.5g   3.2g  23436 S  11.1   1.7   0:05.64 nioEven+
+ 400640 Marcon    20   0   43.5g   3.2g  23436 S  11.1   1.7   0:05.71 nioEven+
+ 400643 Marcon    20   0   43.5g   3.2g  23436 S  11.1   1.7   0:05.79 nioEven+
+ 400619 Marcon    20   0   43.5g   3.2g  23436 S  10.9   1.7   0:05.57 nioEven+
+ 400632 Marcon    20   0   43.5g   3.2g  23436 R  10.9   1.7   0:05.67 nioEven+
+ 400612 Marcon    20   0   43.5g   3.2g  23436 S  10.7   1.7   0:05.22 Thread-+
+ 400631 Marcon    20   0   43.5g   3.2g  23436 S  10.7   1.7   0:05.46 nioEven+
+ 400604 Marcon    20   0   43.5g   3.2g  23436 S  10.5   1.7   0:05.34 Thread-6
+ 400606 Marcon    20   0   43.5g   3.2g  23436 S  10.5   1.7   0:05.20 Thread-8
+ 400608 Marcon    20   0   43.5g   3.2g  23436 S  10.5   1.7   0:05.22 Thread-+
+ 400609 Marcon    20   0   43.5g   3.2g  23436 S  10.5   1.7   0:05.22 Thread-+
+ 400614 Marcon    20   0   43.5g   3.2g  23436 S  10.5   1.7   0:05.34 Thread-+
+ 400615 Marcon    20   0   43.5g   3.2g  23436 S  10.5   1.7   0:05.23 Thread-+
+ 400617 Marcon    20   0   43.5g   3.2g  23436 S  10.5   1.7   0:05.23 Thread-+
+ 400627 Marcon    20   0   43.5g   3.2g  23436 S  10.5   1.7   0:05.45 nioEven+
+ 400602 Marcon    20   0   43.5g   3.2g  23436 S  10.3   1.7   0:05.27 Thread-4
+ 400605 Marcon    20   0   43.5g   3.2g  23436 S  10.3   1.7   0:05.24 Thread-7
+ 400607 Marcon    20   0   43.5g   3.2g  23436 S  10.3   1.7   0:05.26 Thread-9
+ 400611 Marcon    20   0   43.5g   3.2g  23436 S  10.3   1.7   0:05.31 Thread-+
+ 400616 Marcon    20   0   43.5g   3.2g  23436 S  10.3   1.7   0:05.27 Thread-+
+ 400610 Marcon    20   0   43.5g   3.2g  23436 S  10.1   1.7   0:05.27 Thread-+
+ 400562 Marcon    20   0   43.5g   3.2g  23436 S   2.0   1.7   0:01.26 Sender +
+ 400564 Marcon    20   0   43.5g   3.2g  23436 S   2.0   1.7   0:01.20 Sender +
+ 400566 Marcon    20   0   43.5g   3.2g  23436 S   2.0   1.7   0:01.18 Sender +
+ 400563 Marcon    20   0   43.5g   3.2g  23436 S   1.8   1.7   0:01.01 Receive+
+ 400535 Marcon    20   0   43.5g   3.2g  23436 S   1.6   1.7   0:00.50 GC Thre+
+ 400565 Marcon    20   0   43.5g   3.2g  23436 S   1.6   1.7   0:01.00 Receive+
+ 400567 Marcon    20   0   43.5g   3.2g  23436 S   1.6   1.7   0:01.01 Receive+
+ 400569 Marcon    20   0   43.5g   3.2g  23436 S   1.6   1.7   0:00.50 GC Thre+
+ 400571 Marcon    20   0   43.5g   3.2g  23436 S   1.6   1.7   0:00.50 GC Thre+
+ 400575 Marcon    20   0   43.5g   3.2g  23436 S   1.6   1.7   0:00.50 GC Thre+
+ 400580 Marcon    20   0   43.5g   3.2g  23436 S   1.6   1.7   0:00.50 GC Thre+
+ 400583 Marcon    20   0   43.5g   3.2g  23436 S   1.6   1.7   0:00.50 GC Thre+
+ 400584 Marcon    20   0   43.5g   3.2g  23436 S   1.6   1.7   0:00.50 GC Thre+
+ 400585 Marcon    20   0   43.5g   3.2g  23436 S   1.6   1.7   0:00.50 GC Thre+
+ 400586 Marcon    20   0   43.5g   3.2g  23436 S   1.6   1.7   0:00.50 GC Thre+
+ 400589 Marcon    20   0   43.5g   3.2g  23436 S   1.6   1.7   0:00.50 GC Thre+
+ 400592 Marcon    20   0   43.5g   3.2g  23436 S   1.6   1.7   0:00.50 GC Thre+
+ 400570 Marcon    20   0   43.5g   3.2g  23436 S   1.4   1.7   0:00.50 GC Thre+
+ 400572 Marcon    20   0   43.5g   3.2g  23436 S   1.4   1.7   0:00.50 GC Thre+
+ 400573 Marcon    20   0   43.5g   3.2g  23436 S   1.4   1.7   0:00.49 GC Thre+
+ 400574 Marcon    20   0   43.5g   3.2g  23436 S   1.4   1.7   0:00.49 GC Thre+
+ 400576 Marcon    20   0   43.5g   3.2g  23436 S   1.4   1.7   0:00.50 GC Thre+
+ 400577 Marcon    20   0   43.5g   3.2g  23436 S   1.4   1.7   0:00.49 GC Thre+
+ 400579 Marcon    20   0   43.5g   3.2g  23436 S   1.4   1.7   0:00.49 GC Thre+
+ 400581 Marcon    20   0   43.5g   3.2g  23436 S   1.4   1.7   0:00.49 GC Thre+
+ 400582 Marcon    20   0   43.5g   3.2g  23436 S   1.4   1.7   0:00.50 GC Thre+
+ 400587 Marcon    20   0   43.5g   3.2g  23436 S   1.4   1.7   0:00.50 GC Thre+
+ 400588 Marcon    20   0   43.5g   3.2g  23436 S   1.4   1.7   0:00.49 GC Thre+
+ 400590 Marcon    20   0   43.5g   3.2g  23436 S   1.4   1.7   0:00.50 GC Thre+
+ 400593 Marcon    20   0   43.5g   3.2g  23436 S   1.4   1.7   0:00.49 GC Thre+
+ 400594 Marcon    20   0   43.5g   3.2g  23436 S   1.4   1.7   0:00.49 GC Thre+
+ 400595 Marcon    20   0   43.5g   3.2g  23436 S   1.4   1.7   0:00.49 GC Thre+
+ 400578 Marcon    20   0   43.5g   3.2g  23436 S   1.2   1.7   0:00.49 GC Thre+
+ 400591 Marcon    20   0   43.5g   3.2g  23436 S   1.2   1.7   0:00.49 GC Thre+
+ 400682 Marcon    20   0   43.5g   3.2g  23436 S   1.2   1.7   0:00.50 ForkJoi+
+ 400688 Marcon    20   0   43.5g   3.2g  23436 S   1.2   1.7   0:00.51 ForkJoi+
+ 400691 Marcon    20   0   43.5g   3.2g  23436 S   1.2   1.7   0:00.48 ForkJoi+
+ 400697 Marcon    20   0   43.5g   3.2g  23436 S   1.2   1.7   0:00.48 ForkJoi+
+ 400700 Marcon    20   0   43.5g   3.2g  23436 S   1.2   1.7   0:00.48 ForkJoi+
+ 400707 Marcon    20   0   43.5g   3.2g  23436 S   1.2   1.7   0:00.47 ForkJoi+
+ 400721 Marcon    20   0   43.5g   3.2g  23436 S   1.2   1.7   0:00.48 ForkJoi+
+ 400722 Marcon    20   0   43.5g   3.2g  23436 S   1.2   1.7   0:00.47 ForkJoi+
+ 400729 Marcon    20   0   43.5g   3.2g  23436 S   1.2   1.7   0:00.47 ForkJoi+
+ 400730 Marcon    20   0   43.5g   3.2g  23436 S   1.2   1.7   0:00.48 ForkJoi+
+ 400680 Marcon    20   0   43.5g   3.2g  23436 S   1.0   1.7   0:00.50 ForkJoi+
+ 400683 Marcon    20   0   43.5g   3.2g  23436 S   1.0   1.7   0:00.48 ForkJoi+
+ 400687 Marcon    20   0   43.5g   3.2g  23436 S   1.0   1.7   0:00.49 ForkJoi+
+ 400690 Marcon    20   0   43.5g   3.2g  23436 S   1.0   1.7   0:00.49 ForkJoi+
+ 400692 Marcon    20   0   43.5g   3.2g  23436 S   1.0   1.7   0:00.50 ForkJoi+
+ 400693 Marcon    20   0   43.5g   3.2g  23436 S   1.0   1.7   0:00.48 ForkJoi+
+ 400694 Marcon    20   0   43.5g   3.2g  23436 S   1.0   1.7   0:00.49 ForkJoi+
+ 400696 Marcon    20   0   43.5g   3.2g  23436 S   1.0   1.7   0:00.50 ForkJoi+
+ 400698 Marcon    20   0   43.5g   3.2g  23436 S   1.0   1.7   0:00.49 ForkJoi+
+ 400699 Marcon    20   0   43.5g   3.2g  23436 S   1.0   1.7   0:00.47 ForkJoi+
+ 400705 Marcon    20   0   43.5g   3.2g  23436 S   1.0   1.7   0:00.48 ForkJoi+
+ 400706 Marcon    20   0   43.5g   3.2g  23436 R   1.0   1.7   0:00.49 ForkJoi+
+ 400708 Marcon    20   0   43.5g   3.2g  23436 S   1.0   1.7   0:00.48 ForkJoi+
+ 400710 Marcon    20   0   43.5g   3.2g  23436 S   1.0   1.7   0:00.47 ForkJoi+
+ 400711 Marcon    20   0   43.5g   3.2g  23436 S   1.0   1.7   0:00.46 ForkJoi+
+ 400713 Marcon    20   0   43.5g   3.2g  23436 S   1.0   1.7   0:00.48 ForkJoi+
+ 400719 Marcon    20   0   43.5g   3.2g  23436 S   1.0   1.7   0:00.48 ForkJoi+
+ 400720 Marcon    20   0   43.5g   3.2g  23436 S   1.0   1.7   0:00.48 ForkJoi+
+ 400724 Marcon    20   0   43.5g   3.2g  23436 S   1.0   1.7   0:00.47 ForkJoi+
+ 400734 Marcon    20   0   43.5g   3.2g  23436 S   1.0   1.7   0:00.47 ForkJoi+
+ 400676 Marcon    20   0   43.5g   3.2g  23436 S   0.8   1.7   0:00.51 ForkJoi+
+ 400677 Marcon    20   0   43.5g   3.2g  23436 S   0.8   1.7   0:00.50 ForkJoi+
+ 400678 Marcon    20   0   43.5g   3.2g  23436 S   0.8   1.7   0:00.50 ForkJoi+
+ 400679 Marcon    20   0   43.5g   3.2g  23436 S   0.8   1.7   0:00.49 ForkJoi+
+ 400681 Marcon    20   0   43.5g   3.2g  23436 S   0.8   1.7   0:00.50 ForkJoi+
+ 400689 Marcon    20   0   43.5g   3.2g  23436 S   0.8   1.7   0:00.49 ForkJoi+
+ 400695 Marcon    20   0   43.5g   3.2g  23436 S   0.8   1.7   0:00.48 ForkJoi+
+ 400709 Marcon    20   0   43.5g   3.2g  23436 S   0.8   1.7   0:00.47 ForkJoi+
+ 400712 Marcon    20   0   43.5g   3.2g  23436 S   0.8   1.7   0:00.48 ForkJoi+
+ 400723 Marcon    20   0   43.5g   3.2g  23436 S   0.8   1.7   0:00.47 ForkJoi+
+ 400546 Marcon    20   0   43.5g   3.2g  23436 S   0.4   1.7   0:12.81 C2 Comp+
+ 400550 Marcon    20   0   43.5g   3.2g  23436 S   0.2   1.7   0:00.07 VM Peri+
+ 400533 Marcon    20   0   43.5g   3.2g  23436 S   0.0   1.7   0:00.01 java
+ 400534 Marcon    20   0   43.5g   3.2g  23436 S   0.0   1.7   0:02.08 java
+ 400536 Marcon    20   0   43.5g   3.2g  23436 S   0.0   1.7   0:00.00 G1 Main+
+ 400537 Marcon    20   0   43.5g   3.2g  23436 S   0.0   1.7   0:00.00 G1 Conc+
+ 400538 Marcon    20   0   43.5g   3.2g  23436 S   0.0   1.7   0:00.00 G1 Refi+
+ 400539 Marcon    20   0   43.5g   3.2g  23436 S   0.0   1.7   0:00.02 G1 Serv+
+ 400540 Marcon    20   0   43.5g   3.2g  23436 S   0.0   1.7   0:00.08 VM Thre+
+ 400541 Marcon    20   0   43.5g   3.2g  23436 S   0.0   1.7   0:00.00 Referen+
+ 400542 Marcon    20   0   43.5g   3.2g  23436 S   0.0   1.7   0:00.00 Finaliz+
+ 400543 Marcon    20   0   43.5g   3.2g  23436 S   0.0   1.7   0:00.00 Signal +
+ 400544 Marcon    20   0   43.5g   3.2g  23436 S   0.0   1.7   0:00.00 Service+
+ 400545 Marcon    20   0   43.5g   3.2g  23436 S   0.0   1.7   0:00.00 Monitor+
+ 400547 Marcon    20   0   43.5g   3.2g  23436 S   0.0   1.7   0:01.86 C1 Comp+
+ 400548 Marcon    20   0   43.5g   3.2g  23436 S   0.0   1.7   0:00.15 Sweeper+
+ 400549 Marcon    20   0   43.5g   3.2g  23436 S   0.0   1.7   0:00.00 Notific+
+ 400551 Marcon    20   0   43.5g   3.2g  23436 S   0.0   1.7   0:00.00 Common-+
+ 400557 Marcon    20   0   43.5g   3.2g  23436 S   0.0   1.7   0:00.00 AsyncAp+
+ 400568 Marcon    20   0   43.5g   3.2g  23436 S   0.0   1.7   0:00.24 Thread-1
+ 400597 Marcon    20   0   43.5g   3.2g  23436 S   0.0   1.7   0:00.36 nioEven+
+ 400598 Marcon    20   0   43.5g   3.2g  23436 S   0.0   1.7   0:00.00 request+
+
+top - 12:16:52 up  8:16,  0 users,  load average: 5.26, 1.59, 1.27
+Threads: 159 total,   0 running, 159 sleeping,   0 stopped,   0 zombie
+%Cpu(s):  1.7 us,  0.4 sy,  0.0 ni, 97.7 id,  0.0 wa,  0.0 hi,  0.2 si,  0.0 st
+MiB Mem : 192060.6 total, 185089.5 free,   4712.2 used,   2259.0 buff/cache
+MiB Swap:   8192.8 total,   8192.8 free,      0.0 used. 186119.3 avail Mem 
+
+    PID USER      PR  NI    VIRT    RES    SHR S  %CPU  %MEM     TIME+ COMMAND
+ 400684 Marcon    20   0   43.5g   3.2g  23436 S   8.0   1.7   0:20.17 pool-1-+
+ 400546 Marcon    20   0   43.5g   3.2g  23436 S   6.2   1.7   0:13.12 C2 Comp+
+ 400779 Marcon    20   0   43.5g   3.2g  23436 S   6.2   1.7   0:00.31 C2 Comp+
+ 400778 Marcon    20   0   43.5g   3.2g  23436 S   3.0   1.7   0:00.15 C2 Comp+
+ 400599 Marcon    20   0   43.5g   3.2g  23436 S   2.6   1.7   0:27.40 Deliver+
+ 400601 Marcon    20   0   43.5g   3.2g  23436 S   2.4   1.7   0:15.99 Server +
+ 400547 Marcon    20   0   43.5g   3.2g  23436 S   2.0   1.7   0:01.96 C1 Comp+
+ 400600 Marcon    20   0   43.5g   3.2g  23436 S   2.0   1.7   0:06.78 TOM Lay+
+ 400777 Marcon    20   0   43.5g   3.2g  23436 S   1.6   1.7   0:00.08 C1 Comp+
+ 400649 Marcon    20   0   43.5g   3.2g  23436 S   1.4   1.7   0:05.86 nioEven+
+ 400656 Marcon    20   0   43.5g   3.2g  23436 S   1.4   1.7   0:05.85 nioEven+
+ 400626 Marcon    20   0   43.5g   3.2g  23436 S   1.2   1.7   0:05.99 nioEven+
+ 400628 Marcon    20   0   43.5g   3.2g  23436 S   1.2   1.7   0:05.82 nioEven+
+ 400631 Marcon    20   0   43.5g   3.2g  23436 S   1.2   1.7   0:05.52 nioEven+
+ 400640 Marcon    20   0   43.5g   3.2g  23436 S   1.2   1.7   0:05.77 nioEven+
+ 400619 Marcon    20   0   43.5g   3.2g  23436 S   1.0   1.7   0:05.62 nioEven+
+ 400620 Marcon    20   0   43.5g   3.2g  23436 S   1.0   1.7   0:05.85 nioEven+
+ 400623 Marcon    20   0   43.5g   3.2g  23436 S   1.0   1.7   0:05.55 nioEven+
+ 400630 Marcon    20   0   43.5g   3.2g  23436 S   1.0   1.7   0:05.93 nioEven+
+ 400633 Marcon    20   0   43.5g   3.2g  23436 S   1.0   1.7   0:05.94 nioEven+
+ 400634 Marcon    20   0   43.5g   3.2g  23436 S   1.0   1.7   0:05.80 nioEven+
+ 400635 Marcon    20   0   43.5g   3.2g  23436 S   1.0   1.7   0:05.69 nioEven+
+ 400638 Marcon    20   0   43.5g   3.2g  23436 S   1.0   1.7   0:05.86 nioEven+
+ 400639 Marcon    20   0   43.5g   3.2g  23436 S   1.0   1.7   0:05.73 nioEven+
+ 400642 Marcon    20   0   43.5g   3.2g  23436 S   1.0   1.7   0:05.90 nioEven+
+ 400644 Marcon    20   0   43.5g   3.2g  23436 S   1.0   1.7   0:05.75 nioEven+
+ 400646 Marcon    20   0   43.5g   3.2g  23436 S   1.0   1.7   0:05.91 nioEven+
+ 400647 Marcon    20   0   43.5g   3.2g  23436 S   1.0   1.7   0:05.68 nioEven+
+ 400648 Marcon    20   0   43.5g   3.2g  23436 S   1.0   1.7   0:05.76 nioEven+
+ 400650 Marcon    20   0   43.5g   3.2g  23436 S   1.0   1.7   0:05.97 nioEven+
+ 400652 Marcon    20   0   43.5g   3.2g  23436 S   1.0   1.7   0:05.76 nioEven+
+ 400654 Marcon    20   0   43.5g   3.2g  23436 S   1.0   1.7   0:05.87 nioEven+
+ 400658 Marcon    20   0   43.5g   3.2g  23436 S   1.0   1.7   0:05.91 nioEven+
+ 400603 Marcon    20   0   43.5g   3.2g  23436 S   0.8   1.7   0:05.47 Thread-5
+ 400604 Marcon    20   0   43.5g   3.2g  23436 S   0.8   1.7   0:05.38 Thread-6
+ 400605 Marcon    20   0   43.5g   3.2g  23436 S   0.8   1.7   0:05.28 Thread-7
+ 400606 Marcon    20   0   43.5g   3.2g  23436 S   0.8   1.7   0:05.24 Thread-8
+ 400609 Marcon    20   0   43.5g   3.2g  23436 S   0.8   1.7   0:05.26 Thread-+
+ 400610 Marcon    20   0   43.5g   3.2g  23436 S   0.8   1.7   0:05.31 Thread-+
+ 400611 Marcon    20   0   43.5g   3.2g  23436 S   0.8   1.7   0:05.35 Thread-+
+ 400613 Marcon    20   0   43.5g   3.2g  23436 S   0.8   1.7   0:05.85 Thread-+
+ 400616 Marcon    20   0   43.5g   3.2g  23436 S   0.8   1.7   0:05.31 Thread-+
+ 400622 Marcon    20   0   43.5g   3.2g  23436 S   0.8   1.7   0:05.87 nioEven+
+ 400624 Marcon    20   0   43.5g   3.2g  23436 S   0.8   1.7   0:05.86 nioEven+
+ 400625 Marcon    20   0   43.5g   3.2g  23436 S   0.8   1.7   0:05.98 nioEven+
+ 400627 Marcon    20   0   43.5g   3.2g  23436 S   0.8   1.7   0:05.49 nioEven+
+ 400629 Marcon    20   0   43.5g   3.2g  23436 S   0.8   1.7   0:06.08 nioEven+
+ 400632 Marcon    20   0   43.5g   3.2g  23436 S   0.8   1.7   0:05.71 nioEven+
+ 400636 Marcon    20   0   43.5g   3.2g  23436 S   0.8   1.7   0:05.88 nioEven+
+ 400637 Marcon    20   0   43.5g   3.2g  23436 S   0.8   1.7   0:05.86 nioEven+
+ 400641 Marcon    20   0   43.5g   3.2g  23436 S   0.8   1.7   0:05.94 nioEven+
+ 400643 Marcon    20   0   43.5g   3.2g  23436 S   0.8   1.7   0:05.83 nioEven+
+ 400645 Marcon    20   0   43.5g   3.2g  23436 S   0.8   1.7   0:05.98 nioEven+
+ 400651 Marcon    20   0   43.5g   3.2g  23436 S   0.8   1.7   0:05.75 nioEven+
+ 400653 Marcon    20   0   43.5g   3.2g  23436 S   0.8   1.7   0:05.72 nioEven+
+ 400655 Marcon    20   0   43.5g   3.2g  23436 S   0.8   1.7   0:05.86 nioEven+
+ 400657 Marcon    20   0   43.5g   3.2g  23436 S   0.8   1.7   0:05.88 nioEven+
+ 400562 Marcon    20   0   43.5g   3.2g  23436 S   0.6   1.7   0:01.29 Sender +
+ 400563 Marcon    20   0   43.5g   3.2g  23436 S   0.6   1.7   0:01.04 Receive+
+ 400565 Marcon    20   0   43.5g   3.2g  23436 S   0.6   1.7   0:01.03 Receive+
+ 400602 Marcon    20   0   43.5g   3.2g  23436 S   0.6   1.7   0:05.30 Thread-4
+ 400607 Marcon    20   0   43.5g   3.2g  23436 S   0.6   1.7   0:05.29 Thread-9
+ 400612 Marcon    20   0   43.5g   3.2g  23436 S   0.6   1.7   0:05.25 Thread-+
+ 400614 Marcon    20   0   43.5g   3.2g  23436 S   0.6   1.7   0:05.37 Thread-+
+ 400615 Marcon    20   0   43.5g   3.2g  23436 S   0.6   1.7   0:05.26 Thread-+
+ 400617 Marcon    20   0   43.5g   3.2g  23436 S   0.6   1.7   0:05.26 Thread-+
+ 400621 Marcon    20   0   43.5g   3.2g  23436 S   0.6   1.7   0:05.89 nioEven+
+ 400566 Marcon    20   0   43.5g   3.2g  23436 S   0.4   1.7   0:01.20 Sender +
+ 400567 Marcon    20   0   43.5g   3.2g  23436 S   0.4   1.7   0:01.03 Receive+
+ 400608 Marcon    20   0   43.5g   3.2g  23436 S   0.4   1.7   0:05.24 Thread-+
+ 400695 Marcon    20   0   43.5g   3.2g  23436 S   0.4   1.7   0:00.50 ForkJoi+
+ 400545 Marcon    20   0   43.5g   3.2g  23436 S   0.2   1.7   0:00.01 Monitor+
+ 400564 Marcon    20   0   43.5g   3.2g  23436 S   0.2   1.7   0:01.21 Sender +
+ 400677 Marcon    20   0   43.5g   3.2g  23436 S   0.2   1.7   0:00.51 ForkJoi+
+ 400678 Marcon    20   0   43.5g   3.2g  23436 S   0.2   1.7   0:00.51 ForkJoi+
+ 400679 Marcon    20   0   43.5g   3.2g  23436 S   0.2   1.7   0:00.50 ForkJoi+
+ 400687 Marcon    20   0   43.5g   3.2g  23436 S   0.2   1.7   0:00.50 ForkJoi+
+ 400696 Marcon    20   0   43.5g   3.2g  23436 S   0.2   1.7   0:00.51 ForkJoi+
+ 400711 Marcon    20   0   43.5g   3.2g  23436 S   0.2   1.7   0:00.47 ForkJoi+
+ 400723 Marcon    20   0   43.5g   3.2g  23436 S   0.2   1.7   0:00.48 ForkJoi+
+ 400734 Marcon    20   0   43.5g   3.2g  23436 S   0.2   1.7   0:00.48 ForkJoi+
+ 400533 Marcon    20   0   43.5g   3.2g  23436 S   0.0   1.7   0:00.01 java
+ 400534 Marcon    20   0   43.5g   3.2g  23436 S   0.0   1.7   0:02.08 java
+ 400535 Marcon    20   0   43.5g   3.2g  23436 S   0.0   1.7   0:00.50 GC Thre+
+ 400536 Marcon    20   0   43.5g   3.2g  23436 S   0.0   1.7   0:00.00 G1 Main+
+ 400537 Marcon    20   0   43.5g   3.2g  23436 S   0.0   1.7   0:00.00 G1 Conc+
+ 400538 Marcon    20   0   43.5g   3.2g  23436 S   0.0   1.7   0:00.00 G1 Refi+
+ 400539 Marcon    20   0   43.5g   3.2g  23436 S   0.0   1.7   0:00.02 G1 Serv+
+ 400540 Marcon    20   0   43.5g   3.2g  23436 S   0.0   1.7   0:00.08 VM Thre+
+ 400541 Marcon    20   0   43.5g   3.2g  23436 S   0.0   1.7   0:00.00 Referen+
+ 400542 Marcon    20   0   43.5g   3.2g  23436 S   0.0   1.7   0:00.00 Finaliz+
+ 400543 Marcon    20   0   43.5g   3.2g  23436 S   0.0   1.7   0:00.00 Signal +
+ 400544 Marcon    20   0   43.5g   3.2g  23436 S   0.0   1.7   0:00.00 Service+
+ 400548 Marcon    20   0   43.5g   3.2g  23436 S   0.0   1.7   0:00.15 Sweeper+
+ 400549 Marcon    20   0   43.5g   3.2g  23436 S   0.0   1.7   0:00.00 Notific+
+ 400550 Marcon    20   0   43.5g   3.2g  23436 S   0.0   1.7   0:00.07 VM Peri+
+ 400551 Marcon    20   0   43.5g   3.2g  23436 S   0.0   1.7   0:00.00 Common-+
+ 400557 Marcon    20   0   43.5g   3.2g  23436 S   0.0   1.7   0:00.00 AsyncAp+
+ 400568 Marcon    20   0   43.5g   3.2g  23436 S   0.0   1.7   0:00.24 Thread-1
+ 400569 Marcon    20   0   43.5g   3.2g  23436 S   0.0   1.7   0:00.50 GC Thre+
+ 400570 Marcon    20   0   43.5g   3.2g  23436 S   0.0   1.7   0:00.50 GC Thre+
+ 400571 Marcon    20   0   43.5g   3.2g  23436 S   0.0   1.7   0:00.50 GC Thre+
+ 400572 Marcon    20   0   43.5g   3.2g  23436 S   0.0   1.7   0:00.50 GC Thre+
+ 400573 Marcon    20   0   43.5g   3.2g  23436 S   0.0   1.7   0:00.49 GC Thre+
+ 400574 Marcon    20   0   43.5g   3.2g  23436 S   0.0   1.7   0:00.49 GC Thre+
+ 400575 Marcon    20   0   43.5g   3.2g  23436 S   0.0   1.7   0:00.50 GC Thre+
+ 400576 Marcon    20   0   43.5g   3.2g  23436 S   0.0   1.7   0:00.50 GC Thre+
+ 400577 Marcon    20   0   43.5g   3.2g  23436 S   0.0   1.7   0:00.49 GC Thre+
+ 400578 Marcon    20   0   43.5g   3.2g  23436 S   0.0   1.7   0:00.49 GC Thre+
+ 400579 Marcon    20   0   43.5g   3.2g  23436 S   0.0   1.7   0:00.49 GC Thre+
+ 400580 Marcon    20   0   43.5g   3.2g  23436 S   0.0   1.7   0:00.50 GC Thre+
+ 400581 Marcon    20   0   43.5g   3.2g  23436 S   0.0   1.7   0:00.49 GC Thre+
+ 400582 Marcon    20   0   43.5g   3.2g  23436 S   0.0   1.7   0:00.50 GC Thre+
+ 400583 Marcon    20   0   43.5g   3.2g  23436 S   0.0   1.7   0:00.50 GC Thre+
+ 400584 Marcon    20   0   43.5g   3.2g  23436 S   0.0   1.7   0:00.50 GC Thre+
+ 400585 Marcon    20   0   43.5g   3.2g  23436 S   0.0   1.7   0:00.50 GC Thre+
+ 400586 Marcon    20   0   43.5g   3.2g  23436 S   0.0   1.7   0:00.50 GC Thre+
+ 400587 Marcon    20   0   43.5g   3.2g  23436 S   0.0   1.7   0:00.50 GC Thre+
+ 400588 Marcon    20   0   43.5g   3.2g  23436 S   0.0   1.7   0:00.49 GC Thre+
+ 400589 Marcon    20   0   43.5g   3.2g  23436 S   0.0   1.7   0:00.50 GC Thre+
+ 400590 Marcon    20   0   43.5g   3.2g  23436 S   0.0   1.7   0:00.50 GC Thre+
+ 400591 Marcon    20   0   43.5g   3.2g  23436 S   0.0   1.7   0:00.49 GC Thre+
+ 400592 Marcon    20   0   43.5g   3.2g  23436 S   0.0   1.7   0:00.50 GC Thre+
+ 400593 Marcon    20   0   43.5g   3.2g  23436 S   0.0   1.7   0:00.49 GC Thre+
+ 400594 Marcon    20   0   43.5g   3.2g  23436 S   0.0   1.7   0:00.49 GC Thre+
+ 400595 Marcon    20   0   43.5g   3.2g  23436 S   0.0   1.7   0:00.49 GC Thre+
+ 400597 Marcon    20   0   43.5g   3.2g  23436 S   0.0   1.7   0:00.36 nioEven+
+ 400598 Marcon    20   0   43.5g   3.2g  23436 S   0.0   1.7   0:00.00 request+
+ 400676 Marcon    20   0   43.5g   3.2g  23436 S   0.0   1.7   0:00.51 ForkJoi+
+ 400680 Marcon    20   0   43.5g   3.2g  23436 S   0.0   1.7   0:00.50 ForkJoi+
+ 400681 Marcon    20   0   43.5g   3.2g  23436 S   0.0   1.7   0:00.50 ForkJoi+
+ 400682 Marcon    20   0   43.5g   3.2g  23436 S   0.0   1.7   0:00.50 ForkJoi+
+ 400683 Marcon    20   0   43.5g   3.2g  23436 S   0.0   1.7   0:00.48 ForkJoi+
+ 400688 Marcon    20   0   43.5g   3.2g  23436 S   0.0   1.7   0:00.51 ForkJoi+
+ 400689 Marcon    20   0   43.5g   3.2g  23436 S   0.0   1.7   0:00.49 ForkJoi+
+ 400690 Marcon    20   0   43.5g   3.2g  23436 S   0.0   1.7   0:00.49 ForkJoi+
+ 400691 Marcon    20   0   43.5g   3.2g  23436 S   0.0   1.7   0:00.48 ForkJoi+
+ 400692 Marcon    20   0   43.5g   3.2g  23436 S   0.0   1.7   0:00.50 ForkJoi+
+ 400693 Marcon    20   0   43.5g   3.2g  23436 S   0.0   1.7   0:00.48 ForkJoi+
+ 400694 Marcon    20   0   43.5g   3.2g  23436 S   0.0   1.7   0:00.49 ForkJoi+
+ 400697 Marcon    20   0   43.5g   3.2g  23436 S   0.0   1.7   0:00.48 ForkJoi+
+ 400698 Marcon    20   0   43.5g   3.2g  23436 S   0.0   1.7   0:00.49 ForkJoi+
+ 400699 Marcon    20   0   43.5g   3.2g  23436 S   0.0   1.7   0:00.47 ForkJoi+
+ 400700 Marcon    20   0   43.5g   3.2g  23436 S   0.0   1.7   0:00.48 ForkJoi+
+ 400705 Marcon    20   0   43.5g   3.2g  23436 S   0.0   1.7   0:00.48 ForkJoi+
+ 400706 Marcon    20   0   43.5g   3.2g  23436 S   0.0   1.7   0:00.49 ForkJoi+
+ 400707 Marcon    20   0   43.5g   3.2g  23436 S   0.0   1.7   0:00.47 ForkJoi+
+ 400708 Marcon    20   0   43.5g   3.2g  23436 S   0.0   1.7   0:00.48 ForkJoi+
+ 400709 Marcon    20   0   43.5g   3.2g  23436 S   0.0   1.7   0:00.47 ForkJoi+
+ 400710 Marcon    20   0   43.5g   3.2g  23436 S   0.0   1.7   0:00.47 ForkJoi+
+ 400712 Marcon    20   0   43.5g   3.2g  23436 S   0.0   1.7   0:00.48 ForkJoi+
+ 400713 Marcon    20   0   43.5g   3.2g  23436 S   0.0   1.7   0:00.48 ForkJoi+
+ 400719 Marcon    20   0   43.5g   3.2g  23436 S   0.0   1.7   0:00.48 ForkJoi+
+ 400720 Marcon    20   0   43.5g   3.2g  23436 S   0.0   1.7   0:00.48 ForkJoi+
+ 400721 Marcon    20   0   43.5g   3.2g  23436 S   0.0   1.7   0:00.48 ForkJoi+
+ 400722 Marcon    20   0   43.5g   3.2g  23436 S   0.0   1.7   0:00.47 ForkJoi+
+ 400724 Marcon    20   0   43.5g   3.2g  23436 S   0.0   1.7   0:00.47 ForkJoi+
+ 400729 Marcon    20   0   43.5g   3.2g  23436 S   0.0   1.7   0:00.47 ForkJoi+
+ 400730 Marcon    20   0   43.5g   3.2g  23436 S   0.0   1.7   0:00.48 ForkJoi+
