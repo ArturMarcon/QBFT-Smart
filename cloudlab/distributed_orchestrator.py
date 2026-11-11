@@ -8,9 +8,17 @@ import re
 # CloudLab Node assignments
 # Up to 10 dedicated replicas (node0 to node9)
 ALL_REPLICAS = [f"10.10.1.{i + 1}" for i in range(10)]
-# 4 dedicated client load generators (node10 to node13)
-CLIENT_NODES = ["10.10.1.11", "10.10.1.12", "10.10.1.13", "10.10.1.14"]
+# 4 dedicated client load generators. The 9-node allocation (4 replicas + 4 clients +
+# coordinator) uses 10.10.1.5-8; the old 14-node profile used 10.10.1.11-14.
+# Override with CLIENT_NODES="ip1 ip2 ip3 ip4" (check the real IPs with getent hosts).
+CLIENT_NODES = os.environ.get("CLIENT_NODES", "10.10.1.5 10.10.1.6 10.10.1.7 10.10.1.8").replace(",", " ").split()
 REPLICA_NODES = ALL_REPLICAS[:4]
+# Request timeout written into system.config on every run, so a value left behind by
+# the C4 script (2000 ms) can never leak into a performance run.
+REQUEST_TIMEOUT_MS = int(os.environ.get("REQUEST_TIMEOUT_MS", "15000"))
+# KEY_CACHE=false reproduces the old key loading (file re-read per key request). Those
+# runs go to latency_throughput_nocache.csv so they never mix with the main CSV.
+KEY_CACHE = os.environ.get("KEY_CACHE", "true").strip().lower() != "false"
 REMOTE_DIR = "/proj/ddc-PG0/Marcon/QBFT-Smart"
 DIST_DIR = f"{REMOTE_DIR}/build/install/QBFT-Smart"
 
@@ -24,6 +32,31 @@ def set_cluster_size(n):
     global REPLICA_NODES, NODE_NAMES
     REPLICA_NODES = ALL_REPLICAS[:n]
     NODE_NAMES = [f"replica{i}" for i in range(len(REPLICA_NODES))] + [f"client{i}" for i in range(len(CLIENT_NODES))]
+    overlap = sorted(set(REPLICA_NODES) & set(CLIENT_NODES))
+    if overlap:
+        print(f"[ERROR] {overlap} would be both replica and client with N={n}. Set CLIENT_NODES to other nodes.")
+        sys.exit(1)
+
+def set_config(content, key, value):
+    """Sets 'key = value' in a system.config text, appending the line if the key is absent."""
+    pattern = re.compile(r"^" + re.escape(key) + r"[ \t]*=.*$", re.MULTILINE)
+    line = f"{key} = {value}"
+    if pattern.search(content):
+        return pattern.sub(line, content)
+    return content.rstrip("\n") + "\n" + line + "\n"
+
+def code_version():
+    """Short commit hash of REMOTE_DIR, plus '+dirty' if tracked code changed (results and
+    Python bytecode, which is tracked in cloudlab/__pycache__, are ignored)."""
+    try:
+        head = subprocess.run(["git", "-C", REMOTE_DIR, "rev-parse", "--short", "HEAD"],
+                              capture_output=True, text=True).stdout.strip()
+        dirty = subprocess.run(["git", "-C", REMOTE_DIR, "status", "--porcelain", "--untracked-files=no",
+                                "--", ".", ":(exclude)cloudlab/results", ":(exclude)cloudlab/__pycache__"],
+                               capture_output=True, text=True).stdout.strip()
+        return (head or "unknown") + ("+dirty" if dirty else "")
+    except Exception:
+        return "unknown"
 
 def run_cmd(cmd):
     print(f"Running: {cmd}")
@@ -99,7 +132,9 @@ def generate_config(use_signatures, algo, num_replicas=4):
     content = re.sub(r"system\.servers\.f\s*=.*", f"system.servers.f = {f_faults}", content)
     initial_view = ",".join(str(i) for i in range(num_replicas))
     content = re.sub(r"system\.initial\.view\s*=.*", f"system.initial.view = {initial_view}", content)
-    
+    content = set_config(content, "system.totalordermulticast.timeout", REQUEST_TIMEOUT_MS)
+    content = set_config(content, "system.communication.keyCache", "true" if KEY_CACHE else "false")
+
     with open(f"{DIST_DIR}/config/system.config", "w") as f:
         f.write(content)
 
@@ -190,6 +225,29 @@ def parse_throughput():
         print("Could not find throughput in server logs. Did the benchmark finish?")
         return None, None, res.stdout
 
+BATCHSTATS_RE = re.compile(r"BATCHSTATS t=(\d+) window_ms=(\d+) instances=(\d+) requests=(\d+) avg=\S+ max=(\d+)")
+
+def fetch_batchstats(window):
+    """Consensus batch sizes logged by the leader (TOMLayer.createPropose), one line per second.
+    Prints the average over the stable window and returns the raw lines."""
+    cmd = f"ssh -A -o StrictHostKeyChecking=no {os.environ.get('USER')}@{REPLICA_NODES[0]} 'grep -a -e BATCHSTATS -e \"First PROPOSE\" {DIST_DIR}/server_0.log'"
+    text = subprocess.run(cmd, shell=True, capture_output=True, text=True).stdout
+    t_lo, t_hi = window
+    span = 0.0
+    instances = requests = biggest = 0
+    for m in BATCHSTATS_RE.finditer(text):
+        if t_lo <= int(m.group(1)) / 1000.0 <= t_hi:
+            span += int(m.group(2)) / 1000.0
+            instances += int(m.group(3))
+            requests += int(m.group(4))
+            biggest = max(biggest, int(m.group(5)))
+    if instances:
+        print(f" CONSENSUS BATCH (leader, stable window): {instances / span:.1f} instances/s, "
+              f"{requests / instances:.2f} requests/instance (max {biggest})")
+    else:
+        print("[WARN] no BATCHSTATS lines from the leader in the stable window")
+    return text
+
 def parse_client_metrics():
     """Client-side throughput (sum over nodes) and latency percentiles in ms.
     Each client node records the latency of its first client (latencies_<id>.txt, ns)."""
@@ -227,12 +285,13 @@ def parse_client_metrics():
         print(f" CLIENT-SIDE THROUGHPUT: {total_tput:.2f} ops/sec")
     return (total_tput if tput_found else None), lat
 
-def save_results(mode, algo, clients, num_replicas, avg, peak, client_tput, lat, log_text, res=None):
+def save_results(mode, algo, clients, num_replicas, avg, peak, client_tput, lat, log_text, res=None, batch_text=""):
     results_dir = os.path.join(REMOTE_DIR, "cloudlab", "results")
     logs_dir = os.path.join(results_dir, "logs")
     os.makedirs(logs_dir, exist_ok=True)
     ts = time.strftime("%Y%m%d-%H%M%S")
-    csv_path = os.path.join(results_dir, "latency_throughput.csv")
+    tag = "" if KEY_CACHE else "_nocache"
+    csv_path = os.path.join(results_dir, "latency_throughput.csv" if KEY_CACHE else "latency_throughput_nocache.csv")
     if os.path.exists(csv_path):
         with open(csv_path) as f:
             header = f.readline()
@@ -259,10 +318,16 @@ def save_results(mode, algo, clients, num_replicas, avg, peak, client_tput, lat,
         f.write(f"{ts},{num_replicas},{mode},{algo},{clients},{fmt(avg)},{fmt(peak)},{fmt(client_tput)},"
                 f"{fmt(l.get('avg'))},{fmt(l.get('p50'))},{fmt(l.get('p90'))},{fmt(l.get('p99'))},"
                 + ",".join(fmt(v) for v in res_cols) + "\n")
-    with open(os.path.join(logs_dir, f"{ts}_N{num_replicas}_mode{mode}_{algo}_c{clients}_server0.log"), "w") as f:
+    run_name = f"{ts}_N{num_replicas}_mode{mode}_{algo}_c{clients}{tag}"
+    with open(os.path.join(logs_dir, f"{run_name}_server0.log"), "w") as f:
+        f.write(f"# code={code_version()} key_cache={str(KEY_CACHE).lower()} "
+                f"request_timeout_ms={REQUEST_TIMEOUT_MS} clients_on={','.join(CLIENT_NODES)}\n")
         f.write(log_text or "")
+    if batch_text:
+        with open(os.path.join(logs_dir, f"{run_name}_batchstats.log"), "w") as f:
+            f.write(batch_text)
     # archive raw per-second monitor samples
-    mon_out = os.path.join(logs_dir, "monitor", f"{ts}_N{num_replicas}_mode{mode}_{algo}_c{clients}")
+    mon_out = os.path.join(logs_dir, "monitor", run_name)
     os.makedirs(mon_out, exist_ok=True)
     for name in NODE_NAMES:
         src = f"{MON_DIR}/{name}.csv"
@@ -284,6 +349,8 @@ def main():
     replicas = int(sys.argv[4]) if len(sys.argv) > 4 else 4
     
     set_cluster_size(replicas)
+    print(f"Code {code_version()} | key cache {'on' if KEY_CACHE else 'OFF'} | request timeout {REQUEST_TIMEOUT_MS} ms "
+          f"| replicas {REPLICA_NODES} | clients {CLIENT_NODES}")
     kill_all()
     generate_config(mode, algo, replicas)
     start_monitors()
@@ -293,8 +360,9 @@ def main():
     time.sleep(2)  # let monitor files flush over NFS
     avg, peak, log_text = parse_throughput()
     client_tput, lat = parse_client_metrics()
+    batch_text = fetch_batchstats(window)
     res = summarize_monitors(window)
-    save_results(mode, algo, clients, replicas, avg, peak, client_tput, lat, log_text, res)
+    save_results(mode, algo, clients, replicas, avg, peak, client_tput, lat, log_text, res, batch_text)
     kill_all()
     if client_tput is None:
         sys.exit(2)
