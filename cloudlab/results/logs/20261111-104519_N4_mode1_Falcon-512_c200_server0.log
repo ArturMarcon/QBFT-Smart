@@ -1,0 +1,101 @@
+# code=9fdc8b6 key_cache=true request_timeout_ms=15000 clients_on=10.10.1.5,10.10.1.6,10.10.1.7,10.10.1.8
+Throughput = 5154.639 operations/sec (Maximum observed: 5494.5054 ops/sec)
+Total latency = 19877.487912 (+/- 3125) us 
+Consensus latency = 0.0 (+/- 0) us 
+Pre-consensus latency = 0.0 (+/- 0) us 
+Pos-consensus latency = 2.4268551125562336E10 (+/- 0) us 
+Propose latency = 0.0 (+/- 0) us 
+Write latency = 0.0 (+/- 0) us 
+Accept latency = 0.0 (+/- 0) us 
+Batch average size = 66.71428571428571 (+/- 8) requests
+--- Measurements after 235000 ops (500 samples) ---
+Throughput = 5208.3335 operations/sec (Maximum observed: 5494.5054 ops/sec)
+Total latency = 19603.06671 (+/- 3684) us 
+Consensus latency = 0.0 (+/- 0) us 
+Pre-consensus latency = 0.0 (+/- 0) us 
+Pos-consensus latency = 2.426864742935109E10 (+/- 0) us 
+Propose latency = 0.0 (+/- 0) us 
+Write latency = 0.0 (+/- 0) us 
+Accept latency = 0.0 (+/- 0) us 
+Batch average size = 59.375 (+/- 16) requests
+--- Measurements after 235500 ops (500 samples) ---
+Throughput = 5154.639 operations/sec (Maximum observed: 5494.5054 ops/sec)
+Total latency = 19379.893952 (+/- 3913) us 
+Consensus latency = 0.0 (+/- 0) us 
+Pre-consensus latency = 0.0 (+/- 0) us 
+Pos-consensus latency = 2.426874382391455E10 (+/- 0) us 
+Propose latency = 0.0 (+/- 0) us 
+Write latency = 0.0 (+/- 0) us 
+Accept latency = 0.0 (+/- 0) us 
+Batch average size = 68.625 (+/- 14) requests
+--- Measurements after 236000 ops (500 samples) ---
+Throughput = 5154.639 operations/sec (Maximum observed: 5494.5054 ops/sec)
+Total latency = 20185.13796 (+/- 3606) us 
+Consensus latency = 0.0 (+/- 0) us 
+Pre-consensus latency = 0.0 (+/- 0) us 
+Pos-consensus latency = 2.426884076874383E10 (+/- 0) us 
+Propose latency = 0.0 (+/- 0) us 
+Write latency = 0.0 (+/- 0) us 
+Accept latency = 0.0 (+/- 0) us 
+Batch average size = 80.33333333333333 (+/- 21) requests
+--- Measurements after 236500 ops (500 samples) ---
+Throughput = 5154.639 operations/sec (Maximum observed: 5494.5054 ops/sec)
+Total latency = 21148.17438 (+/- 2789) us 
+Consensus latency = 0.0 (+/- 0) us 
+Pre-consensus latency = 0.0 (+/- 0) us 
+Pos-consensus latency = 2.426893773774496E10 (+/- 0) us 
+Propose latency = 0.0 (+/- 0) us 
+Write latency = 0.0 (+/- 0) us 
+Accept latency = 0.0 (+/- 0) us 
+Batch average size = 87.5 (+/- 14) requests
+--- Measurements after 237000 ops (500 samples) ---
+Throughput = 5154.639 operations/sec (Maximum observed: 5494.5054 ops/sec)
+Total latency = 20943.187717999997 (+/- 3676) us 
+Consensus latency = 0.0 (+/- 0) us 
+Pre-consensus latency = 0.0 (+/- 0) us 
+Pos-consensus latency = 2.426903475662224E10 (+/- 0) us 
+Propose latency = 0.0 (+/- 0) us 
+Write latency = 0.0 (+/- 0) us 
+Accept latency = 0.0 (+/- 0) us 
+Batch average size = 73.0 (+/- 15) requests
+--- Measurements after 237500 ops (500 samples) ---
+Throughput = 5154.639 operations/sec (Maximum observed: 5494.5054 ops/sec)
+Total latency = 18516.129854 (+/- 3718) us 
+Consensus latency = 0.0 (+/- 0) us 
+Pre-consensus latency = 0.0 (+/- 0) us 
+Pos-consensus latency = 2.4269132009998383E10 (+/- 0) us 
+Propose latency = 0.0 (+/- 0) us 
+Write latency = 0.0 (+/- 0) us 
+Accept latency = 0.0 (+/- 0) us 
+Batch average size = 58.875 (+/- 19) requests
+--- Measurements after 238000 ops (500 samples) ---
+Throughput = 5154.639 operations/sec (Maximum observed: 5494.5054 ops/sec)
+Total latency = 13727.074918 (+/- 3064) us 
+Consensus latency = 0.0 (+/- 0) us 
+Pre-consensus latency = 0.0 (+/- 0) us 
+Pos-consensus latency = 2.426922930306197E10 (+/- 0) us 
+Propose latency = 0.0 (+/- 0) us 
+Write latency = 0.0 (+/- 0) us 
+Accept latency = 0.0 (+/- 0) us 
+Batch average size = 47.5 (+/- 18) requests
+--- Measurements after 238500 ops (500 samples) ---
+Throughput = 4132.2314 operations/sec (Maximum observed: 5494.5054 ops/sec)
+Total latency = 16896.413355999997 (+/- 8305) us 
+Consensus latency = 0.0 (+/- 0) us 
+Pre-consensus latency = 0.0 (+/- 0) us 
+Pos-consensus latency = 2.4269330436413544E10 (+/- 0) us 
+Propose latency = 0.0 (+/- 0) us 
+Write latency = 0.0 (+/- 0) us 
+Accept latency = 0.0 (+/- 0) us 
+Batch average size = 50.5 (+/- 30) requests
+2026-11-11 16:45:13.340+0000 -- BATCHSTATS t=1794415513339 window_ms=1002 instances=135 requests=5019 avg=37.18 max=82
+--- Measurements after 239000 ops (500 samples) ---
+Throughput = 5154.639 operations/sec (Maximum observed: 5494.5054 ops/sec)
+Total latency = 21960.332508 (+/- 7257) us 
+Consensus latency = 0.0 (+/- 0) us 
+Pre-consensus latency = 0.0 (+/- 0) us 
+Pos-consensus latency = 2.4269446672681564E10 (+/- 0) us 
+Propose latency = 0.0 (+/- 0) us 
+Write latency = 0.0 (+/- 0) us 
+Accept latency = 0.0 (+/- 0) us 
+Batch average size = 55.0 (+/- 37) requests
