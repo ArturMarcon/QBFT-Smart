@@ -1,7 +1,7 @@
 # Plano do rerun no CloudLab (TCC)
 
 > Atualizado em 11/11/2026. Entrega da monografia: semana de 16/11.
-> **11/11: as etapas 1–6 já rodaram. As horas extras estão na [seção 11](#11-horas-extras-de-1111-6-h-de-máquina).**
+> **11/11: as etapas 1–6 já rodaram. As horas extras estão na [seção 11](#11-horas-extras-de-1111-6-h-de-máquina); A, B e C rodaram. O que fazer com o resto da reserva está na [seção 12](#12-resto-da-reserva-de-1111).**
 > **Corte:** se não houver máquina c220g5 até quarta, 11/11, entregue a tese como está. Ela já é consistente sem o rerun; o rerun só a fortalece.
 
 **Objetivos**, em ordem de importância:
@@ -415,3 +415,42 @@ As varreduras fazem push dos próprios resultados. Este commit cobre o que roda 
 | C | Nova subseção; Q1, Q4, recomendações e conclusão |
 | D | Seção 6.8 e tabela de síntese |
 | E | Fig. 6.9 e Q3 |
+
+## 12. Resto da reserva de 11/11
+
+Status às 13h30 CST: A, B e C rodaram; D, E e F não. O D (SLH-DSA) foi descartado: o custo do SLH-DSA é estável (assinatura 1,77–1,79 s no 128s e 77,9–79,3 ms no 128f em quatro execuções do M1), então o resultado no protocolo é previsível, e a Seção 6.8 já trata o caso. Basta precisar a frase da conclusão (ver o fim desta seção). Ordem sugerida (~50 min no total):
+
+| # | O que | Execuções | Tempo | Para quê |
+|---|---|---|---|---|
+| 12.1 | Controle: Modo 0 com requisições do tamanho da assinatura | 5 | ~10 min | Testar se o limite do Modo 3 é o volume de bytes e não a criptografia |
+| 12.2 | Modo 3, 2ª repetição com 800 e 1.600 clientes | 14 | ~25 min | Dar repetição aos números do Modo 3 |
+| 12.3 | Opcional: E, Modo 1 com N=7 (seção 11.E) | 7 | ~15 min | Ver se o Modo 1 continua sem depender de N |
+
+### 12.1 Controle do Modo 3
+
+No Modo 3 com ML-DSA, cada PROPOSE leva de 2,1 a 3,9 MB de assinaturas, e o tempo por instância cresce com esse volume (53, 63 e 80 ms para ML-DSA-44/65/87). Este controle roda o Modo 0 (nada assinado nem verificado por requisição) com requisições do mesmo tamanho da assinatura de cada esquema. Só o orquestrador mudou (`REQUEST_SIZE`), então não precisa de `installDist`.
+
+```bash
+git pull
+for s in "Falcon-512 656" "Falcon-1024 1271" "ML-DSA-44 2420" "ML-DSA-65 3309" "ML-DSA-87 4627"; do
+  set -- $s
+  REQUEST_SIZE=$2 python3 cloudlab/distributed_orchestrator.py 0 $1 1600
+done
+git add cloudlab/results && git commit -m "Controle: modo 0 com requisicoes do tamanho da assinatura" && git push
+```
+
+- Saída: `cloudlab/results/latency_throughput_payload.csv`, com a coluna `request_size_B`. As execuções normais continuam indo para `latency_throughput.csv`.
+- [ ] Conferir a linha `request payload 2420 B` no início de cada execução.
+- Leitura:
+  - ML-DSA: se o Modo 0 com 2.420/3.309/4.627 B ficar perto de 14,8/12,0/9,8 mil op/s (o Modo 3), o limite do Modo 3 é o volume de bytes por instância.
+  - Falcon: se o Modo 0 com 656/1.271 B ficar bem acima de 24,0/13,6 mil op/s, o Modo 3 do Falcon está limitado pela assinatura nos geradores de carga (CPU dos clientes em 76–89%).
+
+### 12.2 Modo 3, 2ª repetição
+
+```bash
+MODES="3" CLIENTS="800 1600" ./cloudlab/run_scenarios.sh   # 14 execuções
+```
+
+### Texto: SLH-DSA
+
+A frase da conclusão ([cap-conclusao.tex:11](TCC/cap-conclusao.tex#L11)) atribui ao SLH-DSA em geral algo que vale para o 128s com o temporizador padrão de 2 s. Sugestão: "o SLH-DSA é inadequado para o caminho crítico: na variante 128s, o custo de assinatura, próximo do temporizador padrão de 2 s, levou a trocas de regência sucessivas sem progresso, e a variante 128f impõe um piso de 78 ms a cada instância".
