@@ -1,6 +1,7 @@
 # Plano do rerun no CloudLab (TCC)
 
-> Atualizado em 10/11/2026. Entrega da monografia: semana de 16/11.
+> Atualizado em 11/11/2026. Entrega da monografia: semana de 16/11.
+> **11/11: as etapas 1–6 já rodaram. As horas extras estão na [seção 11](#11-horas-extras-de-1111-6-h-de-máquina).**
 > **Corte:** se não houver máquina c220g5 até quarta, 11/11, entregue a tese como está. Ela já é consistente sem o rerun; o rerun só a fortalece.
 
 **Objetivos**, em ordem de importância:
@@ -264,3 +265,153 @@ Os itens 1–7 independem do rerun. Os itens 8–10 podem mudar com os dados nov
 - Bouncy Castle: 1.77
 - Temporizador: 15000 (2000 só na C4)
 - Falhas e observações:
+
+---
+
+## 11. Horas extras de 11/11 (~6 h de máquina)
+
+As etapas 1–6 terminaram às 11:56 (CST), e os dados conferem:
+- Modo 1 com cache: 3 repetições, com dispersão de até 3%.
+- Modos 0 e 2: reproduzem a C1 com diferença de até 2,5%.
+- C4: STOP entre 4,0 e 6,05 s, sem expiração do temporizador antes da falha.
+
+O M3 do Falcon-512 acima do ideal já foi explicado: é efeito de SMT (ver `cloudlab/results/micro/falcon_smt_check_20261111.txt`).
+
+### 11.0 Atualizar e recompilar (~5 min, antes de tudo)
+
+```bash
+cd /proj/ddc-PG0/Marcon/QBFT-Smart
+git pull                    # M1/M4 corrigidos, Modo 3 no orquestrador e esta seção
+./gradlew installDist       # necessário para o M1/M4; o Modo 3 é só Python
+git log -1 --oneline        # anotar na seção 10
+```
+
+- Não rodar o `installDist` com uma varredura em andamento: ele troca os jars usados por todos os nós.
+- Se uma varredura já estiver rodando, o auto-save puxa este commit sozinho. Isso é inofensivo, porque os Modos 0–2 não mudaram.
+
+### Ordem
+
+| # | O que | Execuções | Tempo | Para quê |
+|---|---|---|---|---|
+| A | M1 e M4 com uma mensagem diferente por assinatura, no 9º nó, em paralelo com B–D | — | ~25 min | Corrigir as Tabelas 6.1 e 6.9 (obrigatório) |
+| B | Falcon-512 nos Modos 0 e 2 com 1.600 clientes, com `top -H` no líder | 2 | ~10 min | Explicar o ganho do Falcon no Modo 2 |
+| C | Modo 3: Modo 1 sem a assinatura da carga útil | 1 + 35 | ~1,3 h | Medir a principal recomendação da tese |
+| D | SLH-DSA no protocolo | 17 | ~40 min | Trocar a projeção da Seção 6.8 por medição |
+| E | Modo 1 com N=7 | 7 | ~15 min | Ver se, com a correção, o Modo 1 continua sem depender de N |
+| F | Opcional: Modo 2, 2ª repetição com 4–400 clientes | 42 | ~1,4 h | Hoje há uma execução por célula |
+
+Total: ~2,5 h para A–E e ~4 h com F.
+
+### A. M1 e M4 corrigidos
+
+**Problema.** O M1 e o M4 assinavam sempre a mesma mensagem, com uma chave nova a cada execução, e o ML-DSA do Bouncy Castle assina de forma determinística.
+- Assim, todas as assinaturas de uma execução repetiam o mesmo número de rodadas da amostragem por rejeição, sorteado uma vez por execução.
+- Por isso a assinatura do ML-DSA-44/65/87 deu 800/1.491/2.743 µs em 11/11, contra 449/508/804 µs na Tabela 6.1. A verificação bateu, com diferença de até 8%.
+- O protocolo não é afetado, porque cada instância de consenso assina um valor diferente.
+
+**Correção.** Cada assinatura cobre uma mensagem diferente: um contador é gravado nos primeiros bytes. A medição da verificação não mudou.
+
+No 9º nó, que fica ocioso com N=4, em outro painel do tmux:
+
+```bash
+cd /proj/ddc-PG0/Marcon/QBFT-Smart/build/install/QBFT-Smart
+R=/proj/ddc-PG0/Marcon/QBFT-Smart/cloudlab/results/micro; D=$(date +%Y%m%d)
+./smartrun.sh bftsmart.tom.util.CryptoCpuBenchmark        | tee $R/M1_msgvar_${D}_1.txt   # ~10 min
+./smartrun.sh bftsmart.tom.util.CryptoCpuBenchmark        | tee $R/M1_msgvar_${D}_2.txt   # repetição
+./smartrun.sh bftsmart.tom.util.ViewChangeCryptoBenchmark | tee $R/M4_msgvar_${D}.txt
+```
+
+- [ ] Conferir que a saída do M1 traz a linha `Sign: a different message per signature`.
+- [ ] Conferir que a assinatura do ML-DSA dá valores parecidos nas duas execuções do M1; antes da correção, variava de 2 a 3 vezes entre execuções.
+- [ ] Conferir que a verificação fica perto da de 11/11.
+- Terminar antes da etapa E, que usa o 9º nó como cliente.
+- Os arquivos antigos (`M1_20261111.txt` e `M4_20261111.txt`) ficam como registro.
+
+### B. Falcon-512 nos Modos 0 e 2, com `top -H` no líder
+
+```bash
+cd /proj/ddc-PG0/Marcon/QBFT-Smart
+for m in 0 2; do
+  (sleep 50; ssh 10.10.1.1 "top -H -b -d 5 -n 12 -p \$(pgrep -f '[j]ava.*ThroughputLatencyServer' | head -1)" \
+     > cloudlab/results/top_falcon512_mode${m}.txt) &
+  python3 cloudlab/distributed_orchestrator.py $m Falcon-512 1600
+  wait
+done
+```
+
+- O `top` cobre de ~50 a ~110 s após o início, que é a janela medida.
+- **Por que.** Os lotes medidos refutaram a hipótese da tese ([cap-resultados.tex:191](TCC/cap-resultados.tex#L191)).
+  - No Modo 2 os lotes são **menores** em todos os esquemas; para o Falcon-512 com 1.600 clientes, 722 contra 798.
+  - O ganho do Falcon vem de mais instâncias por segundo: ~87 contra ~60.
+  - No Modo 2, a instância do Falcon dura ~11,4 ms de 800 a 1.600 clientes; no Modo 0, cresce de 11,7 para 16,9 ms.
+  - O `top -H` mostra quais threads saturam em cada modo.
+
+### C. Modo 3: Modo 1 sem a assinatura da carga útil
+
+No Modo 3:
+- o cliente continua assinando cada requisição (A1, porque `useSignatures=1`);
+- as réplicas verificam essa assinatura em paralelo antes da ordenação (V1);
+- não há a segunda assinatura, verificada na thread de entrega (V2).
+
+Isso mede a recomendação "evitar assinaturas redundantes e tirar a verificação do caminho sequencial". A mudança é só no orquestrador: o modo 3 grava `useSignatures = 1` e passa `nosig` ao servidor e aos clientes.
+
+```bash
+python3 cloudlab/distributed_orchestrator.py 3 ML-DSA-44 400         # teste (~2 min)
+MODES="3" CLIENTS="4 40 200 800 1600" ./cloudlab/run_scenarios.sh    # 35 execuções, ~70 min
+```
+
+- [ ] No teste, conferir:
+  - a linha `Configuring system for mode 3 (useSignatures=1, payload nosig)`;
+  - a ausência de `[WARN] client node ... reported no throughput`;
+  - vazão bem acima dos ~4,0 mil op/s do Modo 1.
+- Esperado: perto do Modo 2, na casa das dezenas de milhares de op/s. O Falcon-1024 pode ficar limitado pela assinatura nos clientes (3,3 ms cada); ver `clients_cpu_avg_pct`.
+- Se sobrar tempo no fim, completar os níveis: `MODES="3" CLIENTS="20 100 400 1200" ./cloudlab/run_scenarios.sh` (28 execuções, ~55 min).
+
+### D. SLH-DSA no protocolo
+
+```bash
+ALGOS="SPHINCS+-SHA-128f" MODES="0 2" CLIENTS="4 40 200 800 1600" ./cloudlab/run_scenarios.sh   # 10 execuções
+ALGOS="SPHINCS+-SHA-128f" MODES="1" CLIENTS="4 20 100 400" ./cloudlab/run_scenarios.sh          # 4
+ALGOS="SLH-DSA" MODES="0" CLIENTS="4 100 400" ./cloudlab/run_scenarios.sh                       # 3 (128s)
+```
+
+- Perfis existentes: `SPHINCS+-SHA-128f` é o SLH-DSA-128f e `SLH-DSA` é o SLH-DSA-128s. As chaves já estão em `config/keysPQC`.
+- A tese diz que o SLH-DSA não completou nem a primeira operação, mas isso foi com o temporizador de 2 s; as campanhas usam 15 s.
+- No Modo 1, o 128f vai só até 400 clientes: o V2 custa ~4,5 ms na thread única (~220 op/s), e com 1.600 clientes a latência chegaria perto do temporizador.
+- O 128s vai por último. Se uma execução travar ou der ~0 op/s, interromper com Ctrl-C e seguir para a etapa E. O orquestrador mata os processos que sobrarem no início da execução seguinte.
+
+### E. Modo 1 com N=7
+
+```bash
+grep 10.10.1 /etc/hosts      # IP do 9º nó
+CLIENT_NODES="10.10.1.8 <IP do 9º nó>" CLUSTER_SIZES="7" MODES="1" ./cloudlab/run_cluster_scale.sh   # 7 execuções, 1.600 clientes
+```
+
+- Réplicas em `10.10.1.1–7`; os clientes ficam no 8º e no 9º nó, com 800 cada. O orquestrador aborta se um cliente coincidir com uma réplica.
+- Só depois que o M1/M4 terminar no 9º nó.
+- [ ] Conferir `clients_cpu_avg_pct`: com só dois nós de clientes, o RSA (~14 mil op/s, duas assinaturas por requisição) pode ficar limitado pelos clientes.
+
+### F. Opcional: Modo 2, 2ª repetição em carga baixa
+
+```bash
+MODES="2" CLIENTS="4 20 40 100 200 400" ./cloudlab/run_scenarios.sh   # 42 execuções, ~1,4 h
+```
+
+### No fim
+
+```bash
+git add cloudlab/results && git commit -m "Extras 11/11: M1/M4 msgvar, top Falcon, modo 3, SLH-DSA, N=7" && git push
+```
+
+As varreduras fazem push dos próprios resultados. Este commit cobre o que roda fora delas: o M1/M4, o `top` e as duas execuções da etapa B.
+
+### Impacto no texto (para depois)
+
+| Origem | O que muda |
+|---|---|
+| A | Tabela 6.1 (assinatura e razões), Tabela 6.9 e as frases que citam o custo de assinatura do ML-DSA (Seção 6.1, Q2(i), recomendações) |
+| Dados já coletados | Hipótese do Falcon no Modo 2 ([cap-resultados.tex:191](TCC/cap-resultados.tex#L191)) refutada pelos lotes; reescrever com os números acima e com B |
+| Dados já coletados | Falcon-512 acima do ideal no M3: efeito de SMT (`falcon_smt_check_20261111.txt`); reescrever o parágrafo da Seção 6.3 |
+| C | Nova subseção; Q1, Q4, recomendações e conclusão |
+| D | Seção 6.8 e tabela de síntese |
+| E | Fig. 6.9 e Q3 |
