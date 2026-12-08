@@ -1,6 +1,9 @@
 /**
 Copyright (c) 2007-2013 Alysson Bessani, Eduardo Alchieri, Paulo Sousa, and the authors indicated in the @author tags
 
+Modified in 2026 by Artur Zanette Marcon for QBFT-Smart: registers the Bouncy
+Castle BC and BCPQC providers used by the post-quantum signatures.
+
 Licensed under the Apache License, Version 2.0 (the "License");
 you may not use this file except in compliance with the License.
 You may obtain a copy of the License at
@@ -40,6 +43,7 @@ import javax.crypto.spec.PBEKeySpec;
 
 import bftsmart.tom.core.messages.TOMMessage;
 import org.bouncycastle.jce.provider.BouncyCastleProvider;
+import org.bouncycastle.pqc.jcajce.provider.BouncyCastlePQCProvider;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -87,6 +91,13 @@ public class TOMUtil {
             String hashAlgorithmProvider) {
      
         if (!TOMUtil.init) {
+            
+            if (Security.getProvider("BC") == null) {
+                Security.addProvider(new BouncyCastleProvider());
+            }
+            if (Security.getProvider("BCPQC") == null) {
+                Security.addProvider(new BouncyCastlePQCProvider());
+            }
             
             TOMUtil.secretAlgorithm = secretAlgorithm;
             TOMUtil.secretAlgorithmProvider = secretAlgorithmProvider;

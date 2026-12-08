@@ -1,6 +1,9 @@
 /**
 Copyright (c) 2007-2013 Alysson Bessani, Eduardo Alchieri, Paulo Sousa, and the authors indicated in the @author tags
 
+Modified in 2026 by Artur Zanette Marcon for QBFT-Smart: post-quantum signature
+profiles (system.communication.cryptoProfile) and loading of custom key loaders.
+
 Licensed under the Apache License, Version 2.0 (the "License");
 you may not use this file except in compliance with the License.
 You may obtain a copy of the License at
@@ -156,6 +159,27 @@ public class Configuration {
 				defaultKeyLoader = s;
 			}
 
+			String cryptoProfile = (String) configs.remove("system.communication.cryptoProfile");
+			if (cryptoProfile != null && !cryptoProfile.trim().isEmpty()) {
+				if (cryptoProfile.equalsIgnoreCase("ECDSA")) {
+					signatureAlgorithm = "SHA256withECDSA";
+					signatureAlgorithmProvider = "BC";
+					defaultKeyLoader = "ECDSA";
+				} else if (cryptoProfile.equalsIgnoreCase("Falcon-512") || cryptoProfile.equalsIgnoreCase("Falcon-1024") || cryptoProfile.equalsIgnoreCase("ML-DSA-44") || cryptoProfile.equalsIgnoreCase("ML-DSA-65") || cryptoProfile.equalsIgnoreCase("ML-DSA-87") || cryptoProfile.equalsIgnoreCase("SLH-DSA") || cryptoProfile.equalsIgnoreCase("SPHINCS+") || cryptoProfile.equalsIgnoreCase("SPHINCS+-SHA-128f")) {
+					if (cryptoProfile.equalsIgnoreCase("SLH-DSA") || cryptoProfile.equalsIgnoreCase("SPHINCS+") || cryptoProfile.equalsIgnoreCase("SPHINCS+-SHA-128f")) {
+						signatureAlgorithm = "SPHINCSPlus";
+					} else {
+						signatureAlgorithm = cryptoProfile;
+					}
+					signatureAlgorithmProvider = "BCPQC";
+					defaultKeyLoader = "bftsmart.tom.util.PQCKeyLoader";
+				} else if (cryptoProfile.equalsIgnoreCase("RSA")) {
+					signatureAlgorithm = "SHA256withRSA";
+					signatureAlgorithmProvider = "SunRsaSign";
+					defaultKeyLoader = "RSA";
+				}
+			}
+
 			s = (String) configs.remove("system.communication.defaultkeys");
 			if (s == null) {
 				defaultKeys = false;
@@ -171,19 +195,22 @@ public class Configuration {
 			}
 
 			if (keyLoader == null) {
-				switch (defaultKeyLoader) {
-				case "RSA":
-					keyLoader = new RSAKeyLoader(processId, configHome, defaultKeys, signatureAlgorithm);
-					break;
-				case "ECDSA":
-					keyLoader = new ECDSAKeyLoader(processId, configHome, defaultKeys, signatureAlgorithm);
-					break;
-				case "SunEC":
-					keyLoader = new SunECKeyLoader(processId, configHome, defaultKeys, signatureAlgorithm);
-					break;
-				default:
-					keyLoader = new ECDSAKeyLoader(processId, configHome, defaultKeys, signatureAlgorithm);
-					break;
+				String loaderArg = (cryptoProfile != null && defaultKeyLoader.contains("PQCKeyLoader")) ? cryptoProfile : signatureAlgorithm;
+				if (defaultKeyLoader.equals("RSA")) {
+					keyLoader = new RSAKeyLoader(processId, configHome, defaultKeys, loaderArg);
+				} else if (defaultKeyLoader.equals("ECDSA")) {
+					keyLoader = new ECDSAKeyLoader(processId, configHome, defaultKeys, loaderArg);
+				} else if (defaultKeyLoader.equals("SunEC")) {
+					keyLoader = new SunECKeyLoader(processId, configHome, defaultKeys, loaderArg);
+				} else {
+					try {
+						Class<?> clazz = Class.forName(defaultKeyLoader);
+						java.lang.reflect.Constructor<?> ctor = clazz.getConstructor(int.class, String.class, boolean.class, String.class);
+						keyLoader = (KeyLoader) ctor.newInstance(processId, configHome, defaultKeys, loaderArg);
+					} catch (Exception e) {
+						LoggerFactory.getLogger(this.getClass()).error("Error creating custom KeyLoader " + defaultKeyLoader, e);
+						keyLoader = new ECDSAKeyLoader(processId, configHome, defaultKeys, loaderArg);
+					}
 				}
 			}
 
