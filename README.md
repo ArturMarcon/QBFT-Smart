@@ -1,8 +1,43 @@
-# Byzantine Fault-Tolerant (BFT) State Machine Replication (SMaRt) v2.0
+# QBFT-Smart: BFT-SMaRt with post-quantum signatures
 
-This is a Byzantine fault-tolerant state machine replication project named BFT-SMaRt, a Java open source library maintained by the LASIGE Computer Science and Engineering Research Centre at the University of Lisbon.
+QBFT-Smart is a fork of [BFT-SMaRt](https://github.com/bft-smart/library) v2.0 that adds post-quantum digital signatures (Falcon, ML-DSA and SLH-DSA) through Bouncy Castle. BFT-SMaRt is a Java open source library for Byzantine fault-tolerant state machine replication, maintained by the LASIGE Computer Science and Engineering Research Centre at the University of Lisbon. QBFT-Smart is an independent fork and is not maintained or endorsed by the BFT-SMaRt authors or LASIGE. See `NOTICE` for the list of changed files.
+
+The section below describes what the fork adds. The rest of this file is the original BFT-SMaRt documentation, changed only where the fork behaves differently.
 
 This package contains the source code (src/), dependencies (lib/), documentation (docs/), running scripts (runscripts/), and configuration files (config/) for version 2.0 of the project.
+
+## Post-quantum signatures
+
+The signature algorithm is chosen with one parameter in `config/system.config`:
+
+```
+system.communication.cryptoProfile = ML-DSA-65
+```
+
+| Profile | Scheme | Bouncy Castle parameter set |
+|---|---|---|
+| `ECDSA` | ECDSA (secp256k1, the original BFT-SMaRt default) | provider BC, `SHA256withECDSA` |
+| `RSA` | RSA | provider SunRsaSign, `SHA256withRSA` |
+| `Falcon-512`, `Falcon-1024` | Falcon | `falcon_512`, `falcon_1024` |
+| `ML-DSA-44`, `ML-DSA-65`, `ML-DSA-87` | ML-DSA | `dilithium2`, `dilithium3`, `dilithium5` |
+| `SLH-DSA` | SLH-DSA, SHA2-128s | `sha2_128s` |
+| `SPHINCS+-SHA-128f` | SLH-DSA, SHA2-128f | `sha2_128f` |
+
+If the parameter is absent, the original `signatureAlgorithm`, `signatureAlgorithmProvider` and `defaultKeyLoader` settings apply. The selected algorithm is used wherever BFT-SMaRt signs messages, for example the proof attached to every ACCEPT message and, with `system.communication.useSignatures = 1`, each client request.
+
+The post-quantum profiles use the BCPQC provider of Bouncy Castle 1.77, whose Dilithium and SPHINCS+ implementations follow the drafts of FIPS 204 and FIPS 205. Their parameter sets and key and signature sizes match the final ML-DSA and SLH-DSA, so the standard names are used.
+
+**Keys.** Post-quantum keys live in `config/keysPQC/<profile>/` as `public_key_<id>` (X.509) and `private_key_<id>` (PKCS#8). The repository includes keys for ids 0 to 19 of every profile, plus client 1001 for `Falcon-512`, `ML-DSA-65` and `SLH-DSA`. With `system.communication.defaultkeys = true`, every process uses key 0. Like the original keys, these are for testing only. To generate keys for ids 0 to n-1:
+
+```
+./smartrun.sh bftsmart.tom.util.PQCKeyGenerator <profile> <n>
+```
+
+**Key cache.** With `system.communication.keyCache = true` (the default), each key is decoded once and kept in memory. With `false`, every key request re-reads and decodes the key, as in the original BFT-SMaRt.
+
+**Tuning.** Post-quantum signatures are larger than ECDSA signatures, and SLH-DSA signing is much slower. Under load you may need to raise `system.totalordermulticast.timeout`, `system.totalordermulticast.maxBatchSizeInBytes` and `system.communication.maxRequestSize`. The evaluation used 15000 ms, 4194304 bytes and 1048576 bytes.
+
+The evaluation (CloudLab scripts, raw results and the thesis source) is kept on the `experiments` branch.
 
 ## Quick start
 
@@ -28,11 +63,11 @@ The system configurations also have to be specified (see`config/system.config`).
 
 ## Compiling
 
-Type `./gradlew installDist` in the main directory. The required jar files and default configuration files will be available in the `build/install/library` directory.
+Type `./gradlew installDist` in the main directory. The required jar files and default configuration files will be available in the `build/install/QBFT-Smart` directory.
 
 **WARNING:** You might need to give execution permission to the `gradlew` script.
 
-Copy content of `build/install/library` into multiple folders for local testing or machines for distributed testing.
+Copy content of `build/install/QBFT-Smart` into multiple folders for local testing or machines for distributed testing.
 
 ## Running the counter demonstration
 You can run the counter demonstration by executing the following commands, from within the folders containing compiled code across four different consoles (4 replicas, to tolerate 1 fault):
@@ -112,6 +147,7 @@ To generate ECDSA key pairs, execute the following command:
 ./smartrun.sh bftsmart.tom.util.ECDSAKeyPairGenerator <id> <domain parameter> [config dir]
 ```
 Default config dir are `config/keysRSA` and `config/keysECDSA`, respectively.
+For the post-quantum profiles, see [Post-quantum signatures](#post-quantum-signatures).
 The commands above create key pairs both for clients and replicas. Alternatively, you can set the `system.communication.defaultkeys` to `true` in the `config/system.config` file to forces all processes to use the same public/private keys pair and secret key. This is useful when deploying experiments and benchmarks, because it enables the programmer to avoid generating keys for all principals involved in the system. However, this must not be used in a real deployments.
 
 ## Additional information and publications
@@ -123,4 +159,10 @@ If you are interested in learning more about BFT-SMaRt, you can read:
 - The tool description published in [DSN'14](http://www.di.fc.ul.pt/~bessani/publications/dsn14-bftsmart.pdf);
 - The paper about read-only optimization published in [SRDS'21](https://arxiv.org/pdf/2107.11144).
 
-***Feel free to contact us if you have any questions!***
+For questions about BFT-SMaRt itself, see the [upstream repository](https://github.com/bft-smart/library).
+
+## Citing
+
+QBFT-Smart was developed for the undergraduate thesis below. If you use it in academic work, please also cite BFT-SMaRt, for example the DSN'14 tool description listed above.
+
+Artur Zanette Marcon. *Impacto de Desempenho da Criptografia Pós-Quântica (PQC) em Protocolos de Consenso BFT* (Performance Impact of Post-Quantum Cryptography on BFT Consensus Protocols). Trabalho de Conclusão de Curso (Bacharelado em Ciência da Computação), Pontifícia Universidade Católica do Rio Grande do Sul (PUCRS), 2026. Advisor: Fernando Dotti.

@@ -1,5 +1,5 @@
 // Modified in 2026 for QBFT-Smart (fork of BFT-SMaRt): Bouncy Castle updated from
-// 1.69 to 1.77 for the post-quantum signatures.
+// 1.69 to 1.77 for the post-quantum signatures; artifact renamed to QBFT-Smart.
 
 plugins {
 	id 'java'
@@ -20,7 +20,7 @@ repositories {
 }
 
 jar {
-	archivesBaseName='BFT-SMaRt'
+	archivesBaseName='QBFT-Smart'
 	project.version=""
 }
 

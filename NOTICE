@@ -1,0 +1,26 @@
+QBFT-Smart
+Post-quantum extensions Copyright (c) 2026 Artur Zanette Marcon
+
+QBFT-Smart is a fork of BFT-SMaRt (https://github.com/bft-smart/library),
+Copyright (c) 2007-2013 Alysson Bessani, Eduardo Alchieri, Paulo Sousa, and
+the authors indicated in the @author tags, maintained by the LASIGE Computer
+Science and Engineering Research Centre at the University of Lisbon.
+QBFT-Smart, like BFT-SMaRt, is licensed under the Apache License, Version 2.0
+(see LICENSE).
+
+QBFT-Smart is an independent fork and is not maintained or endorsed by the
+BFT-SMaRt authors or LASIGE.
+
+The fork starts from BFT-SMaRt commit 681cec8c ("Upgrade benchmarking code",
+2025-05-22). Files added or changed by QBFT-Smart:
+
+  Added:    src/main/java/bftsmart/tom/util/PQCKeyLoader.java
+            src/main/java/bftsmart/tom/util/PQCKeyGenerator.java
+            config/keysPQC/
+            NOTICE
+  Modified: src/main/java/bftsmart/reconfiguration/util/Configuration.java
+            src/main/java/bftsmart/tom/util/TOMUtil.java
+            config/system.config
+            build.gradle
+            settings.gradle
+            README.md
