@@ -1,0 +1,311 @@
+# Commit hash map for the authorship fix of 2026-12-08
+#
+# On 2026-12-08 the commits made on the CloudLab nodes (author and committer
+# "Marcon <Marcon@client.qbft-tcc...cloudlab.us / emulab.net>") were
+# re-attributed to ArturMarcon <arturzanettemarcon@gmail.com>, so GitHub links
+# them to the author's account. Only the author/committer fields changed: code,
+# messages and dates are identical. Every commit made after the first CloudLab
+# commit got a new hash.
+#
+# The run logs and microbenchmark files in cloudlab/results record the code
+# version they ran on ("code 0365f4c5", "code=1ce08438"). Those are the OLD
+# hashes. To find the commit today:
+#
+#     grep '^0365f4c5' cloudlab/results/COMMIT_MAP.txt
+#
+# old_hash                                  new_hash                                  date        subject
+0bacbea6c75f60e4409b58491df4070965f3b702  94195cceed1044cf6e6b32356708edb323c1fb8c  2026-09-08  Add result_100.csv with benchmark metrics data
+54c8ce38b08e4d3230a2c4f549ea4c211b0d7ade  2cca50e57944d2d6536cc24ba2fb35df4f5a9dc7  2026-09-08  Update result_100.csv with new metrics data
+7f92e39f1ce00a624a1f55622bc465e2f68b79a0  ba4f324b166a17a119f8d4a5a15d8a4fde08a5a5  2026-09-24  Add support for saturation campaigns by varying num_clients
+30d4d0d1453685b139f7d0bb02a0252051dec81a  d8aac375fc6bfa4cde514ab09b99cbe1dd50d544  2026-09-24  Keep JVM warm across client saturation tests
+442c08b5a0673ff9d49de59b7be58802ac5c379f  76b438adde3933df97feb2a5ea8265f46039fdce  2026-09-24  Fix infinite loop bug in microbenchmark client
+494600ed86a810db1021f198ae05906150daefb8  39807f607e3743cc94e533191469294cf86cc261  2026-09-24  Auto-save experiment results
+fef567c82553a60fb5d969a2022e36958c2a3eae  e2dc10f6da4912ca620ec29ce597bc117121e189  2026-09-24  Fix timeout watchdog logic for high client counts
+67b66dd1e7768cbdc664884163ceba8a9dcc87fb  827145463fe2d2072b25bed1f0e648a68ff66535  2026-09-24  Auto-save experiment results
+a4aaff7958827b11bbb1b201695887032908829f  3cd74822a3448c8b7e7a98d3c52b8964ad3f0e87  2026-09-25  Add technical report on post-quantum cryptography
+d669402dfa83c276019e238919735c052655c851  74e57fdf2f631ac6b2484fe8438dcc8b94a2b32b  2026-09-25  Revise dataset issues and improve document clarity
+0059edaecb872980a11519cd7950e1f688b8ed95  99a8604d964347dbb92d2dfa510a0924df0b0671  2026-09-25  Refactor benchmarking to time-based methodology per Section V of BFT-SMaRt paper
+561866dab3cb9adfcbc818cd5453d132e0a4ef4e  75b8de04ae8e98d6f0ea390f5c2b59f3db6b94ae  2026-09-25  Add CloudLab bootstrap script for easy SSH and Java setup
+6f9ed7f20167c092dc27a58d62375c98869abf96  62a875b45ff2d1c5dfdea701461cde3c5546529e  2026-09-25  Enhance bootstrap script to automatically install Java on all replica nodes
+01fd56b76506ffb6ed5d6bd4c9bcd41f199ccd35  4daf77bda5a476804b8ac43e4737eb516a9f4557  2026-09-25  Re-enable Falcon-1024 and ML-DSA-87 for 4096B payloads
+a33e7ca152c6bcdf55591fba87be00464a1b7d8d  73b1b21fd283d4f6f8e4405e5867d35310e30436  2026-09-25  Include Falcon-1024 and ML-DSA-87 in default algos
+d85e70792b6491db57f67dcdeca6190c3beaeb2e  3094ad364b4cfe810cecf93e35721220d479a646  2026-09-29  Auto-save experiment results
+72d3ab58ea438302a9857fd1d751a39b53a82e67  838867e2a1a378fc96c4c7036d6d5ae2b0dcefe3  2026-09-29  Auto-save experiment results
+f4356d3f3fda054936275b93618f5303eb31f7cc  a1c0419fd3045b316d136bc5cccad009e9253d8d  2026-10-04  Add distributed orchestrator for 8-node CloudLab setup
+f571c57dd160dd2d22a4672418f355b537d05dff  e1bd303f9d7cf351fb6326cc9e27d8ef65856dc4  2026-10-04  Merge and add distributed orchestrator
+21d7f208a8a10d1aad01e7b23e3af163f08d7577  b397a82f147634be33d68cbff430606908697323  2026-10-04  Update distributed orchestrator parameters (90s, algorithm selection)
+a53f89177ae22df917c776536bfe298e0cfb0627  476d33fe56d8124ff56bd720e0304f27318f1987  2026-10-04  Update install_java.sh for 9 nodes
+ce53a185f8da58e604e29d6e3a13362584bb9948  a811c303aba0c852f66e2a7c364617894a833742  2026-10-04  Fix REMOTE_DIR path
+287600d9d6e627d113c9db19c097ae459b59c287  923ef064c542328e91aba9a52dd20ba604071c99  2026-10-04  Fix replica main class to ThroughputLatencyServer
+603e66e27d6a148f05ea90c050b5e3c807759e64  a403151cf99c7af0c4c9d0805b4a25254b7b2d24  2026-10-04  Update total clients to 1600 (400 per node)
+c7ddccb288b329627321c148c7e2832c4fc52a7c  5c2701b0f6a9cc509983ede692733e94d02d6902  2026-10-04  Fix SSH hang by redirecting stdin to /dev/null for nohup replica processes
+0ce7d53fbec4418872d28bfa69bfeaf8083b9b20  2f79583f8a1aa605883ddd6e1aded5f9d744510c  2026-10-04  Use Popen and ssh -f for launching replicas to prevent SSH hang
+e80b60f872cb6ca5f0989a68eb63bb6ef8828eb7  f15282543c5191b6683dcaa544efbaccc6895de0  2026-10-04  Generate hosts.config with real IPs to prevent Impossible to connect errors
+717e0cf9fd574452ce4011197d66bf8a1f761fda  0f43dbd7010ab8f8c96bfde4969061dfa7d416d5  2026-10-04  Delete currentView in kill_all so new IP addresses take effect
+b3fb19a7075f3bbf14db254f1c7d986766f5a926  5f0745ee8714bba09a5920e59fee9c5295b5bc32  2026-10-04  Wait 60s for TIME_WAIT sockets to clear
+b7350e8412fc06fffe9c8f2cac3877ae3ac30f3e  2ce317262b1e8c7270f3e710345e5eb4044f747a  2026-10-04  Add progress prints and timeout for client execution
+6f1f743dd76b0e89bc1d52545e3c26cfb9b2abd3  d4a24f4a7c2566c3816c14540b361098494f852d  2026-10-04  Fix massive thread leak when launching multiple clients in the same JVM
+c8a13903739e118bf8827ff149742ab7c6139938  286a59933744ad90dbf565c13a16af02a887d993  2026-10-04  Fix file descriptor limits
+b020eadfdc74427e8c7977f440bb8d91f86ac3ab  0263ae2355792fa457890114e64ead541eacbea2  2026-10-04  Fix cryptoProfile regex in orchestrator
+9c5f6b88f50ac3591aa1d6004ee9a977478800ff  65e5cb7a34eb2f15fed7fe6d4048273f76175ea6  2026-10-04  Fix hardcoded 'default' signature argument so clients use 'nosig' when useSignatures=0
+33ffddb4a0c0a43bd5dcc18ba1eca55796fb3ff3  248d1e193de6ad70b1bc39bdada05b06eb260345  2026-10-04  Fix NameError in run_distributed_clients call and reduce sleep to 5s
+26aba8c20dad245aaa1860400f89de0033dc229f  799f258ef8c3e8d2bf6f097d19a9a3328145faa0  2026-10-04  Fix servers crashing due to hardcoded 'default' signature setting when clients send 'nosig' payloads
+5a327c3ad415d289c14351a015a1b499ecbb5b68  7a366f3b2fed45ad9218facfa34009412d374239  2026-10-04  Fix regex to handle Infinity in parse_throughput
+69ea4d991949f92dca9c70d3dfa91142e68153a5  6f18145ff973801475cb4276fe0ddafda1456ec9  2026-10-04  Share Netty EventLoopGroup across all clients in the same JVM to improve performance
+894598b451ab7eecd75135894e05b6c743a59c31  9a692836c40c5b862312c5a561f44fd5a57081a0  2026-10-04  Increase max batch size to 2048 for 1600 clients
+754e3c809d303d06d8f9bfa41da91e988fc07dbe  81eb1c59ebb87202957387f14b4e0eefbc881047  2026-10-04  Add avg/peak CSV logging and tmux scenario sweep script
+3320a0d9f6808cd2ac362e6bd34dd3d57fa5c5a6  3f4fa118b7ef26b51bcf9ddb6aabbbe730900561  2026-10-04  Sweep: RSA, ECDSA, Falcon-512/1024, ML-DSA-44/65/87
+20810b2ccfd7c414eb7fdb9d66270c3f06c2975c  2f99ca9c510025ab1f1a41466fe2f5e10eba31a9  2026-10-04  Latency/throughput sweep: scale clients, collect client latency, fix client ID overlap, add plot script
+997eeb81e2d27701829ae068257525c51a2f044c  21dd5fe84dbb3bbfb9c4ac82a938675dad6addff  2026-10-04  Sweep: auto-push results to GitHub after each algorithm and at the end
+8089d20865c6693286585ddc5213007583259c03  1838d85adfefffffb9502a464acc1d1b4a3c598b  2026-10-04  Sweep: show client log on failure and retry failed runs once
+7af6985d7d0b76628047a97026a28716d75a796b  93212d54dcb573e69e2bc4e93ff535c218d60b70  2026-10-04  Auto-save sweep results: mode=0 algo=RSA rep=1
+2e754a1d998df2f2b2c03c4b9c6a04b92371fae3  a6af14dd974b36bb64b537a18478da1e24f4163d  2026-10-04  Auto-save sweep results: mode=0 algo=ECDSA rep=1
+678f46c4e57fbb1dd6263a8e06348033e023e5f5  77391ca60443ab767c2a0b37103f9004ad54c95a  2026-10-04  Auto-save sweep results: mode=0 algo=Falcon-512 rep=1
+587fb29b568f5ff94051136fc56b0baa065b2ab6  2d66f365f96ba0a1f369cad3c1c650b25d704492  2026-10-04  Auto-save sweep results: mode=0 algo=Falcon-1024 rep=1
+180b40b9366c48a9f7a5f6fed66c3ee6dd5b73de  2e1da19c0d800aa56b9aa52f46efa52a9f5d0aec  2026-10-04  Auto-save sweep results: mode=0 algo=ML-DSA-44 rep=1
+2718e3793d613ac523c6047918e09fdfef874e69  0e1cabe56931017498b3744282b601c3f6e3e9af  2026-10-04  Auto-save sweep results: mode=0 algo=ML-DSA-65 rep=1
+091e4b8f0749ffb8565236bd555ff3401d61f54b  334254793c12aaa5719ce751ec1b880e05fd74cc  2026-10-04  Auto-save sweep results: mode=0 algo=ML-DSA-87 rep=1
+1831c275d2e276861b58c2504687d677e2a8e1ef  02ae7b61ccb0ce8844becaeb662857e54db78aff  2026-10-04  Auto-save sweep results: mode=1 algo=RSA rep=1
+72434f2ce44bc629743ead522051ebee9db3db5b  d0e878f5c50bf80a6d0269a6ea0ca4f1d4fefd55  2026-10-04  Auto-save sweep results: mode=1 algo=ECDSA rep=1
+04217df3eb7bb0c27509f8a1d1c9772ef0e40484  3778cba08b8a17d75c5fd2a8e4e75e6642139aad  2026-10-04  Auto-save sweep results: mode=1 algo=Falcon-512 rep=1
+190592045dd1b8c7baac5c883223dabc01308138  0afd34d7ca0de3e59af7fa2b3fa793317caac219  2026-10-04  Auto-save sweep results: mode=1 algo=Falcon-1024 rep=1
+a3664dd74345a59e9a62ba5c99db24545de94e4f  9b050e0185e644f6e5c908e9ee377e02b133fdc6  2026-10-04  Auto-save sweep results: mode=1 algo=ML-DSA-44 rep=1
+5ff8d963e1d11ddd10af0fd8f44be3091de17fc9  f4c2d5648e014b55afff50baefafdd47b8d855db  2026-10-04  Auto-save sweep results: mode=1 algo=ML-DSA-65 rep=1
+707fb69e03c181607503acc8c2ac18d308280a2e  6f96f645dc1135b41e41150979a180c0d4ba0e17  2026-10-04  Auto-save sweep results: mode=1 algo=ML-DSA-87 rep=1
+608a20c76425b41d53e023ee24cc7e4478e7ed92  9c2db4148223caf91626823f3063c70b4e1c980a  2026-10-04  Auto-save sweep results: final (plots)
+cdc44ab63cd3094bb10c5b54ec6f29227deec0dd  c8d5062da0820b0f898e5477f5402d2eb50ec080  2026-10-08  Monitor CPU and network on all nodes per run; add resource columns to CSV
+fb42576e4408eb60790d352478c8718d06845b78  97b0fe262f38ff03d5f34403e9bc2e1cdf40bd18  2026-10-08  Keep old-format results CSV aside instead of mixing columns
+767e5d3213f2bc993258fad5d7c24776ac802fd0  044576505aa09652140c87f3fb521bbab76729c0  2026-10-12  Auto-save sweep results: mode=0 algo=RSA rep=1
+645aff127e9cc2456a4c1767fde449dc13a764e7  496b5415ecc3627138a8bcb2a93f9c019a31377d  2026-10-12  Auto-save sweep results: mode=0 algo=ECDSA rep=1
+e3171154cf313fefb8d07e00f8f98dac3cb11220  93202b9ee43b3ab2ae8c0c0fd7552a1c2c524a09  2026-10-12  Auto-save sweep results: mode=0 algo=Falcon-512 rep=1
+781637fb02c1e9b1edad54f2331b9164fbd6ab1e  7dccb62f09724f868b6a3c123cf5a66a9699fccc  2026-10-12  Auto-save sweep results: mode=0 algo=Falcon-1024 rep=1
+c7c4c555171313c7a8a67985d94f92cbe0751e94  c997dccb9ce914bc62e007caa3387c20b3b910bb  2026-10-12  Auto-save sweep results: mode=0 algo=ML-DSA-44 rep=1
+b019db7af41ed0182e1eaa47a958a6d527640ffb  62c18c6376d6180b95fbabfb761fb473749667bf  2026-10-12  Auto-save sweep results: mode=0 algo=ML-DSA-65 rep=1
+f586efed075bbb25c1335b93763761b6dd2d5ceb  9a4a5322305d3fa2c149b33537710da8042dda41  2026-10-12  Auto-save sweep results: mode=0 algo=ML-DSA-87 rep=1
+9487494a5cac8f3647531c99ebd52828ffc6f9c0  5b33c1df93a80f9499f4dbab49b4dbdc304bf58b  2026-10-12  Auto-save sweep results: mode=1 algo=RSA rep=1
+66955f84c90583f9ca87524add3803b32e95c8e6  bc853a2ed25ff32868304025caa7bb98851550cf  2026-10-12  Auto-save sweep results: mode=1 algo=ECDSA rep=1
+4b5f21214ccba81a05a2c1cae01a3a41dbd058a5  587cbc3f1225b90017b82a2766b9024dfca499c0  2026-10-12  Auto-save sweep results: mode=1 algo=Falcon-512 rep=1
+25250e24c63125efa7c04fd1565ef820205b3674  febdcbae6f3d3ca63fdd1806e59e9354c03a0b70  2026-10-12  Auto-save sweep results: mode=1 algo=Falcon-1024 rep=1
+89a313e4d095bbb77a138b80add49e65d7798fac  1d6ca917ad8bbe87647cee118e7fb54299f5adb6  2026-10-12  Auto-save sweep results: mode=1 algo=ML-DSA-44 rep=1
+3ea7229d958aa7b57fbf2ae85bbe6953af610083  f7b535facc8302286d3fda4841f377bca4453ee4  2026-10-12  Auto-save sweep results: mode=1 algo=ML-DSA-65 rep=1
+91ae5d05c7068bb24194b220fcd56f5257b3d2b5  736f083903a0792a7e3477906106c97c03b1a862  2026-10-12  Auto-save sweep results: mode=1 algo=ML-DSA-87 rep=1
+5c8c9f786dc7faf566d2cb580b4aa592159d9338  b66ae055900fffaa10f4bd1c24cc9f6ee00d0eb1  2026-10-12  Auto-save sweep results: final (plots)
+8f5b003a5b15797ccd852d25208da557e7f160a5  13a6788defe79823e4ac6ea0763db377cb1fa2e9  2026-10-12  Add publication-ready plots (PDF and PNG) for latency, throughput, bandwidth and tail latency
+a4cb9196bb3f1218f1a3321f80745a4041b8d105  bc50ac528e94c930d9aa8b0bc2f43a5c63b72e42  2026-10-12  Add CPU utilization comparison and scaling figures for Zero-Trust mode
+7fceee1688045fd670f84b1ca5ee03f31d481b8e  24132082e4e5a39db49b329be922ee7637274239  2026-10-12  Add normalized CPU Cost per kops and CPU vs Throughput curve for Zero-Trust
+095fbf8ea731484cece4d58990b7204e93142d95  73e0742ce958a8884c37a3c95db83d2305ad8518  2026-10-12  Enable per-core CPU sampling (cpu0..cpu39) and support Mode 2 in sweep
+f6c91fbe9d8e6d9eb3a0b805556c845fbb7965da  de9a002ab701556f3091c42e94236571a9a86e6c  2026-10-12  Auto-save sweep results: mode=0 algo=RSA rep=1
+5b4eb16ecec7d1e5dab79e62a819abbf4973b503  8f8a705901b44c96ed5afe5083cf38d7e786f6b5  2026-10-12  Auto-save sweep results: mode=0 algo=ECDSA rep=1
+1606871d4cbc1d714712cf66cd9f743c71f8a497  7e3296a6ad333303d3e35471a638486e3cec12b3  2026-10-12  Auto-save sweep results: mode=0 algo=Falcon-512 rep=1
+c3ec4d6a1f89cfafd640751d66a8b36a64edbcf2  802fb0a149a972a916ee586587a6eb51d7a51b42  2026-10-12  Auto-save sweep results: mode=0 algo=Falcon-1024 rep=1
+bbec69815c8dbc1cd3003c35573d9799de6ca734  149351d09c899e8f71a15d1f191fb5939ae03012  2026-10-12  Auto-save sweep results: mode=0 algo=ML-DSA-44 rep=1
+0730fd1ac134660174657bfac477d0788fe7af26  60fa2ad65a08eb21ccbeb166476ed6367c09f2b1  2026-10-12  Auto-save sweep results: mode=0 algo=ML-DSA-65 rep=1
+2df02e6b67efe0ae643e9e62f2793c25b6cf84c0  12869bf4e7e5e6661d9f64af21ab7fe13bb2ad2f  2026-10-12  Auto-save sweep results: mode=0 algo=ML-DSA-87 rep=1
+2030f7dab18e6391aba5355bf37d0b1b941511c4  a7b0f4d8891ce34b389eea588396f303594c0fae  2026-10-12  Auto-save sweep results: mode=1 algo=RSA rep=1
+b6395b42c6b609577a2a7321c3a05b4b5b02a5db  ddc1dc394bb5941b7ff6f22a1179aa4eb321121b  2026-10-12  Auto-save sweep results: mode=1 algo=ECDSA rep=1
+ed38eac839e9508f592c0b7dac93645f2942a266  0a0f891c56bab95efcc936249a94657af8dbdaee  2026-10-12  Auto-save sweep results: mode=1 algo=Falcon-512 rep=1
+05370afa4eaae875489d8017cfd7180d7a1ed2a9  742eeb1f182cca44017de8a26a5fd4ed1f7934d5  2026-10-12  Auto-save sweep results: mode=1 algo=Falcon-1024 rep=1
+907da14a48f7409518e9a886ea5cb9df9900fdc2  7d88dd163342cbf7e6c45ecca6adc23c89c2bb97  2026-10-12  Auto-save sweep results: mode=1 algo=ML-DSA-44 rep=1
+4ba90293ae12319203d024e601eb6ebad61289d2  e2e8c5e0ea88541f786c132253383c7cdbfd5885  2026-10-12  Auto-save sweep results: mode=1 algo=ML-DSA-65 rep=1
+16aab6b0afc3c7185a7bb8adefc64311aa614a95  6eedefa437f5aba5fd71444edfaede62ead0525b  2026-10-12  Auto-save sweep results: mode=1 algo=ML-DSA-87 rep=1
+a2e4d5ff589b7e5aa44f0c5050f5d8f25b4f04a9  52801e707813b403c896a622dfac926e3f591d95  2026-10-12  Auto-save sweep results: mode=2 algo=RSA rep=1
+cab9cacb006acfb337b621357a9ebbefab6848c4  a40a383ed9d8797c6ac049f032ce9a4426af8bd5  2026-10-12  Auto-save sweep results: mode=2 algo=ECDSA rep=1
+3e37eeb6d9edf5c907394eb5f2e91b0ea0416341  9fbb81c1cac562826219679cbed3637c94754d78  2026-10-12  Auto-save sweep results: mode=2 algo=Falcon-512 rep=1
+1f4f3bbddf2b2505d3d272fb165435e0c955781c  d99ade62f9166f9d1a4a452336ca779db741c0e4  2026-10-12  Auto-save sweep results: mode=2 algo=Falcon-1024 rep=1
+6281a340675cf8eb4ecc676a641cee6175b451d3  77c266dc7c772ac09c5cb9bff396368477e2e855  2026-10-12  Save-results-sweep
+1f31c35f7c7da362d5f0c597a91feb0d6c70fa7e  57899ff0cbb9a6fc9c05cbb1acec3409abbda58b  2026-10-12  Fix Mode 2 replica sign_arg to nosig and configure run_scenarios for Mode 2
+fddeace0546bd62104aec45a96fe1f7522855d00  8c054fcfcbe133762984554730967753705c2bad  2026-10-12  Auto-save sweep results: mode=2 algo=RSA rep=1
+416f08c0887e78aca0237523aa95ea867bcb0698  814b14f36096a5b52bd84e85274cd108e6092739  2026-10-12  Auto-save sweep results: mode=2 algo=ECDSA rep=1
+7620ded9ef03cccae7b42d5f7501501b5c61f7d6  5ab944eae13e71907499f2207414c5f110d7062e  2026-10-12  Auto-save sweep results: mode=2 algo=Falcon-512 rep=1
+b98b1b4e9cf40502b3ceac26e32e1a6b4ad1bc1a  599cec2c7ae4f738f44e41d29c1f1ea4d0fd1b2e  2026-10-12  Auto-save sweep results: mode=2 algo=Falcon-1024 rep=1
+f1224a67efbd4097ef0bb58f6f07a956d3635b94  ed467f7f868763cd01d903679b1d1156e4056651  2026-10-12  Auto-save sweep results: mode=2 algo=ML-DSA-44 rep=1
+3029d79c4e576c54febbd904ee3dcda22369f0ae  c70bce44b44a93b6b57cc80473bfae5f4fab7311  2026-10-12  Auto-save sweep results: mode=2 algo=ML-DSA-65 rep=1
+09e98d84f466aa5ab342135d4197c47f7dcb08e2  7b3ecc0585b0d5d7cbf8f53b54050ac6325ec9bf  2026-10-12  Auto-save sweep results: mode=2 algo=ML-DSA-87 rep=1
+f3b5bdb1c3e44175ba775ec2cc76d75651f9a87d  cbc3f1d65d5e818765da752c38b66f16b13eb686  2026-10-12  Auto-save sweep results: final (plots)
+8e60f8b52c214576324f1e0d3694a8019ff33634  b70cf763fe38da39310cbb5845713ff626f34db1  2026-10-16  Update publication figures with Mode 2 and 3-mode comparison
+1d1e48afe86b083275655e6353ce8f5215d4d871  9e129669766453de4e4fa55bbc4bf74edcac0a3b  2026-10-16  Add publication network usage vs throughput plots
+e69b930aca3134ca8f9492c3caa72f14e7d210ed  e4e0b8dfba00e454c9655ab1aeb09de04a010121  2026-10-27  Add cryptographic decoupling and view change benchmarks (m400 node)
+7896284f9a7f8436f7f398073597fd43308724f2  5cc288943ef8cbcbbd6921c8748b4e1e814bd7d6  2026-10-27  docs: adicionar analise de discrepancia arquitetural x86 vs ARM e ponderacoes metodologicas no relatorio m400
+1020bd9c3cc998b17a054c12fb0cea54de378ab2  e81c7aa4f29ce153375cbd8abda7a8d156575ee9  2026-10-27  Fix formatting of algorithm results table
+6dcb278282051a5fe259feeebea7bba9726e942f  6c017192e3465baf8845682ac1e57193c068b86c  2026-10-27  Update relatorio_experimentos_m400_pqc_bft.md
+dcd94770d1a5fa68f99203035276e27deb310975  fe27a3223a27a2975d92df9f97a1a4fbb9ef0203  2026-10-29  Auto-save cluster sweep: N=4 mode=0 algo=RSA
+db15cb63c1d4c403c42f28ae05800175d60f604f  932d293f9c6ef9fc6e779224f0b733622ac4dfda  2026-10-29  Auto-save cluster sweep: N=4 mode=0 algo=ECDSA
+5175ed7ccc44cfd2881f58ed213d0fc6275d27c5  0ffc4fcfe7c76033889cdd6cb67dfb04d6f9fe81  2026-10-29  Auto-save cluster sweep: N=4 mode=0 algo=Falcon-512
+5530e492ac3ea5ac9a283056f8fc768887bb2346  c570f29e0c881930e01be0d10d55d0b596744ded  2026-10-29  Auto-save cluster sweep: N=4 mode=0 algo=Falcon-1024
+f48fa7be3795190523c07db19ea794dc308cfa60  a59b9f76bdaf78060524eb805d14a06030b62057  2026-10-29  Auto-save cluster sweep: N=4 mode=0 algo=ML-DSA-44
+a26a8a51ccd25182701d56aa994268686044dc2d  b03b8acb881f3f1df120132081c8807ea7edbc08  2026-10-29  Auto-save cluster sweep: N=4 mode=0 algo=ML-DSA-65
+4829c5d0e51690d1cee6fff16b5dc24f66ed2733  2ee8c5f24278b01a036fb6331cab1ec671ba3a6a  2026-10-29  Auto-save cluster sweep: N=4 mode=0 algo=ML-DSA-87
+738c27607014adfbf889e09a3a35612a97955270  471321e68928429d4429f9b6dccccd6c83894227  2026-10-29  Auto-save cluster sweep: N=4 mode=1 algo=RSA
+25dd9662dad518cf44b396680bcd9a66ff4d2de3  9a94cd61e8c3b980edebdc7b59b796f67978c497  2026-10-29  Auto-save cluster sweep: N=4 mode=1 algo=ECDSA
+369bacd17c1b78240b7eb93d4ec0f8aa584c6d7a  981d5ee3fddb2d7375a4091f6bfe007ea5386056  2026-10-29  Auto-save cluster sweep: N=4 mode=1 algo=Falcon-512
+d6fb125cdc1794d7d0ece7d217d1b74fb5d872b5  1f9d8b35116d95ade073c23a7410020ebd525d58  2026-10-29  Auto-save cluster sweep: N=4 mode=1 algo=Falcon-1024
+f7affd1a4da7117b1d6d59abfd84e481f3ae3269  2335a74dfd24929f7225c8c1d82c71036fecb605  2026-10-29  Auto-save cluster sweep: N=4 mode=1 algo=ML-DSA-44
+03537ff34bfe1c52d69165250dc92939cb415404  81c0dd1b38bf17eca20470537434995c7a8113ad  2026-10-29  Auto-save cluster sweep: N=4 mode=1 algo=ML-DSA-65
+146833daedac5572480be8ffeeacb7319e0b58d5  5354555ea9dd4e3c038f29f56083a7b80a702d77  2026-10-29  Auto-save cluster sweep: N=4 mode=1 algo=ML-DSA-87
+8093b13ffce9808b8bb67e18a8f9548aeadf12c3  815cff835d9abec6b021f6194339a97566240230  2026-10-29  Auto-save cluster sweep: N=4 mode=2 algo=RSA
+9a537b81c3be272c474b4ea8275ec40a4ef0c931  fc45de8b2719b93adc4e42e3fb8f8fcb7a1755a6  2026-10-29  Auto-save cluster sweep: N=4 mode=2 algo=ECDSA
+d48d7bfe02db438baf7c05ba1f8eb1b67deeae74  120eec432b10ace9ac017ed7867a480bdbb52c1c  2026-10-29  Auto-save cluster sweep: N=4 mode=2 algo=Falcon-512
+5a4ee096e745ade080561ae9b60b89a7e8e0c4ae  f38d2fd8c3f2c04edb2ab10f60d690d70840fdbe  2026-10-29  Auto-save cluster sweep: N=4 mode=2 algo=Falcon-1024
+d28af014e28ee1fe318a73ed074c40dcfa907aec  f44d7f8df2bd03d2335cc96bbf8730c130f05c59  2026-10-29  Auto-save cluster sweep: N=4 mode=2 algo=ML-DSA-44
+18e6e8cf042e49b18bd0929e5bf9f6cc52f8021c  61ee80ff31ff99007fe7ef0ac3e11209c6568b54  2026-10-29  Auto-save cluster sweep: N=4 mode=2 algo=ML-DSA-65
+0fd9be5bfec9fa64124dc05dd27619bf5583663c  89a7cc9b0b2e12b18e2e8f5b725dd0ef22343707  2026-10-29  Auto-save cluster sweep: N=4 mode=2 algo=ML-DSA-87
+e3d67e11a9bd89bf8f445e443b9cc036be9d1ba8  c108ada56acbae5e0cc872efe2d69659339cd082  2026-10-29  Auto-save cluster sweep: N=7 mode=0 algo=RSA
+dc43d93a23ce066fa42f90e913166ced3ed7b946  45a4204315df90d445db27c7d675092d8042b793  2026-10-29  Auto-save cluster sweep: N=7 mode=0 algo=ECDSA
+94aedc60cfcb9f870d9427c996e9121b467d4de0  79d7205945ff1459a7c28897a5d56009b3ca3b1c  2026-10-29  Auto-save cluster sweep: N=7 mode=0 algo=Falcon-512
+9901fa01c812f7c865c84645ccbfc0d126a8be48  aad921023e4370b707ed2da7638370357bb923f7  2026-10-29  Auto-save cluster sweep: N=7 mode=0 algo=Falcon-1024
+e130486c065b83adbc87c9b8d32061d49bd6fb4a  28c6b4250abbd2172ffb4fc485c18aa1f24038ca  2026-10-29  Auto-save cluster sweep: N=7 mode=0 algo=ML-DSA-44
+a5560e50de9c5452fe1d5870a60f672bb71b9905  5190b731ff36e75310fddaa29dc9d7fc88407281  2026-10-29  Auto-save cluster sweep: N=7 mode=0 algo=ML-DSA-65
+22be4024b382629a1bdb1e4f7de58ee8f62c7d17  1e4b4bfff695e64c3fb08531309eeb8a0d1d5a97  2026-10-29  Auto-save cluster sweep: N=7 mode=0 algo=ML-DSA-87
+c85e8887f84723689aa6eab47320b147d63f58f4  c2418673982d638a0dfee24270cfffd4a59dd0f4  2026-10-29  Auto-save cluster sweep: N=7 mode=1 algo=RSA
+f6fd0d15f0dfab06dd2a0cd2fcc5867d9ba987a7  61c0a2b59c369ffa656820f94e8f831868514944  2026-10-29  Auto-save cluster sweep: N=7 mode=1 algo=ECDSA
+8ab8b21ad7ac742ec9489b361ac920cba8ab04a1  0e9986686585b7dcca2869b7b97ade345d6e10d7  2026-10-29  Auto-save cluster sweep: N=7 mode=1 algo=Falcon-512
+fcfcf18744925ba17505d858328c33a03f299e31  32effd77f274c08f897a051831419558fa744f28  2026-10-29  Auto-save cluster sweep: N=7 mode=1 algo=Falcon-1024
+a8a7b7db9a5d5d2d4f14225d5a7a743b5bad021b  d5b55cfdfcc757450785ca06df0f1748c5a293ff  2026-10-29  Auto-save cluster sweep: N=7 mode=1 algo=ML-DSA-44
+44fe75942f19631a3fe6c8dd4e8981094c27bcdd  dc3298256b08974da601487a60070e317b57d80d  2026-10-29  Auto-save cluster sweep: N=7 mode=1 algo=ML-DSA-65
+449ce08fd91761cf0fa265759f21a11a3da04eb8  663e7761f6c05248c81eea924f7ae7fed415a3d5  2026-10-29  Auto-save cluster sweep: N=7 mode=1 algo=ML-DSA-87
+d2abc45000f8e1d993816ad9aae7bcfafc2d336c  4d8c9b107066f273c7b24932659529cd4af18d8e  2026-10-29  Auto-save cluster sweep: N=7 mode=2 algo=RSA
+1343115e1504cb0098ae029efb525631817d2b07  7ff6fd69139c89d4d5bbcfac11d95dce1f1b5e9a  2026-10-29  Auto-save cluster sweep: N=7 mode=2 algo=ECDSA
+4259a5796901a9dffdc73411b83204d88675e35c  72760389fc2b3f7937b87719deef01540e8a77a8  2026-10-29  Auto-save cluster sweep: N=7 mode=2 algo=Falcon-512
+da1a0fa737d7c5e7cae707420386f40f058f85b3  c269c13e025f6bf55a8c8f9c15e70b78e1dd6450  2026-10-29  Auto-save cluster sweep: N=7 mode=2 algo=Falcon-1024
+bc3b9c7748626154052d38066faef6b67e107fc9  70f687429cfa215187cb5c959a76b5a68e958b3d  2026-10-29  Auto-save cluster sweep: N=7 mode=2 algo=ML-DSA-44
+edc3ae00e91eb0fe972c91d31c0f900c8df80cbf  6d20008ab17ba9b863f52e18d63335e5b5a69c66  2026-10-29  Auto-save cluster sweep: N=7 mode=2 algo=ML-DSA-65
+7a40ced973c910d0d9ba10d534532a5bf4601f3c  076353ad3c5453951d521c7493b07b8d030d45f3  2026-10-29  Auto-save cluster sweep: N=7 mode=2 algo=ML-DSA-87
+c26af10fa21c31055a2148f538f285ff0b8c022e  8a1678d7cf805462827a2d8d059a0330dfdfc895  2026-10-29  Auto-save cluster sweep: N=10 mode=0 algo=RSA
+38c94e2b05fa4f0e8bccd663f9c9c44f729ea6dc  8d2f6df98efc2fda44f74dd6c61249c2c65dfac6  2026-10-29  Auto-save cluster sweep: N=10 mode=0 algo=ECDSA
+c1f9c37ae03983168ddbf08c47fed79a70fd3c3d  e0405ba3259f59c0ae2b7a7b86c33b44e7d221ed  2026-10-29  Auto-save cluster sweep: N=10 mode=0 algo=Falcon-512
+85e058954700e74ea4e54f56e257249011731888  bc8ac155838764d7ccf2f6021570799082a7b307  2026-10-29  Auto-save cluster sweep: N=10 mode=0 algo=Falcon-1024
+ed3a0eeecb6432d44cd482d19cb6db8892b1126e  f7f45ce74510a03d4f39d5b33367686927feaeea  2026-10-29  Auto-save cluster sweep: N=10 mode=0 algo=ML-DSA-44
+36ff9d08813d16a877e03e5932e6385e27576001  6cfdcbaed9c47a7843820c18b985a7526149abeb  2026-10-29  Auto-save cluster sweep: N=10 mode=0 algo=ML-DSA-65
+bdb65fc6ec49130d615ac82f99589f3bf8b981c0  abe7adbe6c4047d897e093ff3b22ce3343d7c80e  2026-10-29  Auto-save cluster sweep: N=10 mode=0 algo=ML-DSA-87
+2fe641a1817f5b884fba89335c8bafc0f92a439c  56e0c88b2703faca9dc91db54abde69f34a2c13a  2026-10-29  Auto-save cluster sweep: N=10 mode=1 algo=RSA
+4cd746565f183419ae78adbcf9a72694875f93e7  2d91ca096a41766b7b5934c253ad82c1a88c1a10  2026-10-29  Auto-save cluster sweep: N=10 mode=1 algo=ECDSA
+dec99a573457976bc2ca440a951f9edd124279dd  555d6f61a0c60a35cf64986e5413c21925d78e3a  2026-10-29  Auto-save cluster sweep: N=10 mode=1 algo=Falcon-512
+2e406d522ed68dc1bd5f03adeabbc5b214a9fd6d  e72da6c01ddf8645bb4c1313594520fd5602086f  2026-10-29  Auto-save cluster sweep: N=10 mode=1 algo=Falcon-1024
+77173dd6939db21cc8f484bc4284f96376e024bf  d268990479cb29088484f21be217fd5a22954637  2026-10-29  Auto-save cluster sweep: N=10 mode=1 algo=ML-DSA-44
+051c342c45e7ce8aa1b8465eea94cfa6d6652fc9  4aa703c05a07cbdcf1abbb7aaad767f4b433827e  2026-10-29  Auto-save cluster sweep: N=10 mode=1 algo=ML-DSA-65
+3c98e3751b430fa72b4388efc20a4d3679b30ae5  1aa76ce8b86397e5d2db9f8f83ef7dd4e45e1aa9  2026-10-29  Auto-save cluster sweep: N=10 mode=1 algo=ML-DSA-87
+f7181fa529e96f09862077675af7079cc0957ec1  4f7e896db0dce76f5a48d40d78df7bf3835aeb9b  2026-10-29  Auto-save cluster sweep: N=10 mode=2 algo=RSA
+0b14a464b1d3a1b4f4d047a52e3e8f124862f1d5  c494053c8cc325c3b6da59c9d8869f76fdebf8ce  2026-10-29  Auto-save cluster sweep: N=10 mode=2 algo=ECDSA
+bb45750907ce898d3699ce6ba71056de2b9e9731  2ee2b2651b94e7882eb2bcd7c7af86138cc0cd63  2026-10-29  Auto-save cluster sweep: N=10 mode=2 algo=Falcon-512
+5b46a2f800287cf47c83f8aa309ac82209e7d3d8  1c4039ee72d529e937c63895888755b683860976  2026-10-29  Auto-save cluster sweep: N=10 mode=2 algo=Falcon-1024
+2a9468c2f94a460b0168a8b607b377973960310c  3023c4c9b121b8ce3bc797bf065505477179b38f  2026-10-29  Auto-save cluster sweep: N=10 mode=2 algo=ML-DSA-44
+5e72c48bf385e14ab7d9efd9fbf21d4f43f4d6ab  aeed1d288c0315a2d17ad754e1c302595f18f7c0  2026-10-29  Auto-save cluster sweep: N=10 mode=2 algo=ML-DSA-65
+ac6478b899f30c73d9175d3a466df4dd77c1bb0b  671684df6aebc1943cfe4896b8eb9f359d953b44  2026-10-29  Auto-save cluster sweep: N=10 mode=2 algo=ML-DSA-87
+617a22b23d1bb29a39695d64860a962b9e3261a3  853289d0ca446e346f0fd707223c7078d12c3a21  2026-10-29  Auto-save cluster sweep: final cluster scale sweep
+c861854be9510594ee8f4c7d3f733deacd213d95  c44428bf585940f83c118ccb9ae9791f4520b0a1  2026-10-29  save remote state
+4db3db86a31722e17f2d626d9603e31477896e2b  efb9f2a453216ca6e58195e165d9063abc049304  2026-10-29  cloudlab: update nodes.json to 14 replicas and bound orchestrator limits
+25dfb1a3ef33cb5a427c6b0994d1b1a842d5f105  053db3dbe008cdc58e0dd3a3c9d1b7d5c6cf19de  2026-10-29  benchmarks: expand multi-thread verification benchmark up to 40 threads
+218aee08f68db10abec7e865aa19bc8204432680  beba26a7074eca6817f60d015f9021943d511d4c  2026-10-29  benchmarks: add ECDSA-BC (secp256k1) to ViewChangeCryptoBenchmark
+cb32724b265b2255ec28f8865d44ad10fb9d913b  1cbe2682dc90f304c1541d81cbd9a7d167ba1eed  2026-10-29  benchmarks: add ECDSA-BC (secp256k1) to all 4 microbenchmarks
+1e568fb637c9dfe99f5e2cf81eff2d08efafdad0  51581a8d88a1bab590c1c7bef98d1d0f0655fc13  2026-10-29  docs: adicionar relatorio experimental completo do cluster Xeon c220g5
+f3d6dcdd89d7dde2a0454660ec31d39a7bcebeab  45c63d6dfd6d553dd5a65c8c2de0b45260570fd9  2026-10-29  cloudlab: add cluster scalability sweep script (Option B: N=4,7,10 across modes 0,1,2)
+b713d39ab553999ca678f4e7f9e35f766c6b4efd  e47d285cda293ebae068938d63b8f1bc0ffe2daa  2026-10-29  cloudlab: salvar resultados finais completos da varredura de cluster (Option B: N=4,7,10 nos Modos 0,1,2)
+a85d23f49c6e5728026d28f7a44bcd15b423a5a3  09bc0a590b69a3630206ab8767820b7be386f6ad  2026-10-29  plots: normalize CSV with committee size n and add cluster scalability by n plot (N=4,7,10)
+433ba94deb82493f1faa600167f2028c2af97c84  76c507446426cc0feb10889111afa95571450ffb  2026-10-29  benchmarks: add SLH-DSA (SPHINCS+ sha2-128s and sha2-128f) to CPU benchmark
+1d5be03e73f9e3ad30b982b45fcdafb8fe2679d6  743266cc313b671cea63462782ae6e34115b4c1c  2026-10-29  feat(benchmarks): add SLH-DSA microbenchmarks, live fault-injection failover results and N=7 saturation sweep
+cf7b95cf460fe6d2e1f50e1429abcb8eaa77aba8  2ff199c1ca53bef19219eabf773baf895b84db69  2026-10-29  merge origin/master
+86065ab33665b1e3588c4ab16581d620fdd44fb6  f445786e8ff7c346e81e8a89f1d7b10fba697631  2026-10-29  data: finalize normalized latency_throughput.csv and update all 10 academic figures with N=7 knee sweep
+6e5394a9743867eebdc1a03c1fb75d0bc4f2941a  552e9525eb55afea1c52757e68007a247351c81b  2026-11-10  docs(tcc): add TCC II monograph sources and rerun plan
+96434762740b7dfc8fc65ee6fb204fd09785ab48  3f5548cfef483e5404e33513da861ead89baf624  2026-11-11  feat(rerun): key cache, batch stats, revised M3 and C4 for the CloudLab rerun
+2dbe298a34ce3f20d0c4805b73a608b21d0e569c  37e5fc1a6f7ae19d9049712c858b7a622525c89f  2026-11-11  Rerun preflight: smoke test, cluster check, no-cache control
+49d41d78502005aa6939137e0d6990e14b482b22  69949974011f1fbc1c3f3d0eedb995e3c4e29f9e  2026-11-11  Auto-save sweep results: mode=1 algo=RSA rep=1
+1690f693d38eb19b39e89133fbbd108e4c6cf377  9a085afe4b3c9e1c9b7265788bcdbfeb896bba15  2026-11-11  Auto-save sweep results: mode=1 algo=ECDSA rep=1
+29ec23ea33fb7ff15af02df03f59bfea21042f93  356911d6104aab76bf71a2de4b2fae080db950d7  2026-11-11  Auto-save sweep results: mode=1 algo=Falcon-512 rep=1
+5e56d1fcfd593148c0285b6636ab86d8c0cbc0d9  2efc44db3f97f3117695e2e5f88dd864c5006629  2026-11-11  Auto-save sweep results: mode=1 algo=Falcon-1024 rep=1
+eafd4c2a8e8adc0d06b319ea804a21a58185278d  58c31452cef7689e4c4b546cd1534db6be4f8bd7  2026-11-11  Auto-save sweep results: mode=1 algo=ML-DSA-44 rep=1
+a4d97a60ae7cbf8832f43660435d5ebc015d4813  c444199313a9c661d78175c14904eca1e6531cc1  2026-11-11  Auto-save sweep results: mode=1 algo=ML-DSA-65 rep=1
+9ef5fcca80e17c6e84629adef0ae88b7bcac3611  16c9a703edd750536a5570cccab6e4a007db60ca  2026-11-11  Auto-save sweep results: mode=1 algo=ML-DSA-87 rep=1
+807f6725b3e2eeb0173a28ddc5bfc2d4a3c2496b  bf0fcb0f3c3250924b2a9110a8a565a5164039c4  2026-11-11  Auto-save sweep results: final (plots)
+758400bb1e86df05819563ac6e0d7ed2ffab0fc6  f877ed7fd8924897cbb3899db863c57354e3e00c  2026-11-11  M1-M4 raw output (rerun 2026-11-11)
+fcadcbb1c3f657745047d3602d149682067f7aa8  bcb5d10299fa9941cfba4b79134097070fce2843  2026-11-11  Auto-save sweep results: mode=1 algo=RSA rep=1
+4d342e8781ced689c1603a6b318c889030c0207d  9c0e633e7bc6a80e4228de3c062fb03ae62fb1ca  2026-11-11  Auto-save sweep results: mode=1 algo=ECDSA rep=1
+9faf093e0e3508c6d2c805379ad0afc8199f3eb0  c6972da36b6fc9c8726e35f9b724692205ce915e  2026-11-11  Auto-save sweep results: mode=1 algo=Falcon-512 rep=1
+c91331ca5591c06b26d535fa2b8f947cc972c985  49c4bd72e8960838f351a351b405145b677c108e  2026-11-11  Auto-save sweep results: mode=1 algo=Falcon-1024 rep=1
+868afb415da52a9ed0e6ed48b7bc8eaf2354511d  78f7742e8517efdbeded5e9c68f17e7f64a6bbdb  2026-11-11  Auto-save sweep results: mode=1 algo=ML-DSA-44 rep=1
+54be8006438b2f26c7b6bc9afc0bec4c28e942d1  d7901ce32b9fe3f7b520ca3401321fb61e3d6f30  2026-11-11  Auto-save sweep results: mode=1 algo=ML-DSA-65 rep=1
+0db304362efe022c663d0e30a170dff3cc6995ce  aadb4a177f5f5433c319e72c8242a6ab9db640fb  2026-11-11  Auto-save sweep results: mode=1 algo=ML-DSA-87 rep=1
+e066ca85f77c0b330b51802eb012aa69c2eeb417  0ba9780408f52d11fdd59002362f2850f1e7f232  2026-11-11  Auto-save sweep results: final (plots)
+4f5ef87aff4e6571885141912bd62891a687143f  8b297b9b0c825d5354744f3c29889464a0ec79df  2026-11-11  Auto-save sweep results: mode=0 algo=RSA rep=1
+d4e6e2c6b44f8abc63ac685ae75f59727caa2ed4  3517c03647db5fe44c50458bdc6381c1a3c5aeea  2026-11-11  Auto-save sweep results: mode=0 algo=ECDSA rep=1
+33130d043460743d6058fd755e0497bdc74bdf1e  b4e63f5cfe0813eb826103235b47ce7b463f5a5a  2026-11-11  Auto-save sweep results: mode=0 algo=Falcon-512 rep=1
+bcab98411005f0ad62e75a4782df8e6152f51641  142d9fae6df65282858bdb1cbfaa34388a84f0ee  2026-11-11  Auto-save sweep results: mode=0 algo=Falcon-1024 rep=1
+76aa51ff336ed9c32233c20940a82814d7397cc3  e4f5599ef71895678e08c4bcbfbcc2ce6a5a1cb8  2026-11-11  Auto-save sweep results: mode=0 algo=ML-DSA-44 rep=1
+cec32dd10492a5ce41fe0e1193494b587d2d6479  0979ec91f28a8526e3e4f971da924ff422099e85  2026-11-11  Auto-save sweep results: mode=0 algo=ML-DSA-65 rep=1
+5246b5d02840fbf36f2ab986198f607c9bdf51c5  438114f4da9e07ca4293fcbf2b2d4d595ef5e96b  2026-11-11  Auto-save sweep results: mode=0 algo=ML-DSA-87 rep=1
+4a056706686975f291c11e909615a1b09700cb2f  1cdd96fb85d2e0d9d31e54ff6bf2c6c202eac25b  2026-11-11  Auto-save sweep results: mode=2 algo=RSA rep=1
+2a3cec2dc03d4189009fc84ce090752edfeefb92  45f60bc48b6b3868b2ec0caa43c330d7220b86ea  2026-11-11  Auto-save sweep results: mode=2 algo=ECDSA rep=1
+b2ee5a46010454d63be09a02982173bc63f3c7e7  14a237fa581e368754f51a615143f4a675ab14f0  2026-11-11  Auto-save sweep results: mode=2 algo=Falcon-512 rep=1
+c5eb281401f92d1a8be2a0c0b3e710979a45034a  85516cf36df1004ca0670c2763203ff96992d449  2026-11-11  Auto-save sweep results: mode=2 algo=Falcon-1024 rep=1
+7153ca6e3fca18275dabd8eba71ec0e00e7fde45  7647a3b28e7969924ac4d27f4819b5b5b1c0fed5  2026-11-11  Auto-save sweep results: mode=2 algo=ML-DSA-44 rep=1
+9189074fb87289242697666b3712e9466e4b8e8b  347b8a618de77adda1d7db69b31deb5bb28379cc  2026-11-11  Auto-save sweep results: mode=2 algo=ML-DSA-65 rep=1
+709093d7d20cdfb662c3278f46fe3bf04d834c9c  4f7b7657a48fe75bd7dfe20e7eca3153626f91be  2026-11-11  Auto-save sweep results: mode=2 algo=ML-DSA-87 rep=1
+29f237a604457b5acd236133bf7511011590c79d  837dea6cda4e337101e373530b0a2ac555bff75d  2026-11-11  Auto-save sweep results: final (plots)
+d28c59a5950265fb49bc61830031aa44c62d863c  b15242c711305eb07db6bcf34519a03574d397d4  2026-11-11  Auto-save sweep results: mode=0 algo=Falcon-512 rep=1
+4e0dfde12561f30a7d7a3adfe0c72f1937166126  bf9fda7f931623ea84c21f1be6a0968462030915  2026-11-11  Auto-save sweep results: mode=0 algo=ECDSA rep=1
+1612c8bba809fbb40c28f274c66089911b43121f  cee05add395c773f1c4ca75c4d60b00f9caea822  2026-11-11  Auto-save sweep results: mode=0 algo=ML-DSA-44 rep=1
+ea40ed489beece5d2d9baf1ca6b3bb84380da587  5b4ebe1196de50ec038b9a56e44cded0fc31357f  2026-11-11  Auto-save sweep results: mode=2 algo=Falcon-512 rep=1
+5d21fb298a3bc230469f2747e7d6996e5c0ce131  98f38b0dab38d9e0e8517acb4d15ddb182f7ce58  2026-11-11  Auto-save sweep results: mode=2 algo=ECDSA rep=1
+16cc52e780355659ea0f4fc2c7f00a079d60c4bf  f7d005c9a8e9af9cbcb0f71c8306011675c50b00  2026-11-11  Auto-save sweep results: mode=2 algo=ML-DSA-44 rep=1
+88d5a63d131024b131d2bec0e17d12e8b6f0c6ca  79e4c4c9994fd5eaa50803bbd92075319a148beb  2026-11-11  Auto-save sweep results: final (plots)
+4751518d54e43d68b34b172b40da530a75c14d70  ca9ad893c75cdcb6d7db47e8363c5f62bf6a9269  2026-11-11  C4 rerun (timestamped logs)
+8597673b7e5ce9fa66ed2b5dae5489ee729fc5f1  b198410ebac8bc365205b75a8c89646a06189258  2026-11-11  Auto-save sweep results: mode=1 algo=RSA rep=1
+9fdc8b60475276af7772f889d24f4a981a8d67f3  130f7e79e48b19be60d6c82b928b99c6b8860102  2026-11-11  Auto-save sweep results: mode=1 algo=ECDSA rep=1
+b7b7f0857b68937f97267d734d65fb6d75097ce3  802f01b98d2ee04e9f622297f4ee7c983e1c4753  2026-11-11  Auto-save sweep results: mode=1 algo=Falcon-512 rep=1
+e3d7be2532f6408aa51095bd958ffaf6c15f62e1  7a96cc6a7f8049b81680e12fd463fe28bec571a3  2026-11-11  Auto-save sweep results: mode=1 algo=Falcon-1024 rep=1
+7fee2b92c3db17137a6a8412213d2383334b64ce  212216096853ff719f7baa51d31e89d0ede1404f  2026-11-11  Auto-save sweep results: mode=1 algo=ML-DSA-44 rep=1
+71903ac88c50714aaf611cfff4b7dd793b8cfca1  c074c88845b23d21a4aca9282ce2985f299a7774  2026-11-11  Auto-save sweep results: mode=1 algo=ML-DSA-65 rep=1
+e8f862d468aaf80f87ca4536ebe3231d517d67e2  f265b1e8b8cda0758ca0625ade83f32f264c8113  2026-11-11  Auto-save sweep results: mode=1 algo=ML-DSA-87 rep=1
+80247f99ac113ef33d85017d922d7a4d2bb6ad82  b66e72d2704671d2115d391ef344773163825a41  2026-11-11  Auto-save sweep results: final (plots)
+93ce98d9f738d25f22ee1f9374fbe2054e84b5f1  ba075be87d6cd2586dbcc988b9338ecc4e580758  2026-11-11  Falcon-512 M3 scaling check (SMT) and final sweep log
+1ce084381021827b5a36347b5fff107f5a285b9a  9055136b5c411f34961a35c0a5d14c6467bc7e27  2026-11-11  feat(rerun): extras for 2026-11-11 (M1/M4 varied messages, mode 3, plan section 11)
+86895c886ccaca013a116a912673020a35dbaa20  6ef22d9437805b144d4aa7ea99bb9cb30b8b8b84  2026-11-11  Extras 11/11 B: Falcon-512 modes 0/2 with top -H
+da7749b31a37c4d7166e21ad28d6ee8cd480aa7b  4fab17b4c881060e6ce93da2bdc2cea8bb17bceb  2026-11-11  Auto-save sweep results: mode=3 algo=RSA rep=1
+4d8cec8a5465402fd500606dce427f619f728859  30f27f486ca8298ef645f69a92ccd1f22fa38e6a  2026-11-11  Auto-save sweep results: mode=3 algo=ECDSA rep=1
+783c4161b27a8f15499153599decf4a9bbca69da  d21e61321116a210c5a88532615028b5247300ca  2026-11-11  Auto-save sweep results: mode=3 algo=Falcon-512 rep=1
+8e6cf3125ecb507ab805c3c96f2a8bc130d8779a  32fc285e1b934b1db02769f8a1a3c4027db0f3d5  2026-11-11  Auto-save sweep results: mode=3 algo=Falcon-1024 rep=1
+abea957b64e69deb7b4f67c55489014253b71861  9c5a1176a0cc01a49ac3d0f3cd0d4c3402efa1ea  2026-11-11  Auto-save sweep results: mode=3 algo=ML-DSA-44 rep=1
+5af4a46636120e849cf0cb30f6c58928067ee431  529d28e277149105192cd621b1f743fa00fdcd3c  2026-11-11  Auto-save sweep results: mode=3 algo=ML-DSA-65 rep=1
+1281fa7708fe67a373a7b54fbf2bcf1d73f789ef  9f562988b0e4aae55fece90253d4f2645cb3dc05  2026-11-11  Auto-save sweep results: mode=3 algo=ML-DSA-87 rep=1
+9fcedda41534f4066e5aeb02d500823e449dc5ac  4e12ee13371634f7ec9aa9bb3cd250dd9bf51399  2026-11-11  Auto-save sweep results: final (plots)
+56272815868a0f1118a21d6a34b031c9e5aa6489  6b1f8714670285461e2e683534844363dbaf2cac  2026-11-11  Auto-save sweep results: mode=0 algo=SPHINCS+-SHA-128f rep=1
+d0f5bba8c14791d96b1daafb9a0b5bdfa1e24e41  32f0b0fb8d6efdd7c78d645065dbb5f1f4cb1a50  2026-11-11  Auto-save sweep results: mode=2 algo=SPHINCS+-SHA-128f rep=1
+159a8285926ff15d2cd7f15b3b11efd9410d5610  a8c3aa03a366ba08475c2e2e5c56306f26cadd2c  2026-11-11  Auto-save sweep results: final (plots)
+ec3c6fa9fac28c7d0f0dc7b2fa37451bfdefb49e  748087488b90e0ca13a9f98fbb0b9edd537aa063  2026-11-11  Auto-save sweep results: mode=1 algo=SPHINCS+-SHA-128f rep=1
+1312380c1d9f17229f14c7efba299392fcc05112  4a3ecc0438106fc103f3f39efc04d2e1f32d5b1a  2026-11-11  Auto-save sweep results: final (plots)
+ad233c0a14dd08bb9a668a77f22b5db5ab41efd5  ad423611e8921ee04ef4b8abb49b45fd7e5782ec  2026-11-11  Auto-save sweep results: mode=0 algo=SLH-DSA rep=1
+0ea89e5ef443e5b4509f4aabc46125c25648757b  132a0d0a03acf05fc09a0179e183188f546b2408  2026-11-11  Auto-save sweep results: final (plots)
+0f8aa787bd4c816982157f746a07ce815a726cce  3c5eb00e8ccc17d4dc36827dba9771a6da4f89fb  2026-11-11  Extras 11/11 A: M1/M4 with a different message per signature
+878c06fb85a89cd5ba67d4e9a63e471f2af59141  66d83057c289be2e52ea7f421d56dc7cf0bf2db1  2026-11-11  feat(rerun): REQUEST_SIZE control for Mode 3 and plan section 12
+4ee6b60a8772340dc8d8bcfdc11aa4a2d2d8510e  c487fb709ee2017b733ea35323bad9f818aa81f1  2026-11-11  docs(plan): section 12 records the SLH-DSA runs that completed on 11/11
+7316a4c1b00f8c48ea31a32f69a3bf7210a60fae  991e2607eba399c19f18bb345dc37f36d9934f47  2026-11-11  Controle: modo 0 com requisicoes do tamanho da assinatura
+e5fef69b5349d84c3e3f85527e595f53efa8598f  ec89d2ef2c58747fc871561ff5494cab1ce01390  2026-11-11  Auto-save sweep results: mode=3 algo=RSA rep=1
+3e313f47238360430152f7845e17d69fbd5855c9  4b802dcd4448d2fdcdea6e3c919bde093223130b  2026-11-11  Auto-save sweep results: mode=3 algo=ECDSA rep=1
+7123460f27dd092232d28dc9eff9c4f0059d9b05  a68b53c1eba2c6fc170b81bd1c2cecde171c41a5  2026-11-11  Auto-save sweep results: mode=3 algo=Falcon-512 rep=1
+1414f790bbbb1843c36021534c110bbc0b933f5d  f6d290f91b8c44a0fd1e415391324f98fa969fe4  2026-11-11  Auto-save sweep results: mode=3 algo=Falcon-1024 rep=1
+f27ea580ed414a682d603359da6aec679d84497d  aec1c3098d231149807b5b578f312b6904c56a0f  2026-11-11  Auto-save sweep results: mode=3 algo=ML-DSA-44 rep=1
+f40bf566138be52830587a8e543b7f772deea198  ca35cc10090426a80f328979b0ad73c90bf17307  2026-11-11  Auto-save sweep results: mode=3 algo=ML-DSA-65 rep=1
+726a5ff229e7edfa159f122d905f43460918d783  d49ef53b01e32e5df3aa3723d50c09fe2b694c35  2026-11-11  Auto-save sweep results: mode=3 algo=ML-DSA-87 rep=1
+598754b26cc005fae024096de555d43e2a9d0bc3  7073fb0efb4d4b43805bf408beac961d5b8ef728  2026-11-11  Auto-save sweep results: final (plots)
+af632e99b1464aa3cc4a970f855fe5a0cfa849dc  d79fe6e5ab8bcfb0bb8a71000d0e2f8493accaee  2026-11-11  Auto-save cluster sweep: N=7 mode=1 algo=RSA
+063898005e58af437c9a485a435672c57f9c21c2  25c9ea51b1df6313e5fbc7dc2976ad2fc2b3f759  2026-11-11  Auto-save cluster sweep: N=7 mode=1 algo=ECDSA
+7bddc0de4335c42bf128081432a1a42d5817dc26  d4d1057d70019d20225c2bcf8605d009a5fe795a  2026-11-11  Auto-save cluster sweep: N=7 mode=1 algo=Falcon-512
+08962d325939320b707f852870a42496934c314c  e82f3df9b48f57c3a91847ead6be5cdc533dd358  2026-11-11  Auto-save cluster sweep: N=7 mode=1 algo=Falcon-1024
+5ab5b4e9d9caec89f1e7a22f9fe7971562794fb9  a9d197b3062832a242321177a0c94b103e00b731  2026-11-11  Auto-save cluster sweep: N=7 mode=1 algo=ML-DSA-44
+ce45846e02e1edbcf87ff16b32be2a3994f2b7eb  2c7746b245fb8a0f8305f90c009fda24c88aa33f  2026-11-11  Auto-save cluster sweep: N=7 mode=1 algo=ML-DSA-65
+6a2aa0179f7b82a0c2cfa60f98816f95060d1ca2  081b0bbd10eb3ca1590f884096c11e08920e4abd  2026-11-11  Auto-save cluster sweep: N=7 mode=1 algo=ML-DSA-87
+a4ed4b11e984581605791ce58f5f9123dd213b40  72cd8a1412988305d8c6cde20fb474e4b435f329  2026-11-11  Auto-save cluster sweep: final cluster scale sweep
+e0891babaeb7f38341f18b780e14b0704ae866c2  57b5a34a1b81f6dae7a0a565064ef14904ec1fe7  2026-11-11  Extras 11/11: modo 1 com N=7
+591a32d0861cc29e315f8fe9f814bb3634006727  f6109a7a26ecd55d8088cb09acda54eaa62d1ce3  2026-11-11  Auto-save cluster sweep: N=7 mode=3 algo=ECDSA
+0365f4c5a75bd9b99e9d57f819a3407bc48ca6d4  394ab7c71870ff8a10ddbd6f2fd64f604b2cf61a  2026-11-11  Auto-save cluster sweep: N=7 mode=3 algo=ML-DSA-44
+3f05c7abe0a7c7d1beaf1abfe5b79c558a681274  714a1e30407b717b4ce34404f371dd07d0d3d7ba  2026-11-11  Auto-save cluster sweep: N=7 mode=3 algo=ML-DSA-65
+fa4fad6a8662820579bccd6586975077751f6a64  880ffea768a94cd255126c041c9265380a0b2b92  2026-11-11  Auto-save cluster sweep: N=7 mode=3 algo=ML-DSA-87
+66d4d4366702e40cd587f4017451d6da379fd03b  3a02bb520f562b6bda1404b2792ade85f02bfb83  2026-11-11  Auto-save cluster sweep: N=7 mode=3 algo=Falcon-512
+e12ada186f3399faf733d583f1e1a380c36a2365  e8e994945965f26b2f42abdd63c6ab0f4e314ba0  2026-11-11  Auto-save cluster sweep: final cluster scale sweep
+2de0e9ca19661a1cd1035a0039476e321a37ffee  36c7d9085c433eecaa79fe0fd9f2716d87eb6518  2026-11-11  Extras 11/11: modo 3 com N=7
+f93d99693d1c50135e430417127af4bb068b69be  16d20a14a51123a9f234c6cc901078dd324fde92  2026-11-11  Auto-save cluster sweep: N=7 mode=3 algo=ECDSA
+f089761f0d339c0acdd477ea020ae82e55d047b5  50ab0e3ab772b8b103d44374628323f0ae6a752a  2026-11-11  Auto-save cluster sweep: N=7 mode=3 algo=ML-DSA-44
+1172cda0786a86d2f03fb3dee8add87def2e79fc  67b740d7b85dd665ec6710edadee861640a0ae8a  2026-11-11  Auto-save cluster sweep: N=7 mode=3 algo=ML-DSA-65
+4ac5753d6216e115a4ad092a5776b94f1429e6d2  e3e4ebb988d0a266585641b12711241c0744ce45  2026-11-11  Auto-save cluster sweep: N=7 mode=3 algo=ML-DSA-87
+6abe3fcc7442ce0c4f8f0689ba6d58509e63f807  f4297807dc63cd8b95ae370d190c87d1f1337b8c  2026-11-11  Auto-save cluster sweep: final cluster scale sweep
+f79285f7d88b2e0c80e600772790bd5f653872ee  41ccd9b46c47b596c5bf6d529a843da67b61ca0a  2026-11-11  Extras 11/11: modo 3 com N=7, repeticao 2
+8e5332766fc6dd577a7eca9f5d2275435db5cd88  9038b69b6af18f85e767aef643d49c3270d8f83b  2026-12-08  Sync thesis with the final Overleaf export and add Q&A notes
