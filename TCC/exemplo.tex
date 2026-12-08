@@ -17,6 +17,7 @@
 \usepackage{multirow}
 \usepackage{nicefrac}
 \usepackage{booktabs}
+\usepackage{tabularx}
 % Impede que figuras e tabelas ultrapassem o início da seção seguinte (\FloatBarrier).
 \usepackage{placeins}
 
@@ -24,6 +25,8 @@
 \newcommand{\us}{\,$\mu$s}
 \newcommand{\sig}{|\sigma|}
 \newcommand{\code}[1]{\texttt{#1}}
+% Evita que nomes longos em \code ultrapassem a margem.
+\setlength{\emergencystretch}{3em}
 
 %----------------------------------------------------------------
 % Autor, título, tipo de trabalho, curso e orientador
@@ -39,7 +42,7 @@
 
 \curso{\cc} % Ciência da Computação
 
-\orientador{Luis Fernando Dotti}
+\orientador{Fernando Dotti}
 
 \begin{document}
 
@@ -57,14 +60,14 @@
 % Resumo
 %----------------------------------------------------------------
 \begin{resumo}{criptografia pós-quântica, tolerância a falhas bizantinas, BFT-SMaRt, ML-DSA, Falcon, avaliação de desempenho}
-A perspectiva de computadores quânticos capazes de executar o algoritmo de Shor ameaça os esquemas de assinatura digital clássicos, como o RSA e o ECDSA, usados por protocolos de consenso tolerantes a falhas bizantinas (BFT) para autenticar clientes e réplicas. A criptografia pós-quântica (PQC), recentemente padronizada pelo NIST, oferece substitutos, mas com assinaturas muito maiores e custos computacionais diferentes. Este trabalho integra os esquemas pós-quânticos ML-DSA, Falcon e SLH-DSA à biblioteca BFT-SMaRt e avalia o impacto dessa troca em um cluster de máquinas físicas dedicadas, variando o número de réplicas e de clientes e usando três modos de operação que isolam os custos de assinar e de verificar. Quando apenas as réplicas assinam as provas de consenso, os esquemas pós-quânticos mantêm a maior parte do desempenho obtido com os esquemas clássicos. Quando os clientes também assinam cada requisição, o desempenho cai de forma acentuada para todos os esquemas, inclusive os clássicos; a causa não é o tamanho das assinaturas na rede, que permaneceu longe de seu limite, mas uma etapa de verificação executada sequencialmente na réplica. Quando essa verificação é feita em paralelo, os esquemas pós-quânticos mais eficientes alcançam o desempenho do ECDSA. O SLH-DSA, por sua vez, mostrou-se lento demais para o caminho crítico do protocolo. Conclui-se que a transição para a criptografia pós-quântica em protocolos BFT é viável, com perdas moderadas, desde que a verificação de assinaturas seja paralelizada e que o custo de assinatura seja considerado na escolha do esquema; nesse cenário, o ML-DSA-44 apresentou o melhor equilíbrio entre custo e tamanho.
+A perspectiva de computadores quânticos capazes de executar o algoritmo de Shor ameaça os esquemas de assinatura digital clássicos, como o RSA e o ECDSA, usados por protocolos de consenso tolerantes a falhas bizantinas (BFT) para autenticar clientes e réplicas. A criptografia pós-quântica (PQC), recentemente padronizada pelo NIST, oferece substitutos, mas com assinaturas muito maiores e custos computacionais diferentes. Este trabalho integra os esquemas pós-quânticos ML-DSA, Falcon e SLH-DSA à biblioteca BFT-SMaRt e avalia o impacto dessa troca em um cluster de máquinas físicas dedicadas, variando o número de réplicas e de clientes e usando modos de operação que isolam os custos de assinar, de verificar e de transportar as assinaturas. Quando apenas as réplicas assinam as provas de consenso, os esquemas pós-quânticos mantêm a maior parte do desempenho obtido com os esquemas clássicos. Quando os clientes também assinam cada requisição, o desempenho cai de forma acentuada para todos os esquemas, inclusive os clássicos; a causa não é o tamanho das assinaturas na rede, que permaneceu longe de seu limite, mas uma etapa de verificação executada sequencialmente na réplica. Quando essa verificação é feita em paralelo, os esquemas pós-quânticos mais eficientes alcançam o desempenho do ECDSA. Se, além disso, as requisições transportam suas assinaturas, a vazão passa a ser limitada pelo processamento do volume de cada instância de consenso, ainda longe do limite da rede, e os esquemas pós-quânticos mantêm de 18\% a 42\% da vazão do ECDSA. O SLH-DSA, por sua vez, mostrou-se lento demais para o caminho crítico do protocolo. Conclui-se que a transição para a criptografia pós-quântica em protocolos BFT é viável desde que a verificação de assinaturas seja paralelizada, que o custo de assinatura seja considerado na escolha do esquema e que o custo por byte no caminho do consenso seja reduzido; nesse cenário, o ML-DSA-44 é o mais indicado para as provas de consenso, e o Falcon-512, para as assinaturas transportadas nas requisições.
 \end{resumo}
 
 %----------------------------------------------------------------
 % Abstract
 %----------------------------------------------------------------
 \begin{abstract}{post-quantum cryptography, Byzantine fault tolerance, BFT-SMaRt, ML-DSA, Falcon, performance evaluation}
-The prospect of quantum computers able to run Shor's algorithm threatens classical digital signature schemes, such as RSA and ECDSA, which Byzantine fault-tolerant (BFT) consensus protocols use to authenticate clients and replicas. Post-quantum cryptography (PQC), recently standardized by NIST, offers replacements, but with much larger signatures and different computational costs. This work integrates the post-quantum schemes ML-DSA, Falcon and SLH-DSA into the BFT-SMaRt library and evaluates the impact of this change on a cluster of dedicated physical machines, varying the number of replicas and clients and using three operating modes that isolate the costs of signing and verifying. When only the replicas sign the consensus proofs, the post-quantum schemes retain most of the performance obtained with classical schemes. When clients also sign every request, performance drops sharply for all schemes, including the classical ones; the cause is not the size of the signatures on the network, which remained far from its limit, but a verification step executed sequentially at the replica. When this verification is done in parallel, the most efficient post-quantum schemes match the performance of ECDSA. SLH-DSA, in turn, proved too slow for the critical path of the protocol. We conclude that migrating BFT protocols to post-quantum cryptography is feasible with moderate losses, provided that signature verification is parallelized and that the signing cost is taken into account when choosing the scheme; in this setting, ML-DSA-44 offered the best balance between cost and size.
+The prospect of quantum computers able to run Shor's algorithm threatens classical digital signature schemes, such as RSA and ECDSA, which Byzantine fault-tolerant (BFT) consensus protocols use to authenticate clients and replicas. Post-quantum cryptography (PQC), recently standardized by NIST, offers replacements, but with much larger signatures and different computational costs. This work integrates the post-quantum schemes ML-DSA, Falcon and SLH-DSA into the BFT-SMaRt library and evaluates the impact of this change on a cluster of dedicated physical machines, varying the number of replicas and clients and using operating modes that isolate the costs of signing, verifying and carrying signatures. When only the replicas sign the consensus proofs, the post-quantum schemes retain most of the performance obtained with classical schemes. When clients also sign every request, performance drops sharply for all schemes, including the classical ones; the cause is not the size of the signatures on the network, which remained far from its limit, but a verification step executed sequentially at the replica. When this verification is done in parallel, the most efficient post-quantum schemes match the performance of ECDSA. If, in addition, requests carry their signatures, throughput becomes limited by the processing of each consensus instance's data volume, still far from the network limit, and the post-quantum schemes retain 18\% to 42\% of ECDSA's throughput. SLH-DSA, in turn, proved too slow for the critical path of the protocol. We conclude that migrating BFT protocols to post-quantum cryptography is feasible provided that signature verification is parallelized, that the signing cost is taken into account when choosing the scheme, and that the per-byte cost along the consensus path is reduced; in this setting, ML-DSA-44 is the best choice for consensus proofs and Falcon-512 for signatures carried in requests.
 \end{abstract}
 
 %----------------------------------------------------------------

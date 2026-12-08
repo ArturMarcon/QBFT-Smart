@@ -12,7 +12,7 @@ Salvo indicação em contrário, ``vazão'' refere-se à vazão medida nos clien
 \section{Custo isolado das primitivas}
 \label{sec:res-micro}
 
-O ponto de partida é o custo de cada esquema fora do sistema distribuído. A Figura~\ref{fig:micro} e a Tabela~\ref{tab:micro} apresentam os resultados do microbenchmark M1, no qual cada operação é repetida em uma única \textit{thread}, com os objetos criptográficos já inicializados. Os tamanhos medidos coincidem com os nominais da Tabela~\ref{tab:tamanhos}, exceto por dois detalhes de codificação: a assinatura ECDSA ocupa 70 bytes na codificação DER usada pela JCA, e as assinaturas do Falcon, que têm comprimento variável, ficaram ligeiramente abaixo do máximo especificado.
+O ponto de partida é o custo de cada esquema fora do sistema distribuído. A Figura~\ref{fig:micro} e a Tabela~\ref{tab:micro} apresentam os resultados do microbenchmark M1, no qual cada operação é repetida em uma única \textit{thread}, com os objetos criptográficos já inicializados e uma mensagem diferente a cada operação, pois o ML-DSA assina de forma determinística e o número de tentativas da amostragem por rejeição depende da mensagem; os valores são a média de duas execuções. Os tamanhos medidos coincidem com os nominais da Tabela~\ref{tab:tamanhos}, exceto por dois detalhes de codificação: a assinatura ECDSA ocupa 71 ou 72 bytes na codificação DER usada pela JCA, e as assinaturas do Falcon, que têm comprimento variável, ficaram ligeiramente abaixo do máximo especificado.
 
 \begin{figure}[htb]
 \centering
@@ -29,25 +29,25 @@ O ponto de partida é o custo de cada esquema fora do sistema distribuído. A Fi
 \toprule
 \textbf{Esquema} & \textbf{Tamanho (B)} & \textbf{Assinar (\textmu s)} & \textbf{Verificar (\textmu s)} & \textbf{Assinar ($\times$)} & \textbf{Verificar ($\times$)} \\
 \midrule
-RSA-2048          & 256    & 1.719,1     & 65,7    & 9,7      & 0,32 \\
-ECDSA (secp256k1) & 70     & 176,5       & 207,2   & 1,0      & 1,00 \\
+RSA-2048          & 256    & 1.717,3     & 63,0    & 10,4     & 0,32 \\
+ECDSA (secp256k1) & 72     & 165,6       & 200,0   & 1,0      & 1,00 \\
 \midrule
-Falcon-512        & 655    & 2.003,3     & 180,6   & 11,4     & 0,87 \\
-Falcon-1024       & 1.268  & 4.152,9     & 263,4   & 23,5     & 1,27 \\
-ML-DSA-44         & 2.420  & 448,8       & 224,9   & 2,5      & 1,09 \\
-ML-DSA-65         & 3.309  & 507,6       & 343,0   & 2,9      & 1,66 \\
-ML-DSA-87         & 4.627  & 804,1       & 562,7   & 4,6      & 2,72 \\
-SLH-DSA-128s      & 7.856  & 1.769.249,5 & 1.613,9 & 10.024,1 & 7,79 \\
-SLH-DSA-128f      & 17.088 & 77.869,4    & 4.444,7 & 441,2    & 21,45 \\
+Falcon-512        & 655    & 1.643,9     & 177,7   & 9,9      & 0,89 \\
+Falcon-1024       & 1.273  & 3.302,4     & 254,5   & 19,9     & 1,27 \\
+ML-DSA-44         & 2.420  & 755,4       & 207,6   & 4,6      & 1,04 \\
+ML-DSA-65         & 3.309  & 1.197,1     & 330,5   & 7,2      & 1,65 \\
+ML-DSA-87         & 4.627  & 1.454,7     & 561,4   & 8,8      & 2,81 \\
+SLH-DSA-128s      & 7.856  & 1.785.178,5 & 1.605,5 & 10.780,0 & 8,03 \\
+SLH-DSA-128f      & 17.088 & 78.997,0    & 4.495,8 & 477,0    & 22,48 \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-Três observações orientam o restante da análise. A primeira é que as assinaturas pós-quânticas baseadas em reticulados são de 9 vezes (Falcon-512) a 66 vezes (ML-DSA-87) maiores que a assinatura ECDSA, e as do SLH-DSA chegam a 244 vezes. A segunda é que, apesar disso, a \textbf{verificação} desses esquemas custa o mesmo que a clássica, em ordem de grandeza: o Falcon-512 verifica 13\% mais rápido que o ECDSA, o ML-DSA-44 é apenas 9\% mais lento, e mesmo o ML-DSA-87, de categoria 5, fica abaixo de três vezes o custo do ECDSA. O RSA, cujo expoente público é pequeno, continua sendo o esquema de verificação mais barata. A terceira é que o custo de \textbf{assinatura} varia muito mais e não acompanha o tamanho: o ML-DSA-44 assina em 449\us, 2,5 vezes o tempo do ECDSA, enquanto o Falcon-512 leva 2,0~ms e o Falcon-1024, 4,2~ms, mais que o próprio RSA-2048. O custo do Falcon reflete a amostragem gaussiana com aritmética de ponto flutuante descrita na Seção~\ref{sec:pqc}.
+Três observações orientam o restante da análise. A primeira é que as assinaturas pós-quânticas baseadas em reticulados são de 9 vezes (Falcon-512) a 64 vezes (ML-DSA-87) maiores que a assinatura ECDSA, e as do SLH-DSA chegam a 237 vezes. A segunda é que, apesar disso, a \textbf{verificação} desses esquemas custa o mesmo que a clássica, em ordem de grandeza: o Falcon-512 verifica 11\% mais rápido que o ECDSA, o ML-DSA-44 é apenas 4\% mais lento, e mesmo o ML-DSA-87, de categoria 5, fica abaixo de três vezes o custo do ECDSA. O RSA, cujo expoente público é pequeno, continua sendo o esquema de verificação mais barata. A terceira é que o custo de \textbf{assinatura} varia muito mais e não acompanha o tamanho: o ML-DSA-44 assina em 755\us, 4,6 vezes o tempo do ECDSA, enquanto o Falcon-512 leva 1,6~ms, praticamente o mesmo que o RSA-2048, e o Falcon-1024, 3,3~ms, quase o dobro. O custo do Falcon reflete a amostragem gaussiana com aritmética de ponto flutuante descrita na Seção~\ref{sec:pqc}.
 
-Esses números descrevem as implementações em Java do Bouncy Castle, e não um custo intrínseco dos esquemas: implementações nativas otimizadas podem alterar as proporções, em especial na assinatura do Falcon. A importância da implementação ficou evidente em uma medição adicional com o provedor nativo da JVM (SunEC), que implementa ECDSA sobre a curva P-256: ele foi 5,8 vezes mais lento para assinar (1.022,9\us) e 18,6 vezes mais lento para verificar (3.856,7\us) que o Bouncy Castle com secp256k1. As duas curvas oferecem o mesmo nível de segurança clássico, de modo que essa diferença de uma ordem de grandeza deve-se principalmente à implementação. Na prática, a escolha do provedor pode pesar tanto quanto a escolha do algoritmo.
+Esses números descrevem as implementações em Java do Bouncy Castle, e não um custo intrínseco dos esquemas: implementações nativas otimizadas podem alterar as proporções, em especial na assinatura do Falcon. A importância da implementação ficou evidente em uma medição adicional com o provedor nativo da JVM (SunEC), que implementa ECDSA sobre a curva P-256: ele foi 6,3 vezes mais lento para assinar (1.040,6\us) e 9,9 vezes mais lento para verificar (1.986,9\us) que o Bouncy Castle com secp256k1. As duas curvas oferecem o mesmo nível de segurança clássico, de modo que essa diferença de uma ordem de grandeza deve-se principalmente à implementação. Na prática, a escolha do provedor pode pesar tanto quanto a escolha do algoritmo.
 
-Em síntese, a migração altera três dimensões de forma muito desigual: a verificação permanece praticamente no mesmo patamar, a assinatura pode ficar mais de vinte vezes mais cara (e quatro ordens de grandeza no SLH-DSA-128s), e o tamanho cresce de uma a duas ordens de grandeza. Como cada papel das assinaturas no protocolo exercita uma dessas dimensões, é de se esperar que o impacto no sistema dependa do modo de operação, o que as seções seguintes confirmam.
+Em síntese, a migração altera três dimensões de forma muito desigual: a verificação permanece praticamente no mesmo patamar, a assinatura pode ficar até vinte vezes mais cara (e quatro ordens de grandeza no SLH-DSA-128s), e o tamanho cresce de uma a duas ordens de grandeza. Como cada papel das assinaturas no protocolo exercita uma dessas dimensões, é de se esperar que o impacto no sistema dependa do modo de operação, o que as seções seguintes confirmam.
 
 %----------------------------------------------------------------------------------
 \FloatBarrier
@@ -66,17 +66,17 @@ A hipótese H1 pressupõe que transmitir bytes adicionais tenha um custo relevan
 \cmidrule(lr){3-4}\cmidrule(lr){5-6}
 \textbf{Esquema} & \textbf{Tamanho (B)} & \textbf{msg/s} & \textbf{\textmu s/msg} & \textbf{msg/s} & \textbf{\textmu s/msg} \\
 \midrule
-Sem criptografia & 250   & 673.691 & 1,5   & 239.193 & 4,2 \\
-RSA-2048         & 506   & 16.601  & 60,2  & 15.745  & 63,5 \\
-ECDSA            & 320   & 5.269   & 189,8 & 4.601   & 217,3 \\
-Falcon-512       & 905   & 4.438   & 225,3 & 5.401   & 185,2 \\
-ML-DSA-44        & 2.670 & 3.432   & 291,4 & 4.306   & 232,2 \\
-ML-DSA-87        & 4.877 & 1.635   & 611,6 & ---     & --- \\
+Sem criptografia & 250   & 655.977 & 1,5   & 189.284 & 5,3 \\
+RSA-2048         & 506   & 16.853  & 59,3  & 15.089  & 66,3 \\
+ECDSA            & 321   & 4.769   & 209,7 & 3.848   & 259,9 \\
+Falcon-512       & 905   & 4.229   & 236,5 & 5.289   & 189,1 \\
+ML-DSA-44        & 2.670 & 3.557   & 281,1 & 4.451   & 224,7 \\
+ML-DSA-87        & 4.877 & 1.709   & 585,3 & ---     & --- \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-A linha sem criptografia isola o efeito do tamanho: acrescentar cerca de 4,6~kB a cada mensagem elevou o custo por mensagem de 1,5 para 4,2\us, ou seja, cerca de 2,7\us{} a mais. Como referência, transmitir 4.877 bytes em um enlace de 10~Gbit/s leva 3,9\us. Ambos os valores são uma a duas ordens de grandeza menores que o custo de verificar uma única assinatura, que neste experimento variou de 60 a 612\us{} por mensagem. Nos esquemas criptográficos, a diferença entre as mensagens naturais e as preenchidas ficou dentro da variação do próprio experimento; em dois casos, a mensagem preenchida chegou a ser processada mais rapidamente, o que mostra que, nessa escala, o efeito do tamanho é encoberto pelo custo da verificação e pelo ruído de medição.
+A linha sem criptografia isola o efeito do tamanho: acrescentar cerca de 4,6~kB a cada mensagem elevou o custo por mensagem de 1,5 para 5,3\us, ou seja, cerca de 3,8\us{} a mais. Como referência, transmitir 4.877 bytes em um enlace de 10~Gbit/s leva 3,9\us. Ambos os valores são uma a duas ordens de grandeza menores que o custo de verificar uma única assinatura, que neste experimento variou de 59 a 585\us{} por mensagem. Nos esquemas criptográficos, a diferença entre as mensagens naturais e as preenchidas variou de $-20\%$ a $+24\%$, sem relação com o número de bytes acrescentados: no Falcon-512 e no ML-DSA-44, a mensagem preenchida foi processada mais rapidamente, o que mostra que, nessa escala, o efeito do tamanho é encoberto pelo custo da verificação e pelo ruído de medição.
 
 Portanto, para cada mensagem, transportar alguns kilobytes a mais em uma rede local rápida custa muito pouco perto de verificar uma assinatura. Isso não torna o tamanho irrelevante para o sistema, pois os bytes são multiplicados pelo número de destinatários (Seção~\ref{sec:res-escala}), mas indica que, mensagem a mensagem, o processamento tende a dominar.
 
@@ -85,7 +85,7 @@ Portanto, para cada mensagem, transportar alguns kilobytes a mais em uma rede lo
 \section{Paralelismo e verificação em lote}
 \label{sec:res-paralelismo}
 
-Cada verificação de assinatura é independente das demais, o que a torna naturalmente paralelizável. A Figura~\ref{fig:threads} mostra o \textit{speedup} da verificação no microbenchmark M3, isto é, a vazão com $n$ \textit{threads} dividida pela vazão com uma única \textit{thread}. Com exceção do Falcon-512, discutido adiante, o \textit{speedup} com 20 \textit{threads}, uma por núcleo físico, variou de 11 (RSA) a 14 (ML-DSA-44 e ML-DSA-87); com 40 \textit{threads}, aproveitando o \textit{hyper-threading}, variou de 19 a 25. Alguns pontos ficaram acima da linha ideal, o que não se espera de uma tarefa limitada pelo processador: sobretudo o ECDSA e o ML-DSA-44 com 4 e 8 \textit{threads} e, de forma mais acentuada, o Falcon-512, que chegou a 44 com 40 \textit{threads}, mais do que o número de \textit{threads} de hardware. Isso indica que a medição com uma \textit{thread}, a primeira de cada esquema e precedida de apenas mil verificações de aquecimento, foi penalizada por algum efeito transitório, como a compilação \textit{just-in-time} ainda incompleta. De fato, exceto no RSA, a vazão com uma \textit{thread} ficou de 3\% a 15\% abaixo da obtida no M1. Esse efeito, porém, não basta para explicar o Falcon-512, cujo \textit{speedup} com 40 \textit{threads} superaria 40 mesmo tomando o M1 como base; por isso, os valores do Falcon nesse experimento devem ser vistos apenas como indicativos.
+Cada verificação de assinatura é independente das demais, o que a torna naturalmente paralelizável. A Figura~\ref{fig:threads} mostra o \textit{speedup} da verificação no microbenchmark M3, isto é, a vazão com $n$ \textit{threads} dividida pela vazão com uma única \textit{thread}. O \textit{speedup} foi praticamente linear até 16 \textit{threads} (de 14,8 a 16,3 em todos os esquemas); com 20 \textit{threads}, uma por núcleo físico, variou de 17,5 (ECDSA) a 18,3 (ML-DSA-87), e com 40 \textit{threads}, aproveitando o \textit{hyper-threading}, de 21 a 25. A exceção foi o Falcon-512, que ficou acima da linha ideal a partir de 20 \textit{threads} e chegou a 47 com 40. O efeito se repetiu em outra máquina e está associado ao compartilhamento dos núcleos físicos: duas \textit{threads} do Falcon-512 no mesmo núcleo verificaram mais que duas em núcleos separados, ao passo que variações de frequência, coleta de lixo e efeitos de memória (NUMA) foram descartadas. O mecanismo não foi identificado; por isso, a comparação entre esquemas usa a faixa de 1 a 16 \textit{threads}, na qual todos escalam da mesma forma.
 
 \begin{figure}[htb]
 \centering
@@ -93,9 +93,9 @@ Cada verificação de assinatura é independente das demais, o que a torna natur
 \caption{\label{fig:threads}\textit{Speedup} da verificação em relação a uma única \textit{thread}, em função do número de \textit{threads} (M3), em uma máquina com 20 núcleos físicos e 40 \textit{threads} de hardware. A linha tracejada indica o \textit{speedup} ideal, igual ao número de \textit{threads}; a linha vertical marca os 20 núcleos físicos, e o valor indicado é o \textit{speedup} com 40 \textit{threads}.}
 \end{figure}
 
-Em termos absolutos, uma única máquina do tipo usado verifica cerca de 24 mil assinaturas ML-DSA-87 e 56 mil assinaturas ML-DSA-44 por segundo com 20 \textit{threads}. Esses valores, assim como o equivalente para o Falcon-512, são de 11 a 23 vezes maiores que o número de verificações por segundo que cada réplica realizou no modo de autenticação completa (Seção~\ref{sec:res-n4}). O hardware, portanto, tem capacidade de sobra; se essa capacidade é aproveitada depende de \emph{onde}, no software, a verificação é executada.
+Em termos absolutos, uma única máquina do tipo usado verifica cerca de 31 mil assinaturas ML-DSA-87 e 79 mil assinaturas ML-DSA-44 por segundo com 20 \textit{threads}. Esses valores, assim como o equivalente para o Falcon-512, são de 14 a 27 vezes maiores que o número de verificações por segundo que cada réplica realizou no modo de autenticação completa (Seção~\ref{sec:res-n4}). O hardware, portanto, tem capacidade de sobra; se essa capacidade é aproveitada depende de \emph{onde}, no software, a verificação é executada.
 
-O mesmo experimento mediu o tempo para verificar sequencialmente lotes de 10 a 500 assinaturas. O tempo cresceu de forma proporcional ao tamanho do lote: 500 assinaturas levaram 104,6~ms com ML-DSA-44 (209\us{} cada) e 280,2~ms com ML-DSA-87 (560\us{} cada), valores coerentes com o M1. Como a biblioteca não oferece verificação em lote com custo amortizado para esses esquemas, uma etapa que verifica um lote em sequência paga o custo integral de cada assinatura: com ML-DSA-87, verificar um lote completo de 2.048 requisições levaria mais de um segundo.
+O mesmo experimento mediu o tempo para verificar sequencialmente lotes de 10 a 500 assinaturas. O tempo cresceu de forma proporcional ao tamanho do lote: 500 assinaturas levaram 117,9~ms com ML-DSA-44 (236\us{} cada) e 294,6~ms com ML-DSA-87 (589\us{} cada), valores próximos dos do M1. Como a biblioteca não oferece verificação em lote com custo amortizado para esses esquemas, uma etapa que verifica um lote em sequência paga o custo integral de cada assinatura: com ML-DSA-87, verificar um lote completo de 2.048 requisições levaria mais de um segundo.
 
 Em resumo, a verificação escala bem com o número de núcleos, desde que seja executada em paralelo; executada em sequência, seu custo se acumula linearmente.
 
@@ -168,11 +168,11 @@ No Modo 0, a única assinatura no caminho crítico é a da mensagem ACCEPT de ca
 \caption{\label{fig:lt-modo0}Latência média em função da vazão no Modo 0 ($N=4$, campanha C1). Cada ponto corresponde a um número de clientes, de 4 a 1.600.}
 \end{figure}
 
-A ordem dos esquemas é exatamente a inversa do custo de assinatura medido no M1: ECDSA (177\us), ML-DSA-44 (449\us), ML-DSA-65 (508\us), ML-DSA-87 (804\us), RSA (1.719\us), Falcon-512 (2.003\us) e Falcon-1024 (4.153\us). Nem o tamanho da assinatura nem o custo de verificação explicam essa ordem: o Falcon-512, que tem assinaturas menores e verificação mais rápida que todas as variantes do ML-DSA, ficou atrás de todas elas. O resultado é coerente com a arquitetura do BFT-SMaRt (Seção~\ref{sec:bftsmart}): as instâncias de consenso são executadas uma de cada vez, e a assinatura do ACCEPT, embora calculada especulativamente, permanece no caminho crítico sempre que demora mais que a fase WRITE, que em uma rede local leva uma fração de milissegundo.
+A ordem dos esquemas acompanha o custo de assinatura medido no M1: ECDSA (166\us), ML-DSA-44 (755\us), ML-DSA-65 (1.197\us), ML-DSA-87 (1.455\us), Falcon-512 e RSA (1.644 e 1.717\us, praticamente empatados também na vazão) e Falcon-1024 (3.302\us). Nem o tamanho da assinatura nem o custo de verificação explicam essa ordem: o Falcon-512, que tem assinaturas menores e verificação mais rápida que todas as variantes do ML-DSA, ficou atrás de todas elas. O resultado é coerente com a arquitetura do BFT-SMaRt (Seção~\ref{sec:bftsmart}): as instâncias de consenso são executadas uma de cada vez, e a assinatura do ACCEPT, embora calculada especulativamente, permanece no caminho crítico sempre que demora mais que a fase WRITE, que em uma rede local leva uma fração de milissegundo.
 
-A perda é moderada porque essa assinatura é amortizada: uma única assinatura por instância atende a todas as requisições do lote. Assim, um esquema cuja assinatura custa 23 vezes mais que a do ECDSA (Falcon-1024) perde 41\% da vazão, e não 96\%. O efeito da amortização fica claro quando se compara a carga baixa com a alta: com 40 clientes, o ML-DSA-44 obteve 39\% da vazão do ECDSA e o Falcon-1024, 18\%; com 1.600 clientes, os lotes maiores elevaram essas proporções para 88\% e 59\%.
+A perda é moderada porque essa assinatura é amortizada: uma única assinatura por instância atende a todas as requisições do lote. Assim, um esquema cuja assinatura custa 20 vezes mais que a do ECDSA (Falcon-1024) perde 41\% da vazão, e não 95\%. O efeito da amortização fica claro quando se compara a carga baixa com a alta: com 40 clientes, o ML-DSA-44 obteve 39\% da vazão do ECDSA e o Falcon-1024, 18\%; com 1.600 clientes, os lotes maiores elevaram essas proporções para 88\% e 59\%.
 
-Em carga baixa, a latência é dominada pela duração das instâncias. Com 4 clientes, o ECDSA respondeu em 2,1~ms, contra 5,3 a 10,2~ms dos esquemas pós-quânticos e 5,9~ms do RSA. Para o RSA e o Falcon, a diferença em relação ao ECDSA corresponde aproximadamente a duas vezes a diferença no custo de assinatura, o que é compatível com uma requisição que espera o término da instância em andamento e, em seguida, a sua própria, cada uma com uma assinatura no caminho crítico. Para o ML-DSA, entretanto, a diferença (de 3,2 a 5,4~ms) é bem maior do que o custo de assinatura do M1 sugere. Parte dela decorre do fato de que o BFT-SMaRt cria e inicializa um novo objeto de assinatura a cada chamada (método \code{signMessage} da classe \code{TOMUtil}): no microbenchmark M4, que reproduz esse caminho, cada assinatura ML-DSA custou de 1,5 a 2,5 vezes o valor do M1, enquanto nos demais esquemas a diferença foi de no máximo 13\%. Atribuir o restante da diferença exige uma análise de perfil de execução (\textit{profiling}), deixada como trabalho futuro.
+Em carga baixa, a latência é dominada pela duração das instâncias. Com 4 clientes, o ECDSA respondeu em 2,1~ms, contra 5,3 a 10,2~ms dos esquemas pós-quânticos e 5,9~ms do RSA. Para o RSA e o Falcon, a diferença em relação ao ECDSA corresponde aproximadamente a duas vezes a diferença no custo de assinatura, o que é compatível com uma requisição que espera o término da instância em andamento e, em seguida, a sua própria, cada uma com uma assinatura no caminho crítico. Para o ML-DSA, entretanto, a diferença (de 3,2 a 5,4~ms) é de duas a três vezes o que o custo de assinatura sugere. A criação de um novo objeto de assinatura a cada chamada no BFT-SMaRt (método \code{signMessage} da classe \code{TOMUtil}) não explica essa diferença: no microbenchmark M4, que reproduz esse caminho, cada assinatura custou no máximo 20\% acima do M1 em todos os esquemas. Atribuir a diferença exige uma análise de perfil de execução (\textit{profiling}), deixada como trabalho futuro.
 
 Em síntese, quando as assinaturas pós-quânticas protegem apenas as provas de consenso, a perda de vazão é moderada e determinada pelo custo de assinar, e não pelo tamanho das assinaturas. Para esse papel, esquemas de assinatura rápida, como o ML-DSA-44, são os mais indicados.
 
@@ -186,9 +186,9 @@ O Modo 2 acrescenta ao trabalho do Modo 0 uma verificação por requisição em 
 \caption{\label{fig:lt-modo2}Latência média em função da vazão no Modo 2 ($N=4$, campanha C1).}
 \end{figure}
 
-Para entender o que limita cada esquema, é útil estimar quantos núcleos a verificação ocupa: multiplicando a vazão pelo tempo de uma verificação no M1, obtém-se o número de núcleos que estariam ocupados apenas verificando. Para o ML-DSA-87, esse produto é de 18,7 núcleos, muito próximo dos 20 núcleos físicos do servidor; a utilização de processador do líder chegou a 78\% das 40 \textit{threads} de hardware, a maior entre todas as configurações da campanha C1. Para o ML-DSA-65, o produto é de 16,3 núcleos (72\% de utilização). Como a estimativa usa o custo de uma verificação isolada, e o M3 mostrou que o custo por \textit{thread} aumenta quando todos os núcleos estão ocupados, a demanda real é ainda maior. Esses dois esquemas, portanto, aproximam o servidor do limite de processamento. Para o ECDSA, o ML-DSA-44 e o Falcon-512, a demanda estimada é de 11 a 13 núcleos, abaixo da capacidade, e a vazão fica no mesmo patamar do Modo 0, limitada pelo consenso: o ECDSA obteve 92\% da sua vazão no Modo 0, e o ML-DSA-44, 102\%.
+Para entender o que limita cada esquema, é útil estimar quantos núcleos a verificação ocupa: multiplicando a vazão pelo tempo de uma verificação no M1, obtém-se o número de núcleos que estariam ocupados apenas verificando. Para o ML-DSA-87, esse produto é de 18,6 núcleos, muito próximo dos 20 núcleos físicos do servidor; a utilização de processador do líder chegou a 78\% das 40 \textit{threads} de hardware, a maior entre todas as configurações da campanha C1. Para o ML-DSA-65, o produto é de 15,7 núcleos (72\% de utilização). Como a estimativa usa o custo de uma verificação isolada, e o M3 mostrou que o custo por \textit{thread} aumenta quando todos os núcleos estão ocupados, a demanda real é ainda maior. Esses dois esquemas, portanto, aproximam o servidor do limite de processamento. Para o ECDSA, o ML-DSA-44 e o Falcon-512, a demanda estimada é de 11 a 12 núcleos, abaixo da capacidade, e a vazão fica no mesmo patamar do Modo 0, limitada pelo consenso: o ECDSA obteve 92\% da sua vazão no Modo 0, e o ML-DSA-44, 102\%.
 
-O Falcon apresentou um comportamento inesperado: tanto o Falcon-512 quanto o Falcon-1024 tiveram vazão \emph{maior} no Modo 2 que no Modo 0 (63.509 contra 49.011 e 51.713 contra 38.819 operações por segundo, ganhos de 30\% e 33\%), embora o Modo 2 realize estritamente mais trabalho. O efeito foi reproduzido na campanha C2, realizada em outra data (ganhos de 37\% e 35\% com $N=4$), e, portanto, não é um acidente de medição. A hipótese mais plausível é que a verificação na admissão desacelera o fluxo de requisições para a ordenação, o que leva o líder a formar lotes maiores; como a assinatura do Falcon é a mais cara por instância, lotes maiores a amortizam melhor e a vazão aumenta. Duas observações sustentam essa hipótese. Primeiro, o efeito aparece apenas nos esquemas que combinam assinatura cara com verificação não desprezível: o RSA, cuja assinatura também é cara, mas cuja verificação é quase três vezes mais barata que a do Falcon-512, não apresentou ganho (96\% da vazão do Modo 0). Segundo, a latência do Falcon-512 no Modo 2 praticamente deixou de crescer a partir de 800 clientes (de 22,8 para 23,9~ms), enquanto a vazão aumentou 83\%, comportamento esperado quando cada instância passa a carregar mais requisições a um custo aproximadamente constante. Como o tamanho dos lotes não foi registrado em regime permanente, a hipótese não pôde ser confirmada diretamente.
+O Falcon apresentou um comportamento inesperado: tanto o Falcon-512 quanto o Falcon-1024 tiveram vazão \emph{maior} no Modo 2 que no Modo 0 (63.509 contra 49.011 e 51.713 contra 38.819 operações por segundo, ganhos de 30\% e 33\%), embora o Modo 2 realize estritamente mais trabalho. O efeito se repetiu nas campanhas C2 e C5, realizadas em outras datas, e, portanto, não é um acidente de medição. A hipótese inicial era que a verificação na admissão levaria o líder a formar lotes maiores, que amortizariam melhor a assinatura cara do Falcon. O registro dos lotes na campanha C5 refutou essa hipótese: com o Falcon-512 e 1.600 clientes, os lotes do Modo 2 tiveram cerca de 720 requisições, contra 800 no Modo 0, mas o líder concluiu cerca de 87 instâncias por segundo, contra 60. O ganho vem, portanto, de instâncias mais curtas, e não maiores. O efeito aparece apenas no Falcon: o RSA, cuja assinatura custa o mesmo que a do Falcon-512, não apresentou ganho (96\% da vazão do Modo 0). O mecanismo não foi identificado.
 
 Em síntese, quando a verificação é paralelizada, seu custo é absorvido pelos núcleos disponíveis, e os esquemas pós-quânticos das categorias 1 e 2 (Falcon-512 e ML-DSA-44) igualam o ECDSA. Apenas as variantes mais pesadas do ML-DSA aproximam o servidor do seu limite de processamento.
 
@@ -221,14 +221,14 @@ A lei do gargalo (Seção~\ref{sec:desempenho}) afirma que, se uma etapa sequenc
 \toprule
 \textbf{Esquema} & \textbf{$X_{\mathrm{sat}}$ (op/s)} & \textbf{$D$ (\textmu s)} & \textbf{Verificação (\textmu s)} & \textbf{Diferença (\textmu s)} & \textbf{$D$/Verificação} \\
 \midrule
-RSA-2048 & 12.925 & 77 & 65,7 & 12 & 1,18 \\
-ECDSA & 3.993 & 250 & 207,2 & 43 & 1,21 \\
+RSA-2048 & 12.925 & 77 & 63,0 & 14 & 1,23 \\
+ECDSA & 3.993 & 250 & 200,0 & 50 & 1,25 \\
 \midrule
-Falcon-512 & 2.180 & 459 & 180,6 & 278 & 2,54 \\
-Falcon-1024 & 1.791 & 558 & 263,4 & 295 & 2,12 \\
-ML-DSA-44 & 2.022 & 495 & 224,9 & 270 & 2,20 \\
-ML-DSA-65 & 1.673 & 598 & 343,0 & 255 & 1,74 \\
-ML-DSA-87 & 1.099 & 910 & 562,7 & 347 & 1,62 \\
+Falcon-512 & 2.180 & 459 & 177,7 & 281 & 2,58 \\
+Falcon-1024 & 1.791 & 558 & 254,5 & 304 & 2,19 \\
+ML-DSA-44 & 2.022 & 495 & 207,6 & 287 & 2,38 \\
+ML-DSA-65 & 1.673 & 598 & 330,5 & 267 & 1,81 \\
+ML-DSA-87 & 1.099 & 910 & 561,4 & 349 & 1,62 \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -239,11 +239,35 @@ ML-DSA-87 & 1.099 & 910 & 562,7 & 347 & 1,62 \\
 \caption{\label{fig:gargalo}Decomposição do tempo de serviço por operação no Modo 1 ($D = 1/X$). A primeira parte de cada barra corresponde ao custo de uma verificação isolada (M1); a segunda, ao custo adicional por operação na etapa sequencial.}
 \end{figure}
 
-Nos esquemas clássicos, $D$ corresponde quase exatamente a uma verificação mais um pequeno custo adicional: 77\us{} contra 65,7\us{} no RSA e 250\us{} contra 207,2\us{} no ECDSA. A vazão do Modo 1 é, portanto, a de uma única \textit{thread} que realiza uma verificação por requisição. Isso identifica a etapa limitante como a verificação V2, feita durante a execução da requisição: a verificação V1 ocorre em paralelo nas \textit{threads} de rede, e as assinaturas dos clientes são distribuídas entre quatro máquinas, cuja utilização de processador não passou de 15\% (exceto no RSA, cuja assinatura é cara e levou os clientes a 49\%). Como o BFT-SMaRt entrega as requisições à aplicação em uma única \textit{thread}, para garantir a execução determinística (Seção~\ref{sec:arquitetura}), todo trabalho feito durante a execução é serializado. Trata-se de uma característica da arquitetura, e não dos esquemas pós-quânticos: o ECDSA sofre exatamente da mesma limitação.
+Nos esquemas clássicos, $D$ corresponde quase exatamente a uma verificação mais um pequeno custo adicional: 77\us{} contra 63,0\us{} no RSA e 250\us{} contra 200,0\us{} no ECDSA. A vazão do Modo 1 é, portanto, a de uma única \textit{thread} que realiza uma verificação por requisição. Isso identifica a etapa limitante como a verificação V2, feita durante a execução da requisição: a verificação V1 ocorre em paralelo nas \textit{threads} de rede, e as assinaturas dos clientes são distribuídas entre quatro máquinas, cuja utilização de processador não passou de 15\% (exceto no RSA, cuja assinatura é cara e levou os clientes a 49\%). Como o BFT-SMaRt entrega as requisições à aplicação em uma única \textit{thread}, para garantir a execução determinística (Seção~\ref{sec:arquitetura}), todo trabalho feito durante a execução é serializado. Trata-se de uma característica da arquitetura, e não dos esquemas pós-quânticos: o ECDSA sofre exatamente da mesma limitação.
 
-Nos esquemas pós-quânticos, porém, $D$ excede a verificação em 255 a 347\us, de 1,6 a 2,5 vezes o custo do M1. A inspeção do código explica a diferença. Para cada requisição, o código de execução do servidor de \textit{benchmark} cria um novo objeto de assinatura e obtém a chave pública a partir da configuração, que delega a operação ao carregador de chaves. Nos esquemas clássicos com chaves padrão, isso significa decodificar uma chave a partir de uma constante em memória, o que corresponde aos 12 a 43\us{} adicionais observados. Nos esquemas pós-quânticos, o \code{PQCKeyLoader} lê o arquivo da chave em disco e a decodifica com a \code{KeyFactory} do provedor BCPQC a cada chamada (Seção~\ref{sec:chaves}). O custo adicional é aproximadamente o mesmo para todos os esquemas pós-quânticos, como seria de esperar de um custo que depende do acesso ao arquivo e da decodificação, e não da verificação.
+Nos esquemas pós-quânticos, porém, $D$ excede a verificação em 267 a 349\us, de 1,6 a 2,6 vezes o custo do M1. A inspeção do código explica a diferença. Para cada requisição, o código de execução do servidor de \textit{benchmark} cria um novo objeto de assinatura e obtém a chave pública a partir da configuração, que delega a operação ao carregador de chaves. Nos esquemas clássicos com chaves padrão, isso significa decodificar uma chave a partir de uma constante em memória, o que corresponde aos 14 a 50\us{} adicionais observados. Nos esquemas pós-quânticos, o \code{PQCKeyLoader} lê o arquivo da chave em disco e a decodifica com a \code{KeyFactory} do provedor BCPQC a cada chamada (Seção~\ref{sec:chaves}). O custo adicional é aproximadamente o mesmo para todos os esquemas pós-quânticos, como seria de esperar de um custo que depende do acesso ao arquivo e da decodificação, e não da verificação.
 
-A vazão do Modo 1 com esquemas pós-quânticos resulta, portanto, de dois fatores sobrepostos: um arquitetural, a serialização da verificação na \textit{thread} de entrega, e um de integração, o carregamento da chave a cada requisição. O segundo é um artefato da implementação deste trabalho e pode ser eliminado com um \textit{cache} de chaves. Supondo que o custo adicional caia para cerca de 30\us, valor típico dos esquemas clássicos, a vazão projetada seria de aproximadamente 4,7 mil operações por segundo para o Falcon-512, 3,9 mil para o ML-DSA-44, 3,4 mil para o Falcon-1024, 2,7 mil para o ML-DSA-65 e 1,7 mil para o ML-DSA-87, ou seja, de 42\% a 119\% do ECDSA; o Falcon-512 passaria a superar o ECDSA, graças à sua verificação mais rápida. O teto, contudo, continuaria sendo o de uma única \textit{thread}. Para ir além, a verificação precisa sair do caminho sequencial, por exemplo sendo realizada em paralelo antes da ordenação, como já ocorre com V1, o que aproximaria o Modo 1 do regime do Modo 2, de dezenas de milhares de operações por segundo.
+A vazão do Modo 1 com esquemas pós-quânticos resulta, portanto, de dois fatores sobrepostos: um arquitetural, a serialização da verificação na \textit{thread} de entrega, e um de integração, o carregamento da chave a cada requisição. O segundo é um artefato da implementação deste trabalho e pode ser eliminado com um \textit{cache} de chaves. Supondo que o custo adicional caia para cerca de 30\us, valor típico dos esquemas clássicos, a vazão projetada seria de aproximadamente 4,8 mil operações por segundo para o Falcon-512, 4,2 mil para o ML-DSA-44, 3,5 mil para o Falcon-1024, 2,8 mil para o ML-DSA-65 e 1,7 mil para o ML-DSA-87.
+
+Para testar essa explicação, a campanha C5 repetiu o Modo 1 com as chaves mantidas em memória (Tabela~\ref{tab:cache}). As vazões medidas ficaram a no máximo 5\% das projetadas, e o custo adicional por operação caiu para 20 a 43\us{} nos esquemas pós-quânticos, de modo que $D$ passou a corresponder a uma verificação mais um pequeno custo fixo em todos os esquemas ($D$/verificação de 1,08 a 1,17). Com o \textit{cache}, os esquemas pós-quânticos mantêm de 36\% a 111\% da vazão do ECDSA, e o Falcon-512 passa a superá-lo, graças à sua verificação mais rápida. Uma execução de controle sem o \textit{cache} reproduziu os valores da C1 (1.886 operações por segundo com ML-DSA-44 e 3.987 com ECDSA), e com $N=7$ as vazões com \textit{cache} ficaram a menos de 3\% das obtidas com $N=4$.
+
+\begin{table}[htb]
+\centering
+\caption{\label{tab:cache}Modo 1 com e sem \textit{cache} de chaves ($N=4$, patamar a partir de 400 clientes; para o RSA, a partir de 800). $D$ é o tempo de serviço por operação na campanha C5, e a diferença é calculada em relação à verificação do M1.}
+\small
+\begin{tabular}{lrrrrr}
+\toprule
+\textbf{Esquema} & \textbf{C1 (op/s)} & \textbf{C5 (op/s)} & \textbf{$D$ (\textmu s)} & \textbf{Diferença (\textmu s)} & \textbf{\% ECDSA} \\
+\midrule
+RSA-2048    & 12.925 & 14.097 & 71  & 8  & 309\% \\
+ECDSA       & 3.993  & 4.569  & 219 & 19 & 100\% \\
+\midrule
+Falcon-512  & 2.180  & 5.063  & 197 & 20 & 111\% \\
+Falcon-1024 & 1.791  & 3.373  & 296 & 42 & 74\%  \\
+ML-DSA-44   & 2.022  & 4.141  & 241 & 34 & 91\%  \\
+ML-DSA-65   & 1.673  & 2.675  & 374 & 43 & 59\%  \\
+ML-DSA-87   & 1.099  & 1.656  & 604 & 42 & 36\%  \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+O teto, contudo, continua sendo o de uma única \textit{thread}, que realiza uma verificação por requisição. Para ir além, a verificação precisa sair do caminho sequencial, por exemplo sendo realizada em paralelo antes da ordenação, como já ocorre com V1. A Seção~\ref{sec:modo3} mostra o que acontece quando isso é feito.
 
 Em síntese, o gargalo do Modo 1 é uma etapa sequencial de verificação, agravada, nos esquemas pós-quânticos, por um custo fixo por chamada no carregamento de chaves. Nenhum desses fatores está relacionado ao tamanho das assinaturas, e ambos são invisíveis em microbenchmarks das primitivas.
 
@@ -252,7 +276,7 @@ Em síntese, o gargalo do Modo 1 é uma etapa sequencial de verificação, agrav
 \section{Volume de dados e escalabilidade}
 \label{sec:res-escala}
 
-Esta seção usa as campanhas C2 e C3, que variam o número de réplicas, para examinar diretamente a hipótese de rede (H1).
+Esta seção usa as campanhas C2 e C3, que variam o número de réplicas, e a C6, que remove o gargalo sequencial, para examinar diretamente a hipótese de rede (H1).
 
 \subsection{Bytes transmitidos por operação}
 
@@ -275,10 +299,10 @@ No Modo 1, cada requisição carrega duas assinaturas, e o líder a retransmite 
 \textbf{Esquema} & \textbf{$|\sigma|$ (B)} & \textbf{$N=4$} & \textbf{$N=7$} & \textbf{$N=10$} & \textbf{Medida} & \textbf{$2|\sigma|$} \\
 \midrule
 RSA-2048 & 256 & 2,0 & 3,8 & 5,5 & 0,58 & 0,51 \\
-ECDSA & 70 & 0,9 & 1,5 & 2,1 & 0,20 & 0,14 \\
+ECDSA & 72 & 0,9 & 1,5 & 2,1 & 0,20 & 0,14 \\
 \midrule
 Falcon-512 & 655 & 4,4 & 8,4 & 13,1 & 1,45 & 1,31 \\
-Falcon-1024 & 1.268 & 8,5 & 16,4 & 24,3 & 2,63 & 2,54 \\
+Falcon-1024 & 1.273 & 8,5 & 16,4 & 24,3 & 2,63 & 2,55 \\
 ML-DSA-44 & 2.420 & 16,1 & 31,3 & 45,5 & 4,90 & 4,84 \\
 ML-DSA-65 & 3.309 & 21,7 & 42,7 & 65,1 & 7,23 & 6,62 \\
 ML-DSA-87 & 4.627 & 29,7 & 58,7 & 88,3 & 9,78 & 9,25 \\
@@ -344,23 +368,55 @@ ML-DSA-44 & 1.979 & 2.019 & 2.051 & 2.002 & 50,5 & 198,1 & 391,2 & 597,6 \\
 \end{tabular}
 \end{table}
 
+\subsection{Sem o gargalo sequencial: Modo 3}
+\label{sec:modo3}
+
+O Modo 3 remove a assinatura da carga útil e, com ela, a verificação sequencial V2: cada requisição transporta uma única assinatura, verificada em paralelo na admissão (V1) e retransmitida pelo líder na mensagem PROPOSE. É o cenário mais próximo de um sistema real que autentica seus clientes, e o que testa diretamente a previsão de que, removido o gargalo sequencial, o tamanho das assinaturas passaria a importar. A Tabela~\ref{tab:modo3} apresenta os resultados da campanha C6.
+
+\begin{table}[htb]
+\centering
+\caption{\label{tab:modo3}Vazão com 1.600 clientes no Modo 3 (campanha C6, média de duas repetições), taxa de transmissão do líder com $N=4$ e controle no Modo 0 com requisições preenchidas até o tamanho de uma requisição assinada. Com $N=7$, o RSA e o Falcon não foram comparados, pois ficaram limitados pelos clientes.}
+\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{lrrrrr}
+\toprule
+ & \multicolumn{3}{c}{\textbf{Modo 3, $N=4$}} & \textbf{Controle} & \textbf{Modo 3} \\
+\cmidrule(lr){2-4}
+\textbf{Esquema} & \textbf{op/s} & \textbf{\% ECDSA} & \textbf{Líder (MB/s)} & \textbf{$N=4$ (op/s)} & \textbf{$N=7$ (op/s)} \\
+\midrule
+RSA-2048    & 28.466 & 52\%  & 33,6  & ---    & ---    \\
+ECDSA       & 55.138 & 100\% & 33,9  & ---    & 51.109 \\
+\midrule
+Falcon-512  & 23.162 & 42\%  & 57,6  & 24.178 & ---    \\
+Falcon-1024 & 13.599 & 25\%  & 60,7  & 16.406 & ---    \\
+ML-DSA-44   & 14.963 & 27\%  & 118,4 & 13.109 & 14.309 \\
+ML-DSA-65   & 11.891 & 22\%  & 129,9 & 10.726 & 11.026 \\
+ML-DSA-87   & 9.693  & 18\%  & 146,5 & 8.711  & 9.105  \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Com o ECDSA, a vazão subiu de 4,6 mil operações por segundo (Modo 1 com \textit{cache}) para 55 mil, 12 vezes mais. Nos esquemas pós-quânticos, o ganho foi bem menor, de 3,6 a 5,9 vezes, e eles passaram a manter apenas de 18\% a 42\% da vazão do ECDSA. A ordem agora acompanha o tamanho das assinaturas: o Falcon-512, com a menor assinatura pós-quântica, é o melhor, e o ML-DSA-87, o pior. Com o RSA e o Falcon, cuja assinatura é cara, os clientes chegaram a 75\% a 91\% de utilização de processador, de modo que esses valores são limites inferiores.
+
+A rede, porém, não é o limite. O líder transmitiu no máximo 147~MB/s, 12\% do enlace, e, com $N=7$, embora a taxa de transmissão do líder praticamente dobrasse (215 a 261~MB/s com ML-DSA), a vazão caiu apenas de 4\% a 7\%. O limite está no processamento do volume de cada instância. Com o ML-DSA, os lotes tiveram cerca de 800 requisições, metade dos clientes, e cada instância durou de 54 a 83~ms, contra 8,7~ms com ECDSA. Nesse regime, metade dos clientes aguarda a instância em andamento enquanto a outra metade forma o próximo lote, e a vazão segue $X \approx C/(2T)$, em que $T$ é a duração da instância; o modelo reproduziu as vazões medidas com erro de cerca de 1\%. O controle confirma que o fator determinante é o tamanho das requisições, e não a verificação: no Modo 0, sem assinaturas nas requisições mas com o mesmo número de bytes, as vazões ficaram próximas das do Modo 3. Cada megabyte adicional no lote acrescentou de 20 a 30~ms à instância, ritmo muito inferior à capacidade do enlace, o que aponta para etapas sequenciais proporcionais ao volume no caminho do consenso, como serialização, cópia, cálculo de resumos e cifragem dos canais.
+
 \subsection{Quando a rede passaria a importar}
 \label{sec:quando-rede}
 
-A ausência de um gargalo de rede nas condições avaliadas não significa que o tamanho das assinaturas seja irrelevante. Ele define um teto que hoje está escondido atrás do gargalo de processamento. Se o líder dispõe de um enlace com capacidade $L$ e cada requisição carrega $k$ assinaturas de tamanho $\sig$, a vazão limitada pela rede é de aproximadamente
+A ausência de um gargalo de rede nas condições avaliadas não significa que o tamanho das assinaturas seja irrelevante: o Modo 3 mostrou que ele já limita o sistema pelo processamento. Resta saber quando o enlace passaria a ser o limite. Se o líder dispõe de um enlace com capacidade $L$ e cada requisição carrega $k$ assinaturas de tamanho $\sig$, a vazão limitada pela rede é de aproximadamente
 \begin{equation}
 X_{\mathrm{rede}} \approx \frac{L}{(N-1)\cdot k \cdot |\sigma|}.
 \end{equation}
-Com $L = 10$~Gbit/s (1,25~GB/s) e $k=2$, como nos experimentos, esse limite é de cerca de 86 mil operações por segundo para o ML-DSA-44 com $N=4$, 43 mil com $N=7$ e 29 mil com $N=10$; para o ML-DSA-87 com $N=10$, é de 15 mil; para o Falcon-512 com $N=10$, de 106 mil. Sem o gargalo sequencial, o limite de processamento do ML-DSA-44 ficaria entre cerca de 44 mil operações por segundo, valor que corresponde a duas verificações por requisição nos 20 núcleos do servidor, e os 59 mil obtidos no Modo 2. A rede passaria, então, a limitar o sistema a partir de seis ou sete réplicas com o ML-DSA-44; com as variantes maiores do ML-DSA, cujo limite de processamento também é menor, o ponto de cruzamento é semelhante, enquanto o Falcon-512 manteria folga ampla mesmo com $N=10$. Com uma assinatura por requisição ($k=1$), situação mais comum em sistemas reais, esses limites dobram. Em uma rede de 1~Gbit/s, por outro lado, eles são dez vezes menores: os 105~MB/s transmitidos pelo líder com ML-DSA-65 e $N=10$ já corresponderiam a 84\% da capacidade do enlace, mesmo com o gargalo sequencial atual. Esses valores são limites superiores, pois ignoram os cabeçalhos e o restante do tráfego do líder.
+Com $L = 10$~Gbit/s (1,25~GB/s) e $k=1$, como no Modo 3, esse limite é de cerca de 172 mil operações por segundo para o ML-DSA-44 com $N=4$, 86 mil com $N=7$ e 57 mil com $N=10$; para o ML-DSA-87 com $N=10$, é de 30 mil. Antes da análise do Modo 3, a expectativa era que, removido o gargalo sequencial, o sistema se aproximasse do regime do Modo 2 e a rede passasse a limitar o ML-DSA a partir de seis ou sete réplicas. O Modo 3 corrige essa expectativa: o processamento do volume de cada instância limita o ML-DSA-44 a cerca de 15 mil operações por segundo, de 6 a 11 vezes abaixo do limite do enlace, e esse teto praticamente não depende de $N$. Em um enlace de 10~Gbit/s, portanto, a rede só passaria a importar depois que esse custo por byte fosse reduzido. Em uma rede de 1~Gbit/s, por outro lado, os limites são dez vezes menores: os 118~MB/s transmitidos pelo líder no Modo 3 com ML-DSA-44 e $N=4$ já corresponderiam a 95\% da capacidade do enlace, e os 215~MB/s com $N=7$ a excederiam. Esses valores são limites superiores, pois ignoram os cabeçalhos e o restante do tráfego do líder.
 
-Em síntese, a hipótese de rede (H1) não se confirmou nas escalas e no ambiente avaliados: o volume de dados cresce linearmente com $N$ e com o tamanho das assinaturas, exatamente como previsto pelo modelo, mas permanece longe da capacidade de um enlace de 10~Gbit/s. A hipótese de processamento (H2) explica todos os modos. O tamanho das assinaturas tende a se tornar o fator limitante quando o gargalo de processamento for removido, e mais cedo com ML-DSA, com mais réplicas ou em redes mais lentas.
+Em síntese, a hipótese de rede (H1) não se confirmou na forma prevista: o volume de dados cresce linearmente com $N$ e com o tamanho das assinaturas, exatamente como previsto pelo modelo, mas permanece longe da capacidade de um enlace de 10~Gbit/s. A hipótese de processamento (H2) explica todos os modos. O tamanho das assinaturas, contudo, importa: quando a verificação sai do caminho sequencial, ele passa a determinar a vazão, não pela rede, mas pelo processamento proporcional ao volume em cada instância de consenso. Em redes mais lentas, o enlace se tornaria o limite mais cedo.
 
 %----------------------------------------------------------------------------------
 \FloatBarrier
 \section{Troca de líder}
 \label{sec:res-lider}
 
-A troca de líder é o caminho do protocolo em que as assinaturas são indispensáveis para a correção: o novo líder precisa verificar as provas recebidas para reconstruir o estado das instâncias em andamento. A Tabela~\ref{tab:viewchange} apresenta o custo criptográfico dessa operação medido no M4. Para até 10 réplicas, ele ficou entre 2,4 e 11,8~ms para todos os esquemas da tabela. O ML-DSA-87 é o mais caro com $N=10$, pois o número de verificações cresce com o quórum, mas o ML-DSA-44 tem custo equivalente ao do ECDSA (4,3~ms em ambos com $N=10$). O ECDSA do provedor SunEC, por comparação, levou de 25,5 a 55,7~ms, outra manifestação do peso da implementação.
+A troca de líder é o caminho do protocolo em que as assinaturas são indispensáveis para a correção: o novo líder precisa verificar as provas recebidas para reconstruir o estado das instâncias em andamento. A Tabela~\ref{tab:viewchange} apresenta o custo criptográfico dessa operação medido no M4. Para até 10 réplicas, ele ficou entre 2,4 e 10,6~ms para todos os esquemas da tabela. O ML-DSA-87 é o mais caro com $N=10$, pois o número de verificações cresce com o quórum, mas o ML-DSA-44 tem custo próximo ao do ECDSA (4,4 e 4,2~ms com $N=10$). O ECDSA do provedor SunEC, por comparação, levou de 14,2 a 30,0~ms, outra manifestação do peso da implementação.
 
 \begin{table}[htb]
 \centering
@@ -373,28 +429,28 @@ A troca de líder é o caminho do protocolo em que as assinaturas são indispens
 \cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(lr){8-10}
 \textbf{Esquema} & \textbf{Assin.} & \textbf{Verif.} & \textbf{Total} & \textbf{Assin.} & \textbf{Verif.} & \textbf{Total} & \textbf{Assin.} & \textbf{Verif.} & \textbf{Total} \\
 \midrule
-RSA-2048   & 3,48 & 0,45 & 3,93 & 3,50 & 0,69 & 4,20  & 3,44 & 0,92 & 4,35 \\
-ECDSA      & 0,40 & 2,01 & 2,41 & 0,37 & 2,80 & 3,17  & 0,37 & 3,89 & 4,26 \\
+RSA-2048   & 3,49 & 0,44 & 3,93 & 3,47 & 0,67 & 4,14 & 3,43 & 0,89 & 4,32 \\
+ECDSA      & 0,40 & 1,95 & 2,36 & 0,38 & 2,91 & 3,29 & 0,37 & 3,88 & 4,24 \\
 \midrule
-Falcon-512 & 4,46 & 1,20 & 5,66 & 4,24 & 1,94 & 6,17  & 3,99 & 2,70 & 6,69 \\
-ML-DSA-44  & 1,75 & 1,29 & 3,04 & 1,49 & 2,11 & 3,60  & 1,35 & 2,97 & 4,32 \\
-ML-DSA-87  & 3,06 & 3,42 & 6,48 & 4,09 & 5,91 & 10,00 & 3,59 & 8,24 & 11,83 \\
+Falcon-512 & 3,92 & 1,20 & 5,12 & 3,23 & 1,92 & 5,16 & 3,40 & 2,71 & 6,11 \\
+ML-DSA-44  & 1,60 & 1,43 & 3,03 & 1,64 & 2,29 & 3,93 & 1,50 & 2,92 & 4,41 \\
+ML-DSA-87  & 3,05 & 3,38 & 6,43 & 3,07 & 5,60 & 8,67 & 2,92 & 7,64 & 10,56 \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-Na campanha C4, a falha do líder foi provocada durante a operação, com o temporizador de requisições no valor padrão de 2~s. Pelo funcionamento do BFT-SMaRt, a detecção leva necessariamente alguns segundos, qualquer que seja o esquema de assinatura: o temporizador é verificado periodicamente e, quando uma requisição pendente o excede pela primeira vez, a réplica apenas a reencaminha ao líder; somente na verificação seguinte, se a requisição continuar pendente, a troca de líder é iniciada. Com o temporizador de 2~s, a mensagem STOP deve ser enviada, portanto, entre cerca de 4 e 6~s após a falha. Os tempos medidos ficaram entre 4,5~s (ML-DSA-44) e 9,6~s (RSA e Falcon-512), mas exigem cautela. O instante de detecção foi observado pela leitura periódica, a partir da máquina coordenadora, do registro da réplica, gravado no sistema de arquivos de rede compartilhado pelas máquinas do experimento, cujo cache pode atrasar em segundos a visibilidade de novas linhas. Esse atraso é a explicação mais provável para que cinco dos seis valores excedam o intervalo esperado e para que esquemas distintos tenham obtido valores praticamente idênticos (9.621 e 9.622~ms com Falcon-512 e RSA; 8.571 e 8.573~ms com ML-DSA-65 e ML-DSA-87), coincidência improvável em execuções independentes. As diferenças entre esquemas na C4 não devem, portanto, ser interpretadas; os dados sustentam apenas que a detecção levou segundos em todos os casos, três ordens de grandeza acima dos custos da Tabela~\ref{tab:viewchange}. As fases seguintes (coleta do quórum de mensagens STOP, sincronização e retomada) não puderam ser medidas de forma confiável, pois os marcadores de registro usados pela instrumentação eram ambíguos; por isso, o tempo total de recuperação não é reportado. O M4 indica, porém, que a parcela criptográfica dessas fases é da ordem de milissegundos.
+Na campanha C4, a falha do líder foi provocada durante a operação, com o temporizador de requisições no valor padrão de 2~s. Pelo funcionamento do BFT-SMaRt, a detecção leva necessariamente alguns segundos, qualquer que seja o esquema de assinatura: o temporizador é verificado periodicamente e, quando uma requisição pendente o excede pela primeira vez, a réplica apenas a reencaminha ao líder; somente na verificação seguinte, se a requisição continuar pendente, a troca de líder é iniciada. Com o temporizador de 2~s, a mensagem STOP deve ser enviada, portanto, entre cerca de 4 e 6~s após a falha. Nas três repetições por esquema, com os instantes registrados localmente por cada réplica, foi o que se observou: o reencaminhamento ocorreu de 1,9 a 4,0~s após a falha, e a mensagem STOP, um período depois, de 4,0 a 6,1~s, em todos os esquemas. A partir da detecção, a sincronização do novo líder levou de 27 a 72~ms com os esquemas clássicos e de 69 a 228~ms com os pós-quânticos, e o sistema voltou a propor novas instâncias de 0,9 a 1,0~s após a detecção com os clássicos e de 1,1 a 1,9~s com os pós-quânticos, o maior valor com ML-DSA-87. A primeira nova proposta ocorreu, no total, de 5,0 a 7,0~s após a falha (mediana de 5,6~s). Os esquemas pós-quânticos acrescentaram, assim, de 0,3 a 0,8~s à recuperação, bem mais que a parcela criptográfica medida no M4, da ordem de milissegundos. Uma explicação provável são as requisições pendentes, com suas assinaturas, que as mensagens de troca de líder transportam e que as réplicas precisam verificar e reincorporar.
 
-Conclui-se que as assinaturas pós-quânticas avaliadas não alteram de forma relevante o tempo de recuperação após a falha do líder, que é dominado pelos temporizadores do protocolo. A exceção é o SLH-DSA, discutido a seguir.
+Conclui-se que as assinaturas pós-quânticas avaliadas alteram pouco o tempo de recuperação após a falha do líder, que é dominado pelos temporizadores do protocolo. A exceção é o SLH-DSA, discutido a seguir.
 
 %----------------------------------------------------------------------------------
 \FloatBarrier
 \section{O caso do SLH-DSA}
 \label{sec:res-slhdsa}
 
-O SLH-DSA é atraente por depender apenas da segurança de funções de \textit{hash}, uma hipótese considerada muito conservadora, e por ter chaves públicas de apenas 32 bytes. Seu custo, porém, está em outra escala: cada assinatura levou 1,77~s na variante 128s e 77,9~ms na variante 128f (Tabela~\ref{tab:micro}), com assinaturas de 7,9 e 17,1~kB. A verificação, de 1,6 e 4,4~ms, é cara, mas tolerável para uso ocasional.
+O SLH-DSA é atraente por depender apenas da segurança de funções de \textit{hash}, uma hipótese considerada muito conservadora, e por ter chaves públicas de apenas 32 bytes. Seu custo, porém, está em outra escala: cada assinatura levou 1,79~s na variante 128s e 79,0~ms na variante 128f (Tabela~\ref{tab:micro}), com assinaturas de 7,9 e 17,1~kB. A verificação, de 1,6 e 4,5~ms, é cara, mas tolerável para uso ocasional.
 
-No BFT-SMaRt, a assinatura do ACCEPT ocorre uma vez por instância de consenso. Com a variante 128s, cada instância duraria pelo menos 1,77~s: mesmo com lotes completos de 2.048 requisições, a vazão não passaria de cerca de 1,2 mil operações por segundo, com latência mínima próxima de 2~s. Mais grave, esse tempo é próximo do temporizador padrão de requisições, de 2~s. Como observado na validação funcional (Seção~\ref{sec:validacao}), as réplicas suspeitam do líder antes que a primeira instância termine e iniciam trocas de regência cujas mensagens também precisam ser assinadas, cada uma ao custo de mais 1,77~s, e o sistema deixa de progredir. Trata-se de uma falha de vivacidade induzida por desempenho: os temporizadores do protocolo foram calibrados para custos criptográficos várias ordens de grandeza menores. Aumentar os temporizadores evitaria esse efeito, mas retardaria a detecção de falhas reais, que, como mostrado na Seção~\ref{sec:res-lider}, já é dominada por eles. A variante 128f seria compatível com o temporizador, mas imporia um piso de 78~ms a cada instância, mais de 30 vezes a latência do ECDSA em carga baixa, e limitaria cada \textit{thread} de cliente a cerca de 13 assinaturas por segundo.
+No BFT-SMaRt, a assinatura do ACCEPT ocorre uma vez por instância de consenso. Com a variante 128s, cada instância duraria pelo menos 1,79~s: mesmo com lotes completos de 2.048 requisições, a vazão não passaria de cerca de 1,1 mil operações por segundo, com latência mínima próxima de 2~s. A campanha C7 confirmou essa previsão no Modo 0, com o temporizador em 15~s: cada instância durou cerca de 1,9~s, e a vazão foi de 1,1 operação por segundo com 4 clientes e de 107 com 400, com latência de cerca de 3,6~s, o tempo de duas instâncias. Mais grave, a duração da instância é próxima do temporizador padrão de requisições, de 2~s. Como observado na validação funcional (Seção~\ref{sec:validacao}), com esse valor as réplicas suspeitam do líder antes que a primeira instância termine e iniciam trocas de regência cujas mensagens também precisam ser assinadas, cada uma ao custo de mais 1,79~s, e o sistema deixa de progredir. Trata-se de uma falha de vivacidade induzida por desempenho: os temporizadores do protocolo foram calibrados para custos criptográficos várias ordens de grandeza menores. Aumentar os temporizadores evitaria esse efeito, mas retardaria a detecção de falhas reais, que, como mostrado na Seção~\ref{sec:res-lider}, já é dominada por eles. A variante 128f é compatível com o temporizador, mas impõe um piso de 79~ms a cada instância e limita cada \textit{thread} de cliente a cerca de 13 assinaturas por segundo. Na C7, com 1.600 clientes, ela obteve 7,6 mil operações por segundo no Modo 0 (11\% do ECDSA), com latência de 151 a 212~ms, e 4,5 mil no Modo 2, com as réplicas a 88\% de utilização de processador; no Modo 1, ficou em cerca de 215 operações por segundo.
 
 Portanto, o SLH-DSA é inadequado para o caminho crítico de um protocolo BFT nas condições avaliadas. Seu uso faz mais sentido em assinaturas raras e de longa duração, como a autenticação de mudanças de configuração ou dos certificados das chaves das réplicas, em que a hipótese de segurança conservadora é valiosa e o custo é pago com pouca frequência.
 
@@ -405,41 +461,43 @@ Portanto, o SLH-DSA é inadequado para o caminho crítico de um protocolo BFT na
 
 \subsection{Respostas às perguntas de pesquisa}
 
-\textbf{Q1. Quanto desempenho se perde?} Depende do papel que as assinaturas exercem. Quando protegem apenas as provas de consenso (Modo 0), os esquemas pós-quânticos mantêm de 59\% a 88\% da vazão do ECDSA, com o ML-DSA-44 no topo. Quando a verificação das requisições é paralelizada (Modo 2), mantêm de 54\% a 104\%, e o ML-DSA-44 e o Falcon-512 se equiparam ao ECDSA. Com autenticação completa (Modo 1), mantêm de 27\% a 54\%, mas esse resultado é determinado por uma etapa sequencial e agravado por um artefato de integração; sem o artefato, a projeção é de 42\% a 119\%. O SLH-DSA é inviável no caminho crítico.
+\textbf{Q1. Quanto desempenho se perde?} Depende do papel que as assinaturas exercem. Quando protegem apenas as provas de consenso (Modo 0), os esquemas pós-quânticos mantêm de 59\% a 88\% da vazão do ECDSA, com o ML-DSA-44 no topo. Quando a verificação das requisições é paralelizada (Modo 2), mantêm de 54\% a 104\%, e o ML-DSA-44 e o Falcon-512 se equiparam ao ECDSA. Com autenticação completa (Modo 1), mantêm de 27\% a 54\%, mas esse resultado é determinado por uma etapa sequencial e agravado por um artefato de integração; com o \textit{cache} de chaves, passam a 36\% a 111\%. Quando as requisições carregam uma assinatura verificada em paralelo (Modo 3), a vazão absoluta é de 3,6 a 5,9 vezes maior, mas a perda relativa é a maior entre os modos: os esquemas pós-quânticos mantêm de 18\% a 42\% da vazão do ECDSA, com o Falcon-512 no topo. O SLH-DSA é inviável no caminho crítico.
 
-\textbf{Q2. Rede ou processamento?} Processamento, em todos os modos e nas escalas avaliadas. Cinco evidências independentes apontam nessa direção: (i) no Modo 0, a vazão segue exatamente a ordem do custo de assinatura, e não a do tamanho; (ii) no Modo 1, a vazão não muda com $N$, embora os bytes por operação tripliquem, e o enlace do líder nunca passou de 8,4\% de utilização; (iii) o tempo de serviço do Modo 1 corresponde ao de uma verificação, mais um custo fixo, em uma única \textit{thread}; (iv) no M2, transmitir 4,6~kB adicionais custa cerca de 2,7\us{} por mensagem, contra 60 a 612\us{} de verificação; e (v) no Modo 2, o limite é o consenso ou o processamento de verificação. A hipótese da proposta, de que o tamanho das assinaturas causaria fragmentação e saturaria a rede, foi assim refinada: o TCP segmenta as mensagens sem fragmentação IP (Seção~\ref{sec:rede}), e o volume, embora cresça como previsto, ainda não é o recurso limitante. O tamanho define, contudo, um teto latente, que se tornará relevante quando o gargalo de processamento for removido (Seção~\ref{sec:quando-rede}).
+\textbf{Q2. Rede ou processamento?} Processamento, em todos os modos e nas escalas avaliadas. Seis evidências independentes apontam nessa direção: (i) no Modo 0, a vazão segue a ordem do custo de assinatura, e não a do tamanho; (ii) no Modo 1, a vazão não muda com $N$, embora os bytes por operação tripliquem, e o enlace do líder nunca passou de 8,4\% de utilização; (iii) o tempo de serviço do Modo 1 corresponde ao de uma verificação, mais um custo fixo, em uma única \textit{thread}, o que o \textit{cache} de chaves confirmou; (iv) no M2, transmitir 4,6~kB adicionais custa cerca de 3,8\us{} por mensagem, contra 59 a 585\us{} de verificação; (v) no Modo 2, o limite é o consenso ou o processamento de verificação; e (vi) no Modo 3, a vazão quase não muda de $N=4$ para $N=7$, embora a transmissão do líder praticamente dobre. A hipótese da proposta, de que o tamanho das assinaturas causaria fragmentação e saturaria a rede, foi assim refinada: o TCP segmenta as mensagens sem fragmentação IP (Seção~\ref{sec:rede}), e o volume, embora cresça como previsto, não é limitado pelo enlace. O tamanho importa, porém, de outra forma: removido o gargalo sequencial, o processamento proporcional ao volume de cada instância passa a determinar a vazão (Seção~\ref{sec:modo3}).
 
-\textbf{Q3. Como o impacto evolui com $N$?} Até 10 réplicas, pouco: reduções de no máximo 11\% no Modo 0, vazão estável no Modo 1 e reduções de até 24\% no Modo 2, concentradas nas configurações limitadas pelo consenso. O volume de dados cresce linearmente com $N$, e não de forma quadrática, porque as fases com comunicação de todos para todos transportam apenas resumos e as provas são amortizadas por lote. Com a arquitetura atual, o efeito do tamanho aparece primeiro no enlace do líder.
+\textbf{Q3. Como o impacto evolui com $N$?} Até 10 réplicas, pouco: reduções de no máximo 11\% no Modo 0, vazão estável no Modo 1, reduções de até 24\% no Modo 2, concentradas nas configurações limitadas pelo consenso, e de 4\% a 7\% no Modo 3 de $N=4$ para $N=7$. O volume de dados cresce linearmente com $N$, e não de forma quadrática, porque as fases com comunicação de todos para todos transportam apenas resumos e as provas são amortizadas por lote. Com a arquitetura atual, o efeito do tamanho aparece primeiro no processamento de cada instância, e só depois, em enlaces mais lentos, na rede.
 
 \textbf{Q4. O que torna a migração viável?} A Tabela~\ref{tab:sintese} resume os resultados por esquema, e as recomendações a seguir sintetizam as decisões de projeto que emergem deles.
 
 \begin{table}[htb]
 \centering
-\caption{\label{tab:sintese}Síntese dos resultados por esquema pós-quântico (vazões com $N=4$ e 1.600 clientes; bytes no Modo 1 com $N=10$).}
+\caption{\label{tab:sintese}Síntese dos resultados por esquema pós-quântico: vazão em relação ao ECDSA com $N=4$ e 1.600 clientes (Modo 1 com \textit{cache} de chaves).}
 \small
-\begin{tabular}{lcccc p{4.6cm}}
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{lccccc>{\raggedright\arraybackslash}X}
 \toprule
-\textbf{Esquema} & \textbf{Categoria} & \textbf{Modo 0} & \textbf{Modo 2} & \textbf{kB/op} & \textbf{Indicação} \\
+\textbf{Esquema} & \textbf{Cat.} & \textbf{Modo 0} & \textbf{Modo 1} & \textbf{Modo 2} & \textbf{Modo 3} & \textbf{Indicação} \\
 \midrule
-Falcon-512  & 1 & 74\% & 104\% & 13,1 & assinaturas verificadas por muitos; cenários com banda limitada \\
-Falcon-1024 & 5 & 59\% & 85\%  & 24,3 & categoria 5 com menor volume de dados \\
-ML-DSA-44   & 2 & 88\% & 97\%  & 45,5 & escolha padrão: melhor equilíbrio entre os papéis \\
-ML-DSA-65   & 3 & 80\% & 78\%  & 65,1 & quando a categoria 3 for exigida \\
-ML-DSA-87   & 5 & 77\% & 54\%  & 88,3 & categoria 5, com maior custo de verificação e volume \\
-SLH-DSA     & 1 & ---  & ---   & ---  & fora do caminho crítico; assinaturas raras e de longa duração \\
+Falcon-512  & 1 & 74\% & 111\% & 104\% & 42\% & requisições de clientes e cenários com banda limitada \\
+Falcon-1024 & 5 & 59\% & 74\%  & 85\%  & 25\% & categoria 5 com menor volume de dados \\
+ML-DSA-44   & 2 & 88\% & 91\%  & 97\%  & 27\% & provas de consenso; escolha padrão quando as requisições não carregam assinaturas \\
+ML-DSA-65   & 3 & 80\% & 59\%  & 78\%  & 22\% & quando a categoria 3 for exigida \\
+ML-DSA-87   & 5 & 77\% & 36\%  & 54\%  & 18\% & categoria 5, com maior custo de verificação e volume \\
+SLH-DSA     & 1 & ---  & ---   & ---   & ---  & fora do caminho crítico; assinaturas raras e de longa duração \\
 \bottomrule
-\end{tabular}
+\end{tabularx}
 \end{table}
 
 \subsection{Recomendações}
 
 \begin{itemize}
-    \item \textbf{Adotar o ML-DSA-44 como escolha padrão.} Ele tem a assinatura pós-quântica mais rápida, o que o torna o melhor esquema para as provas produzidas a cada instância (88\% do ECDSA no Modo 0), e verificação equivalente à do ECDSA (97\% no Modo 2). Seu custo é o tamanho: entre os esquemas de categoria 1 e 2, é o que mais aumenta o volume de dados, que deve ser acompanhado à medida que $N$ cresce ou em redes mais lentas.
-    \item \textbf{Usar o Falcon-512 onde a verificação e o volume pesam mais.} Ele combina as menores assinaturas pós-quânticas com a verificação mais rápida entre os esquemas pós-quânticos, o que o favorece em assinaturas verificadas por todas as réplicas, como as de clientes ou transações. Com a implementação Java avaliada, porém, sua assinatura é lenta, o que o desaconselha para as provas por instância, a menos que se use uma implementação nativa. Deve-se considerar também a maior complexidade de implementá-lo de forma segura, por depender de aritmética de ponto flutuante.
+    \item \textbf{Adotar o ML-DSA-44 nas provas de consenso.} Ele tem a assinatura pós-quântica mais rápida, o que o torna o melhor esquema para as provas produzidas a cada instância (88\% do ECDSA no Modo 0), e verificação equivalente à do ECDSA (97\% no Modo 2). Seu custo é o tamanho: quando as requisições carregam a assinatura, o volume de cada instância limita a vazão (27\% do ECDSA no Modo 3, contra 42\% do Falcon-512).
+    \item \textbf{Usar o Falcon-512 onde a verificação e o volume pesam mais.} Ele combina as menores assinaturas pós-quânticas com a verificação mais rápida entre os esquemas pós-quânticos, o que o favorece em assinaturas transportadas nas requisições e verificadas por todas as réplicas, como as de clientes ou transações: foi o melhor esquema pós-quântico nos Modos 1 (com \textit{cache}), 2 e 3. Com a implementação Java avaliada, porém, sua assinatura é lenta, o que o desaconselha para as provas por instância, a menos que se use uma implementação nativa. Deve-se considerar também a maior complexidade de implementá-lo de forma segura, por depender de aritmética de ponto flutuante.
     \item \textbf{Escolher o esquema por papel.} Como cada papel exercita uma dimensão de custo diferente, um sistema poderia usar esquemas distintos, por exemplo ML-DSA-44 nas provas das réplicas e Falcon-512 nas requisições dos clientes. A integração atual adota um único perfil para todo o sistema, mas os resultados indicam que perfis por papel são uma extensão promissora.
-    \item \textbf{Retirar a verificação do caminho sequencial.} Verificações executadas na \textit{thread} de entrega limitam o sistema a uma única \textit{thread}, qualquer que seja o esquema. Verificar as assinaturas em paralelo antes da ordenação, como já ocorre com V1, e evitar assinaturas redundantes por requisição são as mudanças de maior impacto.
-    \item \textbf{Eliminar custos fixos por chamada.} Manter as chaves em memória e reutilizar os objetos de assinatura por \textit{thread}, como o Modo 2 já faz, elimina custos que não aparecem em microbenchmarks, mas que, no Modo 1, multiplicaram o custo por operação por até 2,5.
-    \item \textbf{Escolher a implementação com cuidado.} A diferença de 18,6 vezes na verificação entre dois provedores de ECDSA mostra que a implementação pode pesar tanto quanto o algoritmo; para os esquemas pós-quânticos, implementações nativas podem alterar inclusive a ordem relativa entre eles.
+    \item \textbf{Retirar a verificação do caminho sequencial.} Verificações executadas na \textit{thread} de entrega limitam o sistema a uma única \textit{thread}, qualquer que seja o esquema. Verificar as assinaturas em paralelo antes da ordenação, como já ocorre com V1, e evitar assinaturas redundantes por requisição são as mudanças de maior impacto: no Modo 3, elas multiplicaram a vazão por 2 a 12.
+    \item \textbf{Reduzir o custo por byte no caminho do consenso.} Removido o gargalo sequencial, o volume de cada instância passa a limitar os esquemas pós-quânticos. Reduzir as etapas proporcionais ao volume (serialização, cópias, resumos e cifragem) ou separar a disseminação das requisições da ordenação, propondo apenas seus resumos, tende a ser a próxima mudança de maior impacto.
+    \item \textbf{Eliminar custos fixos por chamada.} Manter as chaves em memória e reutilizar os objetos de assinatura por \textit{thread}, como o Modo 2 já faz, elimina custos que não aparecem em microbenchmarks, mas que, no Modo 1, multiplicaram o custo por operação por até 2,3; com o \textit{cache} de chaves, a vazão do Falcon-512 e do ML-DSA-44 dobrou.
+    \item \textbf{Escolher a implementação com cuidado.} A diferença de quase dez vezes na verificação entre dois provedores de ECDSA mostra que a implementação pode pesar tanto quanto o algoritmo; para os esquemas pós-quânticos, implementações nativas podem alterar inclusive a ordem relativa entre eles.
     \item \textbf{Revisar os temporizadores.} Temporizadores calibrados para a criptografia clássica podem provocar suspeitas indevidas do líder com esquemas lentos, como ocorreu com o SLH-DSA. O pior caso do tempo de assinatura deve ficar bem abaixo dos temporizadores do protocolo.
     \item \textbf{Completar a migração nos canais.} Os canais entre réplicas ainda usam TLS 1.2 com troca de chaves ECDHE e certificados ECDSA. Um sistema efetivamente resistente a ataques quânticos precisa migrar também o estabelecimento de chaves, por exemplo com o ML-KEM~\cite{nist2024fips203}, e a autenticação dos canais.
 \end{itemize}
@@ -451,10 +509,10 @@ SLH-DSA     & 1 & ---  & ---   & ---  & fora do caminho crítico; assinaturas ra
 
 Esta seção discute os fatores que podem limitar as conclusões, organizados conforme o tipo de validade afetado.
 
-\textbf{Validade interna.} A principal ameaça às atribuições causais é o artefato de integração do \code{PQCKeyLoader}, que infla o custo do Modo 1 nos esquemas pós-quânticos. Ele foi identificado, quantificado e separado do efeito arquitetural, e a conclusão sobre o gargalo sequencial não depende dele, pois os esquemas clássicos, que não são afetados, exibem o mesmo gargalo. Duas explicações permanecem como hipóteses: a do ganho do Falcon no Modo 2, que não pôde ser confirmada porque o tamanho dos lotes não foi registrado, e a da latência do ML-DSA em carga baixa no Modo 0, explicada apenas em parte. Trocas de líder durante as medições, que os registros parciais das réplicas não permitiriam excluir, foram descartadas pela análise do tráfego de cada réplica (Seção~\ref{sec:qualidade}).
+\textbf{Validade interna.} A principal ameaça às atribuições causais era o artefato de integração do \code{PQCKeyLoader}, que infla o custo do Modo 1 nos esquemas pós-quânticos. Ele foi identificado, quantificado e eliminado na campanha C5, que confirmou a projeção feita sem ele. Algumas explicações permanecem como hipóteses: o mecanismo do ganho do Falcon no Modo 2, a latência do ML-DSA em carga baixa no Modo 0, as etapas proporcionais ao volume no Modo 3 e o custo adicional dos esquemas pós-quânticos após a detecção da falha do líder. Trocas de líder durante as medições foram descartadas pela análise do tráfego de cada réplica (Seção~\ref{sec:qualidade}). Na C3, o temporizador de requisições pode ter ficado em 2~s, e não em 15~s; como a maior latência p99 foi de 714~ms e não houve troca de líder, isso não afeta os resultados.
 
-\textbf{Validade de construto.} O Modo 1 transporta duas assinaturas por requisição, ao passo que sistemas reais costumam usar uma; o volume de dados está, portanto, superestimado em cerca de duas vezes, o que torna os experimentos mais favoráveis a H1, e não menos. O Modo 2 verifica uma assinatura fixa com objetos de verificação reutilizados, uma idealização da verificação paralela. A carga útil vazia maximiza a participação das assinaturas no tamanho das mensagens; cargas reais diluiriam esse efeito. Na campanha C4, houve uma única execução por esquema, apenas a fase de detecção foi medida e o método de observação introduziu atrasos da ordem de segundos; a campanha estabelece, assim, a ordem de grandeza da detecção, mas não permite comparar os esquemas entre si.
+\textbf{Validade de construto.} O Modo 1 transporta duas assinaturas por requisição, ao passo que sistemas reais costumam usar uma, situação representada pelo Modo 3. O Modo 2 verifica uma assinatura fixa com objetos de verificação reutilizados, uma idealização da verificação paralela. A carga útil vazia maximiza a participação das assinaturas no tamanho das mensagens; cargas reais diluiriam esse efeito, inclusive a perda relativa observada no Modo 3.
 
 \textbf{Validade externa.} Os resultados refletem as implementações em Java do Bouncy Castle 1.77, sem aceleração nativa ou vetorial e alinhadas aos rascunhos dos padrões; implementações otimizadas podem alterar os valores absolutos e a posição relativa do Falcon. O ambiente foi uma rede local de 10~Gbit/s com latência inferior a um milissegundo; redes de longa distância ou mais lentas tornariam o volume de dados mais relevante, como discutido na Seção~\ref{sec:quando-rede}. Os experimentos chegaram a 10 réplicas e usaram um único protocolo; protocolos que anexam certificados de quórum a cada mensagem, como o HotStuff~\cite{yin2019hotstuff}, podem ser mais sensíveis ao tamanho das assinaturas. Por fim, os canais entre réplicas permaneceram protegidos por TLS clássico.
 
-\textbf{Validade de conclusão.} A campanha C1 teve duas repetições nos Modos 0 e 1 e uma no Modo 2, e as demais campanhas, uma execução por configuração. A variação entre repetições teve mediana de 1,7\%, e a variação entre campanhas chegou a 12\%. Por isso, diferenças inferiores a cerca de 10\% entre configurações não devem ser interpretadas como significativas. As conclusões principais, entretanto, apoiam-se em diferenças de várias vezes, como a redução de 16 a 47 vezes da vazão do Modo 0 para o Modo 1 no ECDSA e nos esquemas pós-quânticos, ou em padrões reproduzidos em campanhas distintas, como o ganho do Falcon no Modo 2 e os patamares do Modo 1 com $N=4$ e $N=7$. Por fim, o resultado superlinear do Falcon no M3 indica que os microbenchmarks de paralelismo devem ser tomados como indicativos.
+\textbf{Validade de conclusão.} O número de repetições de cada campanha está na Tabela~\ref{tab:campanhas}. A variação entre repetições teve mediana de 1,7\% na C1 e não passou de 4,4\% na C5, e a variação entre campanhas chegou a 12\%. Por isso, diferenças inferiores a cerca de 10\% entre configurações não devem ser interpretadas como significativas. As conclusões principais, entretanto, apoiam-se em diferenças de várias vezes, como a redução de 16 a 47 vezes da vazão do Modo 0 para o Modo 1 no ECDSA e nos esquemas pós-quânticos, ou em padrões reproduzidos em campanhas distintas, como o ganho do Falcon no Modo 2 e os patamares do Modo 1 com $N=4$ e $N=7$. Por fim, o resultado superlinear do Falcon no M3 indica que, acima de 16 \textit{threads}, os microbenchmarks de paralelismo devem ser tomados como indicativos.

@@ -127,29 +127,29 @@ O código-fonte da integração, os arquivos de configuração, os \textit{scrip
 \centering
 \caption{\label{tab:artefatos}Principais artefatos do repositório.}
 \small
-\begin{tabular}{p{6.4cm}p{7.6cm}}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{7.0cm}>{\raggedright\arraybackslash}X}
 \toprule
 \textbf{Artefato} & \textbf{Função} \\
 \midrule
-\code{reconfiguration/util/Configuration} & interpretação do perfil criptográfico (\code{cryptoProfile}) \\
+\code{reconfiguration/util/\allowbreak Configuration} & interpretação do perfil criptográfico (\code{cryptoProfile}) e \textit{cache} de chaves \\
 \code{tom/util/TOMUtil} & registro dos provedores e criação dos objetos de assinatura \\
 \code{tom/util/PQCKeyGenerator} & geração de chaves pós-quânticas \\
 \code{tom/util/PQCKeyLoader} & carregamento de chaves pós-quânticas \\
-\code{demo/microbenchmarks/ThroughputLatency*} & servidor e cliente de carga (Modos 0, 1 e 2) \\
+\code{demo/microbenchmarks/\allowbreak ThroughputLatency*} & servidor e cliente de carga (Modos 0 a 3) \\
 \code{tom/util/CryptoCpuBenchmark} & microbenchmark M1 \\
-\code{tom/util/PaddingDecouplingExperiment} & microbenchmark M2 \\
-\code{tom/util/MultiThreadAndBatchCryptoBenchmark} & microbenchmark M3 \\
-\code{tom/util/ViewChangeCryptoBenchmark} & microbenchmark M4 \\
+\code{tom/util/\allowbreak PaddingDecouplingExperiment} & microbenchmark M2 \\
+\code{tom/util/\allowbreak MultiThreadAndBatch\allowbreak CryptoBenchmark} & microbenchmark M3 \\
+\code{tom/util/\allowbreak ViewChangeCryptoBenchmark} & microbenchmark M4 \\
 \midrule
-\code{cloudlab/distributed\_orchestrator.py} & execução de uma configuração (modo, perfil, clientes, réplicas) \\
+\code{cloudlab/\allowbreak distributed\_orchestrator.py} & execução de uma configuração (modo, perfil, clientes, réplicas) \\
 \code{cloudlab/run\_scenarios.sh} & campanha C1 \\
 \code{cloudlab/run\_cluster\_scale.sh} & campanha C2 \\
-\code{cloudlab/run\_saturation\_curve\_n7.py} & campanha C3 \\
-\code{cloudlab/run\_fault\_injection\_view\_change.py} & campanha C4 \\
+\code{cloudlab/\allowbreak run\_saturation\_curve\_n7.py} & campanha C3 \\
+\code{cloudlab/\allowbreak run\_fault\_injection\_\allowbreak view\_change.py} & campanha C4 \\
 \code{cloudlab/monitor.py} & coleta de utilização de processador e de rede \\
-\code{cloudlab/results/} & resultados brutos (\code{latency\_throughput.csv}, registros das campanhas) \\
+\code{cloudlab/results/} & resultados brutos (\code{latency\_\allowbreak throughput.csv}, registros das campanhas) \\
 \bottomrule
-\end{tabular}
+\end{tabularx}
 
 \vspace{2pt}
 {\footnotesize As classes Java estão no pacote \code{bftsmart}, sob \code{src/main/java/bftsmart/}.}
@@ -158,35 +158,12 @@ O código-fonte da integração, os arquivos de configuração, os \textit{scrip
 A reprodução segue os passos abaixo, executados a partir da máquina coordenadora, com as máquinas do experimento acessíveis por SSH:
 
 \begin{enumerate}
-    \item compilar a biblioteca com \code{./gradlew installDist}, o que gera a distribuição em \code{build/install/QBFT-Smart};
-    \item gerar as chaves de um perfil com \code{./smartrun.sh bftsmart.tom.util.PQCKeyGenerator <perfil> <quantidade>}, por exemplo com o perfil \code{ML-DSA-44};
-    \item selecionar o perfil e o modo em \code{config/system.config}, por meio dos parâmetros \code{system.communication.cryptoProfile} e \code{system.communication.useSignatures} (os \textit{scripts} de orquestração fazem essa alteração automaticamente);
-    \item executar uma configuração isolada com \code{python3 cloudlab/distributed\_orchestrator.py <modo> <perfil> [clientes] [réplicas]} ou uma campanha completa com os \textit{scripts} da Tabela~\ref{tab:artefatos};
-    \item executar os microbenchmarks em uma única máquina com \code{./smartrun.sh bftsmart.tom.util.<classe>}, sem argumentos adicionais.
+    \item compilar a biblioteca com \code{./gradlew installDist}, o que gera a distribuição em \code{build/\allowbreak install/\allowbreak QBFT-Smart};
+    \item gerar as chaves de um perfil com \code{./smartrun.sh bftsmart.\allowbreak tom.\allowbreak util.\allowbreak PQCKeyGenerator <perfil> <quantidade>}, por exemplo com o perfil \code{ML-DSA-44};
+    \item selecionar o perfil e o modo em \code{config/\allowbreak system.config}, por meio dos parâmetros \code{system.\allowbreak communication.\allowbreak cryptoProfile} e \code{system.\allowbreak communication.\allowbreak useSignatures} (os \textit{scripts} de orquestração fazem essa alteração automaticamente);
+    \item executar uma configuração isolada com \code{python3 cloudlab/\allowbreak distributed\_orchestrator.py <modo> <perfil> [clientes] [réplicas]} ou uma campanha completa com os \textit{scripts} da Tabela~\ref{tab:artefatos};
+    \item executar os microbenchmarks em uma única máquina com \code{./smartrun.sh bftsmart.\allowbreak tom.\allowbreak util.\allowbreak <classe>}, sem argumentos adicionais.
 \end{enumerate}
 
-Cada execução distribuída acrescenta uma linha ao arquivo \code{cloudlab/results/latency\_throughput.csv}, com o modo, o algoritmo, o número de réplicas e de clientes, a vazão, as latências e as métricas de recursos do líder e dos clientes. A vazão a ser usada é a medida nos clientes (coluna \code{client\_ops\_sec}), pelas razões discutidas na Seção~\ref{sec:qualidade}. Os \textit{scripts} gravam a configuração no diretório da distribuição, compartilhado pelas máquinas; como o \textit{script} da campanha C4 altera o temporizador de requisições para 2~s e não restaura o valor anterior, o valor de 15~s deve ser restabelecido antes de outras campanhas.
+Cada execução distribuída acrescenta uma linha ao arquivo \code{cloudlab/\allowbreak results/\allowbreak latency\_throughput.csv}, com o modo, o algoritmo, o número de réplicas e de clientes, a vazão, as latências e as métricas de recursos do líder e dos clientes. A vazão a ser usada é a medida nos clientes (coluna \code{client\_ops\_sec}), pelas razões discutidas na Seção~\ref{sec:qualidade}. O \textit{script} da campanha C4 altera o temporizador de requisições para 2~s e restaura o valor anterior ao terminar.
 
-Como as varreduras registravam os resultados no repositório a cada algoritmo concluído, o histórico de \textit{commits} permite identificar a versão do código usada em cada campanha, relacionada na Tabela~\ref{tab:versoes}. Execuções anteriores a essas versões, inclusive as preliminares mencionadas na Seção~\ref{sec:qualidade}, não fazem parte dos resultados.
-
-\begin{table}[htb]
-\centering
-\caption{\label{tab:versoes}Versão do código utilizada em cada campanha.}
-\small
-\begin{tabular}{p{4.6cm}p{2.0cm}p{1.8cm}p{6.4cm}}
-\toprule
-\textbf{Campanha} & \textbf{Data} & \textbf{\textit{Commit}} & \textbf{Observação} \\
-\midrule
-C1, primeira repetição dos Modos 0 e 1 & 12/10/2026 & \code{fb42576e} & utilização de processador agregada \\
-C1, segunda repetição dos Modos 0 e 1 & 12/10/2026 & \code{095fbf8e} & utilização também por núcleo \\
-C1, Modo 2 & 12/10/2026 & \code{1f31c35f} & após a correção das réplicas no Modo 2 \\
-M1 a M4 & 29/10/2026 & \code{cb32724b} & ECDSA do Bouncy Castle; até 40 \textit{threads} no M3 \\
-C2 & 29/10/2026 & \code{f3d6dcdd} & suporte a 7 e 10 réplicas \\
-C4 e C3, nesta ordem & 29/10/2026 & \code{c861854b} & \textit{scripts} de injeção de falhas e de saturação \\
-M1, SLH-DSA & 29/10/2026 & \code{433ba94d} & variantes 128s e 128f \\
-\bottomrule
-\end{tabular}
-
-\vspace{2pt}
-{\footnotesize Nas campanhas C2 a C4, os \textit{scripts} usados na máquina coordenadora só foram integrados ao histórico principal após a execução; a correspondência com as versões indicadas foi confirmada pelas mensagens dos registros de execução.}
-\end{table}

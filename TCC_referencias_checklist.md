@@ -2,6 +2,8 @@
 
 Data: 10/11/2026 · 46 referências · 11 vêm do TCC I e 35 foram adicionadas no TCC II.
 
+> **Atualização 13/11/2026:** a bibliografia foi reduzida para **28 referências** (11 do TCC I + 17 do TCC II). Saíram 18 entradas: schneider1990implementing, cachin2011introduction, castro2002practical, sousa2012byzantine, gueta2019sbft, boneh2001short, grover1996fast, gidney2021factor, mosca2018cybersecurity, bernstein2017post, ducas2018dilithium, bernstein2019sphincs, fernandez2020towards, parida2023post, nash2025sok, kent1987fragmentation, little1961proof, amdahl1967validity. As linhas abaixo dessas entradas ficam só como registro.
+
 **O que foi conferido.**
 - **Todas as 46 referências:** autores, título, veículo, ano e páginas, comparados com o registro oficial (Crossref pelo DOI, arXiv, OpenAlex, NIST ou o documento original).
 - **Os 11 trabalhos descritos no Capítulo 3:** o que o texto afirma sobre cada um foi comparado com o resumo e, quando necessário, com o texto completo.

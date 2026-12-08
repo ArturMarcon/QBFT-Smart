@@ -10,6 +10,7 @@ import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
 from matplotlib.ticker import FuncFormatter, LogLocator, NullFormatter, MaxNLocator
+import micro
 from style import (setup, save, br, br_formatter, ALGS, COLOR, MARKER, LABEL, SERIES1, RESID,
                    INK, INK2, MUTED, GRID, AXIS, CM, TEXTWIDTH)
 
@@ -20,27 +21,20 @@ df = pd.read_csv(os.path.join(REPO, "cloudlab/results/latency_throughput.csv"))
 df["date"] = df.timestamp.str[:8]
 oct12 = df[df.date == "20261012"]
 oct29 = df[df.date == "20261029"]
+nov11 = df[df.date == "20261111"]
 
 # --------------------------------------------------------------------------
-# Microbenchmark values (c220g5, Xeon Silver 4114, 1 thread, 250-byte payload,
-# 10,000 iterations after 2,000 warm-up) -- CryptoCpuBenchmark
+# Microbenchmarks (c220g5, Xeon Silver 4114), parsed from the raw outputs of 2026-11-11
 # --------------------------------------------------------------------------
+_M1 = micro.m1(REPO)
 MICRO = [
-    # name, sig bytes, sign us, verify us, family
-    ("RSA-2048", 256, 1719.1, 65.7, "classico"),
-    ("ECDSA (secp256k1)", 70, 176.5, 207.2, "classico"),
-    ("Falcon-512", 655, 2003.3, 180.6, "pqc"),
-    ("Falcon-1024", 1268, 4152.9, 263.4, "pqc"),
-    ("ML-DSA-44", 2420, 448.8, 224.9, "pqc"),
-    ("ML-DSA-65", 3309, 507.6, 343.0, "pqc"),
-    ("ML-DSA-87", 4627, 804.1, 562.7, "pqc"),
-    ("SLH-DSA-128f", 17088, 77869.4, 4444.7, "pqc"),
-    ("SLH-DSA-128s", 7856, 1769249.5, 1613.9, "pqc"),
+    # name, sig bytes, sign us, verify us
+    (LABEL.get(a, a), micro.SIG[a], _M1[a][0], _M1[a][1])
+    for a in ["RSA", "ECDSA", "Falcon-512", "Falcon-1024", "ML-DSA-44", "ML-DSA-65", "ML-DSA-87",
+              "SLH-DSA-128f", "SLH-DSA-128s"]
 ]
-VERIFY_US = {"RSA": 65.7, "ECDSA": 207.2, "Falcon-512": 180.6, "Falcon-1024": 263.4,
-             "ML-DSA-44": 224.9, "ML-DSA-65": 343.0, "ML-DSA-87": 562.7}
-SIG_B = {"RSA": 256, "ECDSA": 70, "Falcon-512": 655, "Falcon-1024": 1268,
-         "ML-DSA-44": 2420, "ML-DSA-65": 3309, "ML-DSA-87": 4627}
+VERIFY_US = micro.verify_us(REPO)
+SIG_B = micro.SIG
 
 
 def fmt_us(v):
@@ -90,8 +84,9 @@ def fig_micro():
     save(fig, "micro_cripto", OUT, PREV)
 
 
-def lt_curve(mode, name, logx=False, ylim=None, xlim=None):
-    d = oct12[oct12["mode"] == mode]
+def lt_curve(mode, name, logx=False, ylim=None, xlim=None, data=None):
+    data = oct12 if data is None else data
+    d = data[data["mode"] == mode]
     g = d.groupby(["algorithm", "clients"])[["client_ops_sec", "lat_avg_ms"]].mean().reset_index()
     fig, ax = plt.subplots(figsize=(TEXTWIDTH, 7.6 * CM))
     for a in ALGS:
@@ -224,14 +219,9 @@ def fig_escala():
 
 
 def fig_threads():
-    th = [1, 4, 8, 16, 20, 32, 40]
-    data = {
-        "RSA": [15548, 60328, 107699, 135515, 170418, 248546, 302066],
-        "ECDSA": [4117, 20187, 33631, 42657, 52566, 83829, 103825],
-        "Falcon-512": [5157, 21028, 39163, 84967, 100738, 172821, 227260],
-        "ML-DSA-44": [4093, 18610, 34616, 44730, 56207, 89063, 96519],
-        "ML-DSA-87": [1726, 7069, 13735, 19752, 23999, 34977, 43098],
-    }
+    thr, _ = micro.m3(REPO)
+    th = sorted(thr["RSA"])
+    data = {a: [thr[a][t] for t in th] for a in ["RSA", "ECDSA", "Falcon-512", "ML-DSA-44", "ML-DSA-87"]}
     # Speedup = throughput with n threads / throughput with 1 thread (same run).
     # Small multiples: in an overlay the curves of ECDSA, ML-DSA-44 and ML-DSA-87
     # cross each other, and the fixed palette cannot separate every pair (validator, all pairs).
@@ -263,6 +253,8 @@ fig_micro()
 lt_curve(0, "lt_modo0", ylim=(0, 45), xlim=(0, 70))
 lt_curve(1, "lt_modo1", logx=True, ylim=(0, 1550), xlim=(0.13, 16))
 lt_curve(2, "lt_modo2", ylim=(0, 52), xlim=(0, 70))
+m3 = nov11[(nov11["mode"] == 3) & ~((nov11.algorithm == "ML-DSA-44") & (nov11.clients == 400))]
+lt_curve(3, "lt_modo3", ylim=(0, 180), xlim=(0, 60), data=m3)
 fig_pico()
 fig_gargalo()
 fig_bytes()

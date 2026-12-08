@@ -55,12 +55,12 @@ O BFT-SMaRt pressupõe que cada processo conheça, antes da execução, as chave
     \item \code{PQCKeyLoader}: implementação da interface \code{KeyLoader} do BFT-SMaRt que lê esses arquivos e reconstrói as chaves com uma \code{KeyFactory} do provedor BCPQC; o carregador também informa à configuração o nome do algoritmo na JCA.
 \end{itemize}
 
-O carregador é instanciado por reflexão a partir do perfil, o que permite acrescentar novos esquemas sem alterar a classe \code{Configuration}. Uma característica dessa implementação teve consequências nos resultados e por isso é registrada aqui: o \code{PQCKeyLoader} não mantém as chaves em memória, de modo que cada chamada a \code{getPublicKey} ou \code{getPrivateKey} lê o arquivo correspondente e decodifica a chave novamente. Os carregadores clássicos, quando configurados com chaves padrão, decodificam a chave a partir de uma constante em memória. Na maior parte do protocolo isso é irrelevante, pois as chaves são obtidas uma única vez na inicialização; o efeito aparece apenas onde a chave é obtida a cada operação, como discutido na Seção~\ref{sec:gargalo}.
+O carregador é instanciado por reflexão a partir do perfil, o que permite acrescentar novos esquemas sem alterar a classe \code{Configuration}. Uma característica dessa implementação teve consequências nos resultados e por isso é registrada aqui: o \code{PQCKeyLoader} não mantém as chaves em memória, de modo que cada chamada a \code{getPublicKey} ou \code{getPrivateKey} lê o arquivo correspondente e decodifica a chave novamente. Os carregadores clássicos, quando configurados com chaves padrão, decodificam a chave a partir de uma constante em memória. Na maior parte do protocolo isso é irrelevante, pois as chaves são obtidas uma única vez na inicialização; o efeito aparece apenas onde a chave é obtida a cada operação, como discutido na Seção~\ref{sec:gargalo}. Para eliminá-lo, a classe \code{Configuration} passou a manter em memória as chaves de todos os esquemas (\textit{cache} de chaves, desligável pelo parâmetro \code{system.communication.keyCache}), versão usada a partir da campanha C5.
 
 \section{Pontos de uso das assinaturas e modos de operação}
 \label{sec:modos}
 
-Para separar os diferentes custos introduzidos pelas assinaturas, os experimentos exploram o parâmetro \code{useSignatures} do BFT-SMaRt, que define três modos de operação. A Figura~\ref{fig:fluxo} mostra, sobre o fluxo de mensagens de uma instância de consenso, onde as assinaturas são geradas e verificadas, e a Tabela~\ref{tab:modos} resume o que cada modo exercita.
+Para separar os diferentes custos introduzidos pelas assinaturas, os experimentos exploram o parâmetro \code{useSignatures} do BFT-SMaRt, que define três modos de operação, complementados por um quarto, derivado do Modo 1. A Figura~\ref{fig:fluxo} mostra, sobre o fluxo de mensagens de uma instância de consenso, onde as assinaturas são geradas e verificadas, e a Tabela~\ref{tab:modos} resume o que cada modo exercita.
 
 \begin{figure}[htb]
 \centering
@@ -72,21 +72,22 @@ Para separar os diferentes custos introduzidos pelas assinaturas, os experimento
     \item \textbf{Modo 0 (\code{useSignatures = 0}).} Os clientes não assinam requisições. A única assinatura no caminho crítico é a da mensagem ACCEPT de cada réplica (A2), produzida uma vez por instância de consenso e, portanto, amortizada entre todas as requisições do lote. Esse modo mede o custo de proteger as provas de consenso com o esquema escolhido.
     \item \textbf{Modo 1 (\code{useSignatures = 1}).} É o cenário de autenticação completa. Cada requisição é assinada pelo cliente no nível do protocolo (A1) e verificada pelas réplicas ao ser recebida, nas \textit{threads} de rede, em paralelo entre clientes (V1). Além disso, a carga útil gerada pelo cliente de \textit{benchmark} contém uma segunda assinatura, verificada pela aplicação durante a execução (V2), como faria um serviço que valida transações assinadas. Assim, cada requisição transporta duas assinaturas, e a verificação V2 ocorre na \textit{thread} de entrega, de forma sequencial.
     \item \textbf{Modo 2 (\code{useSignatures = 2}).} É um modo de \textit{benchmark} do BFT-SMaRt: os clientes não assinam, mas cada réplica verifica, para cada requisição recebida, uma assinatura fixa gerada na inicialização, usando objetos de verificação mantidos por \textit{thread}. O modo isola o custo computacional da verificação paralelizada, sem que nenhum byte de assinatura trafegue nas requisições.
+    \item \textbf{Modo 3 (\code{useSignatures = 1}, sem assinatura na carga útil).} É o Modo 1 sem a segunda assinatura: o cliente assina cada requisição no nível do protocolo (A1), as réplicas a verificam em paralelo (V1), e não há verificação na \textit{thread} de entrega. Cada requisição transporta uma única assinatura, como na maioria dos sistemas reais. O modo mostra o que ocorre quando a verificação sai do caminho sequencial e o tamanho das assinaturas permanece nas requisições.
 \end{itemize}
 
 \begin{table}[htb]
 \centering
 \caption{\label{tab:modos}Operações criptográficas exercitadas em cada modo de operação.}
 \small
-\begin{tabular}{lccc}
+\begin{tabular}{lcccc}
 \toprule
-\textbf{Operação} & \textbf{Modo 0} & \textbf{Modo 1} & \textbf{Modo 2} \\
+\textbf{Operação} & \textbf{Modo 0} & \textbf{Modo 1} & \textbf{Modo 2} & \textbf{Modo 3} \\
 \midrule
-Assinatura da requisição pelo cliente (A1)                  & ---  & sim     & --- \\
-Verificação nas \textit{threads} de rede (V1)               & ---  & sim     & sim (fixa) \\
-Assinatura do ACCEPT por instância (A2)                     & sim  & sim     & sim \\
-Verificação na \textit{thread} de entrega (V2)              & ---  & sim     & --- \\
-Bytes de assinatura por requisição                          & 0    & $2|\sigma|$ & 0 \\
+Assinatura da requisição pelo cliente (A1)                  & ---  & sim     & ---        & sim \\
+Verificação nas \textit{threads} de rede (V1)               & ---  & sim     & sim (fixa) & sim \\
+Assinatura do ACCEPT por instância (A2)                     & sim  & sim     & sim        & sim \\
+Verificação na \textit{thread} de entrega (V2)              & ---  & sim     & ---        & --- \\
+Bytes de assinatura por requisição                          & 0    & $2|\sigma|$ & 0      & $|\sigma|$ \\
 \bottomrule
 \end{tabular}
 
@@ -94,7 +95,7 @@ Bytes de assinatura por requisição                          & 0    & $2|\sigma
 {\footnotesize No Modo 2, a assinatura verificada é sempre a mesma, gerada na inicialização da réplica.}
 \end{table}
 
-Os três modos formam um desenho de experimento complementar: a comparação entre o Modo 0 e o Modo 2 indica o custo da verificação quando ela pode ser paralelizada, e a comparação entre o Modo 2 e o Modo 1 indica o efeito conjunto de transmitir as assinaturas e de verificá-las em uma etapa sequencial.
+Os modos formam um desenho de experimento complementar: a comparação entre o Modo 0 e o Modo 2 indica o custo da verificação quando ela pode ser paralelizada, a comparação entre o Modo 2 e o Modo 1 indica o efeito conjunto de transmitir as assinaturas e de verificá-las em uma etapa sequencial, e a comparação entre o Modo 2 e o Modo 3 isola o efeito de transmiti-las.
 
 \section{Instrumentação para os experimentos}
 
@@ -103,7 +104,7 @@ Além da integração, foram desenvolvidos ou adaptados os seguintes artefatos d
 \begin{itemize}
     \item \textbf{Cliente de carga com duração fixa.} O cliente de \textit{benchmark} do BFT-SMaRt (\code{ThroughputLatencyClient}) foi modificado para operar por tempo, e não por número de operações: cada cliente executa em laço fechado durante 60 segundos, dos quais os 30 primeiros são descartados como aquecimento. A vazão é medida no lado dos clientes, contando apenas as operações concluídas na janela estável, e a latência de cada operação de um cliente amostrador é registrada para o cálculo da média e dos percentis.
     \item \textbf{Microbenchmarks criptográficos.} Quatro programas medem, fora do sistema distribuído, o custo de assinar e verificar com cada esquema (\code{CryptoCpuBenchmark}), a escalabilidade da verificação com o número de \textit{threads} e o tempo de verificação de um lote (\code{MultiThreadAndBatchCryptoBenchmark}), o efeito do tamanho da mensagem separado do custo criptográfico (\code{PaddingDecouplingExperiment}) e o custo criptográfico da troca de líder (\code{ViewChangeCryptoBenchmark}).
-    \item \textbf{Orquestração e monitoramento.} \textit{Scripts} em Python configuram o sistema para cada combinação de modo, algoritmo, número de clientes e número de réplicas, distribuem os processos pelas máquinas, coletam os resultados e registram, a cada segundo e em cada máquina, a utilização de cada núcleo de processador e o tráfego da interface de rede experimental.
+    \item \textbf{Orquestração e monitoramento.} \textit{Scripts} em Python configuram o sistema para cada combinação de modo, algoritmo, número de clientes e número de réplicas, distribuem os processos pelas máquinas, coletam os resultados e registram, a cada segundo e em cada máquina, a utilização de cada núcleo de processador e o tráfego da interface de rede experimental. Para as campanhas C5 a C7, o líder passou também a registrar, a cada segundo, o número de instâncias concluídas e o tamanho médio dos lotes, e as réplicas, o instante de cada etapa da troca de líder.
 \end{itemize}
 
 \section{Validação funcional}
@@ -111,4 +112,4 @@ Além da integração, foram desenvolvidos ou adaptados os seguintes artefatos d
 
 Antes dos experimentos de desempenho, a integração foi validada funcionalmente com a aplicação de exemplo do BFT-SMaRt (um contador replicado), com quatro réplicas em uma única máquina. Para RSA, ECDSA, Falcon-512 e ML-DSA-65, sucessivas operações de incremento foram ordenadas e executadas de forma consistente em todas as réplicas. Ainda na etapa de TCC I, com o Falcon-512, também foi provocada a falha do líder durante a execução: as réplicas restantes detectaram a falha por esgotamento de temporizador, trocaram as mensagens assinadas da fase de sincronização e elegeram um novo líder, e o processamento foi retomado, o que confirma que as assinaturas pós-quânticas funcionam também no caminho de recuperação do protocolo.
 
-O SLH-DSA, por outro lado, não completou nem a primeira operação. Na variante 128s, cada assinatura leva cerca de 1,8 segundo (Seção~\ref{sec:res-micro}), valor próximo do temporizador de requisições, de 2 segundos: as réplicas suspeitaram do líder antes que ele pudesse concluir a instância de consenso, iniciaram trocas de regência sucessivas, cujas mensagens também precisam ser assinadas, e o cliente desistiu após 40 segundos. Por esse motivo, o SLH-DSA foi avaliado apenas nos microbenchmarks.
+O SLH-DSA, por outro lado, não completou nem a primeira operação. Na variante 128s, cada assinatura leva cerca de 1,8 segundo (Seção~\ref{sec:res-micro}), valor próximo do temporizador de requisições, de 2 segundos: as réplicas suspeitaram do líder antes que ele pudesse concluir a instância de consenso, iniciaram trocas de regência sucessivas, cujas mensagens também precisam ser assinadas, e o cliente desistiu após 40 segundos. Por esse motivo, o SLH-DSA ficou fora das campanhas principais e foi avaliado à parte, com o temporizador de 15~s (campanha C7).

@@ -62,12 +62,12 @@ Espera para formar lote & nenhuma (o líder propõe assim que possível) \\
 Filas de entrada e saída & 500.000 mensagens \\
 \textit{Threads} de resposta & 16 \\
 Período de \textit{checkpoint} & 1.024 instâncias \\
-Temporizador de requisições & 15 s nas campanhas C1 e C2; 2 s (valor padrão da biblioteca) na C4; na C3, 15 ou 2 s (ver Seção~\ref{sec:qualidade}) \\
+Temporizador de requisições & 15 s (2 s, valor padrão da biblioteca, na C4) \\
 Canais entre réplicas & TLS 1.2, \code{ECDHE-ECDSA-AES128-GCM-SHA256} \\
 Chaves & um par de chaves por esquema, compartilhado pelos processos (\code{defaultkeys}) \\
 \midrule
 Aplicação & \code{ThroughputLatencyServer} (sem estado relevante) \\
-Carga útil da requisição & 0 bytes, mais as assinaturas no Modo 1 \\
+Carga útil da requisição & 0 bytes, mais as assinaturas nos Modos 1 e 3 \\
 Tamanho da resposta & 128 bytes \\
 Modelo de carga & sistema fechado, sem tempo de espera entre requisições \\
 Duração de cada execução & 60 s, sendo os 30 s iniciais descartados como aquecimento \\
@@ -80,22 +80,25 @@ A carga útil vazia é uma escolha deliberada: ela faz com que o tamanho das men
 \section{Fatores, níveis e campanhas}
 \label{sec:campanhas}
 
-Os experimentos distribuídos variaram quatro fatores: o \textbf{algoritmo de assinatura} (RSA-2048, ECDSA secp256k1, Falcon-512, Falcon-1024, ML-DSA-44, ML-DSA-65 e ML-DSA-87), o \textbf{modo de operação} (0, 1 e 2), o \textbf{número de clientes simultâneos} (4, 20, 40, 100, 200, 400, 800, 1.200 e 1.600) e o \textbf{número de réplicas} (4, 7 e 10). Como um projeto fatorial completo exigiria 567 combinações, cada uma com vários minutos de execução, os experimentos foram organizados em campanhas complementares, listadas na Tabela~\ref{tab:campanhas}.
+Os experimentos distribuídos variaram quatro fatores: o \textbf{algoritmo de assinatura} (RSA-2048, ECDSA secp256k1, Falcon-512, Falcon-1024, ML-DSA-44, ML-DSA-65 e ML-DSA-87), o \textbf{modo de operação} (0 a 3), o \textbf{número de clientes simultâneos} (4, 20, 40, 100, 200, 400, 800, 1.200 e 1.600) e o \textbf{número de réplicas} (4, 7 e 10). Como um projeto fatorial completo exigiria 756 combinações, cada uma com vários minutos de execução, os experimentos foram organizados em campanhas complementares, listadas na Tabela~\ref{tab:campanhas}. As campanhas C1 a C3 caracterizam o sistema; as campanhas C4 a C7 foram realizadas depois, para testar as explicações e as projeções derivadas das primeiras.
 
 \begin{table}[htb]
 \centering
 \caption{\label{tab:campanhas}Campanhas experimentais.}
 \small
-\begin{tabular}{p{3.2cm}p{6.6cm}p{4.2cm}}
+\begin{tabular}{>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}p{7.4cm}>{\raggedright\arraybackslash}p{3.6cm}}
 \toprule
 \textbf{Campanha} & \textbf{Desenho} & \textbf{Execuções} \\
 \midrule
 C1 -- carga crescente & $N=4$; 7 algoritmos $\times$ 3 modos $\times$ 9 níveis de clientes & 315 (2 repetições nos Modos 0 e 1; 1 no Modo 2) \\
 C2 -- escalabilidade & $N \in \{4, 7, 10\}$; 1.600 clientes; 7 algoritmos $\times$ 3 modos & 63 \\
 C3 -- saturação com $N=7$ & Modo 1; RSA, ECDSA, Falcon-512 e ML-DSA-44; 100 a 1.200 clientes & 16 \\
-C4 -- falha do líder & $N=4$; Modo 1; 400 clientes; 6 algoritmos; líder encerrado cerca de 18 s após o início da carga & 6 \\
+C4 -- falha do líder & $N=4$; Modo 1; 400 clientes; 6 algoritmos; líder encerrado durante a carga & 18 (3 repetições) \\
+C5 -- \textit{cache} de chaves & Modo 1 com \textit{cache}, $N=4$, 7 algoritmos $\times$ 9 níveis de clientes; referências nos Modos 0 e 2, controle sem \textit{cache} e $N=7$ & 234 (3 repetições no Modo 1) \\
+C6 -- Modo 3 & $N=4$, 7 algoritmos, 4 a 1.600 clientes; controle no Modo 0 com requisições preenchidas; $N=7$ com 1.600 clientes & 64 (2 repetições com 800 e 1.600 clientes) \\
+C7 -- SLH-DSA & $N=4$; 128f nos Modos 0, 1 e 2; 128s no Modo 0 & 17 \\
 \midrule
-M1 -- custo isolado & assinatura e verificação em 1 \textit{thread}, carga útil de 250 bytes & 9 esquemas \\
+M1 -- custo isolado & assinatura e verificação em 1 \textit{thread}, mensagens de 250 bytes distintas a cada operação & 9 esquemas \\
 M2 -- tamanho $\times$ custo & mensagens de tamanho natural e normalizado para 4.877 bytes em TCP local & 6 esquemas \\
 M3 -- paralelismo e lotes & verificação com 1 a 40 \textit{threads}; lotes de 10 a 500 assinaturas & 6 esquemas \\
 M4 -- troca de líder & assinatura das provas e verificação de $2f+1$ provas pelo novo líder & 6 esquemas $\times$ 3 valores de $N$ \\
@@ -122,10 +125,6 @@ As métricas de recursos foram calculadas como médias sobre a janela estável. 
 \section{Qualidade dos dados}
 \label{sec:qualidade}
 
-Três verificações foram feitas para avaliar a confiabilidade das medições. Primeiro, a \textbf{lei de Little}: em um sistema fechado com $C$ clientes, o produto entre vazão e latência média deve ser igual a $C$. Nas execuções com 1.600 clientes da campanha C1, o produto $X \cdot R$ ficou entre 1.508 e 1.606, ou seja, a até 6\% do valor esperado em todos os 21 casos, o que indica que vazão e latência foram medidas de forma consistente. O mesmo teste justificou não utilizar o contador de vazão da própria réplica de \textit{benchmark}, também registrado pela instrumentação: nas execuções com 1.600 clientes dos Modos 0 e 2, o produto entre esse contador e a latência média ficou, em mediana, entre 40\% e 68\% do número de clientes, o que mostra que ele subestima a vazão quando a taxa é elevada. Segundo, a \textbf{variação entre repetições}: nos Modos 0 e 1 da campanha C1, a diferença entre as duas repetições de cada configuração teve mediana de 1,7\% e máximo de 11,5\% da média, e de no máximo 7,8\% a partir de 400 clientes. Terceiro, a \textbf{variação entre campanhas}: as execuções com $N=4$ da campanha C2, realizadas em outra data e em outro conjunto de máquinas do mesmo tipo, obtiveram vazões de 2\% a 12\% menores que as configurações equivalentes da campanha C1 (mediana de 4,6\%). Por esse motivo, as comparações entre diferentes valores de $N$ são feitas sempre dentro da mesma campanha.
+Três verificações foram feitas para avaliar a confiabilidade das medições. Primeiro, a \textbf{lei de Little}: em um sistema fechado com $C$ clientes, o produto entre vazão e latência média deve ser igual a $C$. Nas execuções com 1.600 clientes da campanha C1, o produto $X \cdot R$ ficou entre 1.508 e 1.606, ou seja, a até 6\% do valor esperado em todos os 21 casos, o que indica que vazão e latência foram medidas de forma consistente. O mesmo teste justificou não utilizar o contador de vazão da própria réplica de \textit{benchmark}, também registrado pela instrumentação: nas execuções com 1.600 clientes dos Modos 0 e 2, o produto entre esse contador e a latência média ficou, em mediana, entre 40\% e 68\% do número de clientes, o que mostra que ele subestima a vazão quando a taxa é elevada. Segundo, a \textbf{variação entre repetições}: nos Modos 0 e 1 da campanha C1, a diferença entre as duas repetições de cada configuração teve mediana de 1,7\% e máximo de 11,5\% da média, e de no máximo 7,8\% a partir de 400 clientes. Terceiro, a \textbf{variação entre campanhas}: as execuções com $N=4$ da campanha C2, realizadas em outra data e em outro conjunto de máquinas do mesmo tipo, obtiveram vazões de 2\% a 12\% menores que as configurações equivalentes da campanha C1 (mediana de 4,6\%), enquanto a campanha C5 reproduziu os Modos 0 e 2 da C1 com diferença de no máximo 2,6\%. Por esse motivo, as comparações entre diferentes valores de $N$ são feitas sempre dentro da mesma campanha.
 
-Além disso, as execuções foram inspecionadas para descartar falhas. Uma série inicial de execuções do Modo 2 apresentou exceções de verificação de assinatura e utilização de recursos próxima de zero: por um erro no \textit{script} de orquestração, as réplicas eram iniciadas à espera de requisições assinadas, enquanto os clientes, como previsto no Modo 2, não as assinavam. Essas execuções foram descartadas e repetidas após a correção, e apenas as repetições válidas compõem os resultados. Para verificar se houve trocas de líder durante as medições, examinou-se o tráfego transmitido por cada réplica, registrado a cada segundo: como somente o líder difunde os lotes completos de requisições, ele é a réplica que mais transmite. Em todas as 394 execuções válidas das campanhas C1 a C3, a réplica 0, líder inicial, permaneceu como a que mais transmite durante toda a janela de medição, sem interrupções de tráfego, o que indica que não houve troca de líder.
-
-A versão do código usada em cada campanha foi identificada pelo histórico do repositório, pois as varreduras gravavam nele seus resultados a cada algoritmo concluído (Apêndice~\ref{ap:reproducao}). Entre as campanhas C1 e C4, a biblioteca e a aplicação de \textit{benchmark} não foram alteradas; as mudanças restringiram-se aos \textit{scripts} de orquestração e de monitoramento. Entre as duas repetições da C1, por exemplo, o monitoramento passou a registrar também a utilização de cada núcleo, sem alterar o cálculo da utilização total, e as repetições coincidem, com razão mediana de 1,00 entre elas na vazão, na utilização de processador e no tráfego. Execuções anteriores, feitas em setembro em máquinas do Emulab e em 4 de outubro, antes da instrumentação de recursos, assim como uma primeira versão dos microbenchmarks em um nó ARM (\code{m400}) do CloudLab, serviram apenas para depurar a automação e não compõem os resultados.
-
-Por fim, o valor do temporizador de requisições na campanha C3 não pôde ser determinado com certeza. O \textit{script} da campanha C4, executada imediatamente antes nas mesmas máquinas, grava o valor de 2~s no arquivo de configuração compartilhado e não restaura o anterior, e o \textit{script} de orquestração não redefine esse parâmetro; os 15~s originais só teriam voltado se a distribuição tivesse sido recompilada entre as duas campanhas, o que não pode ser confirmado. A incerteza não afeta os resultados: a maior latência p99 da C3 foi de 714~ms, bem abaixo de 2~s, e não houve troca de líder em nenhuma execução.
+Além disso, as execuções foram inspecionadas para descartar falhas. Uma série inicial de execuções do Modo 2 apresentou exceções de verificação de assinatura e utilização de recursos próxima de zero: por um erro no \textit{script} de orquestração, as réplicas eram iniciadas à espera de requisições assinadas, enquanto os clientes, como previsto no Modo 2, não as assinavam. Essas execuções foram descartadas e repetidas após a correção, e apenas as repetições válidas compõem os resultados. Para verificar se houve trocas de líder durante as medições, examinou-se o tráfego transmitido por cada réplica, registrado a cada segundo: como somente o líder difunde os lotes completos de requisições, ele é a réplica que mais transmite. Em todas as 394 execuções válidas das campanhas C1 a C3, a réplica 0, líder inicial, permaneceu como a que mais transmite durante toda a janela de medição, sem interrupções de tráfego, o que indica que não houve troca de líder. Nas campanhas C5 a C7, o registro dos lotes confirmou diretamente que a réplica 0 propôs instâncias durante toda a medição.

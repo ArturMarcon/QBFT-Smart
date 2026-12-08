@@ -22,15 +22,15 @@ Esses resultados são relevantes porque mostram que o efeito do tamanho depende 
 
 \section{\textit{Blockchains} e registros distribuídos pós-quânticos}
 
-A preocupação com a ameaça quântica em \textit{blockchains} é documentada em revisões amplas. Fernández-Caramés e Fraga-Lamas~\cite{fernandez2020towards} analisaram a criptografia empregada em \textit{blockchains} e os esquemas pós-quânticos candidatos a substituí-la. Parida et al.~\cite{parida2023post} realizaram um levantamento sistemático sobre registros distribuídos pós-quânticos, e Gomes, Khan e Svetinovic~\cite{gomes2023fortifying} classificaram 29 estudos sobre consenso pós-quântico, concluindo que essas soluções podem fortalecer a segurança e a resiliência dos sistemas e discutindo as lacunas que persistem. Mais recentemente, Nash et al.~\cite{nash2025sok} sistematizaram a literatura de 2019 a 2024 sobre protocolos de consenso resistentes a ataques quânticos. Por serem revisões, esses trabalhos consolidam resultados da literatura em vez de produzir novas medições.
+A preocupação com a ameaça quântica em \textit{blockchains} já é tema de revisões da literatura. Gomes, Khan e Svetinovic~\cite{gomes2023fortifying}, por exemplo, classificaram 29 estudos sobre consenso pós-quântico, concluindo que essas soluções podem fortalecer a segurança e a resiliência dos sistemas e discutindo as lacunas que persistem. Por ser uma revisão, esse trabalho consolida resultados da literatura em vez de produzir novas medições.
 
-Entre os trabalhos experimentais, Holcomb et al.~\cite{holcomb2021pqfabric} construíram o PQFabric, uma versão do Hyperledger Fabric com assinaturas híbridas (clássica e pós-quântica). Os autores concluíram que, com o algoritmo adequado, o desempenho é comparável ao do Fabric original, mas observaram que chaves e assinaturas grandes aumentam o tempo de \textit{hashing} a ponto de, em alguns casos, ele se tornar comparável ao tempo de assinar ou verificar, ou seja, um custo indireto que não aparece em microbenchmarks das primitivas. Allende et al.~\cite{allende2023quantum} propuseram e implantaram uma arquitetura resistente a ataques quânticos para uma rede de \textit{blockchain} permissionada baseada em Ethereum, combinando assinaturas pós-quânticas em transações com canais de comunicação pós-quânticos, e demonstraram sua viabilidade operacional.
+No campo experimental, Holcomb et al.~\cite{holcomb2021pqfabric} construíram o PQFabric, uma versão do Hyperledger Fabric com assinaturas híbridas (clássica e pós-quântica). Os autores concluíram que, com o algoritmo adequado, o desempenho é comparável ao do Fabric original, mas observaram que chaves e assinaturas grandes aumentam o tempo de \textit{hashing} a ponto de, em alguns casos, ele se tornar comparável ao tempo de assinar ou verificar, ou seja, um custo indireto que não aparece em microbenchmarks das primitivas. Allende et al.~\cite{allende2023quantum} propuseram e implantaram uma arquitetura resistente a ataques quânticos para uma rede de \textit{blockchain} permissionada baseada em Ethereum, combinando assinaturas pós-quânticas em transações com canais de comunicação pós-quânticos, e demonstraram sua viabilidade operacional.
 
-Esses estudos tratam majoritariamente das assinaturas de transações e da identidade dos participantes. Nenhum deles mede, sob carga controlada, o efeito de assinaturas pós-quânticas sobre as mensagens do próprio protocolo de ordenação BFT, nem separa o custo de assinar provas de consenso do custo de autenticar clientes.
+Esses estudos tratam principalmente das assinaturas de transações e da identidade dos participantes. Nenhum deles mede, sob carga controlada, o efeito de assinaturas pós-quânticas sobre as mensagens do próprio protocolo de ordenação BFT, nem separa o custo de assinar provas de consenso do custo de autenticar clientes.
 
 \section{Mitigações arquiteturais}
 
-Em protocolos BFT clássicos, a forma usual de conter o crescimento dos certificados de quórum é a agregação de assinaturas. O HotStuff~\cite{yin2019hotstuff} e o SBFT~\cite{gueta2019sbft} usam assinaturas de limiar para representar $2f+1$ votos com um único artefato de tamanho constante, reduzindo a comunicação para um padrão linear. Essas construções dependem de esquemas como o BLS~\cite{boneh2001short}, vulneráveis a computadores quânticos, e ainda não têm equivalentes pós-quânticos padronizados e compactos.
+Em protocolos BFT clássicos, a forma usual de conter o crescimento dos certificados de quórum é a agregação de assinaturas. O HotStuff~\cite{yin2019hotstuff}, por exemplo, usa assinaturas de limiar para representar $2f+1$ votos com um único artefato de tamanho constante, reduzindo a comunicação para um padrão linear. Essas construções dependem de esquemas baseados em emparelhamentos sobre curvas elípticas, vulneráveis a computadores quânticos, e ainda não têm equivalentes pós-quânticos padronizados e compactos.
 
 Uma alternativa é retirar as assinaturas do caminho do consenso. Ko e Choi~\cite{ko2026cad} propuseram o \textit{Consensus Authorization Digest} (CAD), um resumo de tamanho fixo dos resultados da admissão de transações, calculado na camada de execução: o consenso passa a concordar apenas sobre a raiz desse resumo, e o material de assinatura deixa de ser registrado permanentemente pelos validadores. Os autores argumentam que a abordagem preserva a validade dos blocos e as propriedades de segurança e vivacidade do consenso para qualquer esquema de assinatura. Trata-se, contudo, de uma proposta ainda não revisada por pares.
 
@@ -44,7 +44,8 @@ A Tabela~\ref{tab:relacionados} resume o posicionamento deste trabalho. Ele se d
 \centering
 \caption{\label{tab:relacionados}Comparação entre os trabalhos relacionados e o presente trabalho.}
 \small
-\begin{tabular}{p{3.2cm}p{3.1cm}p{3.6cm}p{4.2cm}}
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{3.4cm}>{\raggedright\arraybackslash}p{2.9cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}
 \toprule
 \textbf{Trabalho} & \textbf{Objeto} & \textbf{Tipo de avaliação} & \textbf{Limitação em relação a este trabalho} \\
 \midrule
@@ -53,10 +54,10 @@ Schemitt et al.~\cite{schemitt2025assessing} & primitivas em \textit{blockchains
 Paquin et al.~\cite{paquin2020benchmarking}; Sikeridis et al.~\cite{sikeridis2020post} & TLS 1.3 & experimentos com rede emulada & foco no estabelecimento de sessões \\
 Holcomb et al.~\cite{holcomb2021pqfabric} & Hyperledger Fabric & implementação e medição & assinaturas híbridas na identidade; sem análise do protocolo de ordenação \\
 Allende et al.~\cite{allende2023quantum} & \textit{blockchain} permissionada & implantação e viabilidade & foco em transações e canais \\
-Revisões~\cite{fernandez2020towards,parida2023post,gomes2023fortifying,nash2025sok} & \textit{blockchains} e consenso & revisão de literatura & sem experimentos \\
+Gomes et al.~\cite{gomes2023fortifying} & consenso pós-quântico & revisão de literatura & sem experimentos \\
 Ko e Choi~\cite{ko2026cad} & arquitetura de consenso & proposta (\textit{preprint}) & mitigação sem medição comparativa \\
 \midrule
 \textbf{Este trabalho} & BFT-SMaRt & integração, experimentos em \textit{bare-metal} e análise de gargalo & --- \\
 \bottomrule
-\end{tabular}
+\end{tabularx}
 \end{table}
