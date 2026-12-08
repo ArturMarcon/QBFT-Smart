@@ -33,6 +33,8 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import bftsmart.tom.util.KeyLoader;
+import bftsmart.tom.util.PQCKeyLoader;
+import bftsmart.tom.util.PQCProfile;
 import bftsmart.tom.util.TOMUtil;
 
 public class Configuration {
@@ -174,22 +176,28 @@ public class Configuration {
 
 			String cryptoProfile = (String) configs.remove("system.communication.cryptoProfile");
 			if (cryptoProfile != null && !cryptoProfile.trim().isEmpty()) {
+				cryptoProfile = cryptoProfile.trim();
 				if (cryptoProfile.equalsIgnoreCase("ECDSA")) {
 					signatureAlgorithm = "SHA256withECDSA";
 					signatureAlgorithmProvider = "BC";
 					defaultKeyLoader = "ECDSA";
-				} else if (cryptoProfile.equalsIgnoreCase("Falcon-512") || cryptoProfile.equalsIgnoreCase("Falcon-1024") || cryptoProfile.equalsIgnoreCase("ML-DSA-44") || cryptoProfile.equalsIgnoreCase("ML-DSA-65") || cryptoProfile.equalsIgnoreCase("ML-DSA-87") || cryptoProfile.equalsIgnoreCase("SLH-DSA") || cryptoProfile.equalsIgnoreCase("SPHINCS+") || cryptoProfile.equalsIgnoreCase("SPHINCS+-SHA-128f")) {
-					if (cryptoProfile.equalsIgnoreCase("SLH-DSA") || cryptoProfile.equalsIgnoreCase("SPHINCS+") || cryptoProfile.equalsIgnoreCase("SPHINCS+-SHA-128f")) {
-						signatureAlgorithm = "SPHINCSPlus";
-					} else {
-						signatureAlgorithm = cryptoProfile;
-					}
-					signatureAlgorithmProvider = "BCPQC";
-					defaultKeyLoader = "bftsmart.tom.util.PQCKeyLoader";
 				} else if (cryptoProfile.equalsIgnoreCase("RSA")) {
 					signatureAlgorithm = "SHA256withRSA";
 					signatureAlgorithmProvider = "SunRsaSign";
 					defaultKeyLoader = "RSA";
+				} else {
+					PQCProfile profile;
+					try {
+						profile = PQCProfile.fromName(cryptoProfile);
+					} catch (IllegalArgumentException e) {
+						// A typo must not fall back to the classical settings above
+						throw new IllegalStateException("Unknown system.communication.cryptoProfile '" + cryptoProfile
+								+ "'. Valid profiles: ECDSA, RSA, " + PQCProfile.names());
+					}
+					cryptoProfile = profile.getName();
+					signatureAlgorithm = profile.getAlgorithm();
+					signatureAlgorithmProvider = PQCProfile.PROVIDER;
+					defaultKeyLoader = PQCKeyLoader.class.getName();
 				}
 			}
 
@@ -224,8 +232,9 @@ public class Configuration {
 						java.lang.reflect.Constructor<?> ctor = clazz.getConstructor(int.class, String.class, boolean.class, String.class);
 						keyLoader = (KeyLoader) ctor.newInstance(processId, configHome, defaultKeys, loaderArg);
 					} catch (Exception e) {
-						LoggerFactory.getLogger(this.getClass()).error("Error creating custom KeyLoader " + defaultKeyLoader, e);
-						keyLoader = new ECDSAKeyLoader(processId, configHome, defaultKeys, loaderArg);
+						// Falling back to another loader would sign with a different algorithm
+						Throwable cause = (e instanceof java.lang.reflect.InvocationTargetException) ? e.getCause() : e;
+						throw new IllegalStateException("Could not create key loader " + defaultKeyLoader + ": " + cause, cause);
 					}
 				}
 			}
@@ -238,6 +247,9 @@ public class Configuration {
 					signatureAlgorithmProvider,
 					hashAlgorithmProvider);
 
+		} catch (IllegalStateException e) {
+			// Invalid signature settings: stop instead of running with a half-initialized configuration
+			throw e;
 		} catch (Exception e) {
 			LoggerFactory.getLogger(this.getClass()).error("Wrong system.config file format.");
 		}

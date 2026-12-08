@@ -23,21 +23,29 @@ system.communication.cryptoProfile = ML-DSA-65
 | `SLH-DSA` | SLH-DSA, SHA2-128s | `sha2_128s` |
 | `SPHINCS+-SHA-128f` | SLH-DSA, SHA2-128f | `sha2_128f` |
 
-If the parameter is absent, the original `signatureAlgorithm`, `signatureAlgorithmProvider` and `defaultKeyLoader` settings apply. The selected algorithm is used wherever BFT-SMaRt signs messages, for example the proof attached to every ACCEPT message and, with `system.communication.useSignatures = 1`, each client request.
+If the parameter is absent, the original `signatureAlgorithm`, `signatureAlgorithmProvider` and `defaultKeyLoader` settings apply. The selected algorithm is used wherever BFT-SMaRt signs messages, for example the proof attached to every ACCEPT message and, with `system.communication.useSignatures = 1`, each client request. An unknown profile name, or a key loader that cannot be created, stops the process at startup instead of falling back to another algorithm.
 
-The post-quantum profiles use the BCPQC provider of Bouncy Castle 1.77, whose Dilithium and SPHINCS+ implementations follow the drafts of FIPS 204 and FIPS 205. Their parameter sets and key and signature sizes match the final ML-DSA and SLH-DSA, so the standard names are used.
+The post-quantum profiles use the BCPQC provider of Bouncy Castle 1.77, which implements pre-standard versions of these schemes (Dilithium and SPHINCS+; see [Scope and limitations](#scope-and-limitations)). Their parameter sets and key and signature sizes match the final ML-DSA and SLH-DSA, so the standard names are used.
 
-**Keys.** Post-quantum keys live in `config/keysPQC/<profile>/` as `public_key_<id>` (X.509) and `private_key_<id>` (PKCS#8). The repository includes keys for ids 0 to 19 of every profile, plus client 1001 for `Falcon-512`, `ML-DSA-65` and `SLH-DSA`. With `system.communication.defaultkeys = true`, every process uses key 0. Like the original keys, these are for testing only. To generate keys for ids 0 to n-1:
+**Keys.** Post-quantum keys live in `config/keysPQC/<profile>/` as `public_key_<id>` (X.509) and `private_key_<id>` (PKCS#8). The repository includes keys for ids 0 to 19 of every profile, plus client 1001 for `Falcon-512`, `ML-DSA-65` and `SLH-DSA`. With `system.communication.defaultkeys = true`, every process uses key 0. Like the original keys, these are for testing only. To generate keys:
 
 ```
-./smartrun.sh bftsmart.tom.util.PQCKeyGenerator <profile> <n>
+./smartrun.sh bftsmart.tom.util.PQCKeyGenerator <profile> <ids> [config dir]
 ```
+
+`<ids>` is a comma-separated list of ids and ranges, for example `0-3,1001`. Existing keys with the same id are overwritten. A key whose parameter set does not match its profile directory (for example an ML-DSA-44 key in `keysPQC/ML-DSA-65`) is rejected when it is loaded.
 
 **Key cache.** With `system.communication.keyCache = true` (the default), each key is decoded once and kept in memory. With `false`, every key request re-reads and decodes the key, as in the original BFT-SMaRt.
 
 **Tuning.** Post-quantum signatures are larger than ECDSA signatures, and SLH-DSA signing is much slower. Under load you may need to raise `system.totalordermulticast.timeout`, `system.totalordermulticast.maxBatchSizeInBytes` and `system.communication.maxRequestSize`. The evaluation used 15000 ms, 4194304 bytes and 1048576 bytes.
 
 The evaluation (CloudLab scripts, raw results and the thesis source) is kept on the `experiments` branch.
+
+### Scope and limitations
+
+- **Only the signatures are post-quantum.** Replicas communicate over TLS (by default TLS 1.2 with an EC P-256 key from `config/keysSSL_TLS`), and messages between clients and replicas are authenticated with MACs whose keys, as in the original BFT-SMaRt, are derived from the client and replica ids. For authenticated client requests, set `system.communication.useSignatures = 1` (see Important tip #3 below).
+- **Pre-standard algorithms.** Bouncy Castle 1.77 predates the final FIPS 204 (ML-DSA) and FIPS 205 (SLH-DSA). The keys use pre-standard object identifiers, and the signatures do not interoperate with implementations of the final standards. Falcon (FN-DSA) has no final standard yet.
+- **Bouncy Castle version.** Bouncy Castle 1.77 has known vulnerabilities fixed in later releases. Recent releases implement the final ML-DSA and SLH-DSA in the main BC provider and moved the classes used here to a legacy package, so upgrading requires code changes and new keys.
 
 ## Quick start
 

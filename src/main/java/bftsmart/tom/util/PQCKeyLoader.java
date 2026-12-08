@@ -18,60 +18,59 @@ limitations under the License.
 package bftsmart.tom.util;
 
 import java.io.File;
-import java.io.FileInputStream;
 import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Paths;
+import java.security.Key;
 import java.security.KeyFactory;
 import java.security.NoSuchAlgorithmException;
 import java.security.PrivateKey;
 import java.security.PublicKey;
+import java.security.Security;
 import java.security.cert.CertificateException;
 import java.security.spec.InvalidKeySpecException;
 import java.security.spec.PKCS8EncodedKeySpec;
 import java.security.spec.X509EncodedKeySpec;
 
+import org.bouncycastle.pqc.jcajce.provider.BouncyCastlePQCProvider;
+
+/**
+ * Loads post-quantum keys from config/keysPQC/<profile>/public_key_<id> (X.509)
+ * and private_key_<id> (PKCS#8).
+ */
 public class PQCKeyLoader implements KeyLoader {
 
-    private String path;
-    private int id;
-    private String signatureAlgorithm;
-    private boolean defaultKeys;
+    private final String path;
+    private final int id;
+    private final PQCProfile profile;
+    private final boolean defaultKeys;
 
+    /**
+     * @param signatureAlgorithm the profile name, e.g. ML-DSA-65 (see PQCProfile)
+     * @throws IllegalArgumentException if it is not a known profile
+     */
     public PQCKeyLoader(int id, String configHome, boolean defaultKeys, String signatureAlgorithm) {
         this.id = id;
         this.defaultKeys = defaultKeys;
-        this.signatureAlgorithm = signatureAlgorithm;
-        
+        this.profile = PQCProfile.fromName(signatureAlgorithm);
+
         if (configHome == null || configHome.equals("")) {
             configHome = "config";
         }
-        
-        this.path = configHome + System.getProperty("file.separator") + "keysPQC" 
-                  + System.getProperty("file.separator") + signatureAlgorithm + System.getProperty("file.separator");
-    }
 
-    private byte[] readFile(String filepath) throws IOException {
-        File file = new File(filepath);
-        byte[] data = new byte[(int) file.length()];
-        try (FileInputStream fis = new FileInputStream(file)) {
-            fis.read(data);
+        this.path = configHome + File.separator + "keysPQC" + File.separator + profile.getName() + File.separator;
+
+        if (Security.getProvider(PQCProfile.PROVIDER) == null) {
+            Security.addProvider(new BouncyCastlePQCProvider());
         }
-        return data;
     }
 
     @Override
     public PublicKey loadPublicKey(int id) throws IOException, NoSuchAlgorithmException, InvalidKeySpecException, CertificateException {
-        int keyId = defaultKeys ? 0 : id;
-        byte[] keyBytes = readFile(this.path + "public_key_" + keyId);
-        X509EncodedKeySpec spec = new X509EncodedKeySpec(keyBytes);
-        
-        String jcaAlgorithmName = getJcaAlgorithmName(signatureAlgorithm);
-        KeyFactory kf;
-        try {
-            kf = KeyFactory.getInstance(jcaAlgorithmName, "BCPQC");
-        } catch (Exception e) {
-            kf = KeyFactory.getInstance(jcaAlgorithmName); // Fallback
-        }
-        return kf.generatePublic(spec);
+        String file = "public_key_" + (defaultKeys ? 0 : id);
+        PublicKey key = keyFactory().generatePublic(new X509EncodedKeySpec(Files.readAllBytes(Paths.get(path + file))));
+        checkParameterSet(key, file);
+        return key;
     }
 
     @Override
@@ -81,33 +80,28 @@ public class PQCKeyLoader implements KeyLoader {
 
     @Override
     public PrivateKey loadPrivateKey() throws IOException, NoSuchAlgorithmException, InvalidKeySpecException {
-        int keyId = defaultKeys ? 0 : this.id;
-        byte[] keyBytes = readFile(this.path + "private_key_" + keyId);
-        PKCS8EncodedKeySpec spec = new PKCS8EncodedKeySpec(keyBytes);
-        
-        String jcaAlgorithmName = getJcaAlgorithmName(signatureAlgorithm);
-        KeyFactory kf;
-        try {
-            kf = KeyFactory.getInstance(jcaAlgorithmName, "BCPQC");
-        } catch (Exception e) {
-            kf = KeyFactory.getInstance(jcaAlgorithmName); // Fallback
-        }
-        return kf.generatePrivate(spec);
+        String file = "private_key_" + (defaultKeys ? 0 : this.id);
+        PrivateKey key = keyFactory().generatePrivate(new PKCS8EncodedKeySpec(Files.readAllBytes(Paths.get(path + file))));
+        checkParameterSet(key, file);
+        return key;
     }
 
     @Override
     public String getSignatureAlgorithm() {
-        return getJcaAlgorithmName(this.signatureAlgorithm);
+        return profile.getAlgorithm();
     }
 
-    private String getJcaAlgorithmName(String sigAlg) {
-        if (sigAlg.equalsIgnoreCase("Falcon-512") || sigAlg.equalsIgnoreCase("Falcon") || sigAlg.equalsIgnoreCase("Falcon-1024")) {
-            return "Falcon";
-        } else if (sigAlg.equalsIgnoreCase("ML-DSA-65") || sigAlg.equalsIgnoreCase("ML-DSA") || sigAlg.equalsIgnoreCase("Dilithium") || sigAlg.equalsIgnoreCase("ML-DSA-44") || sigAlg.equalsIgnoreCase("ML-DSA-87")) {
-            return "Dilithium";
-        } else if (sigAlg.equalsIgnoreCase("SLH-DSA") || sigAlg.equalsIgnoreCase("SPHINCS+") || sigAlg.equalsIgnoreCase("SPHINCS+-SHA-128f")) {
-            return "SPHINCSPlus";
+    private KeyFactory keyFactory() throws NoSuchAlgorithmException {
+        return KeyFactory.getInstance(profile.getAlgorithm(), Security.getProvider(PQCProfile.PROVIDER));
+    }
+
+    // One KeyFactory serves all parameter sets of an algorithm (e.g. Dilithium), so a
+    // dilithium2 key in the ML-DSA-65 directory would otherwise be accepted silently.
+    private void checkParameterSet(Key key, String file) throws InvalidKeySpecException {
+        String keyParameterSet = PQCProfile.parameterSetOf(key);
+        if (!profile.getParameterSet().equals(keyParameterSet)) {
+            throw new InvalidKeySpecException(path + file + " has parameter set " + keyParameterSet
+                    + ", but profile " + profile.getName() + " requires " + profile.getParameterSet());
         }
-        return sigAlg;
     }
 }

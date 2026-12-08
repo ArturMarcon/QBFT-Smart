@@ -17,86 +17,70 @@ limitations under the License.
 */
 package bftsmart.tom.util;
 
-import org.bouncycastle.jce.provider.BouncyCastleProvider;
 import org.bouncycastle.pqc.jcajce.provider.BouncyCastlePQCProvider;
-import org.bouncycastle.pqc.jcajce.spec.FalconParameterSpec;
-import org.bouncycastle.pqc.jcajce.spec.DilithiumParameterSpec;
-import org.bouncycastle.pqc.jcajce.spec.SPHINCSPlusParameterSpec;
 
 import java.io.File;
-import java.io.FileOutputStream;
+import java.io.IOException;
+import java.nio.file.Files;
 import java.security.KeyPair;
 import java.security.KeyPairGenerator;
+import java.security.SecureRandom;
 import java.security.Security;
-import java.security.spec.AlgorithmParameterSpec;
+import java.util.ArrayList;
+import java.util.List;
 
+/**
+ * Generates post-quantum key pairs into <config dir>/keysPQC/<profile>/, in the
+ * format read by PQCKeyLoader. Existing keys with the same id are overwritten.
+ */
 public class PQCKeyGenerator {
 
     public static void main(String[] args) throws Exception {
         if (args.length < 2) {
-            System.out.println("Usage: java bftsmart.tom.util.PQCKeyGenerator <algorithm> <num_keys>");
-            System.out.println("Algorithms: Falcon-512, ML-DSA-65, SLH-DSA");
+            System.out.println("Usage: PQCKeyGenerator <profile> <ids> [config dir]");
+            System.out.println("  <ids>: comma-separated ids and ranges, e.g. 0-3,1001");
+            System.out.println("  Profiles: " + PQCProfile.names());
             System.exit(1);
         }
 
-        String algorithm = args[0];
-        int numKeys = Integer.parseInt(args[1]);
+        PQCProfile profile = PQCProfile.fromName(args[0]);
+        List<Integer> ids = parseIds(args[1]);
+        String configHome = args.length > 2 ? args[2] : "config";
 
-        if (Security.getProvider("BC") == null) Security.addProvider(new BouncyCastleProvider());
-        if (Security.getProvider("BCPQC") == null) Security.addProvider(new BouncyCastlePQCProvider());
-
-        String jcaAlgorithmName = "";
-        AlgorithmParameterSpec spec = null;
-
-        if (algorithm.equalsIgnoreCase("Falcon-512") || algorithm.equalsIgnoreCase("Falcon")) {
-            jcaAlgorithmName = "Falcon";
-            spec = FalconParameterSpec.falcon_512;
-        } else if (algorithm.equalsIgnoreCase("Falcon-1024")) {
-            jcaAlgorithmName = "Falcon";
-            spec = FalconParameterSpec.falcon_1024;
-        } else if (algorithm.equalsIgnoreCase("ML-DSA-44")) {
-            jcaAlgorithmName = "Dilithium";
-            spec = DilithiumParameterSpec.dilithium2;
-        } else if (algorithm.equalsIgnoreCase("ML-DSA-65") || algorithm.equalsIgnoreCase("ML-DSA")) {
-            jcaAlgorithmName = "Dilithium";
-            spec = DilithiumParameterSpec.dilithium3;
-        } else if (algorithm.equalsIgnoreCase("ML-DSA-87")) {
-            jcaAlgorithmName = "Dilithium";
-            spec = DilithiumParameterSpec.dilithium5;
-        } else if (algorithm.equalsIgnoreCase("SLH-DSA") || algorithm.equalsIgnoreCase("SPHINCS+")) {
-            jcaAlgorithmName = "SPHINCSPlus";
-            spec = SPHINCSPlusParameterSpec.sha2_128s;
-        } else if (algorithm.equalsIgnoreCase("SPHINCS+-SHA-128f")) {
-            jcaAlgorithmName = "SPHINCSPlus";
-            spec = SPHINCSPlusParameterSpec.sha2_128f;
-        } else {
-            System.out.println("Unsupported algorithm: " + algorithm);
-            System.exit(1);
+        if (Security.getProvider(PQCProfile.PROVIDER) == null) {
+            Security.addProvider(new BouncyCastlePQCProvider());
         }
 
-        KeyPairGenerator kpg = KeyPairGenerator.getInstance(jcaAlgorithmName, "BCPQC");
-        if (spec != null) {
-            kpg.initialize(spec, null);
+        KeyPairGenerator kpg = KeyPairGenerator.getInstance(profile.getAlgorithm(), PQCProfile.PROVIDER);
+        kpg.initialize(profile.getParameterSpec(), new SecureRandom());
+
+        File dir = new File(configHome + File.separator + "keysPQC" + File.separator + profile.getName());
+        if (!dir.isDirectory() && !dir.mkdirs()) {
+            throw new IOException("Could not create " + dir);
         }
 
-        String dirPath = "config" + System.getProperty("file.separator") + "keysPQC" + System.getProperty("file.separator") + algorithm;
-        File dir = new File(dirPath);
-        if (!dir.exists()) {
-            dir.mkdirs();
-        }
-
-        for (int i = 0; i < numKeys; i++) {
+        for (int id : ids) {
             KeyPair kp = kpg.generateKeyPair();
-
-            byte[] pubBytes = kp.getPublic().getEncoded(); // X509EncodedKeySpec
-            byte[] privBytes = kp.getPrivate().getEncoded(); // PKCS8EncodedKeySpec
-
-            try (FileOutputStream fosPub = new FileOutputStream(new File(dir, "public_key_" + i));
-                 FileOutputStream fosPriv = new FileOutputStream(new File(dir, "private_key_" + i))) {
-                fosPub.write(pubBytes);
-                fosPriv.write(privBytes);
-            }
-            System.out.println("Generated keys for ID " + i + " using " + algorithm);
+            Files.write(new File(dir, "public_key_" + id).toPath(), kp.getPublic().getEncoded()); // X.509
+            Files.write(new File(dir, "private_key_" + id).toPath(), kp.getPrivate().getEncoded()); // PKCS#8
+            System.out.println("Generated " + profile.getName() + " key pair for id " + id + " in " + dir);
         }
+    }
+
+    // "0-3,1001" -> [0, 1, 2, 3, 1001]
+    private static List<Integer> parseIds(String spec) {
+        List<Integer> ids = new ArrayList<>();
+        for (String part : spec.split(",")) {
+            String[] range = part.trim().split("-");
+            int first = Integer.parseInt(range[0]);
+            int last = range.length > 1 ? Integer.parseInt(range[1]) : first;
+            if (range.length > 2 || last < first) {
+                throw new IllegalArgumentException("Invalid id range: " + part);
+            }
+            for (int id = first; id <= last; id++) {
+                ids.add(id);
+            }
+        }
+        return ids;
     }
 }

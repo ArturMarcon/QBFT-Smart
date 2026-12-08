@@ -14,7 +14,8 @@ BFT-SMaRt authors or LASIGE.
 The fork starts from BFT-SMaRt commit 681cec8c ("Upgrade benchmarking code",
 2025-05-22). Files added or changed by QBFT-Smart:
 
-  Added:    src/main/java/bftsmart/tom/util/PQCKeyLoader.java
+  Added:    src/main/java/bftsmart/tom/util/PQCProfile.java
+            src/main/java/bftsmart/tom/util/PQCKeyLoader.java
             src/main/java/bftsmart/tom/util/PQCKeyGenerator.java
             config/keysPQC/
             NOTICE
