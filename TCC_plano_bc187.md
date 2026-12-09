@@ -38,6 +38,8 @@ ls build/install/QBFT-Smart/lib/bcprov* ../QBFT-Smart-bc177/build/install/QBFT-S
 git log -1 --oneline; git -C ../QBFT-Smart-bc177 log -1 --oneline   # anotar no registro
 ```
 
+- Em 09/12, a home **não** era compartilhada entre os nós. A chave que o `bootstrap.sh` cria no `client` não chegou às réplicas, e por isso nem o Java 17 foi instalado nelas. Correção, a partir do notebook: `ssh -J Marcon@<client> Marcon@10.10.1.X` em cada réplica, acrescentando o `~/.ssh/id_rsa.pub` do `client` ao `~/.ssh/authorized_keys`; depois, `sudo apt-get install -y openjdk-17-jre-headless` em cada uma.
+- No `client`, o git usa `credential.helper store` com um token em `~/.git-credentials` (permissão 600), e a identidade é `ArturMarcon <arturzanettemarcon@gmail.com>`. Assim, os commits do auto-save já saem com o autor certo.
 - [ ] `java -version` dá 17 em todos os nós: `for ip in 10.10.1.{1..4} 10.10.1.17; do ssh $ip java -version 2>&1 | head -1; done` (com 9 nós, inclua `.5–.8`). O `bootstrap.sh` instala o Java nos IPs do `nodes.json`; se faltar algum nó, rode `cloudlab/install_java.sh`.
 - [ ] `git pull` e `git push` funcionam sem pedir senha. O auto-save das varreduras depende disso.
 - O `bootstrap.sh` grava o seu usuário no `cloudlab/nodes.json`, e por isso as execuções aparecem como `+dirty`. É só isso; o código Java não muda.
@@ -56,7 +58,7 @@ DIST_DIR=/proj/ddc-PG0/Marcon/QBFT-Smart-bc177/build/install/QBFT-Smart \
 
 ## 3. Microbenchmarks (~45 min, com o cluster ocioso)
 
-Em três painéis do `tmux`, em paralelo, antes de qualquer varredura. Cada comando alterna as duas versões no mesmo nó:
+Com 5 nós, tudo (microbenchmarks e as varreduras A, B, C e E) roda em sequência com `./cloudlab/run_bc_campaign_5nodes.sh`, dentro do `tmux`. À mão, em três painéis do `tmux`, em paralelo, antes de qualquer varredura (cada comando alterna as duas versões no mesmo nó):
 
 ```bash
 ssh 10.10.1.1 /proj/ddc-PG0/Marcon/QBFT-Smart/cloudlab/run_micro_bc.sh M1 2

@@ -12,6 +12,8 @@ cd "$(dirname "$0")/.." || exit 1
 BC187_DIST=${BC187_DIST:-$PWD/build/install/QBFT-Smart}
 BC177_DIST=${BC177_DIST:-$(dirname "$PWD")/QBFT-Smart-bc177/build/install/QBFT-Smart}
 REPS=${REPS:-1}
+# Build that goes first in the 1st repetition (1.87 by default); the order alternates after that
+[ "${BC_FIRST:-1.87}" = "1.77" ] && SHIFT=1 || SHIFT=0
 
 for dist in "$BC187_DIST" "$BC177_DIST"; do
   if ! ls "$dist"/lib/bcprov-jdk18on-*.jar >/dev/null 2>&1; then
@@ -21,7 +23,7 @@ for dist in "$BC187_DIST" "$BC177_DIST"; do
 done
 
 for rep in $(seq 1 "$REPS"); do
-  if [ $((rep % 2)) -eq 1 ]; then order="$BC187_DIST $BC177_DIST"; else order="$BC177_DIST $BC187_DIST"; fi
+  if [ $(((rep + SHIFT) % 2)) -eq 1 ]; then order="$BC187_DIST $BC177_DIST"; else order="$BC177_DIST $BC187_DIST"; fi
   for dist in $order; do
     echo "##### rep $rep/$REPS: $(basename "$dist"/lib/bcprov-jdk18on-*.jar .jar) ($dist)"
     DIST_DIR="$dist" REPS=1 ./cloudlab/run_scenarios.sh
