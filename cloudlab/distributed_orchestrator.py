@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+import glob
 import os
 import sys
 import subprocess
@@ -24,7 +25,21 @@ KEY_CACHE = os.environ.get("KEY_CACHE", "true").strip().lower() != "false"
 # request. Those runs go to latency_throughput_payload.csv, with the size in an extra column.
 REQUEST_SIZE = int(os.environ.get("REQUEST_SIZE", "0"))
 REMOTE_DIR = "/proj/ddc-PG0/Marcon/QBFT-Smart"
-DIST_DIR = f"{REMOTE_DIR}/build/install/QBFT-Smart"
+# DIST_DIR selects the build that runs, e.g. a Bouncy Castle 1.77 checkout for the control
+# runs (DIST_DIR=/proj/ddc-PG0/Marcon/QBFT-Smart-bc177/build/install/QBFT-Smart). Results and
+# monitors always stay in REMOTE_DIR.
+DIST_DIR = os.environ.get("DIST_DIR", f"{REMOTE_DIR}/build/install/QBFT-Smart").rstrip("/")
+CODE_DIR = os.path.normpath(os.path.join(DIST_DIR, "..", "..", ".."))
+
+def bc_version():
+    """Bouncy Castle version of the build in DIST_DIR, from its bcprov jar."""
+    jars = glob.glob(f"{DIST_DIR}/lib/bcprov-jdk18on-*.jar")
+    return os.path.basename(jars[0])[len("bcprov-jdk18on-"):-len(".jar")] if jars else "unknown"
+
+BC_VERSION = bc_version()
+# This campaign (Bouncy Castle 1.77 x 1.87) never writes to the thesis CSVs in cloudlab/results:
+# each Bouncy Castle version gets its own CSV in cloudlab/results/bc_versions.
+RESULTS_DIR = os.path.join(REMOTE_DIR, "cloudlab", "results", "bc_versions")
 
 MONITOR_SCRIPT = f"{REMOTE_DIR}/cloudlab/monitor.py"
 MON_DIR = f"{REMOTE_DIR}/cloudlab/results/monitor_tmp"
@@ -50,12 +65,12 @@ def set_config(content, key, value):
     return content.rstrip("\n") + "\n" + line + "\n"
 
 def code_version():
-    """Short commit hash of REMOTE_DIR, plus '+dirty' if tracked code changed (results and
-    Python bytecode, which is tracked in cloudlab/__pycache__, are ignored)."""
+    """Short commit hash of the checkout that built DIST_DIR, plus '+dirty' if tracked code changed
+    (results and Python bytecode, which is tracked in cloudlab/__pycache__, are ignored)."""
     try:
-        head = subprocess.run(["git", "-C", REMOTE_DIR, "rev-parse", "--short", "HEAD"],
+        head = subprocess.run(["git", "-C", CODE_DIR, "rev-parse", "--short", "HEAD"],
                               capture_output=True, text=True).stdout.strip()
-        dirty = subprocess.run(["git", "-C", REMOTE_DIR, "status", "--porcelain", "--untracked-files=no",
+        dirty = subprocess.run(["git", "-C", CODE_DIR, "status", "--porcelain", "--untracked-files=no",
                                 "--", ".", ":(exclude)cloudlab/results", ":(exclude)cloudlab/__pycache__"],
                                capture_output=True, text=True).stdout.strip()
         return (head or "unknown") + ("+dirty" if dirty else "")
@@ -177,7 +192,7 @@ def client_base_id(i):
     return CLIENT_ID_BASE + i * CLIENT_ID_STRIDE
 
 def run_distributed_clients(total_clients, use_signatures):
-    print(f"Launching {total_clients} clients across 4 distributed nodes...")
+    print(f"Launching {total_clients} clients across {len(CLIENT_NODES)} client node(s)...")
     clients_per_node = max(1, total_clients // len(CLIENT_NODES))
     
     processes = []
@@ -302,12 +317,12 @@ def parse_client_metrics():
     return (total_tput if tput_found else None), lat
 
 def save_results(mode, algo, clients, num_replicas, avg, peak, client_tput, lat, log_text, res=None, batch_text=""):
-    results_dir = os.path.join(REMOTE_DIR, "cloudlab", "results")
+    results_dir = RESULTS_DIR
     logs_dir = os.path.join(results_dir, "logs")
     os.makedirs(logs_dir, exist_ok=True)
     ts = time.strftime("%Y%m%d-%H%M%S")
-    tag = ("" if KEY_CACHE else "_nocache") + (f"_req{REQUEST_SIZE}" if REQUEST_SIZE else "")
-    csv_name = "latency_throughput.csv" if KEY_CACHE else "latency_throughput_nocache.csv"
+    tag = f"_bc{BC_VERSION}" + ("" if KEY_CACHE else "_nocache") + (f"_req{REQUEST_SIZE}" if REQUEST_SIZE else "")
+    csv_name = f"latency_throughput_bc{BC_VERSION}.csv" if KEY_CACHE else f"latency_throughput_bc{BC_VERSION}_nocache.csv"
     if REQUEST_SIZE:
         csv_name = csv_name.replace(".csv", "_payload.csv")
     csv_path = os.path.join(results_dir, csv_name)
@@ -341,7 +356,7 @@ def save_results(mode, algo, clients, num_replicas, avg, peak, client_tput, lat,
                 + ",".join(fmt(v) for v in res_cols) + size_col + "\n")
     run_name = f"{ts}_N{num_replicas}_mode{mode}_{algo}_c{clients}{tag}"
     with open(os.path.join(logs_dir, f"{run_name}_server0.log"), "w") as f:
-        f.write(f"# code={code_version()} key_cache={str(KEY_CACHE).lower()} "
+        f.write(f"# code={code_version()} bc={BC_VERSION} dist={DIST_DIR} key_cache={str(KEY_CACHE).lower()} "
                 f"request_timeout_ms={REQUEST_TIMEOUT_MS} request_size={REQUEST_SIZE} "
                 f"clients_on={','.join(CLIENT_NODES)}\n")
         f.write(log_text or "")
@@ -371,7 +386,11 @@ def main():
     replicas = int(sys.argv[4]) if len(sys.argv) > 4 else 4
     
     set_cluster_size(replicas)
-    print(f"Code {code_version()} | key cache {'on' if KEY_CACHE else 'OFF'} | request timeout {REQUEST_TIMEOUT_MS} ms "
+    if BC_VERSION == "unknown":
+        print(f"[ERROR] no bcprov jar in {DIST_DIR}/lib. Run ./gradlew installDist in {CODE_DIR}.")
+        sys.exit(1)
+    print(f"Code {code_version()} | Bouncy Castle {BC_VERSION} | dist {DIST_DIR}")
+    print(f"Key cache {'on' if KEY_CACHE else 'OFF'} | request timeout {REQUEST_TIMEOUT_MS} ms "
           f"| request payload {REQUEST_SIZE} B "
           f"| replicas {REPLICA_NODES} | clients {CLIENT_NODES}")
     kill_all()

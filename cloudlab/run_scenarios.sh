@@ -5,7 +5,8 @@
 #   Scenario B "Zero trust":         useSignatures=1 (every client request signed too)
 #
 # For each (mode, algorithm) the number of clients is scaled to build the
-# latency x throughput curve. Results: cloudlab/results/latency_throughput.csv
+# latency x throughput curve. Results: cloudlab/results/bc_versions/latency_throughput_bc<version>.csv
+# (DIST_DIR selects the build, see distributed_orchestrator.py)
 #
 # Override with env vars, e.g.:
 #   ALGOS="ML-DSA-44 Falcon-512" MODES="1" CLIENTS="40 400 1600" REPS=2 ./cloudlab/run_scenarios.sh
@@ -58,7 +59,8 @@ for rep in $(seq 1 "$REPS"); do
 done
 
 echo "=== Sweep finished $(date '+%F %T') ===" | tee -a "$LOG"
-column -s, -t cloudlab/results/latency_throughput.csv | tee -a "$LOG"
-python3 cloudlab/plot_latency_throughput.py 2>&1 | tee -a "$LOG" || true
-python3 cloudlab/plot_latency_throughput.py --lat p99 2>&1 | tee -a "$LOG" || true
-push_results "final (plots)"
+# Bouncy Castle 1.77 x 1.87 campaign: the results are in cloudlab/results/bc_versions
+for csv in cloudlab/results/bc_versions/latency_throughput_bc*.csv; do
+  [ -f "$csv" ] && { echo "--- $csv"; column -s, -t "$csv"; } | tee -a "$LOG"
+done
+push_results "final"
