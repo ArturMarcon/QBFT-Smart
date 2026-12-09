@@ -3,8 +3,8 @@ package bftsmart.tom.util;
 import org.bouncycastle.jce.provider.BouncyCastleProvider;
 import org.bouncycastle.pqc.jcajce.provider.BouncyCastlePQCProvider;
 import org.bouncycastle.pqc.jcajce.spec.FalconParameterSpec;
-import org.bouncycastle.pqc.jcajce.spec.DilithiumParameterSpec;
-import org.bouncycastle.pqc.jcajce.spec.SPHINCSPlusParameterSpec;
+import org.bouncycastle.jcajce.spec.MLDSAParameterSpec;
+import org.bouncycastle.jcajce.spec.SLHDSAParameterSpec;
 
 import java.io.File;
 import java.io.FileOutputStream;
@@ -38,26 +38,27 @@ public class PQCKeyGenerator {
             jcaAlgorithmName = "Falcon";
             spec = FalconParameterSpec.falcon_1024;
         } else if (algorithm.equalsIgnoreCase("ML-DSA-44")) {
-            jcaAlgorithmName = "Dilithium";
-            spec = DilithiumParameterSpec.dilithium2;
+            jcaAlgorithmName = "ML-DSA";
+            spec = MLDSAParameterSpec.ml_dsa_44;
         } else if (algorithm.equalsIgnoreCase("ML-DSA-65") || algorithm.equalsIgnoreCase("ML-DSA")) {
-            jcaAlgorithmName = "Dilithium";
-            spec = DilithiumParameterSpec.dilithium3;
+            jcaAlgorithmName = "ML-DSA";
+            spec = MLDSAParameterSpec.ml_dsa_65;
         } else if (algorithm.equalsIgnoreCase("ML-DSA-87")) {
-            jcaAlgorithmName = "Dilithium";
-            spec = DilithiumParameterSpec.dilithium5;
+            jcaAlgorithmName = "ML-DSA";
+            spec = MLDSAParameterSpec.ml_dsa_87;
         } else if (algorithm.equalsIgnoreCase("SLH-DSA") || algorithm.equalsIgnoreCase("SPHINCS+")) {
-            jcaAlgorithmName = "SPHINCSPlus";
-            spec = SPHINCSPlusParameterSpec.sha2_128s;
+            jcaAlgorithmName = "SLH-DSA";
+            spec = SLHDSAParameterSpec.slh_dsa_sha2_128s;
         } else if (algorithm.equalsIgnoreCase("SPHINCS+-SHA-128f")) {
-            jcaAlgorithmName = "SPHINCSPlus";
-            spec = SPHINCSPlusParameterSpec.sha2_128f;
+            jcaAlgorithmName = "SLH-DSA";
+            spec = SLHDSAParameterSpec.slh_dsa_sha2_128f;
         } else {
             System.out.println("Unsupported algorithm: " + algorithm);
             System.exit(1);
         }
 
-        KeyPairGenerator kpg = KeyPairGenerator.getInstance(jcaAlgorithmName, "BCPQC");
+        // BC 1.87: ML-DSA and SLH-DSA (FIPS 204/205) are in the BC provider; Falcon is still in BCPQC
+        KeyPairGenerator kpg = KeyPairGenerator.getInstance(jcaAlgorithmName, jcaAlgorithmName.equals("Falcon") ? "BCPQC" : "BC");
         if (spec != null) {
             kpg.initialize(spec, null);
         }

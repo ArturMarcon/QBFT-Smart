@@ -176,11 +176,12 @@ public class Configuration {
 					defaultKeyLoader = "ECDSA";
 				} else if (cryptoProfile.equalsIgnoreCase("Falcon-512") || cryptoProfile.equalsIgnoreCase("Falcon-1024") || cryptoProfile.equalsIgnoreCase("ML-DSA-44") || cryptoProfile.equalsIgnoreCase("ML-DSA-65") || cryptoProfile.equalsIgnoreCase("ML-DSA-87") || cryptoProfile.equalsIgnoreCase("SLH-DSA") || cryptoProfile.equalsIgnoreCase("SPHINCS+") || cryptoProfile.equalsIgnoreCase("SPHINCS+-SHA-128f")) {
 					if (cryptoProfile.equalsIgnoreCase("SLH-DSA") || cryptoProfile.equalsIgnoreCase("SPHINCS+") || cryptoProfile.equalsIgnoreCase("SPHINCS+-SHA-128f")) {
-						signatureAlgorithm = "SPHINCSPlus";
+						signatureAlgorithm = "SLH-DSA";
 					} else {
 						signatureAlgorithm = cryptoProfile;
 					}
-					signatureAlgorithmProvider = "BCPQC";
+					// BC 1.87: ML-DSA and SLH-DSA (FIPS 204/205) are in the BC provider; Falcon is still in BCPQC
+					signatureAlgorithmProvider = cryptoProfile.toLowerCase().startsWith("falcon") ? "BCPQC" : "BC";
 					defaultKeyLoader = "bftsmart.tom.util.PQCKeyLoader";
 				} else if (cryptoProfile.equalsIgnoreCase("RSA")) {
 					signatureAlgorithm = "SHA256withRSA";

@@ -3,8 +3,8 @@ package bftsmart.tom.util;
 import org.bouncycastle.jce.provider.BouncyCastleProvider;
 import org.bouncycastle.pqc.jcajce.provider.BouncyCastlePQCProvider;
 import org.bouncycastle.pqc.jcajce.spec.FalconParameterSpec;
-import org.bouncycastle.pqc.jcajce.spec.DilithiumParameterSpec;
-import org.bouncycastle.pqc.jcajce.spec.SPHINCSPlusParameterSpec;
+import org.bouncycastle.jcajce.spec.MLDSAParameterSpec;
+import org.bouncycastle.jcajce.spec.SLHDSAParameterSpec;
 
 import java.security.*;
 import java.security.spec.AlgorithmParameterSpec;
@@ -91,29 +91,29 @@ public class CryptoCpuBenchmark {
         schemes.put("Falcon-1024", new Scheme("Falcon-1024", falcon1024Kpg.genKeyPair(), "Falcon", "BCPQC"));
 
         // 5. ML-DSA-44 (Dilithium2)
-        KeyPairGenerator d2Kpg = KeyPairGenerator.getInstance("Dilithium", "BCPQC");
-        d2Kpg.initialize(DilithiumParameterSpec.dilithium2);
-        schemes.put("ML-DSA-44", new Scheme("ML-DSA-44", d2Kpg.genKeyPair(), "Dilithium", "BCPQC"));
+        KeyPairGenerator d2Kpg = KeyPairGenerator.getInstance("ML-DSA", "BC");
+        d2Kpg.initialize(MLDSAParameterSpec.ml_dsa_44);
+        schemes.put("ML-DSA-44", new Scheme("ML-DSA-44", d2Kpg.genKeyPair(), "ML-DSA", "BC"));
 
         // 6. ML-DSA-65 (Dilithium3)
-        KeyPairGenerator d3Kpg = KeyPairGenerator.getInstance("Dilithium", "BCPQC");
-        d3Kpg.initialize(DilithiumParameterSpec.dilithium3);
-        schemes.put("ML-DSA-65", new Scheme("ML-DSA-65", d3Kpg.genKeyPair(), "Dilithium", "BCPQC"));
+        KeyPairGenerator d3Kpg = KeyPairGenerator.getInstance("ML-DSA", "BC");
+        d3Kpg.initialize(MLDSAParameterSpec.ml_dsa_65);
+        schemes.put("ML-DSA-65", new Scheme("ML-DSA-65", d3Kpg.genKeyPair(), "ML-DSA", "BC"));
 
         // 7. ML-DSA-87 (Dilithium5)
-        KeyPairGenerator d5Kpg = KeyPairGenerator.getInstance("Dilithium", "BCPQC");
-        d5Kpg.initialize(DilithiumParameterSpec.dilithium5);
-        schemes.put("ML-DSA-87", new Scheme("ML-DSA-87", d5Kpg.genKeyPair(), "Dilithium", "BCPQC"));
+        KeyPairGenerator d5Kpg = KeyPairGenerator.getInstance("ML-DSA", "BC");
+        d5Kpg.initialize(MLDSAParameterSpec.ml_dsa_87);
+        schemes.put("ML-DSA-87", new Scheme("ML-DSA-87", d5Kpg.genKeyPair(), "ML-DSA", "BC"));
 
         // 8. SLH-DSA-128s (SPHINCS+ small)
-        KeyPairGenerator slhsKpg = KeyPairGenerator.getInstance("SPHINCSPlus", "BCPQC");
-        slhsKpg.initialize(SPHINCSPlusParameterSpec.sha2_128s);
-        schemes.put("SLH-DSA-128s", new Scheme("SLH-DSA-128s", slhsKpg.genKeyPair(), "SPHINCSPlus", "BCPQC", 50, 200));
+        KeyPairGenerator slhsKpg = KeyPairGenerator.getInstance("SLH-DSA", "BC");
+        slhsKpg.initialize(SLHDSAParameterSpec.slh_dsa_sha2_128s);
+        schemes.put("SLH-DSA-128s", new Scheme("SLH-DSA-128s", slhsKpg.genKeyPair(), "SLH-DSA", "BC", 50, 200));
 
         // 9. SLH-DSA-128f (SPHINCS+ fast)
-        KeyPairGenerator slhfKpg = KeyPairGenerator.getInstance("SPHINCSPlus", "BCPQC");
-        slhfKpg.initialize(SPHINCSPlusParameterSpec.sha2_128f);
-        schemes.put("SLH-DSA-128f", new Scheme("SLH-DSA-128f", slhfKpg.genKeyPair(), "SPHINCSPlus", "BCPQC", 100, 500));
+        KeyPairGenerator slhfKpg = KeyPairGenerator.getInstance("SLH-DSA", "BC");
+        slhfKpg.initialize(SLHDSAParameterSpec.slh_dsa_sha2_128f);
+        schemes.put("SLH-DSA-128f", new Scheme("SLH-DSA-128f", slhfKpg.genKeyPair(), "SLH-DSA", "BC", 100, 500));
 
         System.out.printf("%-12s | %-12s | %-12s | %-10s | %-10s | %-12s | %-12s\n",
                 "Algorithm", "Pubkey(B)", "SigSize(B)", "Sign(us)", "Verify(us)", "Signs/sec", "Verifs/sec");

@@ -3,7 +3,7 @@ package bftsmart.tom.util;
 import org.bouncycastle.jce.provider.BouncyCastleProvider;
 import org.bouncycastle.pqc.jcajce.provider.BouncyCastlePQCProvider;
 import org.bouncycastle.pqc.jcajce.spec.FalconParameterSpec;
-import org.bouncycastle.pqc.jcajce.spec.DilithiumParameterSpec;
+import org.bouncycastle.jcajce.spec.MLDSAParameterSpec;
 
 import java.io.*;
 import java.net.*;
@@ -103,16 +103,16 @@ public class PaddingDecouplingExperiment {
         profiles.put("Falcon-512", f512);
 
         // ML-DSA-44
-        KeyPairGenerator d2Kpg = KeyPairGenerator.getInstance("Dilithium", "BCPQC");
-        d2Kpg.initialize(DilithiumParameterSpec.dilithium2);
-        CryptoProfile d44 = new CryptoProfile("ML-DSA-44", d2Kpg.genKeyPair(), "Dilithium", "BCPQC");
+        KeyPairGenerator d2Kpg = KeyPairGenerator.getInstance("ML-DSA", "BC");
+        d2Kpg.initialize(MLDSAParameterSpec.ml_dsa_44);
+        CryptoProfile d44 = new CryptoProfile("ML-DSA-44", d2Kpg.genKeyPair(), "ML-DSA", "BC");
         d44.prepareSample(baseData);
         profiles.put("ML-DSA-44", d44);
 
         // ML-DSA-87
-        KeyPairGenerator d5Kpg = KeyPairGenerator.getInstance("Dilithium", "BCPQC");
-        d5Kpg.initialize(DilithiumParameterSpec.dilithium5);
-        CryptoProfile d87 = new CryptoProfile("ML-DSA-87", d5Kpg.genKeyPair(), "Dilithium", "BCPQC");
+        KeyPairGenerator d5Kpg = KeyPairGenerator.getInstance("ML-DSA", "BC");
+        d5Kpg.initialize(MLDSAParameterSpec.ml_dsa_87);
+        CryptoProfile d87 = new CryptoProfile("ML-DSA-87", d5Kpg.genKeyPair(), "ML-DSA", "BC");
         d87.prepareSample(baseData);
         profiles.put("ML-DSA-87", d87);
 

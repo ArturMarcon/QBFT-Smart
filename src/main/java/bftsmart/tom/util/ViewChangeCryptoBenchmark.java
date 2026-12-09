@@ -3,7 +3,7 @@ package bftsmart.tom.util;
 import org.bouncycastle.jce.provider.BouncyCastleProvider;
 import org.bouncycastle.pqc.jcajce.provider.BouncyCastlePQCProvider;
 import org.bouncycastle.pqc.jcajce.spec.FalconParameterSpec;
-import org.bouncycastle.pqc.jcajce.spec.DilithiumParameterSpec;
+import org.bouncycastle.jcajce.spec.MLDSAParameterSpec;
 
 import java.io.*;
 import java.security.*;
@@ -70,11 +70,11 @@ public class ViewChangeCryptoBenchmark {
                     kpg.initialize(FalconParameterSpec.falcon_512);
                     kp = kpg.genKeyPair();
                 } else if (name.equals("ML-DSA-44")) {
-                    KeyPairGenerator kpg = KeyPairGenerator.getInstance("Dilithium", "BCPQC");
+                    KeyPairGenerator kpg = KeyPairGenerator.getInstance("ML-DSA", "BC");
                     d2Init(kpg);
                     kp = kpg.genKeyPair();
                 } else if (name.equals("ML-DSA-87")) {
-                    KeyPairGenerator kpg = KeyPairGenerator.getInstance("Dilithium", "BCPQC");
+                    KeyPairGenerator kpg = KeyPairGenerator.getInstance("ML-DSA", "BC");
                     d5Init(kpg);
                     kp = kpg.genKeyPair();
                 } else {
@@ -98,10 +98,10 @@ public class ViewChangeCryptoBenchmark {
     }
 
     private static void d2Init(KeyPairGenerator kpg) throws Exception {
-        kpg.initialize(DilithiumParameterSpec.dilithium2);
+        kpg.initialize(MLDSAParameterSpec.ml_dsa_44);
     }
     private static void d5Init(KeyPairGenerator kpg) throws Exception {
-        kpg.initialize(DilithiumParameterSpec.dilithium5);
+        kpg.initialize(MLDSAParameterSpec.ml_dsa_87);
     }
 
     public static void main(String[] args) throws Exception {
@@ -135,11 +135,11 @@ public class ViewChangeCryptoBenchmark {
         f512.generateReplicas(maxReplicas);
         schemes.add(f512);
 
-        Scheme d44 = new Scheme("ML-DSA-44", "Dilithium", "BCPQC");
+        Scheme d44 = new Scheme("ML-DSA-44", "ML-DSA", "BC");
         d44.generateReplicas(maxReplicas);
         schemes.add(d44);
 
-        Scheme d87 = new Scheme("ML-DSA-87", "Dilithium", "BCPQC");
+        Scheme d87 = new Scheme("ML-DSA-87", "ML-DSA", "BC");
         d87.generateReplicas(maxReplicas);
         schemes.add(d87);
         System.out.println("Pronto!\n");

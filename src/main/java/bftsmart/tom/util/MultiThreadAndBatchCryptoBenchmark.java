@@ -3,7 +3,7 @@ package bftsmart.tom.util;
 import org.bouncycastle.jce.provider.BouncyCastleProvider;
 import org.bouncycastle.pqc.jcajce.provider.BouncyCastlePQCProvider;
 import org.bouncycastle.pqc.jcajce.spec.FalconParameterSpec;
-import org.bouncycastle.pqc.jcajce.spec.DilithiumParameterSpec;
+import org.bouncycastle.jcajce.spec.MLDSAParameterSpec;
 
 import java.security.*;
 import java.security.spec.ECGenParameterSpec;
@@ -116,14 +116,14 @@ public class MultiThreadAndBatchCryptoBenchmark {
         schemes.put("Falcon-512", new Scheme("Falcon-512", f512Kpg.genKeyPair(), "Falcon", "BCPQC"));
 
         // ML-DSA-44
-        KeyPairGenerator d2Kpg = KeyPairGenerator.getInstance("Dilithium", "BCPQC");
-        d2Kpg.initialize(DilithiumParameterSpec.dilithium2);
-        schemes.put("ML-DSA-44", new Scheme("ML-DSA-44", d2Kpg.genKeyPair(), "Dilithium", "BCPQC"));
+        KeyPairGenerator d2Kpg = KeyPairGenerator.getInstance("ML-DSA", "BC");
+        d2Kpg.initialize(MLDSAParameterSpec.ml_dsa_44);
+        schemes.put("ML-DSA-44", new Scheme("ML-DSA-44", d2Kpg.genKeyPair(), "ML-DSA", "BC"));
 
         // ML-DSA-87
-        KeyPairGenerator d5Kpg = KeyPairGenerator.getInstance("Dilithium", "BCPQC");
-        d5Kpg.initialize(DilithiumParameterSpec.dilithium5);
-        schemes.put("ML-DSA-87", new Scheme("ML-DSA-87", d5Kpg.genKeyPair(), "Dilithium", "BCPQC"));
+        KeyPairGenerator d5Kpg = KeyPairGenerator.getInstance("ML-DSA", "BC");
+        d5Kpg.initialize(MLDSAParameterSpec.ml_dsa_87);
+        schemes.put("ML-DSA-87", new Scheme("ML-DSA-87", d5Kpg.genKeyPair(), "ML-DSA", "BC"));
 
         for (Scheme s : schemes.values()) s.prepare(payload);
 

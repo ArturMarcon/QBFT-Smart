@@ -50,7 +50,7 @@ public class PQCKeyLoader implements KeyLoader {
         String jcaAlgorithmName = getJcaAlgorithmName(signatureAlgorithm);
         KeyFactory kf;
         try {
-            kf = KeyFactory.getInstance(jcaAlgorithmName, "BCPQC");
+            kf = KeyFactory.getInstance(jcaAlgorithmName, getProvider(jcaAlgorithmName));
         } catch (Exception e) {
             kf = KeyFactory.getInstance(jcaAlgorithmName); // Fallback
         }
@@ -71,7 +71,7 @@ public class PQCKeyLoader implements KeyLoader {
         String jcaAlgorithmName = getJcaAlgorithmName(signatureAlgorithm);
         KeyFactory kf;
         try {
-            kf = KeyFactory.getInstance(jcaAlgorithmName, "BCPQC");
+            kf = KeyFactory.getInstance(jcaAlgorithmName, getProvider(jcaAlgorithmName));
         } catch (Exception e) {
             kf = KeyFactory.getInstance(jcaAlgorithmName); // Fallback
         }
@@ -87,10 +87,15 @@ public class PQCKeyLoader implements KeyLoader {
         if (sigAlg.equalsIgnoreCase("Falcon-512") || sigAlg.equalsIgnoreCase("Falcon") || sigAlg.equalsIgnoreCase("Falcon-1024")) {
             return "Falcon";
         } else if (sigAlg.equalsIgnoreCase("ML-DSA-65") || sigAlg.equalsIgnoreCase("ML-DSA") || sigAlg.equalsIgnoreCase("Dilithium") || sigAlg.equalsIgnoreCase("ML-DSA-44") || sigAlg.equalsIgnoreCase("ML-DSA-87")) {
-            return "Dilithium";
+            return "ML-DSA";
         } else if (sigAlg.equalsIgnoreCase("SLH-DSA") || sigAlg.equalsIgnoreCase("SPHINCS+") || sigAlg.equalsIgnoreCase("SPHINCS+-SHA-128f")) {
-            return "SPHINCSPlus";
+            return "SLH-DSA";
         }
         return sigAlg;
+    }
+
+    // BC 1.87: ML-DSA and SLH-DSA (FIPS 204/205) are in the BC provider; Falcon is still in BCPQC
+    static String getProvider(String jcaAlgorithmName) {
+        return jcaAlgorithmName.equals("Falcon") ? "BCPQC" : "BC";
     }
 }
