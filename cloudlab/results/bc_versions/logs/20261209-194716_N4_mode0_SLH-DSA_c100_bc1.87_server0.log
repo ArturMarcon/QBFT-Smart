@@ -1,0 +1,101 @@
+# code=ab4379e6 bc=1.87 dist=/proj/ddc-PG0/Marcon/QBFT-Smart/build/install/QBFT-Smart key_cache=true request_timeout_ms=15000 request_size=0 clients_on=10.10.1.17
+2026-12-10 01:46:07.695+0000 -- Session Created, active clients=0
+2026-12-10 01:46:07.728+0000 -- Session Created, active clients=0
+2026-12-10 01:46:07.761+0000 -- Session Created, active clients=0
+2026-12-10 01:46:07.795+0000 -- Session Created, active clients=0
+2026-12-10 01:46:07.829+0000 -- Session Created, active clients=0
+2026-12-10 01:46:07.862+0000 -- Session Created, active clients=0
+2026-12-10 01:46:07.895+0000 -- Session Created, active clients=0
+2026-12-10 01:46:07.929+0000 -- Session Created, active clients=0
+2026-12-10 01:46:07.962+0000 -- Session Created, active clients=0
+2026-12-10 01:46:07.995+0000 -- Session Created, active clients=0
+2026-12-10 01:46:08.028+0000 -- Session Created, active clients=0
+2026-12-10 01:46:08.061+0000 -- Session Created, active clients=0
+2026-12-10 01:46:08.094+0000 -- Session Created, active clients=0
+2026-12-10 01:46:08.129+0000 -- Session Created, active clients=0
+2026-12-10 01:46:08.162+0000 -- Session Created, active clients=0
+2026-12-10 01:46:08.195+0000 -- Session Created, active clients=0
+2026-12-10 01:46:08.228+0000 -- Session Created, active clients=0
+2026-12-10 01:46:08.261+0000 -- Session Created, active clients=0
+2026-12-10 01:46:08.294+0000 -- Session Created, active clients=0
+2026-12-10 01:46:08.327+0000 -- Session Created, active clients=0
+2026-12-10 01:46:08.361+0000 -- Session Created, active clients=0
+2026-12-10 01:46:08.393+0000 -- Session Created, active clients=0
+2026-12-10 01:46:08.424+0000 -- Session Created, active clients=0
+2026-12-10 01:46:08.458+0000 -- Session Created, active clients=0
+2026-12-10 01:46:08.491+0000 -- Session Created, active clients=0
+2026-12-10 01:46:08.524+0000 -- Session Created, active clients=0
+2026-12-10 01:46:08.557+0000 -- Session Created, active clients=0
+2026-12-10 01:46:08.591+0000 -- Session Created, active clients=0
+2026-12-10 01:46:08.622+0000 -- Session Created, active clients=0
+2026-12-10 01:46:08.654+0000 -- Session Created, active clients=0
+2026-12-10 01:46:08.687+0000 -- Session Created, active clients=0
+2026-12-10 01:46:08.720+0000 -- Session Created, active clients=0
+2026-12-10 01:46:08.909+0000 -- First PROPOSE by this replica: CID 0 with 96 request(s)
+2026-12-10 01:46:10.803+0000 -- BATCHSTATS t=1796867170799 window_ms=1890 instances=2 requests=100 avg=50.00 max=96
+2026-12-10 01:46:12.444+0000 -- BATCHSTATS t=1796867172443 window_ms=1644 instances=1 requests=96 avg=96.00 max=96
+2026-12-10 01:46:14.121+0000 -- BATCHSTATS t=1796867174120 window_ms=1677 instances=1 requests=4 avg=4.00 max=4
+2026-12-10 01:46:15.805+0000 -- BATCHSTATS t=1796867175805 window_ms=1685 instances=1 requests=96 avg=96.00 max=96
+2026-12-10 01:46:17.477+0000 -- BATCHSTATS t=1796867177477 window_ms=1672 instances=1 requests=4 avg=4.00 max=4
+2026-12-10 01:46:19.126+0000 -- BATCHSTATS t=1796867179126 window_ms=1649 instances=1 requests=96 avg=96.00 max=96
+2026-12-10 01:46:20.784+0000 -- BATCHSTATS t=1796867180782 window_ms=1656 instances=1 requests=4 avg=4.00 max=4
+2026-12-10 01:46:22.441+0000 -- BATCHSTATS t=1796867182441 window_ms=1659 instances=1 requests=96 avg=96.00 max=96
+2026-12-10 01:46:24.102+0000 -- BATCHSTATS t=1796867184101 window_ms=1660 instances=1 requests=4 avg=4.00 max=4
+--- Measurements after 500 ops (500 samples) ---
+Throughput = 14.066676 operations/sec (Maximum observed: 14.066676 ops/sec)
+2026-12-10 01:46:25.779+0000 -- BATCHSTATS t=1796867185779 window_ms=1678 instances=1 requests=96 avg=96.00 max=96
+Total latency = 1704090.8662999999 (+/- 0) us 
+Consensus latency = 0.0 (+/- 0) us 
+Pre-consensus latency = 0.0 (+/- 0) us 
+Pos-consensus latency = 4.52803825956087E10 (+/- 0) us 
+Propose latency = 0.0 (+/- 0) us 
+Write latency = 0.0 (+/- 0) us 
+Accept latency = 0.0 (+/- 0) us 
+Batch average size = 50.0 (+/- 48) requests
+2026-12-10 01:46:27.442+0000 -- BATCHSTATS t=1796867187441 window_ms=1662 instances=1 requests=4 avg=4.00 max=4
+2026-12-10 01:46:29.090+0000 -- BATCHSTATS t=1796867189090 window_ms=1649 instances=1 requests=96 avg=96.00 max=96
+2026-12-10 01:46:30.756+0000 -- BATCHSTATS t=1796867190755 window_ms=1665 instances=1 requests=4 avg=4.00 max=4
+2026-12-10 01:46:32.413+0000 -- BATCHSTATS t=1796867192412 window_ms=1657 instances=1 requests=96 avg=96.00 max=96
+2026-12-10 01:46:34.074+0000 -- BATCHSTATS t=1796867194071 window_ms=1659 instances=1 requests=4 avg=4.00 max=4
+2026-12-10 01:46:35.722+0000 -- BATCHSTATS t=1796867195721 window_ms=1650 instances=1 requests=96 avg=96.00 max=96
+2026-12-10 01:46:37.383+0000 -- BATCHSTATS t=1796867197382 window_ms=1661 instances=1 requests=4 avg=4.00 max=4
+2026-12-10 01:46:39.054+0000 -- BATCHSTATS t=1796867199053 window_ms=1671 instances=1 requests=96 avg=96.00 max=96
+2026-12-10 01:46:40.690+0000 -- BATCHSTATS t=1796867200689 window_ms=1636 instances=1 requests=4 avg=4.00 max=4
+--- Measurements after 1000 ops (500 samples) ---
+Throughput = 30.266344 operations/sec (Maximum observed: 30.266344 ops/sec)
+2026-12-10 01:46:42.320+0000 -- BATCHSTATS t=1796867202320 window_ms=1631 instances=1 requests=96 avg=96.00 max=96
+Total latency = 1652362.006772 (+/- 0) us 
+Consensus latency = 0.0 (+/- 0) us 
+Pre-consensus latency = 0.0 (+/- 0) us 
+Pos-consensus latency = 4.529699312361107E10 (+/- 0) us 
+Propose latency = 0.0 (+/- 0) us 
+Write latency = 0.0 (+/- 0) us 
+Accept latency = 0.0 (+/- 0) us 
+Batch average size = 50.0 (+/- 48) requests
+2026-12-10 01:46:43.948+0000 -- BATCHSTATS t=1796867203948 window_ms=1628 instances=1 requests=4 avg=4.00 max=4
+2026-12-10 01:46:45.585+0000 -- BATCHSTATS t=1796867205584 window_ms=1636 instances=1 requests=100 avg=100.00 max=100
+2026-12-10 01:46:47.221+0000 -- BATCHSTATS t=1796867207220 window_ms=1636 instances=1 requests=14 avg=14.00 max=14
+2026-12-10 01:46:48.852+0000 -- BATCHSTATS t=1796867208851 window_ms=1631 instances=1 requests=100 avg=100.00 max=100
+2026-12-10 01:46:50.486+0000 -- BATCHSTATS t=1796867210485 window_ms=1634 instances=1 requests=19 avg=19.00 max=19
+2026-12-10 01:46:52.117+0000 -- BATCHSTATS t=1796867212117 window_ms=1632 instances=1 requests=81 avg=81.00 max=81
+2026-12-10 01:46:53.749+0000 -- BATCHSTATS t=1796867213748 window_ms=1631 instances=1 requests=19 avg=19.00 max=19
+2026-12-10 01:46:55.380+0000 -- BATCHSTATS t=1796867215379 window_ms=1631 instances=1 requests=81 avg=81.00 max=81
+--- Measurements after 1500 ops (500 samples) ---
+Throughput = 34.08084 operations/sec (Maximum observed: 34.08084 ops/sec)
+2026-12-10 01:46:57.011+0000 -- BATCHSTATS t=1796867217008 window_ms=1629 instances=1 requests=19 avg=19.00 max=19
+Total latency = 1627829.9961700002 (+/- 0) us 
+Consensus latency = 0.0 (+/- 0) us 
+Pre-consensus latency = 0.0 (+/- 0) us 
+Pos-consensus latency = 4.531300082464542E10 (+/- 0) us 
+Propose latency = 0.0 (+/- 0) us 
+Write latency = 0.0 (+/- 0) us 
+Accept latency = 0.0 (+/- 0) us 
+Batch average size = 57.111111111111114 (+/- 41) requests
+2026-12-10 01:46:58.641+0000 -- BATCHSTATS t=1796867218641 window_ms=1633 instances=1 requests=100 avg=100.00 max=100
+2026-12-10 01:47:00.265+0000 -- BATCHSTATS t=1796867220265 window_ms=1624 instances=1 requests=8 avg=8.00 max=8
+2026-12-10 01:47:01.930+0000 -- BATCHSTATS t=1796867221930 window_ms=1665 instances=1 requests=92 avg=92.00 max=92
+2026-12-10 01:47:03.553+0000 -- BATCHSTATS t=1796867223553 window_ms=1623 instances=1 requests=8 avg=8.00 max=8
+2026-12-10 01:47:05.168+0000 -- BATCHSTATS t=1796867225168 window_ms=1615 instances=1 requests=92 avg=92.00 max=92
+2026-12-10 01:47:06.796+0000 -- BATCHSTATS t=1796867226795 window_ms=1627 instances=1 requests=8 avg=8.00 max=8
+2026-12-10 01:47:08.414+0000 -- BATCHSTATS t=1796867228413 window_ms=1618 instances=1 requests=92 avg=92.00 max=92
+2026-12-10 01:47:10.046+0000 -- BATCHSTATS t=1796867230046 window_ms=1633 instances=1 requests=8 avg=8.00 max=8
