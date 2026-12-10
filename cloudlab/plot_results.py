@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """QBFT-Smart TCC Results Plotter.
 
-Generates publication-quality charts from experiments/results/summary_metrics.csv:
+Generates charts from experiments/results/summary_metrics.csv:
 1. Throughput vs Node Count (N = 1, 4, 7, 10, 16)
 2. Latency vs Node Count (N = 1, 4, 7, 10, 16)
 3. Scalability Penalty Relative to Baseline (N=1)
 
-Outputs both PNG and vector PDF for inclusion in LaTeX / Word TCC thesis documents.
+Outputs both PNG and PDF.
 """
 
 import argparse
@@ -477,7 +477,7 @@ def main():
     plot_scalability(data, output_dir)
     plot_phases(data, output_dir, target_n=4)
     plot_phases(data, output_dir, target_n=16)
-    print("Done! Charts ready for your TCC.")
+    print("Done.")
 
 
 if __name__ == "__main__":
