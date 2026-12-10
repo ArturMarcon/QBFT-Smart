@@ -1,0 +1,89 @@
+# code=0fd93718 bc=1.87 dist=/proj/ddc-PG0/Marcon/QBFT-Smart/build/install/QBFT-Smart key_cache=true request_timeout_ms=15000 request_size=0 clients_on=10.10.1.17
+2026-12-10 01:28:46.365+0000 -- Creating current view from configuration file
+2026-12-10 01:28:47.219+0000 -- ID = 0
+2026-12-10 01:28:47.219+0000 -- N = 4
+2026-12-10 01:28:47.219+0000 -- F = 1
+2026-12-10 01:28:47.219+0000 -- Port (client <-> server) = 11000
+2026-12-10 01:28:47.219+0000 -- Port (server <-> server) = 11001
+2026-12-10 01:28:47.219+0000 -- requestTimeout = 15000
+2026-12-10 01:28:47.220+0000 -- maxBatch = 2048
+2026-12-10 01:28:47.220+0000 -- Using Signatures
+2026-12-10 01:28:47.220+0000 -- Binded replica to IP address 0.0.0.0
+2026-12-10 01:28:47.220+0000 -- Optimizations:  Read-only Requests: disabled
+2026-12-10 01:28:47.220+0000 -- SSL/TLS enabled, protocol version: TLSv1.2
+2026-12-10 01:28:47.221+0000 -- In current view: ID:0; F:1; Processes:0(/10.10.1.1:11000),1(/10.10.1.2:11000),2(/10.10.1.3:11000),3(/10.10.1.4:11000),
+2026-12-10 01:28:47.251+0000 -- Retrieving State
+2026-12-10 01:28:52.298+0000 -- Replica state is up to date
+2026-12-10 01:28:52.299+0000 -- 
+		###################################
+		    Ready to process operations    
+		###################################
+2026-12-10 01:29:00.734+0000 -- Session Created, active clients=0
+2026-12-10 01:29:00.996+0000 -- Session Created, active clients=0
+2026-12-10 01:29:01.153+0000 -- Session Created, active clients=0
+2026-12-10 01:29:01.289+0000 -- Session Created, active clients=0
+2026-12-10 01:29:01.743+0000 -- First PROPOSE by this replica: CID 0 with 4 request(s)
+2026-12-10 01:29:03.130+0000 -- BATCHSTATS t=1796866143127 window_ms=1384 instances=2 requests=8 avg=4.00 max=4
+2026-12-10 01:29:04.310+0000 -- BATCHSTATS t=1796866144309 window_ms=1182 instances=1 requests=4 avg=4.00 max=4
+2026-12-10 01:29:05.397+0000 -- BATCHSTATS t=1796866145396 window_ms=1087 instances=1 requests=4 avg=4.00 max=4
+2026-12-10 01:29:07.235+0000 -- BATCHSTATS t=1796866147234 window_ms=1838 instances=2 requests=8 avg=4.00 max=4
+2026-12-10 01:29:08.674+0000 -- BATCHSTATS t=1796866148674 window_ms=1440 instances=2 requests=8 avg=4.00 max=4
+2026-12-10 01:29:09.709+0000 -- BATCHSTATS t=1796866149708 window_ms=1034 instances=2 requests=8 avg=4.00 max=4
+2026-12-10 01:29:10.830+0000 -- BATCHSTATS t=1796866150829 window_ms=1121 instances=7 requests=15 avg=2.14 max=3
+2026-12-10 01:29:11.840+0000 -- BATCHSTATS t=1796866151839 window_ms=1010 instances=8 requests=16 avg=2.00 max=3
+2026-12-10 01:29:12.848+0000 -- BATCHSTATS t=1796866152847 window_ms=1008 instances=8 requests=16 avg=2.00 max=3
+2026-12-10 01:29:13.852+0000 -- BATCHSTATS t=1796866153851 window_ms=1004 instances=8 requests=16 avg=2.00 max=3
+2026-12-10 01:29:14.868+0000 -- BATCHSTATS t=1796866154867 window_ms=1016 instances=8 requests=16 avg=2.00 max=3
+2026-12-10 01:29:15.969+0000 -- BATCHSTATS t=1796866155968 window_ms=1101 instances=9 requests=17 avg=1.89 max=3
+2026-12-10 01:29:17.091+0000 -- BATCHSTATS t=1796866157090 window_ms=1122 instances=9 requests=19 avg=2.11 max=3
+2026-12-10 01:29:18.179+0000 -- BATCHSTATS t=1796866158178 window_ms=1088 instances=9 requests=17 avg=1.89 max=3
+2026-12-10 01:29:19.309+0000 -- BATCHSTATS t=1796866159308 window_ms=1130 instances=9 requests=19 avg=2.11 max=3
+2026-12-10 01:29:20.409+0000 -- BATCHSTATS t=1796866160407 window_ms=1099 instances=9 requests=17 avg=1.89 max=3
+2026-12-10 01:29:21.536+0000 -- BATCHSTATS t=1796866161535 window_ms=1128 instances=9 requests=19 avg=2.11 max=3
+2026-12-10 01:29:22.614+0000 -- BATCHSTATS t=1796866162613 window_ms=1078 instances=9 requests=17 avg=1.89 max=3
+2026-12-10 01:29:23.725+0000 -- BATCHSTATS t=1796866163724 window_ms=1111 instances=9 requests=19 avg=2.11 max=3
+2026-12-10 01:29:24.790+0000 -- BATCHSTATS t=1796866164789 window_ms=1065 instances=9 requests=17 avg=1.89 max=3
+2026-12-10 01:29:25.899+0000 -- BATCHSTATS t=1796866165899 window_ms=1110 instances=9 requests=19 avg=2.11 max=3
+2026-12-10 01:29:26.958+0000 -- BATCHSTATS t=1796866166957 window_ms=1058 instances=9 requests=17 avg=1.89 max=3
+2026-12-10 01:29:28.058+0000 -- BATCHSTATS t=1796866168057 window_ms=1100 instances=9 requests=19 avg=2.11 max=3
+2026-12-10 01:29:29.122+0000 -- BATCHSTATS t=1796866169121 window_ms=1064 instances=9 requests=17 avg=1.89 max=3
+2026-12-10 01:29:30.210+0000 -- BATCHSTATS t=1796866170210 window_ms=1089 instances=9 requests=18 avg=2.00 max=3
+2026-12-10 01:29:31.292+0000 -- BATCHSTATS t=1796866171292 window_ms=1082 instances=9 requests=18 avg=2.00 max=2
+2026-12-10 01:29:32.370+0000 -- BATCHSTATS t=1796866172369 window_ms=1077 instances=9 requests=18 avg=2.00 max=2
+2026-12-10 01:29:33.404+0000 -- BATCHSTATS t=1796866173403 window_ms=1034 instances=9 requests=18 avg=2.00 max=2
+2026-12-10 01:29:34.460+0000 -- BATCHSTATS t=1796866174459 window_ms=1056 instances=9 requests=18 avg=2.00 max=2
+2026-12-10 01:29:35.489+0000 -- BATCHSTATS t=1796866175488 window_ms=1029 instances=9 requests=18 avg=2.00 max=2
+2026-12-10 01:29:36.560+0000 -- BATCHSTATS t=1796866176560 window_ms=1072 instances=9 requests=18 avg=2.00 max=2
+2026-12-10 01:29:37.605+0000 -- BATCHSTATS t=1796866177605 window_ms=1045 instances=9 requests=18 avg=2.00 max=2
+--- Measurements after 500 ops (500 samples) ---
+Throughput = 9.595087 operations/sec (Maximum observed: 9.595087 ops/sec)
+Total latency = 118637.330066 (+/- 16296) us 
+Consensus latency = 0.0 (+/- 0) us 
+Pre-consensus latency = 0.0 (+/- 0) us 
+Pos-consensus latency = 4.426569863130476E10 (+/- 0) us 
+Propose latency = 0.0 (+/- 0) us 
+Write latency = 0.0 (+/- 0) us 
+Accept latency = 0.0 (+/- 0) us 
+Batch average size = 2.0833333333333335 (+/- 0) requests
+2026-12-10 01:29:38.686+0000 -- BATCHSTATS t=1796866178684 window_ms=1079 instances=9 requests=18 avg=2.00 max=2
+2026-12-10 01:29:39.736+0000 -- BATCHSTATS t=1796866179735 window_ms=1051 instances=9 requests=18 avg=2.00 max=2
+2026-12-10 01:29:40.817+0000 -- BATCHSTATS t=1796866180815 window_ms=1080 instances=9 requests=18 avg=2.00 max=2
+2026-12-10 01:29:41.852+0000 -- BATCHSTATS t=1796866181851 window_ms=1036 instances=9 requests=18 avg=2.00 max=2
+2026-12-10 01:29:42.913+0000 -- BATCHSTATS t=1796866182913 window_ms=1062 instances=9 requests=18 avg=2.00 max=2
+2026-12-10 01:29:43.935+0000 -- BATCHSTATS t=1796866183935 window_ms=1022 instances=9 requests=18 avg=2.00 max=2
+2026-12-10 01:29:44.993+0000 -- BATCHSTATS t=1796866184993 window_ms=1058 instances=9 requests=18 avg=2.00 max=2
+2026-12-10 01:29:46.030+0000 -- BATCHSTATS t=1796866186030 window_ms=1037 instances=9 requests=18 avg=2.00 max=2
+2026-12-10 01:29:47.072+0000 -- BATCHSTATS t=1796866187071 window_ms=1041 instances=10 requests=16 avg=1.60 max=2
+2026-12-10 01:29:48.113+0000 -- BATCHSTATS t=1796866188113 window_ms=1042 instances=12 requests=16 avg=1.33 max=2
+2026-12-10 01:29:49.130+0000 -- BATCHSTATS t=1796866189129 window_ms=1016 instances=12 requests=16 avg=1.33 max=2
+2026-12-10 01:29:50.137+0000 -- BATCHSTATS t=1796866190136 window_ms=1007 instances=11 requests=16 avg=1.45 max=2
+2026-12-10 01:29:51.163+0000 -- BATCHSTATS t=1796866191162 window_ms=1026 instances=9 requests=18 avg=2.00 max=2
+2026-12-10 01:29:52.229+0000 -- BATCHSTATS t=1796866192229 window_ms=1067 instances=9 requests=18 avg=2.00 max=2
+2026-12-10 01:29:53.262+0000 -- BATCHSTATS t=1796866193262 window_ms=1033 instances=9 requests=18 avg=2.00 max=2
+2026-12-10 01:29:54.331+0000 -- BATCHSTATS t=1796866194329 window_ms=1067 instances=9 requests=18 avg=2.00 max=2
+2026-12-10 01:29:55.350+0000 -- BATCHSTATS t=1796866195349 window_ms=1020 instances=9 requests=18 avg=2.00 max=2
+2026-12-10 01:29:56.407+0000 -- BATCHSTATS t=1796866196406 window_ms=1057 instances=9 requests=18 avg=2.00 max=2
+2026-12-10 01:29:57.429+0000 -- BATCHSTATS t=1796866197428 window_ms=1022 instances=9 requests=18 avg=2.00 max=2
+2026-12-10 01:29:58.506+0000 -- BATCHSTATS t=1796866198505 window_ms=1077 instances=9 requests=18 avg=2.00 max=2
+2026-12-10 01:29:59.535+0000 -- BATCHSTATS t=1796866199535 window_ms=1030 instances=9 requests=18 avg=2.00 max=3
+2026-12-10 01:30:00.549+0000 -- BATCHSTATS t=1796866200548 window_ms=1013 instances=9 requests=17 avg=1.89 max=3
